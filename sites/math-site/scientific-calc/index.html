@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Scientific Calculator — Free Online Advanced Calculator | Math Tools</title>
+  <meta name="description" content="Free online scientific calculator with trigonometric, logarithmic, power, and factorial functions. Includes programmer mode with HEX/OCT/BIN conversions. No installation needed.">
+  <meta name="keywords" content="scientific calculator, online calculator, trig calculator, log calculator, sin cos tan, hex converter, binary converter, programmer calculator, free calculator">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://math.example.com/scientific-calc/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Scientific Calculator — Free Online Advanced Calculator">
+  <meta property="og:description" content="Advanced scientific calculator with trig, log, powers, factorial, memory, and programmer mode. Free and browser-based.">
+  <meta property="og:url" content="https://math.example.com/scientific-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Math Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scientific Calculator — Free Online Advanced Calculator">
+  <meta name="twitter:description" content="Advanced scientific calculator with trig, log, powers, factorial, memory, and programmer mode.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Scientific Calculator",
+    "description": "Free online scientific calculator with trigonometric, logarithmic, power, and factorial functions. Includes programmer mode.",
+    "url": "https://math.example.com/scientific-calc/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* ── Scientific Calculator Styles ── */
+    .calc-wrapper { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); overflow: hidden; }
+    .calc-mode-bar { display: flex; gap: 0; background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); }
+    .calc-mode-btn { flex: 1; padding: var(--space-sm) var(--space-md); border: none; background: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; cursor: pointer; color: var(--color-text-muted); transition: all var(--transition-fast); }
+    .calc-mode-btn.active { color: var(--color-accent); background: var(--color-bg); border-bottom: 2px solid var(--color-accent); }
+    .calc-mode-btn:hover { color: var(--color-text); }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+
+    /* Angle Mode */
+    .angle-bar { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); font-size: 0.8rem; color: var(--color-text-muted); }
+    .angle-bar label { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .angle-bar input[type="radio"] { accent-color: var(--color-accent); }
+
+    /* Display */
+    .calc-display { padding: var(--space-md) var(--space-lg); background: var(--color-primary); min-height: 100px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .calc-expression { font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-text-light); min-height: 1.4em; text-align: right; word-break: break-all; }
+    .calc-result { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--color-text-inverse); text-align: right; word-break: break-all; line-height: 1.2; margin-top: var(--space-xs); }
+    .calc-memory-indicator { font-size: 0.7rem; color: var(--color-accent); font-weight: 700; }
+
+    /* Button Grid */
+    .calc-buttons { display: grid; gap: 1px; background: var(--color-border); padding: 1px; }
+    .sci-buttons { grid-template-columns: repeat(5, 1fr); }
+    .calc-btn { border: none; padding: var(--space-sm) var(--space-xs); font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; cursor: pointer; background: var(--color-bg); color: var(--color-text); transition: background var(--transition-fast); min-height: 48px; display: flex; align-items: center; justify-content: center; }
+    .calc-btn:hover { background: var(--color-bg-alt); }
+    .calc-btn:active { background: var(--color-border); }
+    .calc-btn.op { background: var(--color-bg-alt); color: var(--color-primary); font-weight: 700; }
+    .calc-btn.op:hover { background: var(--color-border); }
+    .calc-btn.fn { background: var(--color-bg-alt); color: var(--color-info); font-size: 0.8rem; }
+    .calc-btn.fn:hover { background: #dbeafe; }
+    .calc-btn.equals { background: var(--color-accent); color: var(--color-primary); font-weight: 700; font-size: 1.2rem; }
+    .calc-btn.equals:hover { background: var(--color-accent-hover); }
+    .calc-btn.clear { background: #fef2f2; color: var(--color-error); font-weight: 700; }
+    .calc-btn.clear:hover { background: #fee2e2; }
+    .calc-btn.mem { background: var(--color-bg-alt); color: #7c3aed; font-size: 0.8rem; font-weight: 600; }
+    .calc-btn.mem:hover { background: #ede9fe; }
+
+    /* History */
+    .calc-history { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--color-border); }
+    .calc-history h4 { padding: var(--space-sm) var(--space-md); font-size: 0.85rem; color: var(--color-text-muted); background: var(--color-bg-alt); position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; }
+    .calc-history h4 button { border: none; background: none; color: var(--color-error); cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+    .history-item { padding: var(--space-xs) var(--space-md); cursor: pointer; font-family: var(--font-mono); font-size: 0.85rem; border-bottom: 1px solid var(--color-border); transition: background var(--transition-fast); }
+    .history-item:hover { background: var(--color-accent-light); }
+    .history-expr { color: var(--color-text-muted); }
+    .history-result { font-weight: 700; color: var(--color-primary); }
+
+    /* Programmer Mode */
+    .prog-buttons { grid-template-columns: repeat(4, 1fr); }
+    .prog-display { padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.8rem; }
+    .prog-row { display: flex; justify-content: space-between; padding: 2px 0; }
+    .prog-label { color: var(--color-text-muted); font-weight: 600; min-width: 36px; }
+    .prog-val { color: var(--color-primary); word-break: break-all; text-align: right; }
+    .base-bar { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); }
+    .base-bar label { cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--color-text-muted); font-weight: 600; }
+    .base-bar input[type="radio"] { accent-color: var(--color-accent); }
+    .calc-btn.disabled { opacity: 0.3; pointer-events: none; }
+
+    @media (max-width: 480px) {
+      .calc-result { font-size: 1.6rem; }
+      .calc-btn { font-size: 0.85rem; padding: var(--space-xs); min-height: 42px; }
+      .sci-buttons { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Math Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/scientific-calc/" class="active">Scientific</a></li>
+          <li><a href="/matrix/">Matrix</a></li>
+          <li><a href="/statistics/">Statistics</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Math Tools</a></li>
+          <li aria-current="page">Scientific Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Scientific Calculator</h1>
+      <p class="hero-desc">Full-featured scientific calculator with trig, log, powers, memory, and programmer mode — all in your browser.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="calc-wrapper" id="calc-wrapper">
+        <!-- Mode Tabs -->
+        <div class="calc-mode-bar">
+          <button class="calc-mode-btn active" data-mode="scientific">Scientific</button>
+          <button class="calc-mode-btn" data-mode="programmer">Programmer</button>
+        </div>
+
+        <!-- ═══ SCIENTIFIC MODE ═══ -->
+        <div class="calc-panel active" id="panel-scientific">
+          <!-- Angle Mode -->
+          <div class="angle-bar">
+            <span>Angle:</span>
+            <label><input type="radio" name="angle-mode" value="deg" checked> DEG</label>
+            <label><input type="radio" name="angle-mode" value="rad"> RAD</label>
+            <span class="calc-memory-indicator" id="mem-indicator"></span>
+          </div>
+
+          <!-- Display -->
+          <div class="calc-display" id="sci-display">
+            <div class="calc-expression" id="sci-expression"></div>
+            <div class="calc-result" id="sci-result">0</div>
+          </div>
+
+          <!-- Scientific Buttons -->
+          <div class="calc-buttons sci-buttons" id="sci-buttons">
+            <!-- Row 1: Scientific functions -->
+            <button class="calc-btn fn" data-action="sin">sin</button>
+            <button class="calc-btn fn" data-action="cos">cos</button>
+            <button class="calc-btn fn" data-action="tan">tan</button>
+            <button class="calc-btn fn" data-action="log">log</button>
+            <button class="calc-btn fn" data-action="ln">ln</button>
+
+            <!-- Row 2 -->
+            <button class="calc-btn fn" data-action="asin">sin⁻¹</button>
+            <button class="calc-btn fn" data-action="acos">cos⁻¹</button>
+            <button class="calc-btn fn" data-action="atan">tan⁻¹</button>
+            <button class="calc-btn fn" data-action="log2">log₂</button>
+            <button class="calc-btn fn" data-action="sqrt">√</button>
+
+            <!-- Row 3 -->
+            <button class="calc-btn fn" data-action="pow2">x²</button>
+            <button class="calc-btn fn" data-action="pow3">x³</button>
+            <button class="calc-btn fn" data-action="powN">xⁿ</button>
+            <button class="calc-btn fn" data-action="cbrt">∛</button>
+            <button class="calc-btn fn" data-action="fact">n!</button>
+
+            <!-- Row 4 -->
+            <button class="calc-btn fn" data-action="pi">π</button>
+            <button class="calc-btn fn" data-action="e">e</button>
+            <button class="calc-btn fn" data-action="phi">φ</button>
+            <button class="calc-btn fn" data-action="mod">mod</button>
+            <button class="calc-btn fn" data-action="abs">|x|</button>
+
+            <!-- Row 5: Memory -->
+            <button class="calc-btn mem" data-action="mc">MC</button>
+            <button class="calc-btn mem" data-action="mr">MR</button>
+            <button class="calc-btn mem" data-action="m+">M+</button>
+            <button class="calc-btn mem" data-action="m-">M−</button>
+            <button class="calc-btn fn" data-action="inv">1/x</button>
+
+            <!-- Row 6: nCr, nPr, (, ) -->
+            <button class="calc-btn fn" data-action="ncr">nCr</button>
+            <button class="calc-btn fn" data-action="npr">nPr</button>
+            <button class="calc-btn op" data-action="(">(</button>
+            <button class="calc-btn op" data-action=")">)</button>
+            <button class="calc-btn clear" data-action="ce">CE</button>
+
+            <!-- Row 7: Numbers + ops -->
+            <button class="calc-btn" data-action="7">7</button>
+            <button class="calc-btn" data-action="8">8</button>
+            <button class="calc-btn" data-action="9">9</button>
+            <button class="calc-btn op" data-action="÷">÷</button>
+            <button class="calc-btn clear" data-action="c">C</button>
+
+            <!-- Row 8 -->
+            <button class="calc-btn" data-action="4">4</button>
+            <button class="calc-btn" data-action="5">5</button>
+            <button class="calc-btn" data-action="6">6</button>
+            <button class="calc-btn op" data-action="×">×</button>
+            <button class="calc-btn op" data-action="±">±</button>
+
+            <!-- Row 9 -->
+            <button class="calc-btn" data-action="1">1</button>
+            <button class="calc-btn" data-action="2">2</button>
+            <button class="calc-btn" data-action="3">3</button>
+            <button class="calc-btn op" data-action="-">−</button>
+            <button class="calc-btn op" data-action="%">%</button>
+
+            <!-- Row 10 -->
+            <button class="calc-btn" data-action="0" style="grid-column: span 2;">0</button>
+            <button class="calc-btn" data-action=".">.</button>
+            <button class="calc-btn op" data-action="+">+</button>
+            <button class="calc-btn equals" data-action="=">=</button>
+          </div>
+
+          <!-- History -->
+          <div class="calc-history" id="calc-history">
+            <h4>History <button id="clear-history-btn">Clear</button></h4>
+            <div id="history-list"></div>
+          </div>
+        </div>
+
+        <!-- ═══ PROGRAMMER MODE ═══ -->
+        <div class="calc-panel" id="panel-programmer">
+          <div class="base-bar">
+            <span>Base:</span>
+            <label><input type="radio" name="prog-base" value="10" checked> DEC</label>
+            <label><input type="radio" name="prog-base" value="16"> HEX</label>
+            <label><input type="radio" name="prog-base" value="8"> OCT</label>
+            <label><input type="radio" name="prog-base" value="2"> BIN</label>
+          </div>
+
+          <div class="calc-display" id="prog-main-display">
+            <div class="calc-expression" id="prog-expression"></div>
+            <div class="calc-result" id="prog-result">0</div>
+          </div>
+
+          <div class="prog-display" id="prog-bases">
+            <div class="prog-row"><span class="prog-label">DEC</span> <span class="prog-val" id="prog-dec">0</span></div>
+            <div class="prog-row"><span class="prog-label">HEX</span> <span class="prog-val" id="prog-hex">0</span></div>
+            <div class="prog-row"><span class="prog-label">OCT</span> <span class="prog-val" id="prog-oct">0</span></div>
+            <div class="prog-row"><span class="prog-label">BIN</span> <span class="prog-val" id="prog-bin">0</span></div>
+          </div>
+
+          <div class="calc-buttons prog-buttons" id="prog-buttons">
+            <button class="calc-btn fn" data-action="p-and">AND</button>
+            <button class="calc-btn fn" data-action="p-or">OR</button>
+            <button class="calc-btn fn" data-action="p-xor">XOR</button>
+            <button class="calc-btn fn" data-action="p-not">NOT</button>
+
+            <button class="calc-btn fn" data-action="p-lsh">&lt;&lt;</button>
+            <button class="calc-btn fn" data-action="p-rsh">&gt;&gt;</button>
+            <button class="calc-btn clear" data-action="p-c">C</button>
+            <button class="calc-btn clear" data-action="p-ce">CE</button>
+
+            <button class="calc-btn" data-action="p-A">A</button>
+            <button class="calc-btn" data-action="p-B">B</button>
+            <button class="calc-btn" data-action="p-C">C</button>
+            <button class="calc-btn" data-action="p-D">D</button>
+
+            <button class="calc-btn" data-action="p-E">E</button>
+            <button class="calc-btn" data-action="p-F">F</button>
+            <button class="calc-btn" data-action="p-7">7</button>
+            <button class="calc-btn" data-action="p-8">8</button>
+
+            <button class="calc-btn" data-action="p-9">9</button>
+            <button class="calc-btn op" data-action="p-div">÷</button>
+            <button class="calc-btn" data-action="p-4">4</button>
+            <button class="calc-btn" data-action="p-5">5</button>
+
+            <button class="calc-btn" data-action="p-6">6</button>
+            <button class="calc-btn op" data-action="p-mul">×</button>
+            <button class="calc-btn" data-action="p-1">1</button>
+            <button class="calc-btn" data-action="p-2">2</button>
+
+            <button class="calc-btn" data-action="p-3">3</button>
+            <button class="calc-btn op" data-action="p-sub">−</button>
+            <button class="calc-btn" data-action="p-0">0</button>
+            <button class="calc-btn op" data-action="p-add">+</button>
+
+            <button class="calc-btn op" data-action="p-mod">MOD</button>
+            <button class="calc-btn op" data-action="p-neg">±</button>
+            <button class="calc-btn op" data-action="p-(">(</button>
+            <button class="calc-btn equals" data-action="p-=">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>What Is a Scientific Calculator?</h2>
+        <p>A scientific calculator performs advanced mathematical operations beyond basic arithmetic. It handles <strong>trigonometric functions</strong> (sin, cos, tan), <strong>logarithms</strong> (log, ln, log₂), <strong>powers and roots</strong> (x², √, ∛), <strong>factorials</strong>, <strong>permutations and combinations</strong> (nPr, nCr), and more — all within your browser.</p>
+
+        <h3>Features of This Scientific Calculator</h3>
+        <ul>
+          <li><strong>Trigonometric Functions:</strong> sin, cos, tan and their inverses (asin, acos, atan) with DEG/RAD toggle.</li>
+          <li><strong>Logarithms:</strong> Common log (log₁₀), natural log (ln), and binary log (log₂).</li>
+          <li><strong>Powers &amp; Roots:</strong> x², x³, xⁿ, square root (√), cube root (∛).</li>
+          <li><strong>Constants:</strong> π (pi), e (Euler's number), φ (golden ratio).</li>
+          <li><strong>Memory:</strong> M+, M−, MR, MC for storing values.</li>
+          <li><strong>Combinatorics:</strong> nCr (combinations), nPr (permutations), n! (factorial).</li>
+          <li><strong>Programmer Mode:</strong> DEC/HEX/OCT/BIN conversions with bitwise operations (AND, OR, XOR, NOT, shifts).</li>
+          <li><strong>Expression History:</strong> Last 20 calculations saved for easy recall.</li>
+          <li><strong>Keyboard Support:</strong> Use number keys, operators, Enter, and Escape for fast input.</li>
+        </ul>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Enter numbers and operations using buttons or your keyboard.</li>
+          <li>For functions like sin, cos, log — click the function button, then enter the value, then press <strong>=</strong>.</li>
+          <li>Toggle between <strong>DEG</strong> and <strong>RAD</strong> for angle calculations.</li>
+          <li>Switch to <strong>Programmer Mode</strong> for base conversions and bitwise operations.</li>
+          <li>Click any history item to restore that result.</li>
+        </ol>
+
+        <h3>Shunting-Yard Algorithm</h3>
+        <p>This calculator evaluates expressions using the <strong>shunting-yard algorithm</strong>, a robust method invented by Edsger Dijkstra. Unlike using JavaScript's <code>eval()</code>, this approach safely parses mathematical expressions with proper operator precedence and parenthesis handling.</p>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the difference between DEG and RAD mode?</button>
+          <div class="faq-answer">
+            <p><strong>DEG (Degrees)</strong> mode interprets angles in degrees (360° in a full circle). <strong>RAD (Radians)</strong> mode uses radians (2π in a full circle). Most everyday calculations use degrees, while scientific and engineering work often uses radians.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How does the memory function work?</button>
+          <div class="faq-answer">
+            <p><strong>M+</strong> adds the current display value to memory. <strong>M−</strong> subtracts from memory. <strong>MR</strong> recalls the stored value. <strong>MC</strong> clears the memory. A "M" indicator appears when memory has a value stored.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is programmer mode used for?</button>
+          <div class="faq-answer">
+            <p>Programmer mode is useful for software developers and computer science students. It converts numbers between <strong>decimal, hexadecimal, octal, and binary</strong> bases and supports bitwise operations (AND, OR, XOR, NOT, left/right shift).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my calculation data stored or sent anywhere?</button>
+          <div class="faq-answer">
+            <p>No. All calculations happen <strong>entirely in your browser</strong>. Nothing is sent to any server. Your calculation history is stored only in your current session.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What keyboard shortcuts are supported?</button>
+          <div class="faq-answer">
+            <p>You can use <strong>0-9</strong> for digits, <strong>+, -, *, /</strong> for operators, <strong>(</strong> and <strong>)</strong> for parentheses, <strong>.</strong> for decimal, <strong>Enter</strong> or <strong>=</strong> to evaluate, <strong>Escape</strong> to clear, and <strong>Backspace</strong> to delete the last character.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/matrix/">Matrix Calculator</a></li>
+          <li><a href="/statistics/">Statistics Calculator</a></li>
+          <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+          <li><a href="https://tools.example.com/unit/">Unit Converter</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/hash/">Hash Generator</a></li>
+          <li><a href="https://tools.example.com/currency/">Currency Converter</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online math tools for students and professionals. No sign-up needed. All calculations happen in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><a href="/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="/matrix/">Matrix Calculator</a></li>
+          <li><a href="/statistics/">Statistics Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Finance Calculators</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+
+  <script>
+  /* ================================================================
+     SCIENTIFIC CALCULATOR — Shunting-Yard Engine
+     ================================================================ */
+  (function() {
+    'use strict';
+
+    // ── State ──
+    let expression = '';
+    let lastResult = null;
+    let angleMode = 'deg'; // 'deg' or 'rad'
+    let memory = 0;
+    let history = [];
+    const MAX_HISTORY = 20;
+
+    // ── DOM References ──
+    const exprEl = document.getElementById('sci-expression');
+    const resultEl = document.getElementById('sci-result');
+    const memIndicator = document.getElementById('mem-indicator');
+    const historyList = document.getElementById('history-list');
+
+    // ══════════════════════════════════════════════
+    //  SHUNTING-YARD TOKENIZER + PARSER
+    // ══════════════════════════════════════════════
+
+    const FUNCTIONS = ['sin','cos','tan','asin','acos','atan','log','ln','log2','sqrt','cbrt','abs','fact','neg'];
+    const CONSTANTS = { 'π': Math.PI, 'e': Math.E, 'φ': (1 + Math.sqrt(5)) / 2 };
+
+    const PRECEDENCE = { '+': 2, '-': 2, '×': 3, '÷': 3, 'mod': 3, '^': 4 };
+    const RIGHT_ASSOC = { '^': true };
+
+    function tokenize(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (ch === ' ') { i++; continue; }
+
+        // Numbers (including decimals)
+        if (/[0-9.]/.test(ch)) {
+          let num = '';
+          while (i < expr.length && /[0-9.eE]/.test(expr[i])) {
+            num += expr[i++];
+          }
+          tokens.push({ type: 'number', value: parseFloat(num) });
+          continue;
+        }
+
+        // Constants
+        if (ch in CONSTANTS) {
+          tokens.push({ type: 'number', value: CONSTANTS[ch] });
+          i++;
+          continue;
+        }
+
+        // Functions
+        let matched = false;
+        for (const fn of FUNCTIONS) {
+          if (expr.substr(i, fn.length) === fn && (i + fn.length >= expr.length || !/[a-z]/.test(expr[i + fn.length]))) {
+            tokens.push({ type: 'function', value: fn });
+            i += fn.length;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+
+        // Operators
+        if ('+-×÷^'.includes(ch)) {
+          // Handle unary minus/plus
+          if ((ch === '-' || ch === '+') && (tokens.length === 0 || tokens[tokens.length-1].type === 'operator' || tokens[tokens.length-1].type === 'lparen')) {
+            if (ch === '-') {
+              tokens.push({ type: 'function', value: 'neg' });
+            }
+            // unary plus: just skip
+          } else {
+            tokens.push({ type: 'operator', value: ch });
+          }
+          i++;
+          continue;
+        }
+
+        // mod
+        if (expr.substr(i, 3) === 'mod') {
+          tokens.push({ type: 'operator', value: 'mod' });
+          i += 3;
+          continue;
+        }
+
+        // Parentheses
+        if (ch === '(') { tokens.push({ type: 'lparen' }); i++; continue; }
+        if (ch === ')') { tokens.push({ type: 'rparen' }); i++; continue; }
+
+        // Percentage (as postfix)
+        if (ch === '%') { tokens.push({ type: 'postfix', value: '%' }); i++; continue; }
+
+        // Unknown — skip
+        i++;
+      }
+      return tokens;
+    }
+
+    function shuntingYard(tokens) {
+      const output = [];
+      const ops = [];
+
+      for (const token of tokens) {
+        switch (token.type) {
+          case 'number':
+            output.push(token);
+            break;
+
+          case 'function':
+            ops.push(token);
+            break;
+
+          case 'postfix':
+            output.push(token);
+            break;
+
+          case 'operator':
+            while (ops.length) {
+              const top = ops[ops.length - 1];
+              if (top.type === 'function') {
+                output.push(ops.pop());
+              } else if (top.type === 'operator') {
+                const prec = PRECEDENCE[token.value] || 0;
+                const topPrec = PRECEDENCE[top.value] || 0;
+                if (topPrec > prec || (topPrec === prec && !RIGHT_ASSOC[token.value])) {
+                  output.push(ops.pop());
+                } else break;
+              } else break;
+            }
+            ops.push(token);
+            break;
+
+          case 'lparen':
+            ops.push(token);
+            break;
+
+          case 'rparen':
+            while (ops.length && ops[ops.length - 1].type !== 'lparen') {
+              output.push(ops.pop());
+            }
+            if (ops.length) ops.pop(); // remove lparen
+            if (ops.length && ops[ops.length - 1].type === 'function') {
+              output.push(ops.pop());
+            }
+            break;
+        }
+      }
+
+      while (ops.length) {
+        output.push(ops.pop());
+      }
+
+      return output;
+    }
+
+    function toAngle(rad) { return angleMode === 'deg' ? rad * (180 / Math.PI) : rad; }
+    function fromAngle(val) { return angleMode === 'deg' ? val * (Math.PI / 180) : val; }
+
+    function factorial(n) {
+      if (n < 0) return NaN;
+      if (n === 0 || n === 1) return 1;
+      if (n > 170) return Infinity;
+      if (!Number.isInteger(n)) return gamma(n + 1);
+      let result = 1;
+      for (let i = 2; i <= n; i++) result *= i;
+      return result;
+    }
+
+    // Stirling approximation for gamma function (non-integer factorials)
+    function gamma(z) {
+      if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z));
+      z -= 1;
+      const g = 7;
+      const c = [0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+      let x = c[0];
+      for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+      const t = z + g + 0.5;
+      return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+    }
+
+    function nCr(n, r) {
+      if (r < 0 || r > n) return 0;
+      return factorial(n) / (factorial(r) * factorial(n - r));
+    }
+
+    function nPr(n, r) {
+      if (r < 0 || r > n) return 0;
+      return factorial(n) / factorial(n - r);
+    }
+
+    function evaluateRPN(rpn) {
+      const stack = [];
+      for (const token of rpn) {
+        if (token.type === 'number') {
+          stack.push(token.value);
+        } else if (token.type === 'postfix') {
+          if (stack.length < 1) throw new Error('Invalid expression');
+          const a = stack.pop();
+          if (token.value === '%') stack.push(a / 100);
+        } else if (token.type === 'function') {
+          if (token.value === 'neg') {
+            if (stack.length < 1) throw new Error('Invalid expression');
+            stack.push(-stack.pop());
+          } else {
+            if (stack.length < 1) throw new Error('Invalid expression');
+            const a = stack.pop();
+            switch (token.value) {
+              case 'sin':  stack.push(Math.sin(fromAngle(a))); break;
+              case 'cos':  stack.push(Math.cos(fromAngle(a))); break;
+              case 'tan':  stack.push(Math.tan(fromAngle(a))); break;
+              case 'asin': stack.push(toAngle(Math.asin(a))); break;
+              case 'acos': stack.push(toAngle(Math.acos(a))); break;
+              case 'atan': stack.push(toAngle(Math.atan(a))); break;
+              case 'log':  stack.push(Math.log10(a)); break;
+              case 'ln':   stack.push(Math.log(a)); break;
+              case 'log2': stack.push(Math.log2(a)); break;
+              case 'sqrt': stack.push(Math.sqrt(a)); break;
+              case 'cbrt': stack.push(Math.cbrt(a)); break;
+              case 'abs':  stack.push(Math.abs(a)); break;
+              case 'fact': stack.push(factorial(a)); break;
+              default: throw new Error('Unknown function: ' + token.value);
+            }
+          }
+        } else if (token.type === 'operator') {
+          if (stack.length < 2) throw new Error('Invalid expression');
+          const b = stack.pop(), a = stack.pop();
+          switch (token.value) {
+            case '+':   stack.push(a + b); break;
+            case '-':   stack.push(a - b); break;
+            case '×':   stack.push(a * b); break;
+            case '÷':   stack.push(b === 0 ? NaN : a / b); break;
+            case '^':   stack.push(Math.pow(a, b)); break;
+            case 'mod': stack.push(a % b); break;
+            default: throw new Error('Unknown operator: ' + token.value);
+          }
+        }
+      }
+      if (stack.length !== 1) throw new Error('Invalid expression');
+      return stack[0];
+    }
+
+    function evaluate(expr) {
+      const tokens = tokenize(expr);
+      const rpn = shuntingYard(tokens);
+      return evaluateRPN(rpn);
+    }
+
+    // ── Display Helpers ──
+    function formatNumber(n) {
+      if (n === undefined || n === null) return 'Error';
+      if (typeof n !== 'number' || isNaN(n)) return 'Error';
+      if (!isFinite(n)) return n > 0 ? 'Infinity' : '-Infinity';
+      if (Number.isInteger(n) && Math.abs(n) < 1e15) return n.toLocaleString('en-IN');
+      if (Math.abs(n) < 0.0001 || Math.abs(n) >= 1e15) return n.toExponential(8);
+      return parseFloat(n.toPrecision(12)).toString();
+    }
+
+    function updateDisplay() {
+      exprEl.textContent = expression || '';
+      if (lastResult !== null) {
+        resultEl.textContent = formatNumber(lastResult);
+      }
+    }
+
+    function updateMemIndicator() {
+      memIndicator.textContent = memory !== 0 ? 'M' : '';
+    }
+
+    // ── Input Handling ──
+    let waitingForOperand = false;
+    let openParenCount = 0;
+    let pendingFunction = null; // for nCr, nPr, powN
+
+    function appendToExpression(str) {
+      if (waitingForOperand && /[0-9πeφ]/.test(str)) {
+        // Start new expression after evaluation
+        expression = '';
+        lastResult = null;
+        waitingForOperand = false;
+      }
+      expression += str;
+      // Count open parens
+      openParenCount = 0;
+      for (const ch of expression) {
+        if (ch === '(') openParenCount++;
+        if (ch === ')') openParenCount--;
+      }
+      resultEl.textContent = expression;
+      updateDisplay();
+    }
+
+    function handleAction(action) {
+      switch (action) {
+        // ── Digits ──
+        case '0': case '1': case '2': case '3': case '4':
+        case '5': case '6': case '7': case '8': case '9':
+          appendToExpression(action);
+          break;
+        case '.':
+          appendToExpression('.');
+          break;
+
+        // ── Operators ──
+        case '+': case '-': case '×': case '÷':
+          if (waitingForOperand && lastResult !== null) {
+            expression = formatNumber(lastResult).replace(/,/g, '');
+            waitingForOperand = false;
+          }
+          appendToExpression(action);
+          break;
+
+        case '%':
+          appendToExpression('%');
+          break;
+
+        case '(':
+          appendToExpression('(');
+          break;
+
+        case ')':
+          if (openParenCount > 0) appendToExpression(')');
+          break;
+
+        case '±':
+          if (waitingForOperand && lastResult !== null) {
+            lastResult = -lastResult;
+            expression = formatNumber(lastResult).replace(/,/g, '');
+            resultEl.textContent = formatNumber(lastResult);
+          } else if (expression) {
+            // Wrap in neg
+            expression = '(-1)×(' + expression + ')';
+          }
+          updateDisplay();
+          break;
+
+        // ── Functions ──
+        case 'sin': case 'cos': case 'tan':
+        case 'asin': case 'acos': case 'atan':
+        case 'log': case 'ln': case 'log2':
+        case 'sqrt': case 'cbrt': case 'abs':
+          if (waitingForOperand && lastResult !== null) {
+            expression = '';
+            waitingForOperand = false;
+          }
+          appendToExpression(action + '(');
+          break;
+
+        case 'fact':
+          if (waitingForOperand && lastResult !== null) {
+            expression = 'fact(' + formatNumber(lastResult).replace(/,/g, '') + ')';
+            waitingForOperand = false;
+          } else {
+            expression = 'fact(' + expression + ')';
+          }
+          updateDisplay();
+          break;
+
+        case 'inv':
+          if (waitingForOperand && lastResult !== null) {
+            expression = '1÷(' + formatNumber(lastResult).replace(/,/g, '') + ')';
+            waitingForOperand = false;
+          } else if (expression) {
+            expression = '1÷(' + expression + ')';
+          }
+          updateDisplay();
+          break;
+
+        case 'pow2':
+          if (waitingForOperand && lastResult !== null) {
+            expression = '(' + formatNumber(lastResult).replace(/,/g, '') + ')^2';
+            waitingForOperand = false;
+          } else if (expression) {
+            expression = '(' + expression + ')^2';
+          }
+          updateDisplay();
+          break;
+
+        case 'pow3':
+          if (waitingForOperand && lastResult !== null) {
+            expression = '(' + formatNumber(lastResult).replace(/,/g, '') + ')^3';
+            waitingForOperand = false;
+          } else if (expression) {
+            expression = '(' + expression + ')^3';
+          }
+          updateDisplay();
+          break;
+
+        case 'powN':
+          if (waitingForOperand && lastResult !== null) {
+            expression = '(' + formatNumber(lastResult).replace(/,/g, '') + ')^';
+            waitingForOperand = false;
+          } else if (expression) {
+            expression = '(' + expression + ')^';
+          }
+          updateDisplay();
+          break;
+
+        case 'ncr':
+        case 'npr':
+          // Use the current result as n, ask for r next
+          if (waitingForOperand && lastResult !== null) {
+            const n = formatNumber(lastResult).replace(/,/g, '');
+            pendingFunction = { fn: action, n: parseFloat(n) };
+            expression = '';
+            resultEl.textContent = action === 'ncr' ? 'nCr: enter r' : 'nPr: enter r';
+            exprEl.textContent = n + (action === 'ncr' ? ' C ' : ' P ');
+            waitingForOperand = false;
+          } else if (expression) {
+            try {
+              const n = evaluate(expression);
+              pendingFunction = { fn: action, n: n };
+              expression = '';
+              resultEl.textContent = action === 'ncr' ? 'nCr: enter r' : 'nPr: enter r';
+              exprEl.textContent = formatNumber(n) + (action === 'ncr' ? ' C ' : ' P ');
+              waitingForOperand = false;
+            } catch(e) { resultEl.textContent = 'Error'; }
+          }
+          break;
+
+        case 'mod':
+          if (waitingForOperand && lastResult !== null) {
+            expression = formatNumber(lastResult).replace(/,/g, '');
+            waitingForOperand = false;
+          }
+          appendToExpression('mod');
+          break;
+
+        // ── Constants ──
+        case 'pi': appendToExpression('π'); break;
+        case 'e':  appendToExpression('e'); break;
+        case 'phi': appendToExpression('φ'); break;
+
+        // ── Memory ──
+        case 'mc':
+          memory = 0;
+          updateMemIndicator();
+          break;
+        case 'mr':
+          appendToExpression(memory.toString());
+          break;
+        case 'm+':
+          if (lastResult !== null) memory += lastResult;
+          else { try { memory += evaluate(expression); } catch(e) {} }
+          updateMemIndicator();
+          break;
+        case 'm-':
+          if (lastResult !== null) memory -= lastResult;
+          else { try { memory -= evaluate(expression); } catch(e) {} }
+          updateMemIndicator();
+          break;
+
+        // ── Clear ──
+        case 'c':
+          expression = '';
+          lastResult = null;
+          waitingForOperand = false;
+          pendingFunction = null;
+          resultEl.textContent = '0';
+          exprEl.textContent = '';
+          break;
+
+        case 'ce':
+          // Delete last token
+          if (expression.length > 0) {
+            // Try to remove a function name first
+            let removed = false;
+            for (const fn of FUNCTIONS) {
+              if (expression.endsWith(fn + '(')) {
+                expression = expression.slice(0, -(fn.length + 1));
+                removed = true;
+                break;
+              }
+            }
+            if (!removed) expression = expression.slice(0, -1);
+            resultEl.textContent = expression || '0';
+            updateDisplay();
+          }
+          break;
+
+        // ── Evaluate ──
+        case '=':
+          try {
+            // Handle pending nCr/nPr
+            if (pendingFunction) {
+              const r = evaluate(expression);
+              let res;
+              if (pendingFunction.fn === 'ncr') res = nCr(pendingFunction.n, r);
+              else res = nPr(pendingFunction.n, r);
+              const dispExpr = formatNumber(pendingFunction.n) + (pendingFunction.fn === 'ncr' ? ' C ' : ' P ') + formatNumber(r);
+              addHistory(dispExpr, res);
+              exprEl.textContent = dispExpr + ' =';
+              lastResult = res;
+              expression = '';
+              resultEl.textContent = formatNumber(res);
+              waitingForOperand = true;
+              pendingFunction = null;
+              break;
+            }
+
+            // Close any open parens
+            let expr = expression;
+            let opens = 0;
+            for (const ch of expr) {
+              if (ch === '(') opens++;
+              if (ch === ')') opens--;
+            }
+            while (opens > 0) { expr += ')'; opens--; }
+
+            const result = evaluate(expr);
+            addHistory(expression, result);
+            exprEl.textContent = expression + ' =';
+            lastResult = result;
+            expression = '';
+            resultEl.textContent = formatNumber(result);
+            waitingForOperand = true;
+            if (typeof trackToolUsage === 'function') trackToolUsage('scientific-calc', 'evaluate');
+          } catch(e) {
+            resultEl.textContent = 'Error';
+          }
+          break;
+      }
+    }
+
+    // ── History ──
+    function addHistory(expr, result) {
+      history.unshift({ expr, result });
+      if (history.length > MAX_HISTORY) history.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = '';
+      if (history.length === 0) {
+        historyList.innerHTML = '<div style="padding:8px 16px;color:var(--color-text-light);font-size:0.85rem;">No history yet</div>';
+        return;
+      }
+      history.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = '<span class="history-expr">' + escapeHtml(item.expr) + ' = </span><span class="history-result">' + formatNumber(item.result) + '</span>';
+        div.addEventListener('click', () => {
+          expression = item.result.toString();
+          lastResult = item.result;
+          resultEl.textContent = formatNumber(item.result);
+          exprEl.textContent = '';
+          waitingForOperand = true;
+        });
+        historyList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    document.getElementById('clear-history-btn').addEventListener('click', () => {
+      history = [];
+      renderHistory();
+    });
+
+    // ── Button Click Handler ──
+    document.getElementById('sci-buttons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.calc-btn');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action) handleAction(action);
+    });
+
+    // ── Angle Mode ──
+    document.querySelectorAll('input[name="angle-mode"]').forEach(r => {
+      r.addEventListener('change', () => { angleMode = r.value; });
+    });
+
+    // ── Mode Tabs ──
+    document.querySelectorAll('.calc-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-mode-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.mode).classList.add('active');
+      });
+    });
+
+    // ── FAQ Toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // ── Keyboard Support ──
+    document.addEventListener('keydown', (e) => {
+      // Only handle if scientific panel is active
+      if (!document.getElementById('panel-scientific').classList.contains('active')) return;
+      // Don't capture if user is typing in an input
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key;
+      let handled = true;
+
+      if (/^[0-9]$/.test(key)) handleAction(key);
+      else if (key === '.') handleAction('.');
+      else if (key === '+') handleAction('+');
+      else if (key === '-') handleAction('-');
+      else if (key === '*') handleAction('×');
+      else if (key === '/') { e.preventDefault(); handleAction('÷'); }
+      else if (key === '%') handleAction('%');
+      else if (key === '(') handleAction('(');
+      else if (key === ')') handleAction(')');
+      else if (key === 'Enter' || key === '=') { e.preventDefault(); handleAction('='); }
+      else if (key === 'Escape') handleAction('c');
+      else if (key === 'Backspace') { e.preventDefault(); handleAction('ce'); }
+      else handled = false;
+
+      // No e.preventDefault for unhandled keys
+    });
+
+    // Initialize
+    renderHistory();
+    updateMemIndicator();
+
+    // ══════════════════════════════════════════════
+    //  PROGRAMMER MODE
+    // ══════════════════════════════════════════════
+    let progExpr = '';
+    let progBase = 10;
+    let progResult = 0;
+
+    const progExprEl = document.getElementById('prog-expression');
+    const progResultEl = document.getElementById('prog-result');
+    const progDec = document.getElementById('prog-dec');
+    const progHex = document.getElementById('prog-hex');
+    const progOct = document.getElementById('prog-oct');
+    const progBin = document.getElementById('prog-bin');
+
+    function updateProgDisplay(val) {
+      progResult = Math.trunc(val) || 0;
+      const n = progResult;
+      progDec.textContent = n.toString(10);
+      progHex.textContent = (n >>> 0).toString(16).toUpperCase();
+      progOct.textContent = (n >>> 0).toString(8);
+      progBin.textContent = (n >>> 0).toString(2);
+
+      // Show result in current base
+      switch (progBase) {
+        case 10: progResultEl.textContent = n.toString(10); break;
+        case 16: progResultEl.textContent = '0x' + (n >>> 0).toString(16).toUpperCase(); break;
+        case 8:  progResultEl.textContent = '0o' + (n >>> 0).toString(8); break;
+        case 2:  progResultEl.textContent = '0b' + (n >>> 0).toString(2); break;
+      }
+    }
+
+    function updateProgButtonStates() {
+      const btns = document.querySelectorAll('#prog-buttons .calc-btn');
+      btns.forEach(btn => {
+        const action = btn.dataset.action;
+        if (!action) return;
+        const ch = action.replace('p-', '');
+        btn.classList.remove('disabled');
+        // Disable hex digits based on current base
+        if ('ABCDEF'.includes(ch) && progBase < 16) btn.classList.add('disabled');
+        if ('89'.includes(ch) && progBase < 10) btn.classList.add('disabled');
+        if (ch === '2' && progBase < 3) btn.classList.add('disabled');
+        if ('34567'.includes(ch) && progBase < 8) btn.classList.add('disabled');
+      });
+    }
+
+    // Base change
+    document.querySelectorAll('input[name="prog-base"]').forEach(r => {
+      r.addEventListener('change', () => {
+        progBase = parseInt(r.value);
+        updateProgButtonStates();
+        updateProgDisplay(progResult);
+      });
+    });
+
+    // Programmer tokenizer (simple integer expression evaluator)
+    function progTokenize(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        if (expr[i] === ' ') { i++; continue; }
+
+        // Hex prefix
+        if (expr.substr(i, 2) === '0x') {
+          i += 2;
+          let n = '';
+          while (i < expr.length && /[0-9A-Fa-f]/.test(expr[i])) n += expr[i++];
+          tokens.push({ type: 'number', value: parseInt(n, 16) });
+          continue;
+        }
+        // Octal prefix
+        if (expr.substr(i, 2) === '0o') {
+          i += 2;
+          let n = '';
+          while (i < expr.length && /[0-7]/.test(expr[i])) n += expr[i++];
+          tokens.push({ type: 'number', value: parseInt(n, 8) });
+          continue;
+        }
+        // Binary prefix
+        if (expr.substr(i, 2) === '0b') {
+          i += 2;
+          let n = '';
+          while (i < expr.length && /[01]/.test(expr[i])) n += expr[i++];
+          tokens.push({ type: 'number', value: parseInt(n, 2) });
+          continue;
+        }
+
+        // Numbers (in current base)
+        if (/[0-9A-Fa-f]/.test(expr[i])) {
+          let n = '';
+          while (i < expr.length && /[0-9A-Fa-f]/.test(expr[i])) n += expr[i++];
+          tokens.push({ type: 'number', value: parseInt(n, progBase) });
+          continue;
+        }
+
+        // Operators
+        const ops2 = ['<<', '>>', 'AND', 'OR', 'XOR', 'MOD', 'NOT'];
+        let found = false;
+        for (const op of ops2) {
+          if (expr.substr(i, op.length).toUpperCase() === op) {
+            tokens.push({ type: 'operator', value: op.toUpperCase() });
+            i += op.length;
+            found = true;
+            break;
+          }
+        }
+        if (found) continue;
+
+        if ('+-×÷'.includes(expr[i])) {
+          tokens.push({ type: 'operator', value: expr[i] });
+          i++;
+          continue;
+        }
+        if (expr[i] === '(') { tokens.push({ type: 'lparen' }); i++; continue; }
+        if (expr[i] === ')') { tokens.push({ type: 'rparen' }); i++; continue; }
+        i++;
+      }
+      return tokens;
+    }
+
+    function progEvaluate(expr) {
+      if (!expr.trim()) return 0;
+      // Simple left-to-right evaluation with parentheses
+      const tokens = progTokenize(expr);
+      // use shunting-yard
+      const PREC = { '+': 1, '-': 1, '×': 2, '÷': 2, 'MOD': 2, 'AND': 3, 'OR': 3, 'XOR': 3, '<<': 4, '>>': 4 };
+      const output = [], ops = [];
+      for (const t of tokens) {
+        if (t.type === 'number') output.push(t);
+        else if (t.type === 'operator' && t.value === 'NOT') {
+          // Unary — push as function
+          ops.push({ type: 'function', value: 'NOT' });
+        } else if (t.type === 'operator') {
+          while (ops.length) {
+            const top = ops[ops.length - 1];
+            if (top.type === 'function') { output.push(ops.pop()); }
+            else if (top.type === 'operator' && (PREC[top.value] || 0) >= (PREC[t.value] || 0)) { output.push(ops.pop()); }
+            else break;
+          }
+          ops.push(t);
+        }
+        else if (t.type === 'lparen') ops.push(t);
+        else if (t.type === 'rparen') {
+          while (ops.length && ops[ops.length-1].type !== 'lparen') output.push(ops.pop());
+          if (ops.length) ops.pop();
+          if (ops.length && ops[ops.length-1].type === 'function') output.push(ops.pop());
+        }
+      }
+      while (ops.length) output.push(ops.pop());
+
+      // Evaluate
+      const stack = [];
+      for (const t of output) {
+        if (t.type === 'number') stack.push(t.value);
+        else if (t.type === 'function' && t.value === 'NOT') {
+          stack.push(~(stack.pop() >>> 0));
+        }
+        else if (t.type === 'operator') {
+          const b = stack.pop(), a = stack.pop();
+          switch (t.value) {
+            case '+': stack.push(a + b); break;
+            case '-': stack.push(a - b); break;
+            case '×': stack.push(a * b); break;
+            case '÷': stack.push(b === 0 ? 0 : Math.trunc(a / b)); break;
+            case 'MOD': stack.push(a % b); break;
+            case 'AND': stack.push((a >>> 0) & (b >>> 0)); break;
+            case 'OR':  stack.push((a >>> 0) | (b >>> 0)); break;
+            case 'XOR': stack.push((a >>> 0) ^ (b >>> 0)); break;
+            case '<<':  stack.push((a >>> 0) << b); break;
+            case '>>':  stack.push((a >>> 0) >> b); break;
+          }
+        }
+      }
+      return stack[0] || 0;
+    }
+
+    function progAppend(str) {
+      progExpr += str;
+      progExprEl.textContent = progExpr;
+      // Try to show live evaluation
+      try {
+        const val = progEvaluate(progExpr);
+        updateProgDisplay(val);
+      } catch(e) {}
+    }
+
+    document.getElementById('prog-buttons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.calc-btn');
+      if (!btn || btn.classList.contains('disabled')) return;
+      const action = btn.dataset.action;
+      if (!action) return;
+
+      if (action.startsWith('p-') && /^p-[0-9A-F]$/.test(action)) {
+        progAppend(action.replace('p-', ''));
+      } else {
+        switch (action) {
+          case 'p-add': progAppend('+'); break;
+          case 'p-sub': progAppend('-'); break;
+          case 'p-mul': progAppend('×'); break;
+          case 'p-div': progAppend('÷'); break;
+          case 'p-mod': progAppend('MOD'); break;
+          case 'p-and': progAppend('AND'); break;
+          case 'p-or':  progAppend('OR'); break;
+          case 'p-xor': progAppend('XOR'); break;
+          case 'p-not': progAppend('NOT'); break;
+          case 'p-lsh': progAppend('<<'); break;
+          case 'p-rsh': progAppend('>>'); break;
+          case 'p-(':   progAppend('('); break;
+          case 'p-neg':
+            progResult = -progResult;
+            updateProgDisplay(progResult);
+            break;
+          case 'p-c':
+            progExpr = '';
+            progExprEl.textContent = '';
+            updateProgDisplay(0);
+            break;
+          case 'p-ce':
+            progExpr = progExpr.slice(0, -1);
+            progExprEl.textContent = progExpr;
+            try { updateProgDisplay(progEvaluate(progExpr)); } catch(e) {}
+            break;
+          case 'p-=':
+            try {
+              const val = progEvaluate(progExpr);
+              progExprEl.textContent = progExpr + ' =';
+              progExpr = '';
+              updateProgDisplay(val);
+            } catch(e) {
+              progResultEl.textContent = 'Error';
+            }
+            break;
+        }
+      }
+    });
+
+    // Init programmer
+    updateProgButtonStates();
+    updateProgDisplay(0);
+    renderHistory();
+
+  })();
+  </script>
+</body>
+</html>

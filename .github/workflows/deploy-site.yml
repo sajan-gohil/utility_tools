@@ -1,0 +1,70 @@
+# ──────────────────────────────────────────────────────────────
+# deploy-site.yml
+# Reusable workflow: build and deploy a single site to Cloudflare Pages.
+# Triggered by site-specific workflows defined below, or manually.
+# ──────────────────────────────────────────────────────────────
+
+name: Deploy Site to Cloudflare Pages
+
+on:
+  workflow_call:
+    inputs:
+      site_name:
+        description: 'Site directory name under sites/'
+        required: true
+        type: string
+      project_name:
+        description: 'Cloudflare Pages project name'
+        required: true
+        type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+
+  workflow_dispatch:
+    inputs:
+      site_name:
+        description: 'Site to deploy (directory name under sites/)'
+        required: true
+        type: choice
+        options:
+          - calc-site
+          - tools-site
+          - compare-site
+          - specs-site
+          - deals-site
+          - price-site
+          - pdf-site
+          - img-site
+          - dev-site
+          - text-site
+          - math-site
+          - seo-site
+          - github-tools
+      project_name:
+        description: 'Cloudflare Pages project name'
+        required: true
+        type: string
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build site
+        run: |
+          chmod +x scripts/build.sh
+          bash scripts/build.sh ${{ inputs.site_name }}
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy sites/${{ inputs.site_name }} --project-name=${{ inputs.project_name }} --branch=main

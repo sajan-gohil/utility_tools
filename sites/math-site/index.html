@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Math & Science Tools — Scientific Calculator, Matrix, Statistics</title>
+  <meta name="description" content="Free online math tools: scientific calculator, matrix calculator, and statistics calculator. Browser-based, no installation.">
+  <link rel="canonical" href="https://math.example.com/">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a><a href="/scientific-calc/">Scientific</a><a href="/matrix/">Matrix</a><a href="/statistics/">Statistics</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero"><div class="container"><h1>Math & Science Tools</h1><p>Advanced calculators for math, science, and statistics — free in your browser.</p></div></section>
+  <div class="ad-container" id="ad-top-banner"></div>
+  <main class="container main-grid">
+    <div class="tool-area">
+      <div class="tool-hub-grid">
+        <a href="/scientific-calc/" class="tool-hub-card"><div class="tool-hub-icon">🔬</div><h2>Scientific Calculator</h2><p>Full-featured scientific calculator with trig, log, and advanced functions.</p></a>
+        <a href="/matrix/" class="tool-hub-card"><div class="tool-hub-icon">📐</div><h2>Matrix Calculator</h2><p>Add, multiply, transpose, find determinant and inverse of matrices.</p></a>
+        <a href="/statistics/" class="tool-hub-card"><div class="tool-hub-icon">📊</div><h2>Statistics Calculator</h2><p>Calculate mean, median, mode, standard deviation, percentiles, and more.</p></a>
+      </div>
+      <section class="seo-content">
+        <h2>Free Math Tools for Students & Professionals</h2>
+        <p>Our math tools handle complex calculations that go beyond basic calculators. Perfect for students, engineers, and data analysts.</p>
+      </section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related</h3><ul>
+        <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+        <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+        <li><a href="https://tools.example.com/unit/">Unit Converter</a></li>
+      </ul></div>
+    </aside>
+  </main>
+  <div class="ad-container" id="ad-before-footer"></div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free advanced math tools for students and professionals.</p></div>
+      <div class="footer-col"><h4>Tools</h4><ul><li><a href="/scientific-calc/">Scientific Calc</a></li><li><a href="/matrix/">Matrix Calc</a></li><li><a href="/statistics/">Statistics</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://calc.example.com/">Finance Calcs</a></li><li><a href="https://tools.example.com/">General Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('footer-year').textContent=new Date().getFullYear();document.getElementById('hamburger')?.addEventListener('click',()=>{document.getElementById('main-nav')?.classList.toggle('open');document.getElementById('hamburger')?.classList.toggle('active');});</script>
+  <script type="module">import{initSEO}from'/_shared/js/seo-utils.js';import{initAds}from'/_shared/js/ads.js';import{initAnalytics}from'/_shared/js/analytics.js';initSEO();initAds();initAnalytics();</script>
+  <style>.tool-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}.tool-hub-card{display:block;background:var(--white,#fff);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-lg,12px);padding:2rem 1.5rem;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.tool-hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg,0 10px 25px rgba(0,0,0,.1))}.tool-hub-icon{font-size:2.5rem;margin-bottom:.75rem}.tool-hub-card h2{font-family:var(--font-heading,'Sora',sans-serif);font-size:1.25rem;margin-bottom:.5rem;color:var(--navy,#0f172a)}.tool-hub-card p{font-size:.95rem;color:var(--text-muted,#64748b);line-height:1.5}</style>
+</body>
+</html>

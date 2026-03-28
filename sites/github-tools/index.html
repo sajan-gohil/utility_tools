@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker — Free Online Color Tool with HEX, RGB, HSL</title>
+  <meta name="description" content="Free online color picker with HEX, RGB, and HSL values. Pick colors from images, generate palettes, and copy values instantly.">
+  <link rel="canonical" href="https://username.github.io/colorpicker/">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav"><a href="/">Home</a><a href="/colorpicker/">Color Picker</a></nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero"><div class="container"><h1>Color Picker</h1><p>Pick colors, generate palettes, and copy HEX, RGB, HSL values instantly.</p></div></section>
+  <div class="ad-container" id="ad-top-banner"></div>
+  <main class="container main-grid">
+    <div class="tool-area">
+      <div class="tool-hub-grid">
+        <a href="/colorpicker/" class="tool-hub-card">
+          <div class="tool-hub-icon">🎨</div>
+          <h2>Color Picker</h2>
+          <p>Interactive color picker with HEX, RGB, HSL values. Pick from images, generate complementary palettes, and copy CSS values.</p>
+        </a>
+      </div>
+      <section class="seo-content">
+        <h2>Free Color Picker Tool</h2>
+        <p>A browser-based color picker for designers and developers. Pick any color, get its values in multiple formats, and generate harmonious color palettes.</p>
+      </section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related</h3><ul>
+        <li><a href="https://img.example.com/color-palette/">Color Palette Extractor</a></li>
+        <li><a href="https://dev.example.com/css-tailwind/">CSS ↔ Tailwind</a></li>
+        <li><a href="https://img.example.com/">Image Tools</a></li>
+      </ul></div>
+    </aside>
+  </main>
+  <div class="ad-container" id="ad-before-footer"></div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free color picker for designers and developers.</p></div>
+      <div class="footer-col"><h4>Tool</h4><ul><li><a href="/colorpicker/">Color Picker</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://img.example.com/">Image Tools</a></li><li><a href="https://dev.example.com/">Dev Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('footer-year').textContent=new Date().getFullYear();document.getElementById('hamburger')?.addEventListener('click',()=>{document.getElementById('main-nav')?.classList.toggle('open');document.getElementById('hamburger')?.classList.toggle('active');});</script>
+  <script type="module">import{initSEO}from'/_shared/js/seo-utils.js';import{initAds}from'/_shared/js/ads.js';import{initAnalytics}from'/_shared/js/analytics.js';initSEO();initAds();initAnalytics();</script>
+  <style>.tool-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}.tool-hub-card{display:block;background:var(--white,#fff);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-lg,12px);padding:2rem 1.5rem;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.tool-hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg,0 10px 25px rgba(0,0,0,.1))}.tool-hub-icon{font-size:2.5rem;margin-bottom:.75rem}.tool-hub-card h2{font-family:var(--font-heading,'Sora',sans-serif);font-size:1.25rem;margin-bottom:.5rem;color:var(--navy,#0f172a)}.tool-hub-card p{font-size:.95rem;color:var(--text-muted,#64748b);line-height:1.5}</style>
+</body>
+</html>

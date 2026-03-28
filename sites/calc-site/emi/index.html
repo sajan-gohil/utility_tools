@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EMI Calculator — Calculate Monthly EMI for Loans &amp; Purchases | Calculator Tools</title>
+  <meta name="description" content="Free online EMI calculator. Calculate monthly EMI, total interest, and total payable amount for loans. View amortization schedule and pie chart breakdown.">
+  <meta name="keywords" content="EMI calculator, loan EMI calculator, monthly EMI, car loan EMI, home loan EMI, personal loan EMI, amortization schedule, interest calculator, India">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://calc.example.com/emi/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="EMI Calculator — Calculate Monthly EMI for Loans & Purchases">
+  <meta property="og:description" content="Free online EMI calculator with amortization table, pie chart, and interest breakdown.">
+  <meta property="og:url" content="https://calc.example.com/emi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calculator Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EMI Calculator — Calculate Monthly EMI">
+  <meta name="twitter:description" content="Free online EMI calculator with amortization table and pie chart.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD — WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EMI Calculator",
+    "description": "Free online EMI calculator. Calculate monthly EMI, total interest, and total payable amount for loans.",
+    "url": "https://calc.example.com/emi/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    /* EMI Tool-specific styles */
+    .emi-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .slider-group { margin-bottom: var(--space-lg); }
+    .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+    .slider-header label { font-weight: 600; font-size: 0.95rem; color: var(--color-text); margin-bottom: 0; }
+    .slider-value { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-accent-hover); background: var(--color-accent-light); padding: 2px 12px; border-radius: 999px; }
+    .tenure-toggle { display: flex; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+    .tenure-toggle button { padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-border); border-radius: 999px; background: none; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition-fast); }
+    .tenure-toggle button.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin: var(--space-xl) 0; }
+    .result-card { background: var(--color-bg-alt); border-radius: var(--border-radius); padding: var(--space-lg); text-align: center; border: 1px solid var(--color-border); }
+    .result-card .result-label { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+    .result-card .result-value { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .result-card.highlight { background: var(--color-accent-light); border-color: var(--color-accent); }
+    .result-card.highlight .result-value { color: var(--color-accent-hover); }
+    .chart-section { display: flex; gap: var(--space-xl); align-items: center; margin: var(--space-xl) 0; flex-wrap: wrap; }
+    .chart-container { flex: 0 0 220px; }
+    .chart-container canvas { width: 220px !important; height: 220px !important; }
+    .chart-legend { flex: 1; min-width: 200px; }
+    .legend-item { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .legend-color { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .legend-text .legend-label { font-size: 0.85rem; color: var(--color-text-muted); }
+    .legend-text .legend-value { font-weight: 700; font-size: 1rem; }
+    .amort-section { margin-top: var(--space-xl); }
+    .amort-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+    .amort-table-wrap { max-height: 460px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: var(--border-radius); }
+    .amort-table-wrap .data-table { margin-bottom: 0; }
+    .amort-table-wrap .data-table th { position: sticky; top: 0; z-index: 2; }
+    .show-more-row { text-align: center; padding: var(--space-md); }
+    .show-more-row button { background: none; border: none; color: var(--color-accent-hover); font-weight: 600; cursor: pointer; font-family: var(--font-body); font-size: 0.9rem; }
+    .show-more-row button:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .chart-section { flex-direction: column; align-items: stretch; }
+      .chart-container { flex: none; display: flex; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Calculator Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/emi/" class="active">EMI</a></li>
+          <li><a href="/gst/">GST</a></li>
+          <li><a href="/budget/">Budget</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Calculators</a></li>
+          <li aria-current="page">EMI Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">EMI Calculator</h1>
+      <p class="hero-desc">Calculate your monthly EMI, total interest, and total payable amount instantly.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <!-- EMI Calculator Tool -->
+      <div class="emi-tool" id="emi-tool">
+
+        <!-- Loan Amount Slider -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="loan-amount">Loan Amount</label>
+            <span class="slider-value" id="loan-amount-display">₹5,00,000</span>
+          </div>
+          <input type="range" id="loan-amount" min="5000" max="50000000" step="5000" value="500000">
+          <div class="flex justify-between text-sm text-muted mt-sm">
+            <span>₹5,000</span>
+            <span>₹50,00,000</span>
+          </div>
+        </div>
+
+        <!-- Interest Rate Slider -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="interest-rate">Interest Rate (% per annum)</label>
+            <span class="slider-value" id="interest-rate-display">10.0%</span>
+          </div>
+          <input type="range" id="interest-rate" min="0" max="30" step="0.1" value="10">
+          <div class="flex justify-between text-sm text-muted mt-sm">
+            <span>0%</span>
+            <span>30%</span>
+          </div>
+        </div>
+
+        <!-- Tenure Slider with Toggle -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="tenure">Loan Tenure</label>
+            <span class="slider-value" id="tenure-display">5 Years</span>
+          </div>
+          <div class="tenure-toggle" id="tenure-toggle">
+            <button class="active" data-mode="years">Years</button>
+            <button data-mode="months">Months</button>
+          </div>
+          <input type="range" id="tenure" min="1" max="10" step="1" value="5">
+          <div class="flex justify-between text-sm text-muted mt-sm">
+            <span id="tenure-min-label">1 Year</span>
+            <span id="tenure-max-label">10 Years</span>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-grid">
+          <div class="result-card highlight">
+            <div class="result-label">Monthly EMI</div>
+            <div class="result-value" id="result-emi">₹10,624</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Total Interest</div>
+            <div class="result-value" id="result-interest">₹1,37,440</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Total Payable</div>
+            <div class="result-value" id="result-total">₹6,37,440</div>
+          </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="emi-chart" width="220" height="220"></canvas>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-color" style="background:#0f172a;"></span>
+              <div class="legend-text">
+                <div class="legend-label">Principal Amount</div>
+                <div class="legend-value" id="legend-principal">₹5,00,000</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background:#f59e0b;"></span>
+              <div class="legend-text">
+                <div class="legend-label">Total Interest</div>
+                <div class="legend-value" id="legend-interest">₹1,37,440</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amortization Table -->
+        <div class="amort-section">
+          <div class="amort-header">
+            <h3>Amortization Schedule</h3>
+            <button class="btn btn-outline btn-sm" id="toggle-amort-btn">Show All Months</button>
+          </div>
+          <div class="amort-table-wrap">
+            <table class="data-table" id="amort-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>EMI (₹)</th>
+                  <th>Principal (₹)</th>
+                  <th>Interest (₹)</th>
+                  <th>Balance (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="amort-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is EMI?</h2>
+        <p>EMI stands for <strong>Equated Monthly Installment</strong>. It is the fixed amount you pay to the bank or financial institution every month until the loan is fully repaid. The EMI consists of two components — the principal amount and the interest on the outstanding loan balance.</p>
+
+        <h3>EMI Calculation Formula</h3>
+        <p>The standard formula for calculating EMI is:</p>
+        <p><strong>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)</strong></p>
+        <p>Where:</p>
+        <ul>
+          <li><strong>P</strong> = Principal loan amount</li>
+          <li><strong>r</strong> = Monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
+          <li><strong>n</strong> = Total number of monthly installments</li>
+        </ul>
+
+        <h3>How to Use This EMI Calculator</h3>
+        <ol>
+          <li>Drag the <strong>Loan Amount</strong> slider to set how much you want to borrow (₹5,000 to ₹50,00,000).</li>
+          <li>Set the <strong>Interest Rate</strong> (0% to 30% per annum, adjustable in 0.1% steps).</li>
+          <li>Choose the <strong>Tenure</strong> — toggle between months (1–120) and years (1–10).</li>
+          <li>View your <strong>Monthly EMI</strong>, <strong>Total Interest</strong>, and <strong>Total Payable</strong> amounts instantly.</li>
+          <li>Check the <strong>pie chart</strong> for a visual breakdown and the <strong>amortization table</strong> for month-by-month details.</li>
+        </ol>
+
+        <h3>EMI for Popular Electronics (Approximate)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price (₹)</th>
+              <th>EMI @ 12% (12 months)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>iPhone 15 (128 GB)</td><td>69,900</td><td>₹6,206</td></tr>
+            <tr><td>Samsung Galaxy S24</td><td>74,999</td><td>₹6,659</td></tr>
+            <tr><td>MacBook Air M3</td><td>1,14,900</td><td>₹10,203</td></tr>
+            <tr><td>Sony WH-1000XM5</td><td>24,990</td><td>₹2,219</td></tr>
+            <tr><td>iPad Air (M2)</td><td>69,900</td><td>₹6,206</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the difference between flat rate and reducing balance EMI?</button>
+          <div class="faq-answer">
+            <p><strong>Flat rate</strong> calculates interest on the original loan amount throughout the tenure. <strong>Reducing balance</strong> (used in this calculator) calculates interest on the outstanding principal, which decreases each month as you pay EMIs. Reducing balance method results in lower total interest.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I pay more than the EMI amount?</button>
+          <div class="faq-answer">
+            <p>Yes! Most banks allow <strong>prepayment</strong> or <strong>part-payment</strong> of loans. Paying extra reduces your outstanding principal faster, which can either shorten your tenure or reduce your EMI amount. Check with your bank for prepayment charges.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Does this calculator work for home loans, car loans, and personal loans?</button>
+          <div class="faq-answer">
+            <p>Yes, this EMI calculator works for any type of loan — home loans, car loans, personal loans, education loans, or even EMI options on electronics purchases. Simply enter the loan amount, interest rate, and tenure.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What happens if I miss an EMI payment?</button>
+          <div class="faq-answer">
+            <p>Missing an EMI payment may result in <strong>late payment fees</strong>, a negative impact on your <strong>credit score (CIBIL)</strong>, and potential legal action in extreme cases. Most banks charge 1–2% penalty on the overdue EMI amount. Set up auto-debit to avoid missing payments.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is the data I enter safe?</button>
+          <div class="faq-answer">
+            <p>Absolutely. All calculations happen <strong>entirely in your browser</strong>. No data is sent to any server. Your financial information never leaves your device.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Affiliate Section -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <h3>Best Smartphones on EMI</h3>
+        <div class="affiliate-grid" id="emi-affiliate-cards"></div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/gst/">GST Calculator</a></li>
+          <li><a href="/budget/">Budget Planner</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on electronics with easy EMI options.</p>
+        <a href="https://www.amazon.in/s?k=smartphones+on+emi&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://compare.example.com/phones-under-20000/">Best Phones Under ₹20,000</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals &amp; Offers</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online calculator tools for finance, shopping, and budgeting. No sign-up needed. All calculations happen in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><a href="/emi/">EMI Calculator</a></li>
+          <li><a href="/gst/">GST Calculator</a></li>
+          <li><a href="/budget/">Budget Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import { renderAffiliateCards } from '/_shared/js/affiliate-widget.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    // Affiliate placeholder products
+    renderAffiliateCards('emi-affiliate-cards', [
+      {
+        name: 'Samsung Galaxy S24 Ultra',
+        image: 'https://via.placeholder.com/200x200?text=Galaxy+S24',
+        price: 129999,
+        original_price: 144999,
+        rating: 4.5,
+        reviews: 12450,
+        affiliate_url: 'https://www.amazon.in/dp/B0CSBPS5S5?tag=placeholder-20',
+        badge: 'Best Seller'
+      },
+      {
+        name: 'iPhone 15 (128 GB)',
+        image: 'https://via.placeholder.com/200x200?text=iPhone+15',
+        price: 69900,
+        original_price: 79900,
+        rating: 4.5,
+        reviews: 9800,
+        affiliate_url: 'https://www.amazon.in/dp/B0CHX1W1XY?tag=placeholder-20'
+      },
+      {
+        name: 'OnePlus 12 5G',
+        image: 'https://via.placeholder.com/200x200?text=OnePlus+12',
+        price: 64999,
+        original_price: 69999,
+        rating: 4.3,
+        reviews: 5670,
+        affiliate_url: 'https://www.amazon.in/dp/B0CRB6YJY5?tag=placeholder-20'
+      }
+    ], { amazon_tag: 'placeholder-20' });
+
+    /* ================================================================
+       EMI CALCULATOR LOGIC
+       ================================================================ */
+
+    const loanAmountInput = document.getElementById('loan-amount');
+    const interestRateInput = document.getElementById('interest-rate');
+    const tenureInput = document.getElementById('tenure');
+
+    const loanDisplay = document.getElementById('loan-amount-display');
+    const interestDisplay = document.getElementById('interest-rate-display');
+    const tenureDisplay = document.getElementById('tenure-display');
+
+    const resultEMI = document.getElementById('result-emi');
+    const resultInterest = document.getElementById('result-interest');
+    const resultTotal = document.getElementById('result-total');
+
+    const legendPrincipal = document.getElementById('legend-principal');
+    const legendInterest = document.getElementById('legend-interest');
+
+    const amortBody = document.getElementById('amort-body');
+    const toggleAmortBtn = document.getElementById('toggle-amort-btn');
+
+    const canvas = document.getElementById('emi-chart');
+    const ctx = canvas.getContext('2d');
+
+    let tenureMode = 'years'; // 'years' or 'months'
+    let showAllAmort = false;
+
+    // Format number to Indian currency format
+    function formatINR(num) {
+      num = Math.round(num);
+      const s = num.toString();
+      let result = '';
+      const len = s.length;
+      if (len <= 3) return '₹' + s;
+      result = s.slice(-3);
+      let remaining = s.slice(0, -3);
+      while (remaining.length > 2) {
+        result = remaining.slice(-2) + ',' + result;
+        remaining = remaining.slice(0, -2);
+      }
+      if (remaining.length > 0) {
+        result = remaining + ',' + result;
+      }
+      return '₹' + result;
+    }
+
+    // Calculate EMI
+    function calculateEMI(P, annualRate, months) {
+      if (annualRate === 0) return P / months;
+      const r = annualRate / 12 / 100;
+      const emi = P * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+      return emi;
+    }
+
+    // Generate amortization schedule
+    function generateAmortization(P, annualRate, months, emi) {
+      const schedule = [];
+      let balance = P;
+      const r = annualRate / 12 / 100;
+
+      for (let i = 1; i <= months; i++) {
+        const interestPart = balance * r;
+        const principalPart = emi - interestPart;
+        balance -= principalPart;
+        if (balance < 0) balance = 0;
+
+        schedule.push({
+          month: i,
+          emi: emi,
+          principal: principalPart,
+          interest: interestPart,
+          balance: balance
+        });
+      }
+      return schedule;
+    }
+
+    // Draw pie chart on canvas
+    function drawPieChart(principal, interest) {
+      const total = principal + interest;
+      if (total === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = 220 * dpr;
+      canvas.height = 220 * dpr;
+      ctx.scale(dpr, dpr);
+
+      const cx = 110, cy = 110, radius = 90;
+      const principalAngle = (principal / total) * 2 * Math.PI;
+
+      // Clear
+      ctx.clearRect(0, 0, 220, 220);
+
+      // Principal slice
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + principalAngle);
+      ctx.closePath();
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+
+      // Interest slice
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, -Math.PI / 2 + principalAngle, -Math.PI / 2 + 2 * Math.PI);
+      ctx.closePath();
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+
+      // Center cutout (donut)
+      ctx.beginPath();
+      ctx.arc(cx, cy, 55, 0, 2 * Math.PI);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+
+      // Center text
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 13px Sora, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Total', cx, cy - 6);
+      ctx.font = '700 15px Sora, sans-serif';
+      ctx.fillText(formatINR(total), cx, cy + 14);
+    }
+
+    // Render amortization table
+    function renderAmortTable(schedule) {
+      const rows = showAllAmort ? schedule : schedule.slice(0, 12);
+      amortBody.innerHTML = rows.map(row => `
+        <tr>
+          <td>${row.month}</td>
+          <td>${formatINR(row.emi)}</td>
+          <td>${formatINR(row.principal)}</td>
+          <td>${formatINR(row.interest)}</td>
+          <td>${formatINR(row.balance)}</td>
+        </tr>
+      `).join('');
+
+      toggleAmortBtn.textContent = showAllAmort
+        ? 'Show First 12 Months'
+        : `Show All ${schedule.length} Months`;
+    }
+
+    // Main update function
+    function update() {
+      const P = parseInt(loanAmountInput.value);
+      const rate = parseFloat(interestRateInput.value);
+      const tenureVal = parseInt(tenureInput.value);
+      const months = tenureMode === 'years' ? tenureVal * 12 : tenureVal;
+
+      // Update displays
+      loanDisplay.textContent = formatINR(P);
+      interestDisplay.textContent = rate.toFixed(1) + '%';
+      tenureDisplay.textContent = tenureMode === 'years'
+        ? tenureVal + (tenureVal === 1 ? ' Year' : ' Years')
+        : tenureVal + (tenureVal === 1 ? ' Month' : ' Months');
+
+      // Calculate
+      const emi = calculateEMI(P, rate, months);
+      const totalPayable = emi * months;
+      const totalInterest = totalPayable - P;
+
+      // Update results
+      resultEMI.textContent = formatINR(emi);
+      resultInterest.textContent = formatINR(totalInterest);
+      resultTotal.textContent = formatINR(totalPayable);
+
+      // Update chart
+      drawPieChart(P, totalInterest);
+      legendPrincipal.textContent = formatINR(P);
+      legendInterest.textContent = formatINR(totalInterest);
+
+      // Update amortization
+      const schedule = generateAmortization(P, rate, months, emi);
+      renderAmortTable(schedule);
+
+      // Track usage
+      trackToolUsage('emi_calculator', 'calculate');
+    }
+
+    // Tenure toggle
+    document.getElementById('tenure-toggle').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      tenureMode = btn.dataset.mode;
+
+      document.querySelectorAll('#tenure-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (tenureMode === 'years') {
+        tenureInput.min = 1;
+        tenureInput.max = 10;
+        tenureInput.step = 1;
+        tenureInput.value = Math.min(Math.ceil(parseInt(tenureInput.value) / 12) || 1, 10);
+        document.getElementById('tenure-min-label').textContent = '1 Year';
+        document.getElementById('tenure-max-label').textContent = '10 Years';
+      } else {
+        tenureInput.min = 1;
+        tenureInput.max = 120;
+        tenureInput.step = 1;
+        tenureInput.value = Math.min(parseInt(tenureInput.value) * 12 || 12, 120);
+        document.getElementById('tenure-min-label').textContent = '1 Month';
+        document.getElementById('tenure-max-label').textContent = '120 Months';
+      }
+
+      update();
+    });
+
+    // Toggle amortization table
+    toggleAmortBtn.addEventListener('click', () => {
+      showAllAmort = !showAllAmort;
+      update();
+    });
+
+    // Live calculation on input
+    loanAmountInput.addEventListener('input', update);
+    interestRateInput.addEventListener('input', update);
+    tenureInput.addEventListener('input', update);
+
+    // Initial calculation
+    update();
+  </script>
+</body>
+</html>

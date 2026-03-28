@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cron Expression Builder & Explainer — Visualize Cron Schedules | Developer Tools</title>
+  <meta name="description" content="Free online cron expression builder and explainer. Build cron jobs visually, get plain English explanations, and see the next 10 run times. Supports 5-field and 6-field cron syntax.">
+  <meta name="keywords" content="cron expression, cron builder, cron explainer, cron parser, cron schedule, crontab, cron generator, cron job, cron tester">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://dev.example.com/cron/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cron Expression Builder & Explainer">
+  <meta property="og:description" content="Build cron expressions visually and get plain English explanations with next run times.">
+  <meta property="og:url" content="https://dev.example.com/cron/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cron Expression Builder & Explainer">
+  <meta name="twitter:description" content="Free cron expression builder with visual interface and human-readable explanations.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cron Expression Builder & Explainer",
+    "description": "Build cron expressions visually, get plain English explanations, and see the next 10 scheduled run times.",
+    "url": "https://dev.example.com/cron/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Cron Tool-specific styles */
+    .cron-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Expression input */
+    .cron-input-row { display: flex; gap: var(--space-md); align-items: flex-end; margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .cron-input-row .form-group { flex: 1; min-width: 200px; }
+    .cron-input-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .cron-expr-input { width: 100%; font-family: var(--font-mono); font-size: 1.2rem; padding: var(--space-md); border: 2px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg-alt); color: var(--color-text); text-align: center; letter-spacing: 2px; transition: border-color var(--transition-fast); }
+    .cron-expr-input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .cron-expr-input.error { border-color: var(--color-error); }
+
+    /* Field labels */
+    .field-labels { display: flex; justify-content: center; gap: 0; margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .field-label { display: flex; flex-direction: column; align-items: center; min-width: 80px; padding: var(--space-sm); }
+    .field-label .field-value { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--color-accent); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-xs) var(--space-md); min-width: 60px; text-align: center; }
+    .field-label .field-name { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field-label .field-range { font-size: 0.7rem; color: var(--color-text-light); }
+
+    /* Explanation box */
+    .explanation-box { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1px solid #bae6fd; border-radius: var(--border-radius-lg); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .explanation-box .explanation-icon { font-size: 1.4rem; margin-right: var(--space-sm); }
+    .explanation-box .explanation-text { font-size: 1.05rem; font-weight: 500; color: #0c4a6e; line-height: 1.5; }
+    .explanation-box.error { background: linear-gradient(135deg, #fef2f2, #fee2e2); border-color: #fca5a5; }
+    .explanation-box.error .explanation-text { color: #991b1b; }
+
+    /* Preset buttons */
+    .presets { margin-bottom: var(--space-lg); }
+    .presets h3 { font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-sm); }
+    .preset-grid { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .preset-btn { padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg); font-size: 0.8rem; font-family: var(--font-body); color: var(--color-text); cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .preset-btn:hover { background: var(--color-accent); color: var(--color-primary); border-color: var(--color-accent); }
+    .preset-btn code { font-family: var(--font-mono); font-size: 0.75rem; background: var(--color-bg-alt); padding: 1px 6px; border-radius: 3px; margin-left: 4px; }
+
+    /* Visual builder */
+    .visual-builder { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .visual-builder h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-md); }
+    .builder-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); }
+    .builder-field label { display: block; font-weight: 600; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); text-transform: uppercase; letter-spacing: 0.5px; }
+    .builder-field select, .builder-field input[type="text"] { width: 100%; padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; background: var(--color-bg); color: var(--color-text); }
+    .builder-field select:focus, .builder-field input[type="text"]:focus { outline: none; border-color: var(--color-accent); }
+
+    /* Next runs */
+    .next-runs { margin-bottom: var(--space-lg); }
+    .next-runs h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .runs-table { width: 100%; border-collapse: collapse; }
+    .runs-table th, .runs-table td { padding: var(--space-sm) var(--space-md); text-align: left; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; }
+    .runs-table th { background: var(--color-bg-alt); font-weight: 600; color: var(--color-text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .runs-table td:first-child { color: var(--color-text-muted); width: 30px; }
+    .runs-table td:nth-child(2) { font-family: var(--font-mono); font-size: 0.85rem; }
+    .runs-table td:nth-child(3) { color: var(--color-text-muted); font-size: 0.8rem; }
+
+    /* Platform notes */
+    .platform-notes { margin-bottom: var(--space-lg); }
+    .platform-notes h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-md); }
+    .platform-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .platform-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: var(--space-xs); }
+    .platform-card p { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.5; }
+    .platform-card code { font-family: var(--font-mono); font-size: 0.75rem; background: var(--color-bg); padding: 1px 4px; border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      .cron-input-row { flex-direction: column; }
+      .field-labels { gap: var(--space-xs); }
+      .field-label { min-width: 55px; padding: var(--space-xs); }
+      .field-label .field-value { font-size: 0.9rem; min-width: 45px; padding: var(--space-xs) var(--space-sm); }
+      .builder-fields { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Developer Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Developer Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/json-formatter/">JSON</a></li>
+          <li><a href="/regex/">Regex</a></li>
+          <li><a href="/hash/">Hash</a></li>
+          <li><a href="/cron/" class="active">Cron</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">Cron Expression Builder</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Cron Expression Builder & Explainer</h1>
+      <p class="hero-desc">Build cron expressions visually, get plain English explanations, and see the next 10 scheduled run times.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="cron-tool" id="cron-tool">
+
+        <!-- Cron Expression Input -->
+        <div class="cron-input-row">
+          <div class="form-group">
+            <label for="cron-input">Cron Expression</label>
+            <input type="text" id="cron-input" class="cron-expr-input" value="0 9 * * 1-5" placeholder="* * * * *" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <!-- Field breakdown labels -->
+        <div class="field-labels" id="field-labels">
+          <div class="field-label"><span class="field-value" id="fv-min">0</span><span class="field-name">Minute</span><span class="field-range">0–59</span></div>
+          <div class="field-label"><span class="field-value" id="fv-hour">9</span><span class="field-name">Hour</span><span class="field-range">0–23</span></div>
+          <div class="field-label"><span class="field-value" id="fv-dom">*</span><span class="field-name">Day (Month)</span><span class="field-range">1–31</span></div>
+          <div class="field-label"><span class="field-value" id="fv-month">*</span><span class="field-name">Month</span><span class="field-range">1–12</span></div>
+          <div class="field-label"><span class="field-value" id="fv-dow">1-5</span><span class="field-name">Day (Week)</span><span class="field-range">0–7</span></div>
+        </div>
+
+        <!-- Plain English Explanation -->
+        <div class="explanation-box" id="explanation-box">
+          <span class="explanation-icon">📋</span>
+          <span class="explanation-text" id="explanation-text">At 09:00 AM, Monday through Friday</span>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="presets">
+          <h3>Common Presets</h3>
+          <div class="preset-grid">
+            <button class="preset-btn" data-cron="* * * * *">Every minute <code>* * * * *</code></button>
+            <button class="preset-btn" data-cron="*/5 * * * *">Every 5 min <code>*/5 * * * *</code></button>
+            <button class="preset-btn" data-cron="*/15 * * * *">Every 15 min <code>*/15 * * * *</code></button>
+            <button class="preset-btn" data-cron="0 * * * *">Every hour <code>0 * * * *</code></button>
+            <button class="preset-btn" data-cron="0 */6 * * *">Every 6 hours <code>0 */6 * * *</code></button>
+            <button class="preset-btn" data-cron="0 0 * * *">Daily at midnight <code>0 0 * * *</code></button>
+            <button class="preset-btn" data-cron="0 9 * * 1-5">Weekdays at 9 AM <code>0 9 * * 1-5</code></button>
+            <button class="preset-btn" data-cron="0 0 * * 0">Weekly (Sunday) <code>0 0 * * 0</code></button>
+            <button class="preset-btn" data-cron="0 0 1 * *">Monthly (1st) <code>0 0 1 * *</code></button>
+            <button class="preset-btn" data-cron="0 0 1 1 *">Yearly (Jan 1) <code>0 0 1 1 *</code></button>
+            <button class="preset-btn" data-cron="30 2 * * *">Daily at 2:30 AM <code>30 2 * * *</code></button>
+            <button class="preset-btn" data-cron="0 12 * * 1">Monday at noon <code>0 12 * * 1</code></button>
+          </div>
+        </div>
+
+        <!-- Visual Builder -->
+        <div class="visual-builder">
+          <h3>Visual Builder</h3>
+          <div class="builder-fields">
+            <div class="builder-field">
+              <label for="build-min">Minute</label>
+              <select id="build-min">
+                <option value="*">Every minute (*)</option>
+                <option value="0" selected>0</option>
+                <option value="*/5">Every 5 min (*/5)</option>
+                <option value="*/10">Every 10 min (*/10)</option>
+                <option value="*/15">Every 15 min (*/15)</option>
+                <option value="*/30">Every 30 min (*/30)</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="build-hour">Hour</label>
+              <select id="build-hour">
+                <option value="*">Every hour (*)</option>
+                <option value="0">0 (midnight)</option>
+                <option value="1">1 AM</option>
+                <option value="2">2 AM</option>
+                <option value="3">3 AM</option>
+                <option value="4">4 AM</option>
+                <option value="5">5 AM</option>
+                <option value="6">6 AM</option>
+                <option value="7">7 AM</option>
+                <option value="8">8 AM</option>
+                <option value="9" selected>9 AM</option>
+                <option value="10">10 AM</option>
+                <option value="11">11 AM</option>
+                <option value="12">12 PM</option>
+                <option value="13">1 PM</option>
+                <option value="14">2 PM</option>
+                <option value="15">3 PM</option>
+                <option value="16">4 PM</option>
+                <option value="17">5 PM</option>
+                <option value="18">6 PM</option>
+                <option value="19">7 PM</option>
+                <option value="20">8 PM</option>
+                <option value="21">9 PM</option>
+                <option value="22">10 PM</option>
+                <option value="23">11 PM</option>
+                <option value="*/2">Every 2 hours (*/2)</option>
+                <option value="*/3">Every 3 hours (*/3)</option>
+                <option value="*/4">Every 4 hours (*/4)</option>
+                <option value="*/6">Every 6 hours (*/6)</option>
+                <option value="*/8">Every 8 hours (*/8)</option>
+                <option value="*/12">Every 12 hours (*/12)</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="build-dom">Day of Month</label>
+              <select id="build-dom">
+                <option value="*" selected>Every day (*)</option>
+                <option value="1">1st</option>
+                <option value="15">15th</option>
+                <option value="1,15">1st & 15th</option>
+                <option value="L">Last day (L)</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="build-month">Month</label>
+              <select id="build-month">
+                <option value="*" selected>Every month (*)</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+                <option value="1,4,7,10">Quarterly (Jan,Apr,Jul,Oct)</option>
+                <option value="*/2">Every 2 months (*/2)</option>
+                <option value="*/3">Every 3 months (*/3)</option>
+                <option value="*/6">Every 6 months (*/6)</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="build-dow">Day of Week</label>
+              <select id="build-dow">
+                <option value="*" selected>Every day (*)</option>
+                <option value="1-5">Mon–Fri (weekdays)</option>
+                <option value="0,6">Sat–Sun (weekends)</option>
+                <option value="0">Sunday</option>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next 10 Run Times -->
+        <div class="next-runs" id="next-runs">
+          <h3>Next 10 Run Times</h3>
+          <table class="runs-table">
+            <thead><tr><th>#</th><th>Date & Time</th><th>Relative</th></tr></thead>
+            <tbody id="runs-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Platform-Specific Notes -->
+        <div class="platform-notes">
+          <h3>Platform-Specific Syntax</h3>
+          <div class="platform-grid">
+            <div class="platform-card">
+              <h4>Linux Crontab</h4>
+              <p>Standard 5 fields: <code>min hour dom month dow</code>. Use <code>crontab -e</code> to edit. Day of week: 0=Sun or 7=Sun.</p>
+            </div>
+            <div class="platform-card">
+              <h4>AWS CloudWatch / EventBridge</h4>
+              <p>6 fields with optional year: <code>min hour dom month dow year</code>. Uses <code>?</code> for "no specific value" in day fields. Day of week: 1=Sun.</p>
+            </div>
+            <div class="platform-card">
+              <h4>GitHub Actions</h4>
+              <p>Standard 5-field POSIX cron under <code>schedule:</code> key. Runs in UTC only. Minimum interval ~5 minutes. Day of week: 0=Sun.</p>
+            </div>
+            <div class="platform-card">
+              <h4>Kubernetes CronJob</h4>
+              <p>Standard 5-field POSIX cron in <code>spec.schedule</code>. Timezone support from K8s 1.25+. Day of week: 0=Sun or 7=Sun.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is a Cron Expression?</h2>
+        <p>A <strong>cron expression</strong> is a string of five (or six) fields separated by spaces that defines a schedule for recurring jobs. It originates from Unix/Linux systems and is now used widely in cloud services, CI/CD pipelines, and container orchestration platforms.</p>
+
+        <h3>Cron Field Reference</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Field</th><th>Allowed Values</th><th>Special Characters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Minute</strong></td><td>0–59</td><td><code>* , - /</code></td></tr>
+            <tr><td><strong>Hour</strong></td><td>0–23</td><td><code>* , - /</code></td></tr>
+            <tr><td><strong>Day of Month</strong></td><td>1–31</td><td><code>* , - / L W</code></td></tr>
+            <tr><td><strong>Month</strong></td><td>1–12 or JAN–DEC</td><td><code>* , - /</code></td></tr>
+            <tr><td><strong>Day of Week</strong></td><td>0–7 or SUN–SAT (0 & 7 = Sunday)</td><td><code>* , - / L #</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Special Characters</h3>
+        <ul>
+          <li><strong><code>*</code></strong> — Matches every possible value for that field.</li>
+          <li><strong><code>,</code></strong> — List separator. Example: <code>1,3,5</code> matches 1, 3, and 5.</li>
+          <li><strong><code>-</code></strong> — Range. Example: <code>1-5</code> matches 1 through 5.</li>
+          <li><strong><code>/</code></strong> — Step. Example: <code>*/15</code> matches every 15 units starting from 0.</li>
+          <li><strong><code>L</code></strong> — Last. In day of month: last day. In day of week: last occurrence (e.g., <code>5L</code> = last Friday).</li>
+          <li><strong><code>W</code></strong> — Nearest weekday. <code>15W</code> = nearest weekday to the 15th.</li>
+          <li><strong><code>#</code></strong> — Nth occurrence. <code>5#2</code> = second Friday of the month.</li>
+        </ul>
+
+        <h3>Common Cron Expressions</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Expression</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>* * * * *</code></td><td>Every minute</td></tr>
+            <tr><td><code>0 * * * *</code></td><td>Every hour (at minute 0)</td></tr>
+            <tr><td><code>0 0 * * *</code></td><td>Daily at midnight</td></tr>
+            <tr><td><code>0 9 * * 1-5</code></td><td>Weekdays at 9:00 AM</td></tr>
+            <tr><td><code>0 0 * * 0</code></td><td>Weekly on Sunday at midnight</td></tr>
+            <tr><td><code>0 0 1 * *</code></td><td>Monthly on the 1st at midnight</td></tr>
+            <tr><td><code>0 0 1 1 *</code></td><td>Yearly on January 1st at midnight</td></tr>
+            <tr><td><code>*/5 * * * *</code></td><td>Every 5 minutes</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the difference between 5-field and 6-field cron?</button>
+          <div class="faq-answer">
+            <p>Standard POSIX cron uses <strong>5 fields</strong>: minute, hour, day of month, month, day of week. Some systems (like AWS EventBridge, Quartz scheduler) add a 6th field for <strong>seconds</strong> or <strong>year</strong>. This tool supports both — if you enter 6 fields, the first is treated as seconds.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is Sunday 0 or 7?</button>
+          <div class="faq-answer">
+            <p>In most cron implementations, Sunday is <strong>both 0 and 7</strong>. Monday is 1, Saturday is 6. This tool accepts both conventions.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What timezone do cron jobs run in?</button>
+          <div class="faq-answer">
+            <p>By default, cron uses the system timezone (usually UTC for servers). GitHub Actions always runs in UTC. AWS lets you specify a timezone. This tool shows run times in <strong>your local timezone</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I use month/day names instead of numbers?</button>
+          <div class="faq-answer">
+            <p>Some implementations support month names (<code>JAN</code>–<code>DEC</code>) and day names (<code>SUN</code>–<code>SAT</code>). This tool converts them to numbers internally for calculation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data processed on a server?</button>
+          <div class="faq-answer">
+            <p>No. All parsing, explanation, and schedule calculation happens <strong>entirely in your browser</strong>. No data is sent anywhere.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/unix-timestamp/">Unix Timestamp Converter</a></li>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/yaml-json/">YAML ↔ JSON</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on developer books and accessories.</p>
+        <a href="https://www.amazon.in/s?k=programming+books&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online developer tools. All processing happens in your browser — no data is sent to any server.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/cron/">Cron Builder</a></li>
+          <li><a href="/unix-timestamp/">Unix Timestamp</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       CRON EXPRESSION BUILDER & EXPLAINER
+       Pure JS — no external libraries
+       ================================================================ */
+
+    const cronInput = document.getElementById('cron-input');
+    const explanationBox = document.getElementById('explanation-box');
+    const explanationText = document.getElementById('explanation-text');
+    const runsTbody = document.getElementById('runs-tbody');
+
+    const fieldValueEls = {
+      min: document.getElementById('fv-min'),
+      hour: document.getElementById('fv-hour'),
+      dom: document.getElementById('fv-dom'),
+      month: document.getElementById('fv-month'),
+      dow: document.getElementById('fv-dow')
+    };
+
+    const builderSelects = {
+      min: document.getElementById('build-min'),
+      hour: document.getElementById('build-hour'),
+      dom: document.getElementById('build-dom'),
+      month: document.getElementById('build-month'),
+      dow: document.getElementById('build-dow')
+    };
+
+    // Month/day names mapping
+    const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const MONTH_MAP = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+    const DOW_MAP = { SUN: 0, MON: 1, TUE: 2, WED: 3, THU: 4, FRI: 5, SAT: 6 };
+
+    // ── Debounce input ──
+    let debounceTimer;
+    cronInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => parseCron(), 300);
+    });
+
+    // ── Preset buttons ──
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cronInput.value = btn.dataset.cron;
+        parseCron();
+        syncBuilderFromExpression();
+        trackToolUsage('cron_builder', 'preset_' + btn.dataset.cron.replace(/\s+/g, '_'));
+      });
+    });
+
+    // ── Visual builder → expression ──
+    Object.values(builderSelects).forEach(sel => {
+      sel.addEventListener('change', () => {
+        const expr = `${builderSelects.min.value} ${builderSelects.hour.value} ${builderSelects.dom.value} ${builderSelects.month.value} ${builderSelects.dow.value}`;
+        cronInput.value = expr;
+        parseCron();
+        trackToolUsage('cron_builder', 'visual_build');
+      });
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ══════════════════════════════════════════════
+    // CRON PARSER & EXPLAINER
+    // ══════════════════════════════════════════════
+
+    function normalizeField(field, type) {
+      // Replace month/day names with numbers
+      if (type === 'month') {
+        field = field.toUpperCase().replace(/JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC/g, m => MONTH_MAP[m]);
+      }
+      if (type === 'dow') {
+        field = field.toUpperCase().replace(/SUN|MON|TUE|WED|THU|FRI|SAT/g, d => DOW_MAP[d]);
+        // Normalize 7 → 0 (both are Sunday)
+        field = field.replace(/\b7\b/g, '0');
+      }
+      return field;
+    }
+
+    function parseFieldValues(field, min, max) {
+      field = field.trim();
+      if (field === '*') return Array.from({ length: max - min + 1 }, (_, i) => min + i);
+
+      const values = new Set();
+
+      for (const part of field.split(',')) {
+        const stepMatch = part.match(/^(.+)\/(\d+)$/);
+        let base = stepMatch ? stepMatch[1] : part;
+        const step = stepMatch ? parseInt(stepMatch[2]) : null;
+
+        if (base === '*') {
+          const start = min;
+          if (step) {
+            for (let i = start; i <= max; i += step) values.add(i);
+          } else {
+            for (let i = start; i <= max; i++) values.add(i);
+          }
+          continue;
+        }
+
+        const rangeMatch = base.match(/^(\d+)-(\d+)$/);
+        if (rangeMatch) {
+          const rStart = parseInt(rangeMatch[1]);
+          const rEnd = parseInt(rangeMatch[2]);
+          if (step) {
+            for (let i = rStart; i <= rEnd; i += step) values.add(i);
+          } else {
+            for (let i = rStart; i <= rEnd; i++) values.add(i);
+          }
+          continue;
+        }
+
+        const num = parseInt(base);
+        if (!isNaN(num)) {
+          if (step) {
+            for (let i = num; i <= max; i += step) values.add(i);
+          } else {
+            values.add(num);
+          }
+        }
+      }
+
+      return [...values].sort((a, b) => a - b);
+    }
+
+    function parseCron() {
+      const expr = cronInput.value.trim();
+      if (!expr) {
+        showError('Enter a cron expression');
+        return;
+      }
+
+      let parts = expr.split(/\s+/);
+
+      // Support 6-field (with seconds) — just skip the seconds field for display
+      let hasSeconds = false;
+      if (parts.length === 6) {
+        hasSeconds = true;
+        parts = parts.slice(1); // Drop seconds for parsing
+      }
+
+      if (parts.length !== 5) {
+        showError('Invalid cron expression — expected 5 fields (or 6 with seconds): minute hour day-of-month month day-of-week');
+        return;
+      }
+
+      const [rawMin, rawHour, rawDom, rawMonth, rawDow] = parts;
+
+      try {
+        const nMin = normalizeField(rawMin, 'min');
+        const nHour = normalizeField(rawHour, 'hour');
+        const nDom = normalizeField(rawDom, 'dom');
+        const nMonth = normalizeField(rawMonth, 'month');
+        const nDow = normalizeField(rawDow, 'dow');
+
+        // Validate fields parse correctly
+        const minValues = parseFieldValues(nMin, 0, 59);
+        const hourValues = parseFieldValues(nHour, 0, 23);
+        const domValues = parseFieldValues(nDom, 1, 31);
+        const monthValues = parseFieldValues(nMonth, 1, 12);
+        const dowValues = parseFieldValues(nDow, 0, 6);
+
+        if (!minValues.length || !hourValues.length || !domValues.length || !monthValues.length || !dowValues.length) {
+          showError('One or more fields produced no valid values');
+          return;
+        }
+
+        // Update field label display
+        fieldValueEls.min.textContent = rawMin;
+        fieldValueEls.hour.textContent = rawHour;
+        fieldValueEls.dom.textContent = rawDom;
+        fieldValueEls.month.textContent = rawMonth;
+        fieldValueEls.dow.textContent = rawDow;
+
+        // Generate explanation
+        const explanation = buildExplanation(rawMin, rawHour, rawDom, rawMonth, rawDow, nMin, nHour, nDom, nMonth, nDow);
+        showExplanation(explanation);
+
+        // Calculate next 10 runs
+        const nextRuns = calculateNextRuns(minValues, hourValues, domValues, monthValues, dowValues, 10);
+        renderNextRuns(nextRuns);
+
+        cronInput.classList.remove('error');
+      } catch (e) {
+        showError('Invalid cron expression: ' + e.message);
+      }
+    }
+
+    function showExplanation(text) {
+      explanationBox.classList.remove('error');
+      explanationText.textContent = text;
+      document.querySelector('.explanation-icon').textContent = '📋';
+    }
+
+    function showError(msg) {
+      explanationBox.classList.add('error');
+      explanationText.textContent = msg;
+      document.querySelector('.explanation-icon').textContent = '⚠️';
+      cronInput.classList.add('error');
+      runsTbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--color-text-muted); padding: var(--space-lg);">Fix the expression to see run times</td></tr>';
+    }
+
+    // ══════════════════════════════════════════════
+    // PLAIN ENGLISH EXPLANATION
+    // ══════════════════════════════════════════════
+
+    function buildExplanation(rawMin, rawHour, rawDom, rawMonth, rawDow, nMin, nHour, nDom, nMonth, nDow) {
+      const parts = [];
+
+      // Time part
+      const timePart = explainTime(rawMin, rawHour, nMin, nHour);
+      parts.push(timePart);
+
+      // Day of month
+      if (rawDom !== '*') {
+        parts.push(explainDom(nDom));
+      }
+
+      // Month
+      if (rawMonth !== '*') {
+        parts.push(explainMonth(nMonth));
+      }
+
+      // Day of week
+      if (rawDow !== '*') {
+        parts.push(explainDow(nDow));
+      }
+
+      return parts.join(', ');
+    }
+
+    function explainTime(rawMin, rawHour, nMin, nHour) {
+      // Every minute
+      if (rawMin === '*' && rawHour === '*') return 'Every minute';
+      if (rawMin === '*' && rawHour !== '*') {
+        return 'Every minute during ' + explainHourField(nHour);
+      }
+
+      // Step minutes
+      const minStep = nMin.match(/^\*\/(\d+)$/);
+      if (minStep) {
+        const interval = minStep[1];
+        if (rawHour === '*') return `Every ${interval} minutes`;
+        return `Every ${interval} minutes during ${explainHourField(nHour)}`;
+      }
+
+      // Specific minute + every hour
+      if (rawHour === '*') {
+        const mins = parseFieldValues(nMin, 0, 59);
+        return `At minute ${mins.join(', ')} of every hour`;
+      }
+
+      // Specific time(s)
+      const mins = parseFieldValues(nMin, 0, 59);
+      const hours = parseFieldValues(nHour, 0, 23);
+
+      if (mins.length === 1 && hours.length === 1) {
+        return `At ${formatTime(hours[0], mins[0])}`;
+      }
+
+      if (mins.length === 1) {
+        const timeList = hours.map(h => formatTime(h, mins[0])).join(', ');
+        return `At ${timeList}`;
+      }
+
+      return `At minute ${mins.join(', ')} past ${explainHourField(nHour)}`;
+    }
+
+    function explainHourField(nHour) {
+      const stepMatch = nHour.match(/^\*\/(\d+)$/);
+      if (stepMatch) return `every ${stepMatch[1]} hours`;
+
+      const hours = parseFieldValues(nHour, 0, 23);
+      if (hours.length === 1) return `hour ${hours[0]}`;
+      if (hours.length <= 4) return `hours ${hours.join(', ')}`;
+      return `${hours.length} specific hours`;
+    }
+
+    function explainDom(nDom) {
+      if (nDom === 'L') return 'on the last day of the month';
+      const vals = parseFieldValues(nDom, 1, 31);
+      if (vals.length === 1) return `on day ${vals[0]} of the month`;
+      return `on days ${vals.join(', ')} of the month`;
+    }
+
+    function explainMonth(nMonth) {
+      const vals = parseFieldValues(nMonth, 1, 12);
+      if (vals.length === 1) return `in ${MONTH_NAMES[vals[0]]}`;
+      if (vals.length <= 4) return `in ${vals.map(v => MONTH_NAMES[v]).join(', ')}`;
+      return `in ${vals.length} specific months`;
+    }
+
+    function explainDow(nDow) {
+      const vals = parseFieldValues(nDow, 0, 6);
+      if (vals.length === 7 || nDow === '*') return '';
+      if (vals.length === 5 && vals.join(',') === '1,2,3,4,5') return 'Monday through Friday';
+      if (vals.length === 2 && vals.join(',') === '0,6') return 'on weekends (Saturday and Sunday)';
+      if (vals.length === 1) return `on ${DAY_NAMES[vals[0]]}`;
+
+      // Check for consecutive range
+      let isConsecutive = true;
+      for (let i = 1; i < vals.length; i++) {
+        if (vals[i] !== vals[i - 1] + 1) { isConsecutive = false; break; }
+      }
+      if (isConsecutive) return `${DAY_NAMES[vals[0]]} through ${DAY_NAMES[vals[vals.length - 1]]}`;
+
+      return `on ${vals.map(v => DAY_NAMES[v]).join(', ')}`;
+    }
+
+    function formatTime(hour, minute) {
+      const h12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+      const ampm = hour < 12 ? 'AM' : 'PM';
+      const m = String(minute).padStart(2, '0');
+      return `${h12 === 0 ? 12 : h12}:${m} ${ampm}`;
+    }
+
+    // ══════════════════════════════════════════════
+    // NEXT RUN CALCULATION
+    // ══════════════════════════════════════════════
+
+    function calculateNextRuns(minValues, hourValues, domValues, monthValues, dowValues, count) {
+      const runs = [];
+      const now = new Date();
+      let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes() + 1, 0, 0);
+      const maxIterations = 525960; // ~1 year of minutes as safety limit
+
+      let iterations = 0;
+      while (runs.length < count && iterations < maxIterations) {
+        iterations++;
+
+        const month = cursor.getMonth() + 1; // 1-12
+        const dom = cursor.getDate();
+        const dow = cursor.getDay(); // 0=Sun
+        const hour = cursor.getHours();
+        const minute = cursor.getMinutes();
+
+        if (monthValues.includes(month) &&
+            domValues.includes(dom) &&
+            dowValues.includes(dow) &&
+            hourValues.includes(hour) &&
+            minValues.includes(minute)) {
+          runs.push(new Date(cursor));
+        }
+
+        // Advance by 1 minute
+        cursor.setMinutes(cursor.getMinutes() + 1);
+      }
+
+      return runs;
+    }
+
+    function renderNextRuns(runs) {
+      if (runs.length === 0) {
+        runsTbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--color-text-muted); padding: var(--space-lg);">No upcoming runs found in the next year</td></tr>';
+        return;
+      }
+
+      const now = new Date();
+      runsTbody.innerHTML = runs.map((d, i) => {
+        const dateStr = d.toLocaleString('en-US', {
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: true
+        });
+        const relative = getRelativeTime(now, d);
+        return `<tr><td>${i + 1}</td><td>${dateStr}</td><td>${relative}</td></tr>`;
+      }).join('');
+    }
+
+    function getRelativeTime(from, to) {
+      const diffMs = to - from;
+      const diffMin = Math.floor(diffMs / 60000);
+      const diffHour = Math.floor(diffMin / 60);
+      const diffDay = Math.floor(diffHour / 24);
+
+      if (diffMin < 1) return 'less than a minute';
+      if (diffMin < 60) return `in ${diffMin} minute${diffMin !== 1 ? 's' : ''}`;
+      if (diffHour < 24) {
+        const remMin = diffMin % 60;
+        return `in ${diffHour}h ${remMin}m`;
+      }
+      if (diffDay < 30) return `in ${diffDay} day${diffDay !== 1 ? 's' : ''}`;
+      const diffMonth = Math.floor(diffDay / 30);
+      return `in ~${diffMonth} month${diffMonth !== 1 ? 's' : ''}`;
+    }
+
+    // ── Sync builder dropdowns from expression ──
+    function syncBuilderFromExpression() {
+      const parts = cronInput.value.trim().split(/\s+/);
+      let fields = parts.length === 6 ? parts.slice(1) : parts;
+      if (fields.length !== 5) return;
+
+      const [min, hour, dom, month, dow] = fields;
+      setSelectIfMatch(builderSelects.min, min);
+      setSelectIfMatch(builderSelects.hour, hour);
+      setSelectIfMatch(builderSelects.dom, dom);
+      setSelectIfMatch(builderSelects.month, month);
+      setSelectIfMatch(builderSelects.dow, dow);
+    }
+
+    function setSelectIfMatch(select, value) {
+      for (const opt of select.options) {
+        if (opt.value === value) { select.value = value; return; }
+      }
+      // No match — leave as is
+    }
+
+    // ── Initial parse ──
+    parseCron();
+    syncBuilderFromExpression();
+  </script>
+</body>
+</html>

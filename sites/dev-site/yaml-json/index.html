@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAML ↔ JSON Converter — Free Online Tool | DevTools</title>
+  <meta name="description" content="Free online YAML to JSON and JSON to YAML converter. Side-by-side editing with live conversion, error highlighting, copy, and download.">
+  <meta name="keywords" content="yaml to json, json to yaml, yaml converter, json converter, yaml parser, yaml online, convert yaml json">
+  <meta name="author" content="DevTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dev.example.com/yaml-json/">
+  <meta property="og:title" content="YAML ↔ JSON Converter — Free Online Tool">
+  <meta property="og:description" content="Convert between YAML and JSON formats instantly with live side-by-side editing.">
+  <meta property="og:url" content="https://dev.example.com/yaml-json/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YAML ↔ JSON Converter">
+  <meta name="twitter:description" content="Convert between YAML and JSON formats instantly with live editing.">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "YAML ↔ JSON Converter",
+    "description": "Free online YAML to JSON and JSON to YAML converter with live editing.",
+    "url": "https://dev.example.com/yaml-json/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DevTools" }
+  }
+  </script>
+
+  <style>
+    /* ── YAML ↔ JSON Converter Styles ── */
+    .yaml-tool { margin-bottom: var(--space-xl); }
+
+    .yaml-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: center;
+    }
+
+    .yaml-toolbar .btn { font-size: 0.85rem; padding: var(--space-xs) var(--space-md); }
+
+    .direction-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .direction-toggle .dir-label { color: var(--color-text-muted); font-weight: 500; }
+    .direction-toggle .dir-active { color: var(--color-accent-hover); }
+
+    #btn-swap-direction {
+      background: var(--color-accent);
+      border: none;
+      color: var(--color-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast);
+    }
+
+    #btn-swap-direction:hover { transform: rotate(180deg); }
+
+    .auto-convert-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .auto-convert-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--color-accent);
+    }
+
+    .yaml-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      min-height: 450px;
+    }
+
+    .yaml-panel {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      background: var(--color-bg);
+    }
+
+    .yaml-panel.has-error { border-color: var(--color-error); }
+    .yaml-panel.is-valid { border-color: var(--color-success); }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-alt);
+      border-bottom: 1px solid var(--color-border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .panel-header .panel-tag {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: 2px 8px;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .panel-header .panel-tag.source { background: var(--color-info); }
+    .panel-header .panel-tag.output { background: var(--color-success); }
+
+    .panel-header .panel-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .panel-header .panel-actions button {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .panel-header .panel-actions button:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .yaml-panel textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      background: var(--color-bg);
+      color: var(--color-text);
+      tab-size: 2;
+    }
+
+    .panel-status {
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.75rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .panel-status.error {
+      background: #fef2f2;
+      color: var(--color-error);
+    }
+
+    .panel-status.success {
+      background: #f0fdf4;
+      color: var(--color-success);
+    }
+
+    .panel-status.neutral {
+      background: var(--color-bg-alt);
+      color: var(--color-text-muted);
+    }
+
+    .yaml-sample-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .yaml-sample-btns button {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .yaml-sample-btns button:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    @media (max-width: 768px) {
+      .yaml-panels {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .yaml-panel { min-height: 250px; }
+
+      .yaml-panel textarea { min-height: 200px; }
+
+      .direction-toggle { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="DevTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a><a href="/json-formatter/">JSON</a><a href="/yaml-json/" class="active">YAML</a><a href="/regex/">Regex</a><a href="/diff/">Diff</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">YAML ↔ JSON</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">YAML ↔ JSON Converter</h1>
+      <p class="hero-desc">Convert between YAML and JSON formats instantly with live side-by-side editing.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="ad-container" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="yaml-tool">
+
+        <!-- Toolbar -->
+        <div class="yaml-toolbar">
+          <div class="direction-toggle">
+            <span class="dir-label" id="dir-from">YAML</span>
+            <button id="btn-swap-direction" title="Swap direction">⇆</button>
+            <span class="dir-label" id="dir-to">JSON</span>
+          </div>
+
+          <button class="btn btn-primary" id="btn-convert">Convert</button>
+          <button class="btn btn-outline" id="btn-clear-all">✕ Clear</button>
+
+          <div class="auto-convert-toggle">
+            <input type="checkbox" id="auto-convert" checked>
+            <label for="auto-convert">Auto-convert</label>
+          </div>
+        </div>
+
+        <!-- Sample buttons -->
+        <div class="yaml-sample-btns">
+          <span style="font-size:0.8rem;color:var(--color-text-muted);line-height:2;">Samples:</span>
+          <button id="sample-basic">Basic</button>
+          <button id="sample-nested">Nested</button>
+          <button id="sample-docker">Docker Compose</button>
+          <button id="sample-k8s">Kubernetes</button>
+          <button id="sample-github-action">GitHub Action</button>
+        </div>
+
+        <!-- Panels -->
+        <div class="yaml-panels">
+          <!-- Left Panel (Source) -->
+          <div class="yaml-panel" id="left-panel">
+            <div class="panel-header">
+              <span><span class="panel-tag source">Source</span> <span id="left-label">YAML</span></span>
+              <div class="panel-actions">
+                <button id="btn-copy-left" title="Copy">Copy</button>
+                <button id="btn-download-left" title="Download">Download</button>
+              </div>
+            </div>
+            <textarea id="left-editor" spellcheck="false" placeholder="Enter YAML here...
+
+Example:
+name: John Doe
+age: 30
+hobbies:
+  - reading
+  - coding"></textarea>
+            <div class="panel-status neutral" id="left-status">Ready</div>
+          </div>
+
+          <!-- Right Panel (Output) -->
+          <div class="yaml-panel" id="right-panel">
+            <div class="panel-header">
+              <span><span class="panel-tag output">Output</span> <span id="right-label">JSON</span></span>
+              <div class="panel-actions">
+                <button id="btn-copy-right" title="Copy">Copy</button>
+                <button id="btn-download-right" title="Download">Download</button>
+              </div>
+            </div>
+            <textarea id="right-editor" spellcheck="false" placeholder="Converted output will appear here..." readonly></textarea>
+            <div class="panel-status neutral" id="right-status">Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>About YAML and JSON</h2>
+        <p>YAML (YAML Ain't Markup Language) and JSON (JavaScript Object Notation) are both popular data serialization formats. YAML is known for its human-readable syntax with indentation-based nesting, while JSON uses braces and brackets for structure. Both are widely used in configuration files, APIs, and data exchange.</p>
+
+        <h3>YAML vs JSON Comparison</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Feature</th><th>YAML</th><th>JSON</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Readability</td><td>More human-readable</td><td>More machine-friendly</td></tr>
+            <tr><td>Comments</td><td>✅ Supported (#)</td><td>❌ Not supported</td></tr>
+            <tr><td>Data Types</td><td>Strings, numbers, booleans, null, dates, binary</td><td>Strings, numbers, booleans, null</td></tr>
+            <tr><td>Multi-line Strings</td><td>✅ (| and >)</td><td>❌ (escape \n)</td></tr>
+            <tr><td>Anchors & Aliases</td><td>✅ Supported</td><td>❌ Not supported</td></tr>
+            <tr><td>Common Usage</td><td>Docker Compose, K8s, GitHub Actions, Ansible</td><td>Web APIs, package.json, configs</td></tr>
+          </tbody>
+        </table>
+
+        <h3>When to Use Which?</h3>
+        <ul>
+          <li><strong>YAML</strong> — Configuration files that humans edit frequently (Docker Compose, CI/CD pipelines, Kubernetes manifests)</li>
+          <li><strong>JSON</strong> — Data interchange between services, API responses, programmatic config files</li>
+        </ul>
+
+        <h3>YAML Gotchas</h3>
+        <ul>
+          <li>Indentation must use spaces, not tabs</li>
+          <li><code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code> are interpreted as booleans</li>
+          <li>Strings containing colons or special characters should be quoted</li>
+          <li>Norway problem: <code>NO</code> becomes <code>false</code> in YAML 1.1</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer"><p>All conversion happens in your browser using the js-yaml library. No data is sent to any server — everything stays on your device.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Why do YAML comments disappear when converting to JSON?</button>
+          <div class="faq-answer"><p>JSON does not support comments. When you convert YAML to JSON, all comments are stripped because there's no way to represent them in JSON format.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Why does my boolean value change?</button>
+          <div class="faq-answer"><p>YAML 1.1 interprets words like <code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code> as boolean values. Wrap them in quotes (<code>"yes"</code>) to keep them as strings.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What YAML features are supported?</button>
+          <div class="faq-answer"><p>This tool uses the js-yaml library which supports YAML 1.2 (safe schema). Multi-document YAML, anchors/aliases, custom tags, and all standard data types are supported.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I convert JSON to YAML?</button>
+          <div class="faq-answer"><p>Yes! Click the swap button (⇆) to toggle between YAML→JSON and JSON→YAML conversion modes.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter & Validator</a></li>
+          <li><a href="/html-formatter/">HTML/CSS/JS Formatter</a></li>
+          <li><a href="/diff/">Text Diff Checker</a></li>
+          <li><a href="/base64/">Base64 Encoder/Decoder</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://tools.example.com/">General Utilities</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="ad-container" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free browser-based developer tools. All processing happens locally — your data never leaves your device.</p><p class="footer-privacy">🔒 Your data never leaves your device.</p></div>
+      <div class="footer-col"><h4>Developer Tools</h4><ul><li><a href="/json-formatter/">JSON Formatter</a></li><li><a href="/yaml-json/">YAML ↔ JSON</a></li><li><a href="/html-formatter/">HTML Formatter</a></li><li><a href="/regex/">Regex Tester</a></li><li><a href="/diff/">Diff Checker</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://text.example.com/">Text Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://img.example.com/">Image Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> DevTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- js-yaml CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+
+  <!-- Init scripts -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+
+    // ═══════════════════════════════════════════
+    // YAML ↔ JSON CONVERTER — Tool Logic
+    // ═══════════════════════════════════════════
+
+    const leftEditor = document.getElementById('left-editor');
+    const rightEditor = document.getElementById('right-editor');
+    const leftPanel = document.getElementById('left-panel');
+    const rightPanel = document.getElementById('right-panel');
+    const leftStatus = document.getElementById('left-status');
+    const rightStatus = document.getElementById('right-status');
+    const leftLabel = document.getElementById('left-label');
+    const rightLabel = document.getElementById('right-label');
+    const dirFrom = document.getElementById('dir-from');
+    const dirTo = document.getElementById('dir-to');
+    const autoConvertCb = document.getElementById('auto-convert');
+
+    let direction = 'yaml-to-json'; // or 'json-to-yaml'
+    let debounceTimer = null;
+
+    // ── Samples ──
+
+    const samples = {
+      basic: `# Basic YAML example
+name: John Doe
+age: 30
+email: john@example.com
+active: true
+hobbies:
+  - reading
+  - coding
+  - hiking`,
+
+      nested: `# Nested YAML structure
+server:
+  host: localhost
+  port: 8080
+  ssl:
+    enabled: true
+    cert: /path/to/cert.pem
+    key: /path/to/key.pem
+  
+database:
+  primary:
+    host: db-primary.example.com
+    port: 5432
+    name: myapp_production
+    credentials:
+      username: admin
+      password: secret123
+  replicas:
+    - host: db-replica-1.example.com
+      port: 5432
+    - host: db-replica-2.example.com
+      port: 5432
+
+logging:
+  level: info
+  outputs:
+    - console
+    - file
+  file:
+    path: /var/log/app.log
+    max_size: 100MB`,
+
+      docker: `# Docker Compose example
+version: "3.8"
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:`,
+
+      k8s: `# Kubernetes Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  namespace: production
+  labels:
+    app: web-app
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: myregistry/web-app:v1.2.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secrets
+                  key: password`,
+
+      'github-action': `# GitHub Actions workflow
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: \${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to production
+        run: echo "Deploying..."
+        env:
+          API_KEY: \${{ secrets.API_KEY }}`
+    };
+
+    // ── Conversion ──
+
+    function convert() {
+      const source = leftEditor.value.trim();
+      
+      leftPanel.classList.remove('has-error', 'is-valid');
+      rightPanel.classList.remove('has-error', 'is-valid');
+
+      if (!source) {
+        rightEditor.value = '';
+        leftStatus.textContent = 'Ready';
+        leftStatus.className = 'panel-status neutral';
+        rightStatus.textContent = 'Ready';
+        rightStatus.className = 'panel-status neutral';
+        return;
+      }
+
+      try {
+        let result;
+        if (direction === 'yaml-to-json') {
+          const parsed = jsyaml.load(source);
+          result = JSON.stringify(parsed, null, 2);
+        } else {
+          const parsed = JSON.parse(source);
+          result = jsyaml.dump(parsed, {
+            indent: 2,
+            lineWidth: -1,
+            noRefs: true,
+            sortKeys: false
+          });
+        }
+
+        rightEditor.value = result;
+        leftPanel.classList.add('is-valid');
+        rightPanel.classList.add('is-valid');
+        leftStatus.textContent = '✓ Valid ' + (direction === 'yaml-to-json' ? 'YAML' : 'JSON');
+        leftStatus.className = 'panel-status success';
+        rightStatus.textContent = '✓ Converted — ' + formatSize(new Blob([result]).size);
+        rightStatus.className = 'panel-status success';
+      } catch (e) {
+        leftPanel.classList.add('has-error');
+        leftStatus.textContent = '✕ ' + e.message;
+        leftStatus.className = 'panel-status error';
+        rightStatus.textContent = 'Fix source errors';
+        rightStatus.className = 'panel-status error';
+        rightEditor.value = '';
+      }
+    }
+
+    function formatSize(bytes) {
+      if (bytes === 0) return '0 B';
+      const units = ['B', 'KB', 'MB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return (bytes / Math.pow(1024, i)).toFixed(i > 0 ? 1 : 0) + ' ' + units[i];
+    }
+
+    // ── Direction toggle ──
+
+    function updateDirection() {
+      if (direction === 'yaml-to-json') {
+        leftLabel.textContent = 'YAML';
+        rightLabel.textContent = 'JSON';
+        dirFrom.textContent = 'YAML';
+        dirTo.textContent = 'JSON';
+        dirFrom.classList.add('dir-active');
+        dirTo.classList.remove('dir-active');
+        leftEditor.placeholder = 'Enter YAML here...\n\nExample:\nname: John Doe\nage: 30\nhobbies:\n  - reading\n  - coding';
+        rightEditor.placeholder = 'JSON output will appear here...';
+      } else {
+        leftLabel.textContent = 'JSON';
+        rightLabel.textContent = 'YAML';
+        dirFrom.textContent = 'JSON';
+        dirTo.textContent = 'YAML';
+        dirTo.classList.add('dir-active');
+        dirFrom.classList.remove('dir-active');
+        leftEditor.placeholder = 'Enter JSON here...\n\nExample:\n{\n  "name": "John Doe",\n  "age": 30\n}';
+        rightEditor.placeholder = 'YAML output will appear here...';
+      }
+    }
+
+    document.getElementById('btn-swap-direction').addEventListener('click', () => {
+      // Swap direction and content
+      const leftContent = leftEditor.value;
+      const rightContent = rightEditor.value;
+      direction = direction === 'yaml-to-json' ? 'json-to-yaml' : 'yaml-to-json';
+      updateDirection();
+
+      // If there's output, use it as the new input
+      if (rightContent.trim()) {
+        leftEditor.value = rightContent;
+        rightEditor.value = '';
+        convert();
+      } else {
+        leftEditor.value = '';
+        rightEditor.value = '';
+      }
+
+      trackToolUsage('yaml_json', 'swap_direction');
+    });
+
+    // ── Event Handlers ──
+
+    // Auto-convert on input
+    leftEditor.addEventListener('input', () => {
+      if (!autoConvertCb.checked) return;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(convert, 300);
+    });
+
+    // Manual convert
+    document.getElementById('btn-convert').addEventListener('click', () => {
+      convert();
+      trackToolUsage('yaml_json', 'convert');
+    });
+
+    // Clear
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      leftEditor.value = '';
+      rightEditor.value = '';
+      leftPanel.classList.remove('has-error', 'is-valid');
+      rightPanel.classList.remove('has-error', 'is-valid');
+      leftStatus.textContent = 'Ready';
+      leftStatus.className = 'panel-status neutral';
+      rightStatus.textContent = 'Ready';
+      rightStatus.className = 'panel-status neutral';
+    });
+
+    // Sample buttons
+    document.getElementById('sample-basic').addEventListener('click', () => loadSample('basic'));
+    document.getElementById('sample-nested').addEventListener('click', () => loadSample('nested'));
+    document.getElementById('sample-docker').addEventListener('click', () => loadSample('docker'));
+    document.getElementById('sample-k8s').addEventListener('click', () => loadSample('k8s'));
+    document.getElementById('sample-github-action').addEventListener('click', () => loadSample('github-action'));
+
+    function loadSample(name) {
+      if (direction !== 'yaml-to-json') {
+        direction = 'yaml-to-json';
+        updateDirection();
+      }
+      leftEditor.value = samples[name];
+      convert();
+    }
+
+    // Copy buttons
+    document.getElementById('btn-copy-left').addEventListener('click', () => {
+      navigator.clipboard.writeText(leftEditor.value);
+      flashBtn(document.getElementById('btn-copy-left'), 'Copied!');
+    });
+
+    document.getElementById('btn-copy-right').addEventListener('click', () => {
+      navigator.clipboard.writeText(rightEditor.value);
+      flashBtn(document.getElementById('btn-copy-right'), 'Copied!');
+    });
+
+    // Download buttons
+    document.getElementById('btn-download-left').addEventListener('click', () => {
+      downloadText(leftEditor.value, direction === 'yaml-to-json' ? 'source.yaml' : 'source.json');
+    });
+
+    document.getElementById('btn-download-right').addEventListener('click', () => {
+      downloadText(rightEditor.value, direction === 'yaml-to-json' ? 'output.json' : 'output.yaml');
+      trackToolUsage('yaml_json', 'download');
+    });
+
+    function downloadText(text, filename) {
+      if (!text.trim()) return;
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function flashBtn(btn, text) {
+      const orig = btn.textContent;
+      btn.textContent = text;
+      btn.style.color = 'var(--color-success)';
+      setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 1200);
+    }
+
+    // Tab key support
+    leftEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = leftEditor.selectionStart;
+        leftEditor.value = leftEditor.value.substring(0, s) + '  ' + leftEditor.value.substring(leftEditor.selectionEnd);
+        leftEditor.selectionStart = leftEditor.selectionEnd = s + 2;
+      }
+    });
+
+    // Init
+    updateDirection();
+  </script>
+</body>
+</html>

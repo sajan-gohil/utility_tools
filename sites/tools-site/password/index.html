@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator — Strong Random Passwords | ToolSite</title>
+  <meta name="description" content="Free online password generator. Create strong, random passwords with custom length, uppercase, lowercase, numbers, symbols. Copy instantly. Strength meter included.">
+  <meta name="keywords" content="password generator, random password, strong password, secure password, password strength, random string generator">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/password/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Password Generator — Strong Random Passwords">
+  <meta property="og:description" content="Generate strong, random passwords with custom options. Check strength instantly.">
+  <meta property="og:url" content="https://tools.example.com/password/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Password Generator — Strong Random Passwords">
+  <meta name="twitter:description" content="Generate strong, random passwords with custom options. Check strength instantly.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Password Generator",
+    "description": "Generate strong, random passwords with custom length and character options. Includes strength meter and entropy display.",
+    "url": "https://tools.example.com/password/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .password-tool { max-width: 700px; }
+
+    .pw-controls { display: flex; flex-direction: column; gap: var(--space-md); }
+
+    .length-control { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+    .length-control label { font-weight: 600; white-space: nowrap; }
+    .length-control input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--color-primary); }
+    .length-value { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); min-width: 2.5ch; text-align: center; }
+
+    .count-control { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+    .count-control label { font-weight: 600; white-space: nowrap; }
+    .count-control select { padding: 6px 12px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); background: var(--color-bg); font-size: 0.95rem; }
+
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
+    .checkbox-group label { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; cursor: pointer; user-select: none; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-primary); cursor: pointer; }
+
+    .generate-row { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; }
+
+    .pw-results { margin-top: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+
+    .pw-item { display: flex; align-items: center; gap: var(--space-sm); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-sm) var(--space-md); transition: border-color 0.2s; }
+    .pw-item:hover { border-color: var(--color-primary); }
+
+    .pw-text { flex: 1; font-family: 'Courier New', Courier, monospace; font-size: 1.05rem; word-break: break-all; letter-spacing: 0.5px; line-height: 1.6; }
+    .pw-text .char-upper { color: #2563eb; }
+    .pw-text .char-lower { color: var(--color-text); }
+    .pw-text .char-num { color: #059669; }
+    .pw-text .char-sym { color: #d97706; }
+
+    .pw-copy-btn { background: var(--color-primary); color: #fff; border: none; padding: 6px 14px; border-radius: var(--border-radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 600; white-space: nowrap; transition: background 0.2s; }
+    .pw-copy-btn:hover { background: var(--color-primary-hover); }
+    .pw-copy-btn.copied { background: var(--color-success); }
+
+    .strength-section { margin-top: var(--space-lg); }
+    .strength-bar-wrap { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); }
+    .strength-bar { flex: 1; height: 8px; background: var(--color-border); border-radius: 4px; overflow: hidden; }
+    .strength-bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s, background 0.3s; }
+    .strength-label { font-weight: 700; font-size: 0.9rem; min-width: 80px; }
+    .strength-label.very-weak { color: #dc2626; }
+    .strength-label.weak { color: #ea580c; }
+    .strength-label.fair { color: #d97706; }
+    .strength-label.strong { color: #059669; }
+    .strength-label.very-strong { color: #16a34a; }
+
+    .entropy-info { display: flex; gap: var(--space-lg); margin-top: var(--space-sm); flex-wrap: wrap; }
+    .entropy-info .stat { font-size: 0.85rem; color: var(--color-text-muted); }
+    .entropy-info .stat strong { color: var(--color-text); }
+
+    .security-section { margin-top: var(--space-xl); padding: var(--space-lg); background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border-radius: var(--border-radius); border: 1px solid #bfdbfe; }
+    .security-section h3 { margin: 0 0 var(--space-sm); }
+    .security-tips { list-style: none; padding: 0; margin: 0; }
+    .security-tips li { padding: var(--space-xs) 0; padding-left: 1.5em; position: relative; font-size: 0.9rem; }
+    .security-tips li::before { content: '✓'; position: absolute; left: 0; color: var(--color-success); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .pw-text { font-size: 0.9rem; }
+      .checkbox-group { gap: var(--space-xs) var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/qr/">QR Code</a>
+        <a href="/timer/">Timer</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Password Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Password Generator</h1>
+      <p class="hero-desc">Generate strong, random passwords with custom length and character options. All generated in your browser — nothing is stored or transmitted.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="password-tool">
+        <div class="pw-controls">
+
+          <!-- Length slider -->
+          <div class="length-control">
+            <label for="pw-length">Length:</label>
+            <input type="range" id="pw-length" min="8" max="64" value="16">
+            <span class="length-value" id="pw-length-value">16</span>
+          </div>
+
+          <!-- Count -->
+          <div class="count-control">
+            <label for="pw-count">Generate:</label>
+            <select id="pw-count">
+              <option value="1">1 password</option>
+              <option value="2">2 passwords</option>
+              <option value="3">3 passwords</option>
+              <option value="4">4 passwords</option>
+              <option value="5" selected>5 passwords</option>
+              <option value="6">6 passwords</option>
+              <option value="7">7 passwords</option>
+              <option value="8">8 passwords</option>
+              <option value="9">9 passwords</option>
+              <option value="10">10 passwords</option>
+            </select>
+          </div>
+
+          <!-- Character options -->
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="opt-upper" checked> Uppercase (A-Z)</label>
+            <label><input type="checkbox" id="opt-lower" checked> Lowercase (a-z)</label>
+            <label><input type="checkbox" id="opt-numbers" checked> Numbers (0-9)</label>
+            <label><input type="checkbox" id="opt-symbols" checked> Symbols (!@#$...)</label>
+            <label><input type="checkbox" id="opt-ambiguous"> Exclude Ambiguous (0OIl1|)</label>
+          </div>
+
+          <!-- Generate button -->
+          <div class="generate-row">
+            <button class="btn btn-primary" id="generate-btn">🔐 Generate Passwords</button>
+            <button class="btn btn-outline btn-sm" id="copy-all-btn" style="display:none;">Copy All</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="pw-results" id="pw-results"></div>
+
+        <!-- Strength Meter -->
+        <div class="strength-section" id="strength-section" style="display:none;">
+          <h3>Password Strength</h3>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar">
+              <div class="strength-bar-fill" id="strength-fill"></div>
+            </div>
+            <span class="strength-label" id="strength-label">—</span>
+          </div>
+          <div class="entropy-info">
+            <div class="stat">Entropy: <strong id="entropy-bits">—</strong> bits</div>
+            <div class="stat">Character Pool: <strong id="pool-size">—</strong></div>
+            <div class="stat">Combinations: <strong id="combinations">—</strong></div>
+          </div>
+        </div>
+
+        <!-- Security Tips -->
+        <div class="security-section">
+          <h3>🔒 Secure Your Online Shopping Accounts</h3>
+          <p>A strong password is your first defense against hackers. Follow these tips:</p>
+          <ul class="security-tips">
+            <li>Use a unique password for every account — especially Amazon, Flipkart, and banking sites</li>
+            <li>Enable two-factor authentication (2FA) wherever available</li>
+            <li>Use at least 12 characters with a mix of uppercase, lowercase, numbers, and symbols</li>
+            <li>Never reuse passwords across multiple sites</li>
+            <li>Consider using a password manager to keep track of all your passwords</li>
+            <li>Change passwords immediately if a data breach is reported</li>
+          </ul>
+          <div class="text-center mt-md">
+            <a href="https://deals.example.com" class="btn btn-amazon btn-sm">Browse Secure Shopping Deals →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How Does a Password Generator Work?</h2>
+        <p>A password generator creates random strings of characters using a <strong>cryptographically secure random number generator</strong> (CSPRNG). This tool uses the browser's built-in <code>crypto.getRandomValues()</code> API, which provides true randomness suitable for security purposes.</p>
+        <p>Each password is assembled character-by-character from a pool of allowed characters. The larger the pool and the longer the password, the harder it is to crack.</p>
+
+        <h2>What Makes a Strong Password?</h2>
+        <p>Password strength is measured in <strong>entropy</strong> — the number of bits of randomness. More entropy = harder to guess.</p>
+        <ul>
+          <li><strong>&lt; 28 bits:</strong> Very Weak — can be cracked in seconds</li>
+          <li><strong>28–35 bits:</strong> Weak — vulnerable to targeted attacks</li>
+          <li><strong>36–59 bits:</strong> Fair — adequate for low-security uses</li>
+          <li><strong>60–127 bits:</strong> Strong — good for most accounts</li>
+          <li><strong>128+ bits:</strong> Very Strong — effectively uncrackable with current technology</li>
+        </ul>
+        <p><strong>Formula:</strong> Entropy = Length × log₂(Pool Size)</p>
+        <p>For example, a 16-character password using uppercase, lowercase, numbers, and symbols (pool of 91) has approximately 16 × 6.51 = <strong>104 bits</strong> of entropy.</p>
+
+        <h2>Password Strength Recommendations by Account Type</h2>
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Account Type</th>
+              <th>Min Length</th>
+              <th>Recommended</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Social Media</td><td>12</td><td>14+ with symbols</td></tr>
+            <tr><td>Email</td><td>14</td><td>16+ with all character types</td></tr>
+            <tr><td>Online Shopping (Amazon, Flipkart)</td><td>14</td><td>16+ with 2FA enabled</td></tr>
+            <tr><td>Banking / UPI</td><td>16</td><td>20+ with all character types</td></tr>
+            <tr><td>Password Manager Master Password</td><td>20</td><td>24+ passphrase or random</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Is this password generator secure?</button>
+          <div class="faq-answer"><p>Yes. Passwords are generated using your browser's cryptographic random number generator (<code>crypto.getRandomValues()</code>). No passwords are stored, transmitted, or logged. Everything runs locally in your browser.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is password entropy?</button>
+          <div class="faq-answer"><p>Entropy measures the randomness of a password in bits. It's calculated as Length × log₂(Pool Size). Higher entropy means more possible combinations, making the password harder to crack by brute force.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long should my password be?</button>
+          <div class="faq-answer"><p>For most online accounts, 14–16 characters with a mix of character types is strong. For sensitive accounts (banking, email), use 20+ characters. The longer the password, the exponentially harder it is to crack.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What are ambiguous characters?</button>
+          <div class="faq-answer"><p>Ambiguous characters look similar and can cause confusion: 0 (zero) vs O (letter O), 1 (one) vs l (lowercase L) vs I (uppercase i), and | (pipe). Excluding them makes passwords easier to read and type manually.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I use these passwords for my accounts?</button>
+          <div class="faq-answer"><p>Absolutely! These passwords are generated securely in your browser and are never stored anywhere. You can safely use them for any of your online accounts.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/wordcount/">Word Counter</a></li>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="https://dev.example.com/hash/">Hash Generator</a></li>
+          <li><a href="https://dev.example.com/base64/">Base64 Encoder</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20,000</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this password generator secure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Passwords are generated using your browser's cryptographic random number generator. No passwords are stored, transmitted, or logged."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is password entropy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Entropy measures the randomness of a password in bits. It's calculated as Length × log₂(Pool Size). Higher entropy means the password is harder to crack."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long should my password be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most online accounts, 14–16 characters with a mix of character types is strong. For sensitive accounts, use 20+ characters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are ambiguous characters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ambiguous characters look similar (0 vs O, 1 vs l vs I, | pipe). Excluding them makes passwords easier to read and type manually."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use these passwords for my accounts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely! These passwords are generated securely in your browser and are never stored anywhere."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => { q.parentElement.classList.toggle('open'); });
+    });
+
+    // ============================
+    // PASSWORD GENERATOR
+    // ============================
+
+    const CHARSETS = {
+      upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      lower: 'abcdefghijklmnopqrstuvwxyz',
+      numbers: '0123456789',
+      symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?/~`'
+    };
+
+    const AMBIGUOUS = '0O1lI|';
+
+    const lengthSlider = document.getElementById('pw-length');
+    const lengthVal = document.getElementById('pw-length-value');
+    const countSelect = document.getElementById('pw-count');
+    const optUpper = document.getElementById('opt-upper');
+    const optLower = document.getElementById('opt-lower');
+    const optNumbers = document.getElementById('opt-numbers');
+    const optSymbols = document.getElementById('opt-symbols');
+    const optAmbiguous = document.getElementById('opt-ambiguous');
+    const generateBtn = document.getElementById('generate-btn');
+    const copyAllBtn = document.getElementById('copy-all-btn');
+    const resultsDiv = document.getElementById('pw-results');
+    const strengthSection = document.getElementById('strength-section');
+
+    let currentPasswords = [];
+
+    // Update length display
+    lengthSlider.addEventListener('input', () => {
+      lengthVal.textContent = lengthSlider.value;
+    });
+
+    // Build character pool
+    function buildPool() {
+      let pool = '';
+      if (optUpper.checked) pool += CHARSETS.upper;
+      if (optLower.checked) pool += CHARSETS.lower;
+      if (optNumbers.checked) pool += CHARSETS.numbers;
+      if (optSymbols.checked) pool += CHARSETS.symbols;
+
+      if (optAmbiguous.checked) {
+        pool = pool.split('').filter(c => !AMBIGUOUS.includes(c)).join('');
+      }
+      return pool;
+    }
+
+    // Secure random integer
+    function secureRandom(max) {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+
+    // Generate a single password
+    function generatePassword(length, pool) {
+      let pw = '';
+      for (let i = 0; i < length; i++) {
+        pw += pool[secureRandom(pool.length)];
+      }
+      return pw;
+    }
+
+    // Colorize password characters
+    function colorize(pw) {
+      return pw.split('').map(c => {
+        if (/[A-Z]/.test(c)) return `<span class="char-upper">${c}</span>`;
+        if (/[a-z]/.test(c)) return `<span class="char-lower">${c}</span>`;
+        if (/[0-9]/.test(c)) return `<span class="char-num">${c}</span>`;
+        return `<span class="char-sym">${escapeHtml(c)}</span>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
+      return str.replace(/[&<>"']/g, c => map[c]);
+    }
+
+    // Calculate entropy & strength
+    function getStrength(length, poolSize) {
+      const entropy = length * Math.log2(poolSize);
+      let level, label, pct, cls;
+
+      if (entropy < 28) { level = 1; label = 'Very Weak'; cls = 'very-weak'; }
+      else if (entropy < 36) { level = 2; label = 'Weak'; cls = 'weak'; }
+      else if (entropy < 60) { level = 3; label = 'Fair'; cls = 'fair'; }
+      else if (entropy < 128) { level = 4; label = 'Strong'; cls = 'strong'; }
+      else { level = 5; label = 'Very Strong'; cls = 'very-strong'; }
+
+      pct = Math.min(100, (entropy / 128) * 100);
+
+      return { entropy: entropy.toFixed(1), level, label, pct, cls, poolSize };
+    }
+
+    // Format large numbers
+    function formatCombinations(length, poolSize) {
+      const log10 = length * Math.log10(poolSize);
+      if (log10 > 15) {
+        return '10^' + Math.floor(log10) + ' (~' + Math.floor(log10) + ' digits)';
+      }
+      return Math.pow(poolSize, length).toLocaleString();
+    }
+
+    // Render results
+    function renderPasswords() {
+      const pool = buildPool();
+      if (!pool) {
+        resultsDiv.innerHTML = '<p class="text-muted">Please select at least one character type.</p>';
+        strengthSection.style.display = 'none';
+        copyAllBtn.style.display = 'none';
+        return;
+      }
+
+      const length = parseInt(lengthSlider.value);
+      const count = parseInt(countSelect.value);
+
+      currentPasswords = [];
+      for (let i = 0; i < count; i++) {
+        currentPasswords.push(generatePassword(length, pool));
+      }
+
+      resultsDiv.innerHTML = currentPasswords.map((pw, idx) =>
+        `<div class="pw-item">
+          <div class="pw-text">${colorize(pw)}</div>
+          <button class="pw-copy-btn" data-idx="${idx}">Copy</button>
+        </div>`
+      ).join('');
+
+      // Attach copy handlers
+      resultsDiv.querySelectorAll('.pw-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx);
+          navigator.clipboard.writeText(currentPasswords[idx]).then(() => {
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+          });
+        });
+      });
+
+      copyAllBtn.style.display = count > 1 ? 'inline-flex' : 'none';
+
+      // Strength meter (based on first password config)
+      const strength = getStrength(length, pool.length);
+      const fillEl = document.getElementById('strength-fill');
+      const labelEl = document.getElementById('strength-label');
+
+      const colors = { 'very-weak': '#dc2626', 'weak': '#ea580c', 'fair': '#d97706', 'strong': '#059669', 'very-strong': '#16a34a' };
+
+      fillEl.style.width = strength.pct + '%';
+      fillEl.style.background = colors[strength.cls];
+      labelEl.textContent = strength.label;
+      labelEl.className = 'strength-label ' + strength.cls;
+
+      document.getElementById('entropy-bits').textContent = strength.entropy;
+      document.getElementById('pool-size').textContent = strength.poolSize + ' characters';
+      document.getElementById('combinations').textContent = formatCombinations(length, pool.length);
+
+      strengthSection.style.display = 'block';
+    }
+
+    // Generate button
+    generateBtn.addEventListener('click', renderPasswords);
+
+    // Copy all
+    copyAllBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(currentPasswords.join('\n')).then(() => {
+        copyAllBtn.textContent = 'All Copied!';
+        setTimeout(() => { copyAllBtn.textContent = 'Copy All'; }, 1500);
+      });
+    });
+
+    // Generate initial set on load
+    renderPasswords();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

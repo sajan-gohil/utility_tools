@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PDF to Image Converter — Convert PDF Pages to JPG/PNG Online Free</title>
+  <meta name="description" content="Convert PDF pages to high-quality JPG or PNG images online for free. Choose DPI, select pages, and download instantly. 100% browser-based — files never leave your device.">
+  <meta name="keywords" content="PDF to image, PDF to JPG, PDF to PNG, convert PDF to image, PDF converter, free PDF to image, online PDF to JPG, high quality PDF to image">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://pdf.example.com/pdf-to-image/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PDF to Image Converter — Convert PDF to JPG/PNG Free">
+  <meta property="og:description" content="Convert PDF pages to high-quality JPG or PNG images. 100% private, browser-based processing.">
+  <meta property="og:url" content="https://pdf.example.com/pdf-to-image/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PDF Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF to Image Converter — Free Online Tool">
+  <meta name="twitter:description" content="Convert PDF pages to JPG or PNG images with custom DPI settings.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF to Image Converter",
+    "description": "Convert PDF pages to high-quality JPG or PNG images online for free.",
+    "url": "https://pdf.example.com/pdf-to-image/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .pdf2img-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .options-bar { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-end; margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); border: 1px solid var(--color-border); }
+    .options-bar .form-group { margin-bottom: 0; min-width: 140px; }
+    .page-range-group { display: flex; gap: var(--space-sm); align-items: flex-end; }
+    .page-range-group .form-control { width: 80px; text-align: center; }
+    .file-info { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); margin-bottom: var(--space-lg); border: 1px solid var(--color-border); }
+    .file-info-item { font-size: 0.9rem; }
+    .file-info-item strong { color: var(--color-primary); }
+    .action-bar { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-lg); }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+    .preview-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; text-align: center; transition: box-shadow var(--transition-base); }
+    .preview-card:hover { box-shadow: var(--shadow-md); }
+    .preview-card canvas, .preview-card img { width: 100%; height: auto; display: block; background: #f0f0f0; }
+    .preview-card-footer { padding: var(--space-sm); font-size: 0.8rem; color: var(--color-text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .preview-card-footer .btn { padding: 2px 10px; font-size: 0.75rem; }
+    .page-select-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .page-select-item { position: relative; cursor: pointer; border: 2px solid var(--color-border); border-radius: var(--border-radius-sm); overflow: hidden; text-align: center; transition: border-color var(--transition-fast); }
+    .page-select-item.selected { border-color: var(--color-accent); background: var(--color-accent-light); }
+    .page-select-item canvas { width: 100%; height: auto; display: block; }
+    .page-select-item .page-num { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.7rem; padding: 2px; }
+    .select-actions { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); }
+    .stats-row .stat { font-size: 0.9rem; }
+    .stats-row .stat strong { color: var(--color-primary); }
+    @media (max-width: 768px) {
+      .options-bar { flex-direction: column; }
+      .preview-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+      .page-select-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="PDF Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="PDF Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/merger/">Merge</a></li>
+          <li><a href="/splitter/">Split</a></li>
+          <li><a href="/compressor/">Compress</a></li>
+          <li><a href="/pdf-to-image/" class="active">To Image</a></li>
+          <li><a href="/image-to-pdf/">From Image</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">PDF Tools</a></li>
+          <li aria-current="page">PDF to Image</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">PDF to Image Converter</h1>
+      <p class="hero-desc">Convert PDF pages to high-quality JPG or PNG images. Select pages, choose DPI, and download instantly.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="pdf2img-tool" id="pdf2img-tool">
+        <!-- Privacy Banner -->
+        <div class="privacy-banner">🔒 Your files are processed entirely in your browser. Nothing is uploaded to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">📄</div>
+          <p><strong>Drop your PDF here</strong> or click to browse</p>
+          <p class="text-sm text-muted">Single PDF file</p>
+          <input type="file" accept=".pdf,application/pdf" id="file-input">
+        </div>
+
+        <!-- File Info (hidden until loaded) -->
+        <div class="file-info hidden" id="file-info">
+          <div class="file-info-item"><strong id="file-name">—</strong></div>
+          <div class="file-info-item">Pages: <strong id="page-count">0</strong></div>
+          <div class="file-info-item">Size: <strong id="file-size">0 KB</strong></div>
+          <button class="btn btn-outline btn-sm" id="reset-btn">✕ Remove</button>
+        </div>
+
+        <!-- Options (hidden until loaded) -->
+        <div class="options-bar hidden" id="options-bar">
+          <div class="form-group">
+            <label for="format-select">Format</label>
+            <select class="form-control" id="format-select">
+              <option value="image/jpeg" selected>JPG</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dpi-select">Quality (DPI)</label>
+            <select class="form-control" id="dpi-select">
+              <option value="1">72 DPI (Fast)</option>
+              <option value="2.08" selected>150 DPI (Standard)</option>
+              <option value="4.17">300 DPI (High Quality)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quality-slider">JPEG Quality: <strong id="quality-display">92%</strong></label>
+            <input type="range" id="quality-slider" min="50" max="100" step="1" value="92">
+          </div>
+        </div>
+
+        <!-- Page Selection (hidden until loaded) -->
+        <div class="hidden" id="page-selection-area">
+          <h3 class="mb-md">Select Pages to Convert</h3>
+          <div class="select-actions">
+            <button class="btn btn-outline btn-sm" id="select-all-btn">Select All</button>
+            <button class="btn btn-outline btn-sm" id="deselect-all-btn">Deselect All</button>
+            <span class="text-sm text-muted" id="selected-count">0 of 0 selected</span>
+          </div>
+          <div class="page-select-grid" id="page-select-grid"></div>
+        </div>
+
+        <!-- Action Bar (hidden until loaded) -->
+        <div class="action-bar hidden" id="action-bar">
+          <button class="btn btn-primary btn-lg" id="convert-btn" disabled>Convert to Images</button>
+          <button class="btn btn-secondary btn-sm hidden" id="download-all-btn">⬇ Download All as ZIP</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar hidden" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="text-sm text-muted text-center hidden" id="progress-text">Converting...</p>
+
+        <!-- Preview Grid -->
+        <div class="preview-grid hidden" id="preview-grid"></div>
+
+        <!-- Stats -->
+        <div class="stats-row hidden" id="stats-row">
+          <div class="stat">Images: <strong id="stat-count">0</strong></div>
+          <div class="stat">Format: <strong id="stat-format">JPG</strong></div>
+          <div class="stat">DPI: <strong id="stat-dpi">150</strong></div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>How to Convert PDF to Image</h2>
+        <p>Our free PDF to Image converter turns each page of your PDF into a separate image file. Whether you need JPG for sharing on social media or PNG for documents with transparent backgrounds, this tool handles it all — directly in your browser.</p>
+
+        <h3>Steps to Convert</h3>
+        <ol>
+          <li>Upload your PDF file by dragging and dropping or clicking the upload area.</li>
+          <li>Select the output format: <strong>JPG</strong> (smaller files, great for sharing) or <strong>PNG</strong> (lossless, supports transparency).</li>
+          <li>Choose the <strong>DPI/quality</strong> level: 72 DPI for quick previews, 150 DPI for standard use, or 300 DPI for print-quality output.</li>
+          <li>Click on page thumbnails to select which pages to convert, or use "Select All".</li>
+          <li>Click <strong>"Convert to Images"</strong> and download individually or as a ZIP file.</li>
+        </ol>
+
+        <h3>PDF to JPG vs PDF to PNG</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Feature</th><th>JPG</th><th>PNG</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>File Size</td><td>Smaller (lossy compression)</td><td>Larger (lossless)</td></tr>
+            <tr><td>Quality</td><td>Good (adjustable 50-100%)</td><td>Perfect (no quality loss)</td></tr>
+            <tr><td>Transparency</td><td>Not supported</td><td>Supported</td></tr>
+            <tr><td>Best For</td><td>Photos, sharing, web</td><td>Text, diagrams, print</td></tr>
+            <tr><td>Browser Support</td><td>Universal</td><td>Universal</td></tr>
+          </tbody>
+        </table>
+
+        <h3>DPI Explained</h3>
+        <p><strong>DPI (Dots Per Inch)</strong> determines the resolution of the output image. Higher DPI means larger, more detailed images:</p>
+        <ul>
+          <li><strong>72 DPI</strong> — Screen resolution. Fast conversion, small files. Good for quick previews.</li>
+          <li><strong>150 DPI</strong> — Standard quality. Ideal for most digital uses and presentations.</li>
+          <li><strong>300 DPI</strong> — Print quality. Best for printing, archiving, and professional use. Larger file sizes.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Is this tool really free?</button>
+          <div class="faq-answer"><p>Yes, completely free with no limits on file size or number of pages. All processing happens in your browser.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Are my files uploaded to a server?</button>
+          <div class="faq-answer"><p>No. Your PDF files are processed entirely in your browser using JavaScript. No data is sent to any server. Your files remain 100% private.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is the maximum file size supported?</button>
+          <div class="faq-answer"><p>There is no hard limit, but very large PDFs (100+ MB) may be slow to process depending on your device's memory. For best performance, we recommend files under 50 MB.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I convert specific pages only?</button>
+          <div class="faq-answer"><p>Yes! After uploading, you'll see thumbnails of all pages. Click to select or deselect individual pages, or use the "Select All" / "Deselect All" buttons.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What DPI should I choose?</button>
+          <div class="faq-answer"><p>For screen viewing and sharing: 72-150 DPI. For presentations: 150 DPI. For printing: 300 DPI. Higher DPI means larger file sizes but better quality.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/image-to-pdf/">Image to PDF</a></li>
+          <li><a href="/merger/">PDF Merger</a></li>
+          <li><a href="/splitter/">PDF Splitter</a></li>
+          <li><a href="/compressor/">PDF Compressor</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://img.example.com/compressor/">Image Compressor</a></li>
+          <li><a href="https://img.example.com/converter/">Image Format Converter</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online PDF tools. All processing in your browser — files never leave your device.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="/merger/">Merge PDF</a></li>
+          <li><a href="/splitter/">Split PDF</a></li>
+          <li><a href="/compressor/">Compress PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+          <li><a href="/image-to-pdf/">Image to PDF</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/metadata/">PDF Metadata</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> PDF Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Nav toggle + footer year -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import {
+      loadPdfJs, loadFflate, readFileAsArrayBuffer,
+      downloadBlob, formatFileSize, setupDropZone, renderPdfPageToCanvas
+    } from '/js/pdf-core.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       PDF TO IMAGE CONVERTER LOGIC
+       ================================================================ */
+
+    // DOM refs
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileInfo = document.getElementById('file-info');
+    const fileNameEl = document.getElementById('file-name');
+    const pageCountEl = document.getElementById('page-count');
+    const fileSizeEl = document.getElementById('file-size');
+    const resetBtn = document.getElementById('reset-btn');
+    const optionsBar = document.getElementById('options-bar');
+    const formatSelect = document.getElementById('format-select');
+    const dpiSelect = document.getElementById('dpi-select');
+    const qualitySlider = document.getElementById('quality-slider');
+    const qualityDisplay = document.getElementById('quality-display');
+    const pageSelArea = document.getElementById('page-selection-area');
+    const pageSelectGrid = document.getElementById('page-select-grid');
+    const selectAllBtn = document.getElementById('select-all-btn');
+    const deselectAllBtn = document.getElementById('deselect-all-btn');
+    const selectedCountEl = document.getElementById('selected-count');
+    const actionBar = document.getElementById('action-bar');
+    const convertBtn = document.getElementById('convert-btn');
+    const downloadAllBtn = document.getElementById('download-all-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const previewGrid = document.getElementById('preview-grid');
+    const statsRow = document.getElementById('stats-row');
+    const statCount = document.getElementById('stat-count');
+    const statFormat = document.getElementById('stat-format');
+    const statDpi = document.getElementById('stat-dpi');
+
+    // State
+    let pdfDoc = null;
+    let pdfBytes = null;
+    let totalPages = 0;
+    let selectedPages = new Set();
+    let convertedImages = []; // { pageNum, blob, filename }
+
+    // Toggle quality slider visibility based on format
+    formatSelect.addEventListener('change', () => {
+      const isJpeg = formatSelect.value === 'image/jpeg';
+      qualitySlider.closest('.form-group').style.display = isJpeg ? '' : 'none';
+    });
+
+    qualitySlider.addEventListener('input', () => {
+      qualityDisplay.textContent = qualitySlider.value + '%';
+    });
+
+    // Setup drop zone
+    setupDropZone(dropZone, handleFiles, 'application/pdf');
+
+    async function handleFiles(files) {
+      const file = files[0];
+      if (!file || file.type !== 'application/pdf') {
+        alert('Please select a valid PDF file.');
+        return;
+      }
+
+      try {
+        // Show loading
+        dropZone.classList.add('hidden');
+        fileInfo.classList.remove('hidden');
+        fileNameEl.textContent = file.name;
+        fileSizeEl.textContent = formatFileSize(file.size);
+
+        // Load PDF.js
+        const pdfjsLib = await loadPdfJs();
+        pdfBytes = await readFileAsArrayBuffer(file);
+        pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(pdfBytes) }).promise;
+        totalPages = pdfDoc.numPages;
+        pageCountEl.textContent = totalPages;
+
+        // Generate page thumbnails for selection
+        await generatePageThumbnails();
+
+        // Show options
+        optionsBar.classList.remove('hidden');
+        pageSelArea.classList.remove('hidden');
+        actionBar.classList.remove('hidden');
+
+        // Select all pages by default
+        selectAll();
+
+        trackToolUsage('pdf_to_image', 'file_loaded');
+      } catch (err) {
+        console.error('Error loading PDF:', err);
+        alert('Failed to load PDF. The file may be corrupted or password-protected.');
+        resetTool();
+      }
+    }
+
+    async function generatePageThumbnails() {
+      pageSelectGrid.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const item = document.createElement('div');
+        item.className = 'page-select-item';
+        item.dataset.page = i;
+
+        const canvas = document.createElement('canvas');
+        item.appendChild(canvas);
+
+        const label = document.createElement('div');
+        label.className = 'page-num';
+        label.textContent = `Page ${i}`;
+        item.appendChild(label);
+
+        item.addEventListener('click', () => togglePage(i, item));
+        pageSelectGrid.appendChild(item);
+
+        // Render thumbnail (small scale for speed)
+        try {
+          await renderPdfPageToCanvas(pdfDoc, i, canvas, 0.3);
+        } catch (e) {
+          canvas.style.minHeight = '80px';
+          canvas.style.background = '#f0f0f0';
+        }
+      }
+    }
+
+    function togglePage(num, el) {
+      if (selectedPages.has(num)) {
+        selectedPages.delete(num);
+        el.classList.remove('selected');
+      } else {
+        selectedPages.add(num);
+        el.classList.add('selected');
+      }
+      updateSelectionCount();
+    }
+
+    function selectAll() {
+      selectedPages.clear();
+      for (let i = 1; i <= totalPages; i++) selectedPages.add(i);
+      pageSelectGrid.querySelectorAll('.page-select-item').forEach(el => el.classList.add('selected'));
+      updateSelectionCount();
+    }
+
+    function deselectAll() {
+      selectedPages.clear();
+      pageSelectGrid.querySelectorAll('.page-select-item').forEach(el => el.classList.remove('selected'));
+      updateSelectionCount();
+    }
+
+    function updateSelectionCount() {
+      selectedCountEl.textContent = `${selectedPages.size} of ${totalPages} selected`;
+      convertBtn.disabled = selectedPages.size === 0;
+    }
+
+    selectAllBtn.addEventListener('click', selectAll);
+    deselectAllBtn.addEventListener('click', deselectAll);
+
+    // Convert
+    convertBtn.addEventListener('click', async () => {
+      if (selectedPages.size === 0) return;
+
+      const format = formatSelect.value;
+      const scale = parseFloat(dpiSelect.value);
+      const quality = parseInt(qualitySlider.value) / 100;
+      const ext = format === 'image/jpeg' ? 'jpg' : 'png';
+      const dpiLabel = dpiSelect.options[dpiSelect.selectedIndex].text;
+
+      convertedImages = [];
+      previewGrid.innerHTML = '';
+      previewGrid.classList.remove('hidden');
+      progressBar.classList.remove('hidden');
+      progressText.classList.remove('hidden');
+      downloadAllBtn.classList.add('hidden');
+      statsRow.classList.add('hidden');
+      convertBtn.disabled = true;
+
+      const sortedPages = [...selectedPages].sort((a, b) => a - b);
+      let completed = 0;
+
+      for (const pageNum of sortedPages) {
+        progressText.textContent = `Converting page ${pageNum} of ${totalPages}...`;
+        progressFill.style.width = `${(completed / sortedPages.length) * 100}%`;
+
+        try {
+          const page = await pdfDoc.getPage(pageNum);
+          const viewport = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, format, quality);
+          });
+
+          const filename = `page-${String(pageNum).padStart(3, '0')}.${ext}`;
+          convertedImages.push({ pageNum, blob, filename });
+
+          // Add preview card
+          const card = document.createElement('div');
+          card.className = 'preview-card';
+
+          const img = document.createElement('img');
+          img.src = URL.createObjectURL(blob);
+          img.alt = `Page ${pageNum}`;
+          img.loading = 'lazy';
+          card.appendChild(img);
+
+          const footer = document.createElement('div');
+          footer.className = 'preview-card-footer';
+          footer.innerHTML = `
+            <span>Page ${pageNum} • ${formatFileSize(blob.size)}</span>
+            <button class="btn btn-primary btn-sm" data-idx="${convertedImages.length - 1}">⬇</button>
+          `;
+          card.appendChild(footer);
+          previewGrid.appendChild(card);
+
+        } catch (e) {
+          console.error(`Error converting page ${pageNum}:`, e);
+        }
+
+        completed++;
+      }
+
+      progressFill.style.width = '100%';
+      progressText.textContent = `Done! ${convertedImages.length} image${convertedImages.length > 1 ? 's' : ''} converted.`;
+
+      // Show download all if multiple
+      if (convertedImages.length > 1) {
+        downloadAllBtn.classList.remove('hidden');
+      }
+
+      // Stats
+      statCount.textContent = convertedImages.length;
+      statFormat.textContent = ext.toUpperCase();
+      statDpi.textContent = dpiLabel;
+      statsRow.classList.remove('hidden');
+      convertBtn.disabled = false;
+
+      trackToolUsage('pdf_to_image', 'convert_complete');
+    });
+
+    // Individual download
+    previewGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-idx]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx);
+      const img = convertedImages[idx];
+      if (img) downloadBlob(img.blob, img.filename);
+    });
+
+    // Download all as ZIP
+    downloadAllBtn.addEventListener('click', async () => {
+      if (convertedImages.length === 0) return;
+      downloadAllBtn.disabled = true;
+      downloadAllBtn.textContent = 'Zipping...';
+
+      try {
+        const fflate = await loadFflate();
+        const zipData = {};
+
+        for (const img of convertedImages) {
+          const arrBuf = await img.blob.arrayBuffer();
+          zipData[img.filename] = new Uint8Array(arrBuf);
+        }
+
+        const zipped = fflate.zipSync(zipData);
+        downloadBlob(new Blob([zipped], { type: 'application/zip' }), 'pdf-images.zip');
+      } catch (e) {
+        console.error('Error creating ZIP:', e);
+        alert('Failed to create ZIP file.');
+      }
+
+      downloadAllBtn.disabled = false;
+      downloadAllBtn.textContent = '⬇ Download All as ZIP';
+    });
+
+    // Reset
+    resetBtn.addEventListener('click', resetTool);
+
+    function resetTool() {
+      pdfDoc = null;
+      pdfBytes = null;
+      totalPages = 0;
+      selectedPages.clear();
+      convertedImages = [];
+
+      dropZone.classList.remove('hidden');
+      fileInfo.classList.add('hidden');
+      optionsBar.classList.add('hidden');
+      pageSelArea.classList.add('hidden');
+      actionBar.classList.add('hidden');
+      progressBar.classList.add('hidden');
+      progressText.classList.add('hidden');
+      previewGrid.classList.add('hidden');
+      previewGrid.innerHTML = '';
+      downloadAllBtn.classList.add('hidden');
+      statsRow.classList.add('hidden');
+      progressFill.style.width = '0%';
+      fileInput.value = '';
+    }
+  </script>
+</body>
+</html>

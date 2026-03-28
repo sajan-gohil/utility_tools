@@ -1,0 +1,45 @@
+{
+  "self_domain": "calc.example.com",
+  "site_name": "Calculator Tools",
+  "site_id": "calc-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Discount Calculator", "url": "https://tools.example.com/discount/" },
+      { "name": "Percentage Calculator", "url": "https://tools.example.com/percent/" },
+      { "name": "Budget-Friendly Phones", "url": "https://compare.example.com/phones-under-20000/" }
+    ],
+    "related_tools": [
+      { "name": "GST Calculator", "url": "/gst/", "path": "/gst/" },
+      { "name": "EMI Calculator", "url": "/emi/", "path": "/emi/" },
+      { "name": "Budget Planner", "url": "/budget/", "path": "/budget/" },
+      { "name": "Discount Calculator", "url": "https://tools.example.com/discount/", "path": "/discount/" },
+      { "name": "Percentage Calculator", "url": "https://tools.example.com/percent/", "path": "/percent/" }
+    ]
+  },
+
+  "affiliate": {
+    "amazon_tag": "placeholder-20",
+    "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k="
+  },
+
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+
+  "analytics": {
+    "ga4_measurement_id": "G-PLACEHOLDER"
+  },
+
+  "tools": [
+    { "name": "EMI Calculator", "path": "/emi/", "description": "Calculate monthly EMI for loans and purchases" },
+    { "name": "GST Calculator", "path": "/gst/", "description": "Add or remove GST with CGST/SGST breakdown" },
+    { "name": "Budget Planner", "path": "/budget/", "description": "Plan your budget for gadget purchases" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "self_domain": "compare.example.com",
+  "site_name": "Product Comparisons & Reviews",
+  "site_id": "compare-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "EMI Calculator", "url": "https://calc.example.com/emi/" },
+      { "name": "Discount Calculator", "url": "https://tools.example.com/discount/" },
+      { "name": "Price Tracker", "url": "https://price.example.com/" }
+    ],
+    "related_tools": [
+      { "name": "Best Phones Under ₹20,000", "url": "/phones-under-20000/", "path": "/phones-under-20000/" },
+      { "name": "Best Phones Under ₹15,000", "url": "/phones-under-15000/", "path": "/phones-under-15000/" },
+      { "name": "Best Phones Under ₹30,000", "url": "/phones-under-30000/", "path": "/phones-under-30000/" },
+      { "name": "Best Laptops Under ₹50,000", "url": "/laptops-under-50000/", "path": "/laptops-under-50000/" },
+      { "name": "Best Smartwatches Under ₹10,000", "url": "/smartwatches-under-10000/", "path": "/smartwatches-under-10000/" }
+    ]
+  },
+
+  "affiliate": {
+    "amazon_tag": "placeholder-20",
+    "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k="
+  },
+
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+
+  "analytics": {
+    "ga4_measurement_id": "G-PLACEHOLDER"
+  },
+
+  "tools": [
+    { "name": "Best Phones Under ₹20,000", "path": "/phones-under-20000/", "description": "Top-rated smartphones under ₹20,000" },
+    { "name": "Best Phones Under ₹15,000", "path": "/phones-under-15000/", "description": "Best budget smartphones under ₹15,000" },
+    { "name": "Best Phones Under ₹30,000", "path": "/phones-under-30000/", "description": "Mid-range smartphones under ₹30,000" },
+    { "name": "Best Laptops Under ₹50,000", "path": "/laptops-under-50000/", "description": "Top laptops under ₹50,000" },
+    { "name": "Best Smartwatches Under ₹10,000", "path": "/smartwatches-under-10000/", "description": "Top smartwatches under ₹10,000" },
+    { "name": "Best Laptops for Students", "path": "/laptops-students/", "description": "Top student laptops for every budget" },
+    { "name": "Smart TV Buying Guide", "path": "/smart-tv-guide/", "description": "How to choose the best smart TV" }
+  ]
+}

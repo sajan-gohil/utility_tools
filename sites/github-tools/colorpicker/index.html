@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Color Picker — Free HEX, RGB, HSL Color Tool | Pick & Convert Colors</title>
+  <meta name="description" content="Free online color picker with HEX, RGB, and HSL converters. Pick colors from a color wheel, browse palette presets, copy CSS values, and check WCAG contrast.">
+  <meta name="keywords" content="color picker, hex color, rgb color, hsl color, color converter, css colors, color wheel, color palette, contrast checker">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://username.github.io/colorpicker/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Color Picker — Free HEX, RGB, HSL Color Tool">
+  <meta property="og:description" content="Pick colors from a wheel, convert between HEX/RGB/HSL, browse palette presets, and check WCAG contrast.">
+  <meta property="og:url" content="https://username.github.io/colorpicker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Color Picker">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Picker — HEX, RGB, HSL">
+  <meta name="twitter:description" content="Free color picker with HEX/RGB/HSL conversion, palette presets, and contrast checker.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Color Picker",
+    "description": "Pick colors from a color wheel, convert between HEX, RGB, and HSL formats, browse palette presets, and check WCAG contrast ratios.",
+    "url": "https://username.github.io/colorpicker/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Color Picker Tool-specific styles */
+    .cp-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Color preview */
+    .color-preview-row { display: flex; gap: var(--space-lg); margin-bottom: var(--space-xl); align-items: stretch; flex-wrap: wrap; }
+    .color-swatch-large { width: 200px; min-height: 200px; border-radius: var(--border-radius-lg); border: 2px solid var(--color-border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; transition: background-color 0.2s; cursor: pointer; position: relative; }
+    .color-swatch-large .swatch-label { background: rgba(255,255,255,0.85); padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; }
+    .color-inputs-panel { flex: 1; min-width: 250px; }
+
+    /* Native color input */
+    .native-picker-row { display: flex; gap: var(--space-md); align-items: flex-end; margin-bottom: var(--space-lg); }
+    .native-picker-row label { font-weight: 600; font-size: 0.85rem; color: var(--color-text-muted); display: block; margin-bottom: var(--space-xs); }
+    .native-color-input { width: 60px; height: 44px; border: 2px solid var(--color-border); border-radius: var(--border-radius); cursor: pointer; padding: 2px; background: var(--color-bg); }
+    .native-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .native-color-input::-webkit-color-swatch { border: none; border-radius: 4px; }
+    .hex-input-wrapper { flex: 1; }
+    .hex-input-wrapper input { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 1rem; background: var(--color-bg-alt); color: var(--color-text); text-transform: uppercase; }
+    .hex-input-wrapper input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+
+    /* Sliders */
+    .slider-group { margin-bottom: var(--space-md); }
+    .slider-row { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+    .slider-label { font-weight: 600; font-size: 0.8rem; color: var(--color-text-muted); width: 16px; text-align: center; }
+    .slider-row input[type="range"] { flex: 1; -webkit-appearance: none; height: 8px; border-radius: 4px; outline: none; cursor: pointer; }
+    .slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); cursor: pointer; }
+    .slider-value { font-family: var(--font-mono); font-size: 0.8rem; min-width: 36px; text-align: right; color: var(--color-text); }
+    .slider-num-input { width: 56px; padding: 3px 6px; border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.8rem; text-align: center; background: var(--color-bg-alt); color: var(--color-text); }
+
+    /* Red slider */
+    #slider-r { background: linear-gradient(to right, #000, #f00); }
+    #slider-r::-webkit-slider-thumb { background: #ef4444; }
+    /* Green slider */
+    #slider-g { background: linear-gradient(to right, #000, #0f0); }
+    #slider-g::-webkit-slider-thumb { background: #22c55e; }
+    /* Blue slider */
+    #slider-b { background: linear-gradient(to right, #000, #00f); }
+    #slider-b::-webkit-slider-thumb { background: #3b82f6; }
+    /* Hue slider */
+    #slider-h { background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+    /* Saturation slider */
+    #slider-s { background: linear-gradient(to right, #888, var(--color-accent)); }
+    /* Lightness slider */
+    #slider-l { background: linear-gradient(to right, #000, #888, #fff); }
+
+    /* Format mode tabs */
+    .format-tabs { display: flex; gap: 2px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-bottom: var(--space-lg); }
+    .format-tab { flex: 1; padding: var(--space-xs) var(--space-sm); border: none; background: none; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; transition: all var(--transition-fast); text-align: center; }
+    .format-tab:hover { color: var(--color-text); }
+    .format-tab.active { background: var(--color-accent); color: var(--color-primary); }
+    .format-panel { display: none; }
+    .format-panel.active { display: block; }
+
+    /* CSS output values */
+    .css-values { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .css-values h4 { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-md); }
+    .css-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border); gap: var(--space-sm); }
+    .css-row:last-child { border-bottom: none; }
+    .css-label { font-size: 0.8rem; color: var(--color-text-muted); min-width: 60px; }
+    .css-value { font-family: var(--font-mono); font-size: 0.85rem; flex: 1; word-break: break-all; }
+    .copy-btn-sm { padding: 2px 10px; border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); color: var(--color-text-muted); font-size: 0.75rem; cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .copy-btn-sm:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    /* Palette presets */
+    .palette-section { margin-bottom: var(--space-lg); }
+    .palette-section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .palette-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
+    .palette-row .palette-label { width: 100%; font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 2px; }
+    .palette-swatch { width: 36px; height: 36px; border-radius: var(--border-radius); border: 2px solid var(--color-border); cursor: pointer; transition: transform var(--transition-fast), box-shadow var(--transition-fast); }
+    .palette-swatch:hover { transform: scale(1.15); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+    /* Harmony colors */
+    .harmony-section { margin-bottom: var(--space-lg); }
+    .harmony-section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .harmony-tabs { display: flex; gap: 2px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-bottom: var(--space-md); }
+    .harmony-tab { padding: var(--space-xs) var(--space-md); border: none; background: none; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; transition: all var(--transition-fast); }
+    .harmony-tab:hover { color: var(--color-text); }
+    .harmony-tab.active { background: var(--color-accent); color: var(--color-primary); }
+    .harmony-swatches { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+    .harmony-swatch { width: 60px; height: 60px; border-radius: var(--border-radius); border: 2px solid var(--color-border); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 4px; transition: transform var(--transition-fast); }
+    .harmony-swatch:hover { transform: scale(1.08); }
+    .harmony-swatch span { font-family: var(--font-mono); font-size: 0.6rem; background: rgba(255,255,255,0.85); padding: 1px 4px; border-radius: 3px; }
+
+    /* Contrast Checker */
+    .contrast-section { margin-bottom: var(--space-lg); }
+    .contrast-section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .contrast-preview { display: flex; gap: var(--space-md); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .contrast-box { flex: 1; min-width: 200px; padding: var(--space-lg); border-radius: var(--border-radius); border: 1px solid var(--color-border); text-align: center; }
+    .contrast-box .contrast-text-sample { font-size: 1.2rem; font-weight: 700; margin-bottom: var(--space-xs); }
+    .contrast-box .contrast-text-small { font-size: 0.85rem; }
+    .contrast-stats { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+    .contrast-stat { text-align: center; }
+    .contrast-stat .ratio { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; }
+    .contrast-stat .level { font-size: 0.8rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; margin-top: 4px; display: inline-block; }
+    .contrast-stat .level.pass { background: #dcfce7; color: #166534; }
+    .contrast-stat .level.fail { background: #fef2f2; color: #991b1b; }
+    .contrast-inputs { display: flex; gap: var(--space-md); align-items: flex-end; margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .contrast-inputs label { font-weight: 600; font-size: 0.8rem; color: var(--color-text-muted); display: block; margin-bottom: var(--space-xs); }
+    .contrast-inputs input[type="color"] { width: 50px; height: 38px; border: 2px solid var(--color-border); border-radius: var(--border-radius); cursor: pointer; padding: 2px; }
+    .contrast-inputs input[type="text"] { width: 90px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+      .color-preview-row { flex-direction: column; }
+      .color-swatch-large { width: 100%; min-height: 120px; }
+      .harmony-swatch { width: 50px; height: 50px; }
+      .contrast-preview { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Color Picker Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/colorpicker/" class="active">Color Picker</a></li>
+          <li><a href="https://dev.example.com/" class="nav-cta">Dev Tools</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Color Picker</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Color Picker</h1>
+      <p class="hero-desc">Pick colors from a wheel, convert between HEX/RGB/HSL, generate harmonious palettes, and check WCAG contrast ratios.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="cp-tool" id="cp-tool">
+
+        <!-- Color Preview + Input -->
+        <div class="color-preview-row">
+          <div class="color-swatch-large" id="color-swatch" style="background-color: #f59e0b;" title="Click to copy HEX">
+            <span class="swatch-label" id="swatch-label">#F59E0B</span>
+          </div>
+          <div class="color-inputs-panel">
+            <!-- Native picker + HEX input -->
+            <div class="native-picker-row">
+              <div>
+                <label for="native-color">Pick</label>
+                <input type="color" id="native-color" class="native-color-input" value="#f59e0b">
+              </div>
+              <div class="hex-input-wrapper">
+                <label for="hex-input">HEX</label>
+                <input type="text" id="hex-input" value="#F59E0B" maxlength="7" placeholder="#000000" spellcheck="false">
+              </div>
+            </div>
+
+            <!-- Format tabs -->
+            <div class="format-tabs">
+              <button class="format-tab active" data-format="rgb">RGB</button>
+              <button class="format-tab" data-format="hsl">HSL</button>
+            </div>
+
+            <!-- RGB sliders -->
+            <div class="format-panel active" id="panel-rgb">
+              <div class="slider-group">
+                <div class="slider-row">
+                  <span class="slider-label" style="color:#ef4444;">R</span>
+                  <input type="range" id="slider-r" min="0" max="255" value="245">
+                  <input type="number" class="slider-num-input" id="num-r" min="0" max="255" value="245">
+                </div>
+                <div class="slider-row">
+                  <span class="slider-label" style="color:#22c55e;">G</span>
+                  <input type="range" id="slider-g" min="0" max="255" value="158">
+                  <input type="number" class="slider-num-input" id="num-g" min="0" max="255" value="158">
+                </div>
+                <div class="slider-row">
+                  <span class="slider-label" style="color:#3b82f6;">B</span>
+                  <input type="range" id="slider-b" min="0" max="255" value="11">
+                  <input type="number" class="slider-num-input" id="num-b" min="0" max="255" value="11">
+                </div>
+              </div>
+            </div>
+
+            <!-- HSL sliders -->
+            <div class="format-panel" id="panel-hsl">
+              <div class="slider-group">
+                <div class="slider-row">
+                  <span class="slider-label">H</span>
+                  <input type="range" id="slider-h" min="0" max="360" value="38">
+                  <input type="number" class="slider-num-input" id="num-h" min="0" max="360" value="38">
+                  <span class="slider-value">°</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-label">S</span>
+                  <input type="range" id="slider-s" min="0" max="100" value="93">
+                  <input type="number" class="slider-num-input" id="num-s" min="0" max="100" value="93">
+                  <span class="slider-value">%</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-label">L</span>
+                  <input type="range" id="slider-l" min="0" max="100" value="50">
+                  <input type="number" class="slider-num-input" id="num-l" min="0" max="100" value="50">
+                  <span class="slider-value">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSS Values -->
+        <div class="css-values">
+          <h4>CSS Color Values</h4>
+          <div class="css-row">
+            <span class="css-label">HEX</span>
+            <span class="css-value" id="css-hex">#F59E0B</span>
+            <button class="copy-btn-sm" data-copy="css-hex">Copy</button>
+          </div>
+          <div class="css-row">
+            <span class="css-label">RGB</span>
+            <span class="css-value" id="css-rgb">rgb(245, 158, 11)</span>
+            <button class="copy-btn-sm" data-copy="css-rgb">Copy</button>
+          </div>
+          <div class="css-row">
+            <span class="css-label">HSL</span>
+            <span class="css-value" id="css-hsl">hsl(38, 93%, 50%)</span>
+            <button class="copy-btn-sm" data-copy="css-hsl">Copy</button>
+          </div>
+          <div class="css-row">
+            <span class="css-label">RGBA</span>
+            <span class="css-value" id="css-rgba">rgba(245, 158, 11, 1)</span>
+            <button class="copy-btn-sm" data-copy="css-rgba">Copy</button>
+          </div>
+          <div class="css-row">
+            <span class="css-label">HSLA</span>
+            <span class="css-value" id="css-hsla">hsla(38, 93%, 50%, 1)</span>
+            <button class="copy-btn-sm" data-copy="css-hsla">Copy</button>
+          </div>
+        </div>
+
+        <!-- Color Harmonies -->
+        <div class="harmony-section">
+          <h3>Color Harmonies</h3>
+          <div class="harmony-tabs">
+            <button class="harmony-tab active" data-harmony="complementary">Complementary</button>
+            <button class="harmony-tab" data-harmony="analogous">Analogous</button>
+            <button class="harmony-tab" data-harmony="triadic">Triadic</button>
+            <button class="harmony-tab" data-harmony="split">Split-Compl.</button>
+            <button class="harmony-tab" data-harmony="tetradic">Tetradic</button>
+          </div>
+          <div class="harmony-swatches" id="harmony-swatches"></div>
+        </div>
+
+        <!-- Palette Presets -->
+        <div class="palette-section">
+          <h3>Palette Presets</h3>
+
+          <div class="palette-row">
+            <span class="palette-label">Material Design</span>
+            <div class="palette-swatch" style="background:#f44336;" data-color="#f44336" title="#F44336"></div>
+            <div class="palette-swatch" style="background:#e91e63;" data-color="#e91e63" title="#E91E63"></div>
+            <div class="palette-swatch" style="background:#9c27b0;" data-color="#9c27b0" title="#9C27B0"></div>
+            <div class="palette-swatch" style="background:#673ab7;" data-color="#673ab7" title="#673AB7"></div>
+            <div class="palette-swatch" style="background:#3f51b5;" data-color="#3f51b5" title="#3F51B5"></div>
+            <div class="palette-swatch" style="background:#2196f3;" data-color="#2196f3" title="#2196F3"></div>
+            <div class="palette-swatch" style="background:#00bcd4;" data-color="#00bcd4" title="#00BCD4"></div>
+            <div class="palette-swatch" style="background:#4caf50;" data-color="#4caf50" title="#4CAF50"></div>
+            <div class="palette-swatch" style="background:#ffeb3b;" data-color="#ffeb3b" title="#FFEB3B"></div>
+            <div class="palette-swatch" style="background:#ff9800;" data-color="#ff9800" title="#FF9800"></div>
+            <div class="palette-swatch" style="background:#795548;" data-color="#795548" title="#795548"></div>
+            <div class="palette-swatch" style="background:#607d8b;" data-color="#607d8b" title="#607D8B"></div>
+          </div>
+
+          <div class="palette-row">
+            <span class="palette-label">Tailwind</span>
+            <div class="palette-swatch" style="background:#ef4444;" data-color="#ef4444" title="#EF4444 Red"></div>
+            <div class="palette-swatch" style="background:#f97316;" data-color="#f97316" title="#F97316 Orange"></div>
+            <div class="palette-swatch" style="background:#f59e0b;" data-color="#f59e0b" title="#F59E0B Amber"></div>
+            <div class="palette-swatch" style="background:#eab308;" data-color="#eab308" title="#EAB308 Yellow"></div>
+            <div class="palette-swatch" style="background:#22c55e;" data-color="#22c55e" title="#22C55E Green"></div>
+            <div class="palette-swatch" style="background:#14b8a6;" data-color="#14b8a6" title="#14B8A6 Teal"></div>
+            <div class="palette-swatch" style="background:#3b82f6;" data-color="#3b82f6" title="#3B82F6 Blue"></div>
+            <div class="palette-swatch" style="background:#6366f1;" data-color="#6366f1" title="#6366F1 Indigo"></div>
+            <div class="palette-swatch" style="background:#8b5cf6;" data-color="#8b5cf6" title="#8B5CF6 Violet"></div>
+            <div class="palette-swatch" style="background:#ec4899;" data-color="#ec4899" title="#EC4899 Pink"></div>
+            <div class="palette-swatch" style="background:#64748b;" data-color="#64748b" title="#64748B Slate"></div>
+            <div class="palette-swatch" style="background:#0f172a;" data-color="#0f172a" title="#0F172A Slate-900"></div>
+          </div>
+
+          <div class="palette-row">
+            <span class="palette-label">Pastels</span>
+            <div class="palette-swatch" style="background:#fca5a5;" data-color="#fca5a5" title="#FCA5A5"></div>
+            <div class="palette-swatch" style="background:#fdba74;" data-color="#fdba74" title="#FDBA74"></div>
+            <div class="palette-swatch" style="background:#fde68a;" data-color="#fde68a" title="#FDE68A"></div>
+            <div class="palette-swatch" style="background:#bbf7d0;" data-color="#bbf7d0" title="#BBF7D0"></div>
+            <div class="palette-swatch" style="background:#bae6fd;" data-color="#bae6fd" title="#BAE6FD"></div>
+            <div class="palette-swatch" style="background:#c4b5fd;" data-color="#c4b5fd" title="#C4B5FD"></div>
+            <div class="palette-swatch" style="background:#f9a8d4;" data-color="#f9a8d4" title="#F9A8D4"></div>
+            <div class="palette-swatch" style="background:#e2e8f0;" data-color="#e2e8f0" title="#E2E8F0"></div>
+          </div>
+        </div>
+
+        <!-- WCAG Contrast Checker -->
+        <div class="contrast-section">
+          <h3>WCAG Contrast Checker</h3>
+          <div class="contrast-inputs">
+            <div>
+              <label for="contrast-fg">Foreground (Text)</label>
+              <div style="display:flex; gap:var(--space-xs); align-items:center;">
+                <input type="color" id="contrast-fg-picker" value="#0f172a">
+                <input type="text" id="contrast-fg" value="#0f172a" maxlength="7">
+              </div>
+            </div>
+            <div>
+              <label for="contrast-bg">Background</label>
+              <div style="display:flex; gap:var(--space-xs); align-items:center;">
+                <input type="color" id="contrast-bg-picker" value="#f59e0b">
+                <input type="text" id="contrast-bg" value="#f59e0b" maxlength="7">
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="contrast-swap">⇅ Swap</button>
+            <button class="btn btn-outline btn-sm" id="contrast-use-current">Use Current Color</button>
+          </div>
+
+          <div class="contrast-preview">
+            <div class="contrast-box" id="contrast-normal" style="background:#f59e0b; color:#0f172a;">
+              <div class="contrast-text-sample">Normal Text (16px)</div>
+              <div class="contrast-text-small">The quick brown fox jumps over the lazy dog.</div>
+            </div>
+            <div class="contrast-box" id="contrast-large" style="background:#f59e0b; color:#0f172a;">
+              <div class="contrast-text-sample" style="font-size: 1.5rem;">Large Text (24px)</div>
+              <div class="contrast-text-small">The quick brown fox jumps over the lazy dog.</div>
+            </div>
+          </div>
+
+          <div class="contrast-stats" id="contrast-stats">
+            <div class="contrast-stat">
+              <div class="ratio" id="contrast-ratio">—</div>
+              <div>Contrast Ratio</div>
+            </div>
+            <div class="contrast-stat">
+              <div>Normal AA</div>
+              <div class="level" id="c-normal-aa">—</div>
+            </div>
+            <div class="contrast-stat">
+              <div>Normal AAA</div>
+              <div class="level" id="c-normal-aaa">—</div>
+            </div>
+            <div class="contrast-stat">
+              <div>Large AA</div>
+              <div class="level" id="c-large-aa">—</div>
+            </div>
+            <div class="contrast-stat">
+              <div>Large AAA</div>
+              <div class="level" id="c-large-aaa">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is a Color Picker?</h2>
+        <p>A <strong>color picker</strong> is a tool that lets you select, preview, and convert colors across different formats. Designers and developers use color pickers to choose colors for websites, apps, and graphics. This tool supports HEX, RGB, and HSL — the three most common color formats in web development.</p>
+
+        <h3>Color Format Comparison</h3>
+        <table class="data-table">
+          <thead><tr><th>Format</th><th>Syntax</th><th>Range</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HEX</strong></td><td>#RRGGBB</td><td>00–FF per channel</td><td>CSS, design specs, shorthand</td></tr>
+            <tr><td><strong>RGB</strong></td><td>rgb(R, G, B)</td><td>0–255 per channel</td><td>JavaScript, Canvas API, APIs</td></tr>
+            <tr><td><strong>HSL</strong></td><td>hsl(H, S%, L%)</td><td>H: 0–360, S/L: 0–100%</td><td>Color theory, adjusting lightness</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Color Harmonies</h3>
+        <ul>
+          <li><strong>Complementary:</strong> Opposite colors on the color wheel — high contrast, vibrant.</li>
+          <li><strong>Analogous:</strong> Adjacent colors — harmonious, easy on the eyes.</li>
+          <li><strong>Triadic:</strong> Three evenly spaced colors — balanced yet colorful.</li>
+          <li><strong>Split-Complementary:</strong> A color + two adjacent to its complement — less tension than complementary.</li>
+          <li><strong>Tetradic:</strong> Four colors forming a rectangle on the wheel — rich, diverse palettes.</li>
+        </ul>
+
+        <h3>WCAG Contrast Guidelines</h3>
+        <table class="data-table">
+          <thead><tr><th>Level</th><th>Normal Text</th><th>Large Text</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AA (Minimum)</strong></td><td>4.5:1</td><td>3:1</td></tr>
+            <tr><td><strong>AAA (Enhanced)</strong></td><td>7:1</td><td>4.5:1</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What's the difference between HEX, RGB, and HSL?</button>
+          <div class="faq-answer">
+            <p><strong>HEX</strong> is a 6-digit hexadecimal representation (e.g., #FF5733). <strong>RGB</strong> uses decimal values for Red, Green, and Blue channels (0–255). <strong>HSL</strong> describes colors by Hue (0–360°), Saturation (0–100%), and Lightness (0–100%). They all represent the same colors — just different notation systems.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is WCAG contrast and why does it matter?</button>
+          <div class="faq-answer">
+            <p><strong>WCAG</strong> (Web Content Accessibility Guidelines) defines minimum contrast ratios between text and background colors. Meeting these standards ensures your content is readable for people with visual impairments. Level AA (4.5:1 for normal text) is the minimum standard; AAA (7:1) is the enhanced standard.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How do color harmonies work?</button>
+          <div class="faq-answer">
+            <p>Color harmonies are based on relationships on the <strong>color wheel</strong>. Complementary colors are directly opposite (180°), analogous colors are neighbors (±30°), and triadic colors are evenly spaced (120° apart). These relationships create visually pleasing color combinations.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I pick a color from an image?</button>
+          <div class="faq-answer">
+            <p>This tool uses a native color input that may support eyedropper functionality depending on your browser. Chrome and Edge support the EyeDropper API — click the color wheel icon to pick colors from anywhere on your screen. For extracting full palettes from images, try our <a href="https://img.example.com/color-palette/">Color Palette Extractor</a>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data sent to a server?</button>
+          <div class="faq-answer">
+            <p>No. All color calculations happen <strong>entirely in your browser</strong>. No data is logged or transmitted.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="https://img.example.com/color-palette/">Color Palette Extractor</a></li>
+          <li><a href="https://dev.example.com/css-tailwind/">CSS ↔ Tailwind</a></li>
+          <li><a href="https://img.example.com/converter/">Image Converter</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://dev.example.com/regex/">Regex Tester</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Explore design accessories and monitors.</p>
+        <a href="https://www.amazon.in/s?k=design+monitor&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online color picker for designers and developers. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="/colorpicker/">Color Picker</a></li>
+          <li><a href="https://dev.example.com/css-tailwind/">CSS ↔ Tailwind</a></li>
+          <li><a href="https://img.example.com/color-palette/">Palette Extractor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       COLOR PICKER
+       Pure JS — no external libraries
+       ================================================================ */
+
+    // ── State ──
+    let currentColor = { r: 245, g: 158, b: 11 };
+    let currentHarmony = 'complementary';
+    let updatingFromSlider = false;
+
+    // ── Elements ──
+    const swatch = document.getElementById('color-swatch');
+    const swatchLabel = document.getElementById('swatch-label');
+    const nativeColor = document.getElementById('native-color');
+    const hexInput = document.getElementById('hex-input');
+
+    const sliderR = document.getElementById('slider-r');
+    const sliderG = document.getElementById('slider-g');
+    const sliderB = document.getElementById('slider-b');
+    const numR = document.getElementById('num-r');
+    const numG = document.getElementById('num-g');
+    const numB = document.getElementById('num-b');
+
+    const sliderH = document.getElementById('slider-h');
+    const sliderS = document.getElementById('slider-s');
+    const sliderL = document.getElementById('slider-l');
+    const numH = document.getElementById('num-h');
+    const numS = document.getElementById('num-s');
+    const numL = document.getElementById('num-l');
+
+    // ════════════════════════════════════════
+    // COLOR CONVERSION
+    // ════════════════════════════════════════
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function hexToRgb(hex) {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      const num = parseInt(hex, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0;
+      } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function hslToRgb(h, s, l) {
+      h /= 360; s /= 100; l /= 100;
+      let r, g, b;
+
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+      return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+    }
+
+    // ════════════════════════════════════════
+    // UI UPDATE
+    // ════════════════════════════════════════
+
+    function updateAll(source) {
+      const { r, g, b } = currentColor;
+      const hex = rgbToHex(r, g, b);
+      const hsl = rgbToHsl(r, g, b);
+
+      // Swatch
+      swatch.style.backgroundColor = hex;
+      swatchLabel.textContent = hex;
+      // Adjust label text color for contrast
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      swatchLabel.style.color = luminance > 0.5 ? '#0f172a' : '#ffffff';
+      swatchLabel.style.background = luminance > 0.5 ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)';
+
+      // Native picker
+      if (source !== 'native') nativeColor.value = hex.toLowerCase();
+
+      // HEX input
+      if (source !== 'hex') hexInput.value = hex;
+
+      // RGB sliders
+      if (source !== 'rgb') {
+        sliderR.value = r; sliderG.value = g; sliderB.value = b;
+        numR.value = r; numG.value = g; numB.value = b;
+      }
+
+      // HSL sliders
+      if (source !== 'hsl') {
+        sliderH.value = hsl.h; sliderS.value = hsl.s; sliderL.value = hsl.l;
+        numH.value = hsl.h; numS.value = hsl.s; numL.value = hsl.l;
+      }
+
+      // CSS values
+      document.getElementById('css-hex').textContent = hex;
+      document.getElementById('css-rgb').textContent = `rgb(${r}, ${g}, ${b})`;
+      document.getElementById('css-hsl').textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+      document.getElementById('css-rgba').textContent = `rgba(${r}, ${g}, ${b}, 1)`;
+      document.getElementById('css-hsla').textContent = `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, 1)`;
+
+      // Harmonies
+      updateHarmonies(hsl);
+
+      // Update contrast checker background
+      document.getElementById('contrast-bg-picker').value = hex.toLowerCase();
+      document.getElementById('contrast-bg').value = hex.toLowerCase();
+      updateContrast();
+    }
+
+    // ════════════════════════════════════════
+    // INPUT HANDLERS
+    // ════════════════════════════════════════
+
+    // Native color input
+    nativeColor.addEventListener('input', () => {
+      currentColor = hexToRgb(nativeColor.value);
+      updateAll('native');
+      trackToolUsage('color_picker', 'native_pick');
+    });
+
+    // HEX input
+    let hexDebounce;
+    hexInput.addEventListener('input', () => {
+      clearTimeout(hexDebounce);
+      hexDebounce = setTimeout(() => {
+        const val = hexInput.value.trim();
+        if (/^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(val)) {
+          currentColor = hexToRgb(val);
+          updateAll('hex');
+        }
+      }, 300);
+    });
+
+    // RGB sliders & number inputs
+    function handleRgbChange() {
+      currentColor = {
+        r: parseInt(sliderR.value),
+        g: parseInt(sliderG.value),
+        b: parseInt(sliderB.value)
+      };
+      updateAll('rgb');
+    }
+
+    [sliderR, sliderG, sliderB].forEach(s => s.addEventListener('input', () => {
+      numR.value = sliderR.value; numG.value = sliderG.value; numB.value = sliderB.value;
+      handleRgbChange();
+    }));
+
+    [numR, numG, numB].forEach(n => n.addEventListener('input', () => {
+      sliderR.value = numR.value; sliderG.value = numG.value; sliderB.value = numB.value;
+      handleRgbChange();
+    }));
+
+    // HSL sliders & number inputs
+    function handleHslChange() {
+      const h = parseInt(sliderH.value);
+      const s = parseInt(sliderS.value);
+      const l = parseInt(sliderL.value);
+      currentColor = hslToRgb(h, s, l);
+      updateAll('hsl');
+    }
+
+    [sliderH, sliderS, sliderL].forEach(s => s.addEventListener('input', () => {
+      numH.value = sliderH.value; numS.value = sliderS.value; numL.value = sliderL.value;
+      handleHslChange();
+    }));
+
+    [numH, numS, numL].forEach(n => n.addEventListener('input', () => {
+      sliderH.value = numH.value; sliderS.value = numS.value; sliderL.value = numL.value;
+      handleHslChange();
+    }));
+
+    // Click swatch to copy HEX
+    swatch.addEventListener('click', () => {
+      const hex = rgbToHex(currentColor.r, currentColor.g, currentColor.b);
+      navigator.clipboard.writeText(hex).then(() => {
+        swatchLabel.textContent = 'Copied!';
+        setTimeout(() => { swatchLabel.textContent = hex; }, 1000);
+      });
+      trackToolUsage('color_picker', 'copy_swatch');
+    });
+
+    // ════════════════════════════════════════
+    // FORMAT TABS
+    // ════════════════════════════════════════
+
+    document.querySelectorAll('.format-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.format-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.format).classList.add('active');
+      });
+    });
+
+    // ════════════════════════════════════════
+    // PALETTE PRESETS
+    // ════════════════════════════════════════
+
+    document.querySelectorAll('.palette-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        currentColor = hexToRgb(sw.dataset.color);
+        updateAll('palette');
+        trackToolUsage('color_picker', 'palette_preset');
+      });
+    });
+
+    // ════════════════════════════════════════
+    // COLOR HARMONIES
+    // ════════════════════════════════════════
+
+    document.querySelectorAll('.harmony-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.harmony-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentHarmony = tab.dataset.harmony;
+        const hsl = rgbToHsl(currentColor.r, currentColor.g, currentColor.b);
+        updateHarmonies(hsl);
+      });
+    });
+
+    function getHarmonyColors(hsl, type) {
+      const { h, s, l } = hsl;
+      switch (type) {
+        case 'complementary':
+          return [hsl, { h: (h + 180) % 360, s, l }];
+        case 'analogous':
+          return [
+            { h: (h - 30 + 360) % 360, s, l },
+            hsl,
+            { h: (h + 30) % 360, s, l }
+          ];
+        case 'triadic':
+          return [hsl, { h: (h + 120) % 360, s, l }, { h: (h + 240) % 360, s, l }];
+        case 'split':
+          return [hsl, { h: (h + 150) % 360, s, l }, { h: (h + 210) % 360, s, l }];
+        case 'tetradic':
+          return [hsl, { h: (h + 90) % 360, s, l }, { h: (h + 180) % 360, s, l }, { h: (h + 270) % 360, s, l }];
+        default:
+          return [hsl];
+      }
+    }
+
+    function updateHarmonies(hsl) {
+      const colors = getHarmonyColors(hsl, currentHarmony);
+      const harmonyContainer = document.getElementById('harmony-swatches');
+      harmonyContainer.innerHTML = colors.map(c => {
+        const rgb = hslToRgb(c.h, c.s, c.l);
+        const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        return `<div class="harmony-swatch" style="background:${hex};" data-color="${hex}" title="${hex}"><span>${hex}</span></div>`;
+      }).join('');
+
+      // Click harmony swatches to set as current color
+      harmonyContainer.querySelectorAll('.harmony-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          currentColor = hexToRgb(sw.dataset.color);
+          updateAll('harmony');
+          trackToolUsage('color_picker', 'harmony_pick');
+        });
+      });
+    }
+
+    // ════════════════════════════════════════
+    // WCAG CONTRAST CHECKER
+    // ════════════════════════════════════════
+
+    const contrastFg = document.getElementById('contrast-fg');
+    const contrastBg = document.getElementById('contrast-bg');
+    const contrastFgPicker = document.getElementById('contrast-fg-picker');
+    const contrastBgPicker = document.getElementById('contrast-bg-picker');
+
+    contrastFgPicker.addEventListener('input', () => { contrastFg.value = contrastFgPicker.value; updateContrast(); });
+    contrastBgPicker.addEventListener('input', () => { contrastBg.value = contrastBgPicker.value; updateContrast(); });
+    contrastFg.addEventListener('input', () => {
+      if (/^#?[0-9a-fA-F]{6}$/.test(contrastFg.value)) {
+        contrastFgPicker.value = contrastFg.value.startsWith('#') ? contrastFg.value : '#' + contrastFg.value;
+        updateContrast();
+      }
+    });
+    contrastBg.addEventListener('input', () => {
+      if (/^#?[0-9a-fA-F]{6}$/.test(contrastBg.value)) {
+        contrastBgPicker.value = contrastBg.value.startsWith('#') ? contrastBg.value : '#' + contrastBg.value;
+        updateContrast();
+      }
+    });
+
+    document.getElementById('contrast-swap').addEventListener('click', () => {
+      const tmpVal = contrastFg.value;
+      const tmpPicker = contrastFgPicker.value;
+      contrastFg.value = contrastBg.value;
+      contrastFgPicker.value = contrastBgPicker.value;
+      contrastBg.value = tmpVal;
+      contrastBgPicker.value = tmpPicker;
+      updateContrast();
+    });
+
+    document.getElementById('contrast-use-current').addEventListener('click', () => {
+      const hex = rgbToHex(currentColor.r, currentColor.g, currentColor.b).toLowerCase();
+      contrastBg.value = hex;
+      contrastBgPicker.value = hex;
+      updateContrast();
+    });
+
+    function getRelativeLuminance(r, g, b) {
+      const [rs, gs, bs] = [r, g, b].map(c => {
+        c = c / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+    }
+
+    function getContrastRatio(rgb1, rgb2) {
+      const l1 = getRelativeLuminance(rgb1.r, rgb1.g, rgb1.b);
+      const l2 = getRelativeLuminance(rgb2.r, rgb2.g, rgb2.b);
+      const lighter = Math.max(l1, l2);
+      const darker = Math.min(l1, l2);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    function updateContrast() {
+      const fgHex = contrastFg.value;
+      const bgHex = contrastBg.value;
+
+      if (!/^#?[0-9a-fA-F]{6}$/.test(fgHex) || !/^#?[0-9a-fA-F]{6}$/.test(bgHex)) return;
+
+      const fgRgb = hexToRgb(fgHex);
+      const bgRgb = hexToRgb(bgHex);
+      const ratio = getContrastRatio(fgRgb, bgRgb);
+      const ratioStr = ratio.toFixed(2) + ':1';
+
+      document.getElementById('contrast-ratio').textContent = ratioStr;
+
+      // Preview boxes
+      const fgColor = fgHex.startsWith('#') ? fgHex : '#' + fgHex;
+      const bgColor = bgHex.startsWith('#') ? bgHex : '#' + bgHex;
+      document.getElementById('contrast-normal').style.color = fgColor;
+      document.getElementById('contrast-normal').style.backgroundColor = bgColor;
+      document.getElementById('contrast-large').style.color = fgColor;
+      document.getElementById('contrast-large').style.backgroundColor = bgColor;
+
+      // WCAG levels
+      setLevel('c-normal-aa', ratio >= 4.5);
+      setLevel('c-normal-aaa', ratio >= 7);
+      setLevel('c-large-aa', ratio >= 3);
+      setLevel('c-large-aaa', ratio >= 4.5);
+    }
+
+    function setLevel(id, pass) {
+      const el = document.getElementById(id);
+      el.textContent = pass ? 'Pass ✓' : 'Fail ✗';
+      el.className = 'level ' + (pass ? 'pass' : 'fail');
+    }
+
+    // ════════════════════════════════════════
+    // COPY BUTTONS
+    // ════════════════════════════════════════
+
+    document.querySelectorAll('.copy-btn-sm').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.copy;
+        const el = document.getElementById(targetId);
+        if (el) {
+          navigator.clipboard.writeText(el.textContent).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓';
+            setTimeout(() => { btn.textContent = orig; }, 1200);
+          });
+        }
+      });
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Initial render ──
+    updateAll('init');
+  </script>
+</body>
+</html>

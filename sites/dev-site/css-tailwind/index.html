@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS to Tailwind Lookup — Convert CSS Properties to Tailwind Classes | DevTools</title>
+  <meta name="description" content="Free CSS to Tailwind class lookup tool. Search any CSS property or value and find the matching Tailwind utility class instantly. Includes ~300 classes, px↔rem table, and Tailwind v4 reference.">
+  <meta name="keywords" content="CSS to Tailwind, Tailwind CSS, CSS converter, Tailwind classes, Tailwind lookup, CSS utility classes, Tailwind cheat sheet">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dev.example.com/css-tailwind/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CSS to Tailwind Lookup — Convert CSS to Tailwind Classes">
+  <meta property="og:description" content="Search any CSS property and find the matching Tailwind utility class instantly. 300+ classes indexed.">
+  <meta property="og:url" content="https://dev.example.com/css-tailwind/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS to Tailwind Lookup">
+  <meta name="twitter:description" content="Search any CSS property and find the matching Tailwind utility class instantly.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSS to Tailwind Lookup",
+    "description": "Search any CSS property or value and find the matching Tailwind utility class. Includes 300+ classes, px to rem table, and Tailwind v4 reference.",
+    "url": "https://dev.example.com/css-tailwind/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* ── Search ── */
+    .search-wrap { position: relative; max-width: 600px; margin-bottom: var(--space-lg); }
+    .search-wrap input { width: 100%; padding: 14px 16px 14px 44px; font-size: 1.05rem; border: 2px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); transition: border-color var(--transition-fast); }
+    .search-wrap input:focus { outline: none; border-color: var(--color-info); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); font-size: 1.2rem; pointer-events: none; }
+    .search-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--color-text-muted); display: none; }
+    .search-clear.visible { display: block; }
+    .result-count { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-sm); }
+
+    /* ── Category filters ── */
+    .cat-filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+    .cat-btn { padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg); font-size: 0.85rem; cursor: pointer; transition: all var(--transition-fast); color: var(--color-text); }
+    .cat-btn:hover { border-color: var(--color-info); color: var(--color-info); }
+    .cat-btn.active { background: var(--color-info); color: #fff; border-color: var(--color-info); }
+
+    /* ── Lookup table ── */
+    .lookup-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .lookup-table thead { position: sticky; top: 0; z-index: 2; }
+    .lookup-table th { background: var(--color-primary); color: var(--color-text-inverse); padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .lookup-table td { padding: 10px 14px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    .lookup-table tr:hover td { background: #eff6ff; }
+    .lookup-table .css-col { font-family: var(--font-mono); color: #7c3aed; font-size: 0.85rem; }
+    .lookup-table .tw-col { font-family: var(--font-mono); color: #0369a1; font-size: 0.85rem; font-weight: 600; }
+    .lookup-table .cat-col { font-size: 0.8rem; color: var(--color-text-muted); }
+    .lookup-table .copy-cell { width: 40px; text-align: center; }
+    .copy-mini { background: none; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); cursor: pointer; padding: 4px 8px; font-size: 0.75rem; color: var(--color-text-muted); transition: all var(--transition-fast); }
+    .copy-mini:hover { border-color: var(--color-info); color: var(--color-info); }
+    .copy-mini.copied { border-color: var(--color-success); color: var(--color-success); }
+    .table-scroll { max-height: 600px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: var(--border-radius); }
+
+    /* ── Highlight ── */
+    mark { background: #fef08a; padding: 1px 2px; border-radius: 2px; }
+
+    /* ── Tabs ── */
+    .tw-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .tw-tab { padding: 10px 20px; border: none; background: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; color: var(--color-text-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all var(--transition-fast); }
+    .tw-tab:hover { color: var(--color-text); }
+    .tw-tab.active { color: var(--color-info); border-bottom-color: var(--color-info); }
+    .tw-panel { display: none; }
+    .tw-panel.active { display: block; }
+
+    /* ── px/rem table ── */
+    .rem-table { width: 100%; max-width: 500px; border-collapse: collapse; font-size: 0.9rem; }
+    .rem-table th { background: var(--color-bg-alt); padding: 8px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--color-border); }
+    .rem-table td { padding: 8px 12px; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.85rem; }
+
+    /* ── Config reference cards ── */
+    .config-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
+    .config-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .config-card h4 { font-family: var(--font-heading); margin-bottom: var(--space-sm); font-size: 0.95rem; }
+    .config-card pre { font-size: 0.8rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; }
+    .config-card code { font-family: var(--font-mono); }
+
+    /* ── No results ── */
+    .no-results { padding: var(--space-xl); text-align: center; color: var(--color-text-muted); }
+    .no-results .emoji { font-size: 2rem; margin-bottom: var(--space-sm); }
+
+    /* ── v4 summary ── */
+    .v4-list { list-style: none; padding: 0; }
+    .v4-list li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border); font-size: 0.9rem; }
+    .v4-list li:last-child { border-bottom: none; }
+    .v4-list li strong { color: var(--color-info); }
+
+    @media (max-width: 600px) {
+      .lookup-table { font-size: 0.8rem; }
+      .lookup-table th, .lookup-table td { padding: 8px 10px; }
+      .tw-tab { padding: 8px 12px; font-size: 0.85rem; }
+      .cat-btn { font-size: 0.78rem; padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="DevTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/json-formatter/">JSON</a>
+        <a href="/regex/">Regex</a>
+        <a href="/base64/">Base64</a>
+        <a href="/diff/">Diff</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">CSS to Tailwind Lookup</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">CSS to Tailwind Lookup</h1>
+      <p class="hero-desc">Search any CSS property or value and find the matching Tailwind utility class. Browse ~300 classes organized by category.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <!-- Tabs -->
+      <div class="tw-tabs">
+        <button class="tw-tab active" data-tab="lookup">Class Lookup</button>
+        <button class="tw-tab" data-tab="pxrem">px ↔ rem</button>
+        <button class="tw-tab" data-tab="config">Config Reference</button>
+        <button class="tw-tab" data-tab="v4">What's New in v4</button>
+      </div>
+
+      <!-- TAB: Lookup -->
+      <div class="tw-panel active" id="panel-lookup">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Type CSS property or Tailwind class… e.g. display: flex, p-4, font-bold" autocomplete="off">
+          <button class="search-clear" id="search-clear" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="cat-filters" id="cat-filters"></div>
+
+        <div class="result-count" id="result-count"></div>
+
+        <div class="table-scroll">
+          <table class="lookup-table">
+            <thead>
+              <tr>
+                <th>CSS Property / Value</th>
+                <th>Tailwind Class</th>
+                <th>Category</th>
+                <th class="copy-cell"></th>
+              </tr>
+            </thead>
+            <tbody id="lookup-body"></tbody>
+          </table>
+        </div>
+
+        <div class="no-results" id="no-results" style="display:none">
+          <div class="emoji">🔎</div>
+          <p>No matching classes found. Try a different search term.</p>
+        </div>
+      </div>
+
+      <!-- TAB: px↔rem -->
+      <div class="tw-panel" id="panel-pxrem">
+        <h2>px to rem Quick Reference</h2>
+        <p style="margin-bottom:var(--space-md);color:var(--color-text-muted)">Tailwind uses rem-based spacing. Base font size = 16px.</p>
+        <table class="rem-table" id="rem-table">
+          <thead>
+            <tr><th>Tailwind</th><th>rem</th><th>px</th></tr>
+          </thead>
+          <tbody id="rem-body"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB: Config Reference -->
+      <div class="tw-panel" id="panel-config">
+        <h2>Tailwind Config Reference</h2>
+        <p style="margin-bottom:var(--space-lg);color:var(--color-text-muted)">Default breakpoints, colors, spacing scale, and common config values.</p>
+        <div class="config-grid" id="config-grid"></div>
+      </div>
+
+      <!-- TAB: v4 -->
+      <div class="tw-panel" id="panel-v4">
+        <h2>What's New in Tailwind CSS v4</h2>
+        <p style="margin-bottom:var(--space-lg);color:var(--color-text-muted)">Major changes and new features in Tailwind CSS version 4.</p>
+        <ul class="v4-list">
+          <li><strong>New engine (Oxide):</strong> Full rewrite in Rust for up to 10× faster builds. The new engine compiles faster than v3's JIT mode.</li>
+          <li><strong>CSS-first configuration:</strong> No more <code>tailwind.config.js</code> — configure directly in CSS using <code>@theme</code> and native CSS variables.</li>
+          <li><strong>Automatic content detection:</strong> No need to specify <code>content</code> paths — Tailwind auto-discovers your template files.</li>
+          <li><strong>CSS <code>@import</code> support:</strong> Use standard <code>@import "tailwindcss"</code> instead of <code>@tailwind</code> directives.</li>
+          <li><strong>Native cascade layers:</strong> Tailwind now uses <code>@layer</code> natively, improving specificity management.</li>
+          <li><strong>Composable variants:</strong> Combine variants freely like <code>group-hover:first:opacity-100</code> without configuration.</li>
+          <li><strong>New <code>@theme</code> directive:</strong> Define design tokens (colors, spacing, fonts) right in CSS instead of JS config.</li>
+          <li><strong>Zero-config required:</strong> Works out of the box with sensible defaults — no config file needed to start.</li>
+          <li><strong>Container queries built-in:</strong> Use <code>@container</code> and <code>@min-*</code> / <code>@max-*</code> variants natively.</li>
+          <li><strong>New 3D transform utilities:</strong> <code>rotate-x-*</code>, <code>rotate-y-*</code>, <code>perspective-*</code> and more out of the box.</li>
+          <li><strong><code>not-*</code> variant:</strong> Negate any selector variant, e.g., <code>not-last:mb-4</code>.</li>
+          <li><strong>Improved gradient support:</strong> Linear, radial, and conic gradients with new interpolation modes.</li>
+        </ul>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>CSS to Tailwind Conversion Guide</h2>
+        <p>Tailwind CSS is a utility-first CSS framework that provides low-level utility classes for building custom designs. Instead of writing traditional CSS, you apply pre-built classes directly in your HTML.</p>
+        <p>This lookup tool helps you find the exact Tailwind class for any CSS property. Simply type a CSS property (like <code>display: flex</code>) or a Tailwind class name (like <code>p-4</code>) and get instant results.</p>
+
+        <h2>Why Use Tailwind CSS?</h2>
+        <ul>
+          <li><strong>Rapid prototyping:</strong> Build UIs faster without switching between HTML and CSS files</li>
+          <li><strong>Consistent design:</strong> A constrained set of utilities enforces design consistency</li>
+          <li><strong>Small production builds:</strong> PurgeCSS removes unused classes, resulting in tiny CSS files</li>
+          <li><strong>Responsive design:</strong> Built-in responsive prefixes like <code>sm:</code>, <code>md:</code>, <code>lg:</code></li>
+          <li><strong>Dark mode:</strong> Easy dark mode with <code>dark:</code> variant prefix</li>
+        </ul>
+
+        <h2>Common CSS to Tailwind Mappings</h2>
+        <table class="styled-table">
+          <thead><tr><th>CSS</th><th>Tailwind</th></tr></thead>
+          <tbody>
+            <tr><td><code>display: flex</code></td><td><code>flex</code></td></tr>
+            <tr><td><code>display: grid</code></td><td><code>grid</code></td></tr>
+            <tr><td><code>justify-content: center</code></td><td><code>justify-center</code></td></tr>
+            <tr><td><code>align-items: center</code></td><td><code>items-center</code></td></tr>
+            <tr><td><code>padding: 1rem</code></td><td><code>p-4</code></td></tr>
+            <tr><td><code>margin: 0 auto</code></td><td><code>mx-auto</code></td></tr>
+            <tr><td><code>font-weight: 700</code></td><td><code>font-bold</code></td></tr>
+            <tr><td><code>border-radius: 0.5rem</code></td><td><code>rounded-lg</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">What is Tailwind CSS?</button>
+          <div class="faq-answer"><p>Tailwind CSS is a utility-first CSS framework that provides low-level utility classes like <code>flex</code>, <code>pt-4</code>, <code>text-center</code> instead of pre-designed components. You compose these utilities to build any design directly in your markup.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I convert CSS to Tailwind?</button>
+          <div class="faq-answer"><p>Type your CSS property (e.g., <code>font-size: 1.5rem</code>) in the search box above. The tool will show you the matching Tailwind utility class. For complex styles, you may need to combine multiple Tailwind classes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does Tailwind CSS increase HTML file size?</button>
+          <div class="faq-answer"><p>While HTML files may be slightly larger due to utility classes, the trade-off is a dramatically smaller CSS file. In production, Tailwind purges unused classes, often resulting in CSS files under 10KB gzipped.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What's new in Tailwind v4?</button>
+          <div class="faq-answer"><p>Tailwind v4 features a new Rust-based engine (Oxide) for 10× faster builds, CSS-first configuration using <code>@theme</code> directives instead of JavaScript config files, automatic content detection, native cascade layers, and many new utilities.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What are the Tailwind CSS breakpoints?</button>
+          <div class="faq-answer"><p>Default breakpoints: <code>sm</code> (640px), <code>md</code> (768px), <code>lg</code> (1024px), <code>xl</code> (1280px), <code>2xl</code> (1536px). Use them as prefixes: <code>md:flex</code> applies <code>display: flex</code> at 768px and above.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/html-formatter/">HTML Formatter</a></li>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free browser-based developer tools. No sign-up, no data collection.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/html-formatter/">HTML Formatter</a></li>
+          <li><a href="/css-tailwind/">CSS ↔ Tailwind</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is Tailwind CSS?", "acceptedAnswer": { "@type": "Answer", "text": "Tailwind CSS is a utility-first CSS framework that provides low-level utility classes like flex, pt-4, text-center instead of pre-designed components." } },
+      { "@type": "Question", "name": "How do I convert CSS to Tailwind?", "acceptedAnswer": { "@type": "Answer", "text": "Type your CSS property in the search box. The tool will show you the matching Tailwind utility class." } },
+      { "@type": "Question", "name": "Does Tailwind CSS increase HTML file size?", "acceptedAnswer": { "@type": "Answer", "text": "HTML files may be slightly larger, but CSS files are dramatically smaller. In production, Tailwind purges unused classes, often resulting in CSS under 10KB gzipped." } },
+      { "@type": "Question", "name": "What's new in Tailwind v4?", "acceptedAnswer": { "@type": "Answer", "text": "Tailwind v4 features a Rust-based engine (Oxide) for 10× faster builds, CSS-first configuration, automatic content detection, and native cascade layers." } },
+      { "@type": "Question", "name": "What are the Tailwind CSS breakpoints?", "acceptedAnswer": { "@type": "Answer", "text": "Default breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px). Use as prefixes like md:flex." } }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year & hamburger & FAQ ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => { q.parentElement.classList.toggle('open'); });
+    });
+
+    // ============================
+    // TAILWIND CSS LOOKUP DATA
+    // ============================
+
+    const TAILWIND_CLASSES = [
+      // ── Layout ──
+      { css: 'display: block', tw: 'block', cat: 'Layout' },
+      { css: 'display: inline-block', tw: 'inline-block', cat: 'Layout' },
+      { css: 'display: inline', tw: 'inline', cat: 'Layout' },
+      { css: 'display: flex', tw: 'flex', cat: 'Layout' },
+      { css: 'display: inline-flex', tw: 'inline-flex', cat: 'Layout' },
+      { css: 'display: grid', tw: 'grid', cat: 'Layout' },
+      { css: 'display: inline-grid', tw: 'inline-grid', cat: 'Layout' },
+      { css: 'display: table', tw: 'table', cat: 'Layout' },
+      { css: 'display: none', tw: 'hidden', cat: 'Layout' },
+      { css: 'display: contents', tw: 'contents', cat: 'Layout' },
+      { css: 'display: list-item', tw: 'list-item', cat: 'Layout' },
+      { css: 'box-sizing: border-box', tw: 'box-border', cat: 'Layout' },
+      { css: 'box-sizing: content-box', tw: 'box-content', cat: 'Layout' },
+      { css: 'float: right', tw: 'float-right', cat: 'Layout' },
+      { css: 'float: left', tw: 'float-left', cat: 'Layout' },
+      { css: 'float: none', tw: 'float-none', cat: 'Layout' },
+      { css: 'clear: left', tw: 'clear-left', cat: 'Layout' },
+      { css: 'clear: right', tw: 'clear-right', cat: 'Layout' },
+      { css: 'clear: both', tw: 'clear-both', cat: 'Layout' },
+      { css: 'overflow: auto', tw: 'overflow-auto', cat: 'Layout' },
+      { css: 'overflow: hidden', tw: 'overflow-hidden', cat: 'Layout' },
+      { css: 'overflow: visible', tw: 'overflow-visible', cat: 'Layout' },
+      { css: 'overflow: scroll', tw: 'overflow-scroll', cat: 'Layout' },
+      { css: 'overflow-x: auto', tw: 'overflow-x-auto', cat: 'Layout' },
+      { css: 'overflow-y: auto', tw: 'overflow-y-auto', cat: 'Layout' },
+      { css: 'overflow-x: hidden', tw: 'overflow-x-hidden', cat: 'Layout' },
+      { css: 'overflow-y: hidden', tw: 'overflow-y-hidden', cat: 'Layout' },
+      { css: 'object-fit: contain', tw: 'object-contain', cat: 'Layout' },
+      { css: 'object-fit: cover', tw: 'object-cover', cat: 'Layout' },
+      { css: 'object-fit: fill', tw: 'object-fill', cat: 'Layout' },
+      { css: 'object-fit: none', tw: 'object-none', cat: 'Layout' },
+      { css: 'object-fit: scale-down', tw: 'object-scale-down', cat: 'Layout' },
+
+      // ── Position ──
+      { css: 'position: static', tw: 'static', cat: 'Position' },
+      { css: 'position: fixed', tw: 'fixed', cat: 'Position' },
+      { css: 'position: absolute', tw: 'absolute', cat: 'Position' },
+      { css: 'position: relative', tw: 'relative', cat: 'Position' },
+      { css: 'position: sticky', tw: 'sticky', cat: 'Position' },
+      { css: 'top: 0', tw: 'top-0', cat: 'Position' },
+      { css: 'right: 0', tw: 'right-0', cat: 'Position' },
+      { css: 'bottom: 0', tw: 'bottom-0', cat: 'Position' },
+      { css: 'left: 0', tw: 'left-0', cat: 'Position' },
+      { css: 'inset: 0', tw: 'inset-0', cat: 'Position' },
+      { css: 'top: auto', tw: 'top-auto', cat: 'Position' },
+      { css: 'z-index: 0', tw: 'z-0', cat: 'Position' },
+      { css: 'z-index: 10', tw: 'z-10', cat: 'Position' },
+      { css: 'z-index: 20', tw: 'z-20', cat: 'Position' },
+      { css: 'z-index: 30', tw: 'z-30', cat: 'Position' },
+      { css: 'z-index: 40', tw: 'z-40', cat: 'Position' },
+      { css: 'z-index: 50', tw: 'z-50', cat: 'Position' },
+      { css: 'z-index: auto', tw: 'z-auto', cat: 'Position' },
+      { css: 'isolation: isolate', tw: 'isolate', cat: 'Position' },
+      { css: 'isolation: auto', tw: 'isolation-auto', cat: 'Position' },
+
+      // ── Flexbox ──
+      { css: 'flex-direction: row', tw: 'flex-row', cat: 'Flexbox' },
+      { css: 'flex-direction: row-reverse', tw: 'flex-row-reverse', cat: 'Flexbox' },
+      { css: 'flex-direction: column', tw: 'flex-col', cat: 'Flexbox' },
+      { css: 'flex-direction: column-reverse', tw: 'flex-col-reverse', cat: 'Flexbox' },
+      { css: 'flex-wrap: wrap', tw: 'flex-wrap', cat: 'Flexbox' },
+      { css: 'flex-wrap: wrap-reverse', tw: 'flex-wrap-reverse', cat: 'Flexbox' },
+      { css: 'flex-wrap: nowrap', tw: 'flex-nowrap', cat: 'Flexbox' },
+      { css: 'flex: 1 1 0%', tw: 'flex-1', cat: 'Flexbox' },
+      { css: 'flex: 1 1 auto', tw: 'flex-auto', cat: 'Flexbox' },
+      { css: 'flex: 0 1 auto', tw: 'flex-initial', cat: 'Flexbox' },
+      { css: 'flex: none', tw: 'flex-none', cat: 'Flexbox' },
+      { css: 'flex-grow: 1', tw: 'grow', cat: 'Flexbox' },
+      { css: 'flex-grow: 0', tw: 'grow-0', cat: 'Flexbox' },
+      { css: 'flex-shrink: 1', tw: 'shrink', cat: 'Flexbox' },
+      { css: 'flex-shrink: 0', tw: 'shrink-0', cat: 'Flexbox' },
+      { css: 'order: -9999', tw: 'order-first', cat: 'Flexbox' },
+      { css: 'order: 9999', tw: 'order-last', cat: 'Flexbox' },
+      { css: 'order: 0', tw: 'order-none', cat: 'Flexbox' },
+      { css: 'justify-content: flex-start', tw: 'justify-start', cat: 'Flexbox' },
+      { css: 'justify-content: flex-end', tw: 'justify-end', cat: 'Flexbox' },
+      { css: 'justify-content: center', tw: 'justify-center', cat: 'Flexbox' },
+      { css: 'justify-content: space-between', tw: 'justify-between', cat: 'Flexbox' },
+      { css: 'justify-content: space-around', tw: 'justify-around', cat: 'Flexbox' },
+      { css: 'justify-content: space-evenly', tw: 'justify-evenly', cat: 'Flexbox' },
+      { css: 'align-items: flex-start', tw: 'items-start', cat: 'Flexbox' },
+      { css: 'align-items: flex-end', tw: 'items-end', cat: 'Flexbox' },
+      { css: 'align-items: center', tw: 'items-center', cat: 'Flexbox' },
+      { css: 'align-items: baseline', tw: 'items-baseline', cat: 'Flexbox' },
+      { css: 'align-items: stretch', tw: 'items-stretch', cat: 'Flexbox' },
+      { css: 'align-self: auto', tw: 'self-auto', cat: 'Flexbox' },
+      { css: 'align-self: flex-start', tw: 'self-start', cat: 'Flexbox' },
+      { css: 'align-self: flex-end', tw: 'self-end', cat: 'Flexbox' },
+      { css: 'align-self: center', tw: 'self-center', cat: 'Flexbox' },
+      { css: 'align-self: stretch', tw: 'self-stretch', cat: 'Flexbox' },
+      { css: 'align-content: center', tw: 'content-center', cat: 'Flexbox' },
+      { css: 'align-content: flex-start', tw: 'content-start', cat: 'Flexbox' },
+      { css: 'align-content: flex-end', tw: 'content-end', cat: 'Flexbox' },
+      { css: 'align-content: space-between', tw: 'content-between', cat: 'Flexbox' },
+      { css: 'gap: 0', tw: 'gap-0', cat: 'Flexbox' },
+      { css: 'gap: 0.25rem (4px)', tw: 'gap-1', cat: 'Flexbox' },
+      { css: 'gap: 0.5rem (8px)', tw: 'gap-2', cat: 'Flexbox' },
+      { css: 'gap: 0.75rem (12px)', tw: 'gap-3', cat: 'Flexbox' },
+      { css: 'gap: 1rem (16px)', tw: 'gap-4', cat: 'Flexbox' },
+      { css: 'gap: 1.5rem (24px)', tw: 'gap-6', cat: 'Flexbox' },
+      { css: 'gap: 2rem (32px)', tw: 'gap-8', cat: 'Flexbox' },
+
+      // ── Grid ──
+      { css: 'grid-template-columns: repeat(1, minmax(0, 1fr))', tw: 'grid-cols-1', cat: 'Grid' },
+      { css: 'grid-template-columns: repeat(2, minmax(0, 1fr))', tw: 'grid-cols-2', cat: 'Grid' },
+      { css: 'grid-template-columns: repeat(3, minmax(0, 1fr))', tw: 'grid-cols-3', cat: 'Grid' },
+      { css: 'grid-template-columns: repeat(4, minmax(0, 1fr))', tw: 'grid-cols-4', cat: 'Grid' },
+      { css: 'grid-template-columns: repeat(6, minmax(0, 1fr))', tw: 'grid-cols-6', cat: 'Grid' },
+      { css: 'grid-template-columns: repeat(12, minmax(0, 1fr))', tw: 'grid-cols-12', cat: 'Grid' },
+      { css: 'grid-template-columns: none', tw: 'grid-cols-none', cat: 'Grid' },
+      { css: 'grid-column: span 1 / span 1', tw: 'col-span-1', cat: 'Grid' },
+      { css: 'grid-column: span 2 / span 2', tw: 'col-span-2', cat: 'Grid' },
+      { css: 'grid-column: span 3 / span 3', tw: 'col-span-3', cat: 'Grid' },
+      { css: 'grid-column: 1 / -1', tw: 'col-span-full', cat: 'Grid' },
+      { css: 'grid-template-rows: repeat(1, minmax(0, 1fr))', tw: 'grid-rows-1', cat: 'Grid' },
+      { css: 'grid-template-rows: repeat(2, minmax(0, 1fr))', tw: 'grid-rows-2', cat: 'Grid' },
+      { css: 'grid-template-rows: repeat(3, minmax(0, 1fr))', tw: 'grid-rows-3', cat: 'Grid' },
+      { css: 'grid-row: span 2 / span 2', tw: 'row-span-2', cat: 'Grid' },
+      { css: 'grid-row: span 3 / span 3', tw: 'row-span-3', cat: 'Grid' },
+      { css: 'place-content: center', tw: 'place-content-center', cat: 'Grid' },
+      { css: 'place-items: center', tw: 'place-items-center', cat: 'Grid' },
+      { css: 'place-self: center', tw: 'place-self-center', cat: 'Grid' },
+
+      // ── Spacing ──
+      { css: 'padding: 0', tw: 'p-0', cat: 'Spacing' },
+      { css: 'padding: 0.25rem (4px)', tw: 'p-1', cat: 'Spacing' },
+      { css: 'padding: 0.5rem (8px)', tw: 'p-2', cat: 'Spacing' },
+      { css: 'padding: 0.75rem (12px)', tw: 'p-3', cat: 'Spacing' },
+      { css: 'padding: 1rem (16px)', tw: 'p-4', cat: 'Spacing' },
+      { css: 'padding: 1.25rem (20px)', tw: 'p-5', cat: 'Spacing' },
+      { css: 'padding: 1.5rem (24px)', tw: 'p-6', cat: 'Spacing' },
+      { css: 'padding: 2rem (32px)', tw: 'p-8', cat: 'Spacing' },
+      { css: 'padding: 2.5rem (40px)', tw: 'p-10', cat: 'Spacing' },
+      { css: 'padding: 3rem (48px)', tw: 'p-12', cat: 'Spacing' },
+      { css: 'padding: 4rem (64px)', tw: 'p-16', cat: 'Spacing' },
+      { css: 'padding-left: 1rem; padding-right: 1rem', tw: 'px-4', cat: 'Spacing' },
+      { css: 'padding-top: 1rem; padding-bottom: 1rem', tw: 'py-4', cat: 'Spacing' },
+      { css: 'padding-top: 0', tw: 'pt-0', cat: 'Spacing' },
+      { css: 'padding-right: 0', tw: 'pr-0', cat: 'Spacing' },
+      { css: 'padding-bottom: 0', tw: 'pb-0', cat: 'Spacing' },
+      { css: 'padding-left: 0', tw: 'pl-0', cat: 'Spacing' },
+      { css: 'margin: 0', tw: 'm-0', cat: 'Spacing' },
+      { css: 'margin: 0.25rem (4px)', tw: 'm-1', cat: 'Spacing' },
+      { css: 'margin: 0.5rem (8px)', tw: 'm-2', cat: 'Spacing' },
+      { css: 'margin: 0.75rem (12px)', tw: 'm-3', cat: 'Spacing' },
+      { css: 'margin: 1rem (16px)', tw: 'm-4', cat: 'Spacing' },
+      { css: 'margin: 1.5rem (24px)', tw: 'm-6', cat: 'Spacing' },
+      { css: 'margin: 2rem (32px)', tw: 'm-8', cat: 'Spacing' },
+      { css: 'margin: auto', tw: 'm-auto', cat: 'Spacing' },
+      { css: 'margin-left: auto; margin-right: auto', tw: 'mx-auto', cat: 'Spacing' },
+      { css: 'margin-top: auto; margin-bottom: auto', tw: 'my-auto', cat: 'Spacing' },
+      { css: 'margin-top: 0', tw: 'mt-0', cat: 'Spacing' },
+      { css: 'margin-bottom: 0', tw: 'mb-0', cat: 'Spacing' },
+      { css: 'margin-left: 0', tw: 'ml-0', cat: 'Spacing' },
+      { css: 'margin-right: 0', tw: 'mr-0', cat: 'Spacing' },
+      { css: 'margin-left: 1rem; margin-right: 1rem', tw: 'mx-4', cat: 'Spacing' },
+
+      // ── Sizing ──
+      { css: 'width: 100%', tw: 'w-full', cat: 'Sizing' },
+      { css: 'width: 100vw', tw: 'w-screen', cat: 'Sizing' },
+      { css: 'width: min-content', tw: 'w-min', cat: 'Sizing' },
+      { css: 'width: max-content', tw: 'w-max', cat: 'Sizing' },
+      { css: 'width: fit-content', tw: 'w-fit', cat: 'Sizing' },
+      { css: 'width: auto', tw: 'w-auto', cat: 'Sizing' },
+      { css: 'width: 50%', tw: 'w-1/2', cat: 'Sizing' },
+      { css: 'width: 33.333333%', tw: 'w-1/3', cat: 'Sizing' },
+      { css: 'width: 66.666667%', tw: 'w-2/3', cat: 'Sizing' },
+      { css: 'width: 25%', tw: 'w-1/4', cat: 'Sizing' },
+      { css: 'width: 75%', tw: 'w-3/4', cat: 'Sizing' },
+      { css: 'height: 100%', tw: 'h-full', cat: 'Sizing' },
+      { css: 'height: 100vh', tw: 'h-screen', cat: 'Sizing' },
+      { css: 'height: auto', tw: 'h-auto', cat: 'Sizing' },
+      { css: 'height: min-content', tw: 'h-min', cat: 'Sizing' },
+      { css: 'height: max-content', tw: 'h-max', cat: 'Sizing' },
+      { css: 'height: fit-content', tw: 'h-fit', cat: 'Sizing' },
+      { css: 'min-width: 0', tw: 'min-w-0', cat: 'Sizing' },
+      { css: 'min-width: 100%', tw: 'min-w-full', cat: 'Sizing' },
+      { css: 'max-width: none', tw: 'max-w-none', cat: 'Sizing' },
+      { css: 'max-width: 20rem (320px)', tw: 'max-w-xs', cat: 'Sizing' },
+      { css: 'max-width: 24rem (384px)', tw: 'max-w-sm', cat: 'Sizing' },
+      { css: 'max-width: 28rem (448px)', tw: 'max-w-md', cat: 'Sizing' },
+      { css: 'max-width: 32rem (512px)', tw: 'max-w-lg', cat: 'Sizing' },
+      { css: 'max-width: 36rem (576px)', tw: 'max-w-xl', cat: 'Sizing' },
+      { css: 'max-width: 42rem (672px)', tw: 'max-w-2xl', cat: 'Sizing' },
+      { css: 'max-width: 48rem (768px)', tw: 'max-w-3xl', cat: 'Sizing' },
+      { css: 'max-width: 56rem (896px)', tw: 'max-w-4xl', cat: 'Sizing' },
+      { css: 'max-width: 64rem (1024px)', tw: 'max-w-5xl', cat: 'Sizing' },
+      { css: 'max-width: 72rem (1152px)', tw: 'max-w-6xl', cat: 'Sizing' },
+      { css: 'max-width: 80rem (1280px)', tw: 'max-w-7xl', cat: 'Sizing' },
+      { css: 'max-width: 100%', tw: 'max-w-full', cat: 'Sizing' },
+      { css: 'min-height: 0', tw: 'min-h-0', cat: 'Sizing' },
+      { css: 'min-height: 100%', tw: 'min-h-full', cat: 'Sizing' },
+      { css: 'min-height: 100vh', tw: 'min-h-screen', cat: 'Sizing' },
+      { css: 'max-height: 100%', tw: 'max-h-full', cat: 'Sizing' },
+      { css: 'max-height: 100vh', tw: 'max-h-screen', cat: 'Sizing' },
+      { css: 'aspect-ratio: auto', tw: 'aspect-auto', cat: 'Sizing' },
+      { css: 'aspect-ratio: 1 / 1', tw: 'aspect-square', cat: 'Sizing' },
+      { css: 'aspect-ratio: 16 / 9', tw: 'aspect-video', cat: 'Sizing' },
+
+      // ── Typography ──
+      { css: 'font-family: sans-serif', tw: 'font-sans', cat: 'Typography' },
+      { css: 'font-family: serif', tw: 'font-serif', cat: 'Typography' },
+      { css: 'font-family: monospace', tw: 'font-mono', cat: 'Typography' },
+      { css: 'font-size: 0.75rem (12px)', tw: 'text-xs', cat: 'Typography' },
+      { css: 'font-size: 0.875rem (14px)', tw: 'text-sm', cat: 'Typography' },
+      { css: 'font-size: 1rem (16px)', tw: 'text-base', cat: 'Typography' },
+      { css: 'font-size: 1.125rem (18px)', tw: 'text-lg', cat: 'Typography' },
+      { css: 'font-size: 1.25rem (20px)', tw: 'text-xl', cat: 'Typography' },
+      { css: 'font-size: 1.5rem (24px)', tw: 'text-2xl', cat: 'Typography' },
+      { css: 'font-size: 1.875rem (30px)', tw: 'text-3xl', cat: 'Typography' },
+      { css: 'font-size: 2.25rem (36px)', tw: 'text-4xl', cat: 'Typography' },
+      { css: 'font-size: 3rem (48px)', tw: 'text-5xl', cat: 'Typography' },
+      { css: 'font-size: 3.75rem (60px)', tw: 'text-6xl', cat: 'Typography' },
+      { css: 'font-weight: 100', tw: 'font-thin', cat: 'Typography' },
+      { css: 'font-weight: 200', tw: 'font-extralight', cat: 'Typography' },
+      { css: 'font-weight: 300', tw: 'font-light', cat: 'Typography' },
+      { css: 'font-weight: 400', tw: 'font-normal', cat: 'Typography' },
+      { css: 'font-weight: 500', tw: 'font-medium', cat: 'Typography' },
+      { css: 'font-weight: 600', tw: 'font-semibold', cat: 'Typography' },
+      { css: 'font-weight: 700', tw: 'font-bold', cat: 'Typography' },
+      { css: 'font-weight: 800', tw: 'font-extrabold', cat: 'Typography' },
+      { css: 'font-weight: 900', tw: 'font-black', cat: 'Typography' },
+      { css: 'font-style: italic', tw: 'italic', cat: 'Typography' },
+      { css: 'font-style: normal', tw: 'not-italic', cat: 'Typography' },
+      { css: 'text-align: left', tw: 'text-left', cat: 'Typography' },
+      { css: 'text-align: center', tw: 'text-center', cat: 'Typography' },
+      { css: 'text-align: right', tw: 'text-right', cat: 'Typography' },
+      { css: 'text-align: justify', tw: 'text-justify', cat: 'Typography' },
+      { css: 'text-decoration: underline', tw: 'underline', cat: 'Typography' },
+      { css: 'text-decoration: overline', tw: 'overline', cat: 'Typography' },
+      { css: 'text-decoration: line-through', tw: 'line-through', cat: 'Typography' },
+      { css: 'text-decoration: none', tw: 'no-underline', cat: 'Typography' },
+      { css: 'text-transform: uppercase', tw: 'uppercase', cat: 'Typography' },
+      { css: 'text-transform: lowercase', tw: 'lowercase', cat: 'Typography' },
+      { css: 'text-transform: capitalize', tw: 'capitalize', cat: 'Typography' },
+      { css: 'text-transform: none', tw: 'normal-case', cat: 'Typography' },
+      { css: 'line-height: 1', tw: 'leading-none', cat: 'Typography' },
+      { css: 'line-height: 1.25', tw: 'leading-tight', cat: 'Typography' },
+      { css: 'line-height: 1.375', tw: 'leading-snug', cat: 'Typography' },
+      { css: 'line-height: 1.5', tw: 'leading-normal', cat: 'Typography' },
+      { css: 'line-height: 1.625', tw: 'leading-relaxed', cat: 'Typography' },
+      { css: 'line-height: 2', tw: 'leading-loose', cat: 'Typography' },
+      { css: 'letter-spacing: -0.05em', tw: 'tracking-tighter', cat: 'Typography' },
+      { css: 'letter-spacing: -0.025em', tw: 'tracking-tight', cat: 'Typography' },
+      { css: 'letter-spacing: 0em', tw: 'tracking-normal', cat: 'Typography' },
+      { css: 'letter-spacing: 0.025em', tw: 'tracking-wide', cat: 'Typography' },
+      { css: 'letter-spacing: 0.05em', tw: 'tracking-wider', cat: 'Typography' },
+      { css: 'letter-spacing: 0.1em', tw: 'tracking-widest', cat: 'Typography' },
+      { css: 'text-overflow: ellipsis', tw: 'truncate', cat: 'Typography' },
+      { css: 'word-break: break-all', tw: 'break-all', cat: 'Typography' },
+      { css: 'overflow-wrap: break-word', tw: 'break-words', cat: 'Typography' },
+      { css: 'white-space: nowrap', tw: 'whitespace-nowrap', cat: 'Typography' },
+      { css: 'white-space: pre', tw: 'whitespace-pre', cat: 'Typography' },
+      { css: 'white-space: pre-wrap', tw: 'whitespace-pre-wrap', cat: 'Typography' },
+      { css: 'white-space: normal', tw: 'whitespace-normal', cat: 'Typography' },
+      { css: 'vertical-align: baseline', tw: 'align-baseline', cat: 'Typography' },
+      { css: 'vertical-align: top', tw: 'align-top', cat: 'Typography' },
+      { css: 'vertical-align: middle', tw: 'align-middle', cat: 'Typography' },
+      { css: 'vertical-align: bottom', tw: 'align-bottom', cat: 'Typography' },
+      { css: 'list-style-type: none', tw: 'list-none', cat: 'Typography' },
+      { css: 'list-style-type: disc', tw: 'list-disc', cat: 'Typography' },
+      { css: 'list-style-type: decimal', tw: 'list-decimal', cat: 'Typography' },
+
+      // ── Backgrounds ──
+      { css: 'background-color: transparent', tw: 'bg-transparent', cat: 'Backgrounds' },
+      { css: 'background-color: #000', tw: 'bg-black', cat: 'Backgrounds' },
+      { css: 'background-color: #fff', tw: 'bg-white', cat: 'Backgrounds' },
+      { css: 'background-color: (slate-50) #f8fafc', tw: 'bg-slate-50', cat: 'Backgrounds' },
+      { css: 'background-color: (slate-100) #f1f5f9', tw: 'bg-slate-100', cat: 'Backgrounds' },
+      { css: 'background-color: (slate-200) #e2e8f0', tw: 'bg-slate-200', cat: 'Backgrounds' },
+      { css: 'background-color: (slate-500) #64748b', tw: 'bg-slate-500', cat: 'Backgrounds' },
+      { css: 'background-color: (slate-900) #0f172a', tw: 'bg-slate-900', cat: 'Backgrounds' },
+      { css: 'background-color: (blue-500) #3b82f6', tw: 'bg-blue-500', cat: 'Backgrounds' },
+      { css: 'background-color: (red-500) #ef4444', tw: 'bg-red-500', cat: 'Backgrounds' },
+      { css: 'background-color: (green-500) #22c55e', tw: 'bg-green-500', cat: 'Backgrounds' },
+      { css: 'background-color: (yellow-500) #eab308', tw: 'bg-yellow-500', cat: 'Backgrounds' },
+      { css: 'background-size: auto', tw: 'bg-auto', cat: 'Backgrounds' },
+      { css: 'background-size: cover', tw: 'bg-cover', cat: 'Backgrounds' },
+      { css: 'background-size: contain', tw: 'bg-contain', cat: 'Backgrounds' },
+      { css: 'background-position: center', tw: 'bg-center', cat: 'Backgrounds' },
+      { css: 'background-position: top', tw: 'bg-top', cat: 'Backgrounds' },
+      { css: 'background-position: bottom', tw: 'bg-bottom', cat: 'Backgrounds' },
+      { css: 'background-repeat: repeat', tw: 'bg-repeat', cat: 'Backgrounds' },
+      { css: 'background-repeat: no-repeat', tw: 'bg-no-repeat', cat: 'Backgrounds' },
+      { css: 'background-image: linear-gradient(to right, ...)', tw: 'bg-gradient-to-r', cat: 'Backgrounds' },
+      { css: 'background-image: linear-gradient(to bottom, ...)', tw: 'bg-gradient-to-b', cat: 'Backgrounds' },
+      { css: 'background-image: linear-gradient(to bottom right, ...)', tw: 'bg-gradient-to-br', cat: 'Backgrounds' },
+
+      // ── Borders ──
+      { css: 'border-width: 0', tw: 'border-0', cat: 'Borders' },
+      { css: 'border-width: 1px', tw: 'border', cat: 'Borders' },
+      { css: 'border-width: 2px', tw: 'border-2', cat: 'Borders' },
+      { css: 'border-width: 4px', tw: 'border-4', cat: 'Borders' },
+      { css: 'border-width: 8px', tw: 'border-8', cat: 'Borders' },
+      { css: 'border-top-width: 1px', tw: 'border-t', cat: 'Borders' },
+      { css: 'border-right-width: 1px', tw: 'border-r', cat: 'Borders' },
+      { css: 'border-bottom-width: 1px', tw: 'border-b', cat: 'Borders' },
+      { css: 'border-left-width: 1px', tw: 'border-l', cat: 'Borders' },
+      { css: 'border-color: transparent', tw: 'border-transparent', cat: 'Borders' },
+      { css: 'border-color: currentColor', tw: 'border-current', cat: 'Borders' },
+      { css: 'border-color: (gray-200) #e5e7eb', tw: 'border-gray-200', cat: 'Borders' },
+      { css: 'border-color: (gray-300) #d1d5db', tw: 'border-gray-300', cat: 'Borders' },
+      { css: 'border-style: solid', tw: 'border-solid', cat: 'Borders' },
+      { css: 'border-style: dashed', tw: 'border-dashed', cat: 'Borders' },
+      { css: 'border-style: dotted', tw: 'border-dotted', cat: 'Borders' },
+      { css: 'border-style: double', tw: 'border-double', cat: 'Borders' },
+      { css: 'border-style: none', tw: 'border-none', cat: 'Borders' },
+      { css: 'border-radius: 0', tw: 'rounded-none', cat: 'Borders' },
+      { css: 'border-radius: 0.125rem (2px)', tw: 'rounded-sm', cat: 'Borders' },
+      { css: 'border-radius: 0.25rem (4px)', tw: 'rounded', cat: 'Borders' },
+      { css: 'border-radius: 0.375rem (6px)', tw: 'rounded-md', cat: 'Borders' },
+      { css: 'border-radius: 0.5rem (8px)', tw: 'rounded-lg', cat: 'Borders' },
+      { css: 'border-radius: 0.75rem (12px)', tw: 'rounded-xl', cat: 'Borders' },
+      { css: 'border-radius: 1rem (16px)', tw: 'rounded-2xl', cat: 'Borders' },
+      { css: 'border-radius: 1.5rem (24px)', tw: 'rounded-3xl', cat: 'Borders' },
+      { css: 'border-radius: 9999px', tw: 'rounded-full', cat: 'Borders' },
+      { css: 'outline: none', tw: 'outline-none', cat: 'Borders' },
+      { css: 'outline: 2px solid', tw: 'outline', cat: 'Borders' },
+      { css: 'outline-style: dashed', tw: 'outline-dashed', cat: 'Borders' },
+      { css: 'outline-offset: 0', tw: 'outline-offset-0', cat: 'Borders' },
+      { css: 'outline-offset: 2px', tw: 'outline-offset-2', cat: 'Borders' },
+
+      // ── Effects ──
+      { css: 'box-shadow: 0 1px 2px rgba(0,0,0,0.05)', tw: 'shadow-sm', cat: 'Effects' },
+      { css: 'box-shadow: 0 1px 3px rgba(0,0,0,0.1)', tw: 'shadow', cat: 'Effects' },
+      { css: 'box-shadow: 0 4px 6px rgba(0,0,0,0.1)', tw: 'shadow-md', cat: 'Effects' },
+      { css: 'box-shadow: 0 10px 15px rgba(0,0,0,0.1)', tw: 'shadow-lg', cat: 'Effects' },
+      { css: 'box-shadow: 0 20px 25px rgba(0,0,0,0.1)', tw: 'shadow-xl', cat: 'Effects' },
+      { css: 'box-shadow: 0 25px 50px rgba(0,0,0,0.25)', tw: 'shadow-2xl', cat: 'Effects' },
+      { css: 'box-shadow: inset 0 2px 4px rgba(0,0,0,0.05)', tw: 'shadow-inner', cat: 'Effects' },
+      { css: 'box-shadow: none', tw: 'shadow-none', cat: 'Effects' },
+      { css: 'opacity: 0', tw: 'opacity-0', cat: 'Effects' },
+      { css: 'opacity: 0.05', tw: 'opacity-5', cat: 'Effects' },
+      { css: 'opacity: 0.1', tw: 'opacity-10', cat: 'Effects' },
+      { css: 'opacity: 0.25', tw: 'opacity-25', cat: 'Effects' },
+      { css: 'opacity: 0.5', tw: 'opacity-50', cat: 'Effects' },
+      { css: 'opacity: 0.75', tw: 'opacity-75', cat: 'Effects' },
+      { css: 'opacity: 1', tw: 'opacity-100', cat: 'Effects' },
+      { css: 'mix-blend-mode: normal', tw: 'mix-blend-normal', cat: 'Effects' },
+      { css: 'mix-blend-mode: multiply', tw: 'mix-blend-multiply', cat: 'Effects' },
+      { css: 'mix-blend-mode: screen', tw: 'mix-blend-screen', cat: 'Effects' },
+      { css: 'mix-blend-mode: overlay', tw: 'mix-blend-overlay', cat: 'Effects' },
+
+      // ── Filters ──
+      { css: 'filter: blur(4px)', tw: 'blur-sm', cat: 'Filters' },
+      { css: 'filter: blur(8px)', tw: 'blur', cat: 'Filters' },
+      { css: 'filter: blur(12px)', tw: 'blur-md', cat: 'Filters' },
+      { css: 'filter: blur(16px)', tw: 'blur-lg', cat: 'Filters' },
+      { css: 'filter: blur(24px)', tw: 'blur-xl', cat: 'Filters' },
+      { css: 'filter: brightness(0.5)', tw: 'brightness-50', cat: 'Filters' },
+      { css: 'filter: brightness(0.75)', tw: 'brightness-75', cat: 'Filters' },
+      { css: 'filter: brightness(1)', tw: 'brightness-100', cat: 'Filters' },
+      { css: 'filter: brightness(1.25)', tw: 'brightness-125', cat: 'Filters' },
+      { css: 'filter: brightness(1.5)', tw: 'brightness-150', cat: 'Filters' },
+      { css: 'filter: grayscale(100%)', tw: 'grayscale', cat: 'Filters' },
+      { css: 'filter: grayscale(0)', tw: 'grayscale-0', cat: 'Filters' },
+      { css: 'filter: invert(100%)', tw: 'invert', cat: 'Filters' },
+      { css: 'filter: invert(0)', tw: 'invert-0', cat: 'Filters' },
+      { css: 'filter: saturate(0.5)', tw: 'saturate-50', cat: 'Filters' },
+      { css: 'filter: saturate(1)', tw: 'saturate-100', cat: 'Filters' },
+      { css: 'filter: saturate(1.5)', tw: 'saturate-150', cat: 'Filters' },
+      { css: 'filter: sepia(100%)', tw: 'sepia', cat: 'Filters' },
+      { css: 'filter: sepia(0)', tw: 'sepia-0', cat: 'Filters' },
+      { css: 'backdrop-filter: blur(4px)', tw: 'backdrop-blur-sm', cat: 'Filters' },
+      { css: 'backdrop-filter: blur(8px)', tw: 'backdrop-blur', cat: 'Filters' },
+      { css: 'backdrop-filter: blur(12px)', tw: 'backdrop-blur-md', cat: 'Filters' },
+      { css: 'backdrop-filter: blur(16px)', tw: 'backdrop-blur-lg', cat: 'Filters' },
+
+      // ── Transforms ──
+      { css: 'transform: scale(0.5)', tw: 'scale-50', cat: 'Transforms' },
+      { css: 'transform: scale(0.75)', tw: 'scale-75', cat: 'Transforms' },
+      { css: 'transform: scale(0.9)', tw: 'scale-90', cat: 'Transforms' },
+      { css: 'transform: scale(0.95)', tw: 'scale-95', cat: 'Transforms' },
+      { css: 'transform: scale(1)', tw: 'scale-100', cat: 'Transforms' },
+      { css: 'transform: scale(1.05)', tw: 'scale-105', cat: 'Transforms' },
+      { css: 'transform: scale(1.1)', tw: 'scale-110', cat: 'Transforms' },
+      { css: 'transform: scale(1.25)', tw: 'scale-125', cat: 'Transforms' },
+      { css: 'transform: scale(1.5)', tw: 'scale-150', cat: 'Transforms' },
+      { css: 'transform: rotate(0)', tw: 'rotate-0', cat: 'Transforms' },
+      { css: 'transform: rotate(1deg)', tw: 'rotate-1', cat: 'Transforms' },
+      { css: 'transform: rotate(2deg)', tw: 'rotate-2', cat: 'Transforms' },
+      { css: 'transform: rotate(3deg)', tw: 'rotate-3', cat: 'Transforms' },
+      { css: 'transform: rotate(6deg)', tw: 'rotate-6', cat: 'Transforms' },
+      { css: 'transform: rotate(12deg)', tw: 'rotate-12', cat: 'Transforms' },
+      { css: 'transform: rotate(45deg)', tw: 'rotate-45', cat: 'Transforms' },
+      { css: 'transform: rotate(90deg)', tw: 'rotate-90', cat: 'Transforms' },
+      { css: 'transform: rotate(180deg)', tw: 'rotate-180', cat: 'Transforms' },
+      { css: 'transform: translateX(0)', tw: 'translate-x-0', cat: 'Transforms' },
+      { css: 'transform: translateY(0)', tw: 'translate-y-0', cat: 'Transforms' },
+      { css: 'transform: translateX(-50%)', tw: '-translate-x-1/2', cat: 'Transforms' },
+      { css: 'transform: translateY(-50%)', tw: '-translate-y-1/2', cat: 'Transforms' },
+      { css: 'transform-origin: center', tw: 'origin-center', cat: 'Transforms' },
+      { css: 'transform-origin: top', tw: 'origin-top', cat: 'Transforms' },
+      { css: 'transform-origin: top-right', tw: 'origin-top-right', cat: 'Transforms' },
+      { css: 'transform-origin: bottom-left', tw: 'origin-bottom-left', cat: 'Transforms' },
+
+      // ── Transitions & Animation ──
+      { css: 'transition-property: none', tw: 'transition-none', cat: 'Transitions' },
+      { css: 'transition-property: all', tw: 'transition-all', cat: 'Transitions' },
+      { css: 'transition-property: color, background-color, border-color...', tw: 'transition-colors', cat: 'Transitions' },
+      { css: 'transition-property: opacity', tw: 'transition-opacity', cat: 'Transitions' },
+      { css: 'transition-property: box-shadow', tw: 'transition-shadow', cat: 'Transitions' },
+      { css: 'transition-property: transform', tw: 'transition-transform', cat: 'Transitions' },
+      { css: 'transition-duration: 75ms', tw: 'duration-75', cat: 'Transitions' },
+      { css: 'transition-duration: 100ms', tw: 'duration-100', cat: 'Transitions' },
+      { css: 'transition-duration: 150ms', tw: 'duration-150', cat: 'Transitions' },
+      { css: 'transition-duration: 200ms', tw: 'duration-200', cat: 'Transitions' },
+      { css: 'transition-duration: 300ms', tw: 'duration-300', cat: 'Transitions' },
+      { css: 'transition-duration: 500ms', tw: 'duration-500', cat: 'Transitions' },
+      { css: 'transition-duration: 700ms', tw: 'duration-700', cat: 'Transitions' },
+      { css: 'transition-duration: 1000ms', tw: 'duration-1000', cat: 'Transitions' },
+      { css: 'transition-timing-function: ease-linear', tw: 'ease-linear', cat: 'Transitions' },
+      { css: 'transition-timing-function: ease-in', tw: 'ease-in', cat: 'Transitions' },
+      { css: 'transition-timing-function: ease-out', tw: 'ease-out', cat: 'Transitions' },
+      { css: 'transition-timing-function: ease-in-out', tw: 'ease-in-out', cat: 'Transitions' },
+      { css: 'animation: spin 1s linear infinite', tw: 'animate-spin', cat: 'Transitions' },
+      { css: 'animation: ping 1s cubic-bezier(0,0,0.2,1) infinite', tw: 'animate-ping', cat: 'Transitions' },
+      { css: 'animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite', tw: 'animate-pulse', cat: 'Transitions' },
+      { css: 'animation: bounce 1s infinite', tw: 'animate-bounce', cat: 'Transitions' },
+      { css: 'animation: none', tw: 'animate-none', cat: 'Transitions' },
+
+      // ── Interactivity ──
+      { css: 'cursor: auto', tw: 'cursor-auto', cat: 'Interactivity' },
+      { css: 'cursor: default', tw: 'cursor-default', cat: 'Interactivity' },
+      { css: 'cursor: pointer', tw: 'cursor-pointer', cat: 'Interactivity' },
+      { css: 'cursor: wait', tw: 'cursor-wait', cat: 'Interactivity' },
+      { css: 'cursor: text', tw: 'cursor-text', cat: 'Interactivity' },
+      { css: 'cursor: move', tw: 'cursor-move', cat: 'Interactivity' },
+      { css: 'cursor: not-allowed', tw: 'cursor-not-allowed', cat: 'Interactivity' },
+      { css: 'cursor: grab', tw: 'cursor-grab', cat: 'Interactivity' },
+      { css: 'cursor: grabbing', tw: 'cursor-grabbing', cat: 'Interactivity' },
+      { css: 'user-select: none', tw: 'select-none', cat: 'Interactivity' },
+      { css: 'user-select: text', tw: 'select-text', cat: 'Interactivity' },
+      { css: 'user-select: all', tw: 'select-all', cat: 'Interactivity' },
+      { css: 'user-select: auto', tw: 'select-auto', cat: 'Interactivity' },
+      { css: 'pointer-events: none', tw: 'pointer-events-none', cat: 'Interactivity' },
+      { css: 'pointer-events: auto', tw: 'pointer-events-auto', cat: 'Interactivity' },
+      { css: 'resize: none', tw: 'resize-none', cat: 'Interactivity' },
+      { css: 'resize: vertical', tw: 'resize-y', cat: 'Interactivity' },
+      { css: 'resize: horizontal', tw: 'resize-x', cat: 'Interactivity' },
+      { css: 'resize: both', tw: 'resize', cat: 'Interactivity' },
+      { css: 'scroll-behavior: smooth', tw: 'scroll-smooth', cat: 'Interactivity' },
+      { css: 'scroll-behavior: auto', tw: 'scroll-auto', cat: 'Interactivity' },
+      { css: 'appearance: none', tw: 'appearance-none', cat: 'Interactivity' },
+      { css: 'touch-action: none', tw: 'touch-none', cat: 'Interactivity' },
+      { css: 'touch-action: manipulation', tw: 'touch-manipulation', cat: 'Interactivity' },
+    ];
+
+    // ── Categories ──
+    const categories = [...new Set(TAILWIND_CLASSES.map(c => c.cat))];
+
+    // ── State ──
+    let activeCategory = 'All';
+
+    // ── Build category filters ──
+    const catFiltersEl = document.getElementById('cat-filters');
+    const allBtn = document.createElement('button');
+    allBtn.className = 'cat-btn active';
+    allBtn.textContent = 'All';
+    allBtn.addEventListener('click', () => { activeCategory = 'All'; renderTable(); setActiveBtn(allBtn); });
+    catFiltersEl.appendChild(allBtn);
+
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn';
+      btn.textContent = cat;
+      btn.addEventListener('click', () => { activeCategory = cat; renderTable(); setActiveBtn(btn); });
+      catFiltersEl.appendChild(btn);
+    });
+
+    function setActiveBtn(btn) {
+      catFiltersEl.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ── Search ──
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const resultCount = document.getElementById('result-count');
+    const lookupBody = document.getElementById('lookup-body');
+    const noResults = document.getElementById('no-results');
+
+    searchInput.addEventListener('input', () => {
+      searchClear.classList.toggle('visible', searchInput.value.length > 0);
+      renderTable();
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      renderTable();
+      searchInput.focus();
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const escaped = escapeHtml(text);
+      const regex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      return escaped.replace(regex, '<mark>$1</mark>');
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      let filtered = TAILWIND_CLASSES;
+
+      if (activeCategory !== 'All') {
+        filtered = filtered.filter(c => c.cat === activeCategory);
+      }
+
+      if (query) {
+        filtered = filtered.filter(c =>
+          c.css.toLowerCase().includes(query) ||
+          c.tw.toLowerCase().includes(query) ||
+          c.cat.toLowerCase().includes(query)
+        );
+      }
+
+      resultCount.textContent = `Showing ${filtered.length} of ${TAILWIND_CLASSES.length} classes`;
+
+      if (filtered.length === 0) {
+        lookupBody.innerHTML = '';
+        noResults.style.display = 'block';
+        return;
+      }
+      noResults.style.display = 'none';
+
+      lookupBody.innerHTML = filtered.map(c => `
+        <tr>
+          <td class="css-col">${highlightMatch(c.css, query)}</td>
+          <td class="tw-col">${highlightMatch(c.tw, query)}</td>
+          <td class="cat-col">${c.cat}</td>
+          <td class="copy-cell"><button class="copy-mini" data-copy="${escapeHtml(c.tw)}" title="Copy class">📋</button></td>
+        </tr>
+      `).join('');
+
+      // Copy handlers
+      lookupBody.querySelectorAll('.copy-mini').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+            btn.textContent = '✓';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = '📋'; btn.classList.remove('copied'); }, 1200);
+          });
+        });
+      });
+    }
+
+    // ── px/rem reference ──
+    const REM_TABLE = [
+      { tw: '0', rem: '0', px: '0' },
+      { tw: 'px', rem: '1px', px: '1' },
+      { tw: '0.5', rem: '0.125rem', px: '2' },
+      { tw: '1', rem: '0.25rem', px: '4' },
+      { tw: '1.5', rem: '0.375rem', px: '6' },
+      { tw: '2', rem: '0.5rem', px: '8' },
+      { tw: '2.5', rem: '0.625rem', px: '10' },
+      { tw: '3', rem: '0.75rem', px: '12' },
+      { tw: '3.5', rem: '0.875rem', px: '14' },
+      { tw: '4', rem: '1rem', px: '16' },
+      { tw: '5', rem: '1.25rem', px: '20' },
+      { tw: '6', rem: '1.5rem', px: '24' },
+      { tw: '7', rem: '1.75rem', px: '28' },
+      { tw: '8', rem: '2rem', px: '32' },
+      { tw: '9', rem: '2.25rem', px: '36' },
+      { tw: '10', rem: '2.5rem', px: '40' },
+      { tw: '11', rem: '2.75rem', px: '44' },
+      { tw: '12', rem: '3rem', px: '48' },
+      { tw: '14', rem: '3.5rem', px: '56' },
+      { tw: '16', rem: '4rem', px: '64' },
+      { tw: '20', rem: '5rem', px: '80' },
+      { tw: '24', rem: '6rem', px: '96' },
+      { tw: '28', rem: '7rem', px: '112' },
+      { tw: '32', rem: '8rem', px: '128' },
+      { tw: '36', rem: '9rem', px: '144' },
+      { tw: '40', rem: '10rem', px: '160' },
+      { tw: '44', rem: '11rem', px: '176' },
+      { tw: '48', rem: '12rem', px: '192' },
+      { tw: '52', rem: '13rem', px: '208' },
+      { tw: '56', rem: '14rem', px: '224' },
+      { tw: '60', rem: '15rem', px: '240' },
+      { tw: '64', rem: '16rem', px: '256' },
+      { tw: '72', rem: '18rem', px: '288' },
+      { tw: '80', rem: '20rem', px: '320' },
+      { tw: '96', rem: '24rem', px: '384' },
+    ];
+
+    document.getElementById('rem-body').innerHTML = REM_TABLE.map(r =>
+      `<tr><td>${r.tw}</td><td>${r.rem}</td><td>${r.px}px</td></tr>`
+    ).join('');
+
+    // ── Config reference ──
+    const CONFIG_DATA = [
+      {
+        title: 'Breakpoints',
+        content: `sm:  640px  → @media (min-width: 640px)
+md:  768px  → @media (min-width: 768px)
+lg:  1024px → @media (min-width: 1024px)
+xl:  1280px → @media (min-width: 1280px)
+2xl: 1536px → @media (min-width: 1536px)`
+      },
+      {
+        title: 'Default Colors (subset)',
+        content: `slate   → #64748b (500)
+gray    → #6b7280 (500)
+red     → #ef4444 (500)
+orange  → #f97316 (500)
+amber   → #f59e0b (500)
+yellow  → #eab308 (500)
+green   → #22c55e (500)
+blue    → #3b82f6 (500)
+indigo  → #6366f1 (500)
+purple  → #a855f7 (500)
+pink    → #ec4899 (500)`
+      },
+      {
+        title: 'Spacing Scale',
+        content: `1  → 0.25rem (4px)
+2  → 0.5rem  (8px)
+3  → 0.75rem (12px)
+4  → 1rem    (16px)
+5  → 1.25rem (20px)
+6  → 1.5rem  (24px)
+8  → 2rem    (32px)
+10 → 2.5rem  (40px)
+12 → 3rem    (48px)
+16 → 4rem    (64px)
+20 → 5rem    (80px)
+24 → 6rem    (96px)`
+      },
+      {
+        title: 'Font Sizes',
+        content: `text-xs   → 0.75rem  (12px)
+text-sm   → 0.875rem (14px)
+text-base → 1rem     (16px)
+text-lg   → 1.125rem (18px)
+text-xl   → 1.25rem  (20px)
+text-2xl  → 1.5rem   (24px)
+text-3xl  → 1.875rem (30px)
+text-4xl  → 2.25rem  (36px)
+text-5xl  → 3rem     (48px)
+text-6xl  → 3.75rem  (60px)`
+      },
+      {
+        title: 'Border Radius',
+        content: `rounded-none → 0
+rounded-sm   → 0.125rem (2px)
+rounded      → 0.25rem  (4px)
+rounded-md   → 0.375rem (6px)
+rounded-lg   → 0.5rem   (8px)
+rounded-xl   → 0.75rem  (12px)
+rounded-2xl  → 1rem     (16px)
+rounded-3xl  → 1.5rem   (24px)
+rounded-full → 9999px`
+      },
+      {
+        title: 'Box Shadow',
+        content: `shadow-sm   → 0 1px 2px rgba(0,0,0,.05)
+shadow      → 0 1px 3px rgba(0,0,0,.1)
+shadow-md   → 0 4px 6px rgba(0,0,0,.1)
+shadow-lg   → 0 10px 15px rgba(0,0,0,.1)
+shadow-xl   → 0 20px 25px rgba(0,0,0,.1)
+shadow-2xl  → 0 25px 50px rgba(0,0,0,.25)
+shadow-inner → inset 0 2px 4px
+shadow-none → none`
+      }
+    ];
+
+    document.getElementById('config-grid').innerHTML = CONFIG_DATA.map(c =>
+      `<div class="config-card"><h4>${c.title}</h4><pre><code>${escapeHtml(c.content)}</code></pre></div>`
+    ).join('');
+
+    // ── Tabs ──
+    document.querySelectorAll('.tw-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tw-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tw-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Initial render ──
+    renderTable();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

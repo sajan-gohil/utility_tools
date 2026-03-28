@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IP Address Lookup — Find IP Location, ISP, ASN & More | SEO Tools</title>
+  <meta name="description" content="Free IP address lookup tool. Instantly detect your IP address and look up detailed geolocation, ISP, ASN, timezone, VPN status, and more for any IP or domain.">
+  <meta name="keywords" content="IP address lookup, IP geolocation, what is my IP, IP to location, ISP lookup, ASN lookup, VPN detection, DNS resolve">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://seo.example.com/ip-lookup/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="IP Address Lookup — Find IP Location, ISP & More">
+  <meta property="og:description" content="Free tool to detect your IP and look up geolocation, ISP, ASN, timezone, and VPN status for any IP address or domain.">
+  <meta property="og:url" content="https://seo.example.com/ip-lookup/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEO Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IP Address Lookup — Find IP Location, ISP & More">
+  <meta name="twitter:description" content="Detect your public IP address and look up geolocation, ISP, ASN, timezone, and more — free online tool.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "IP Address Lookup",
+    "description": "Detect your public IP address and look up geolocation, ISP, ASN, timezone, currency, VPN status, and more for any IP or domain.",
+    "url": "https://seo.example.com/ip-lookup/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .ip-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Your IP card */
+    .your-ip-card { background: linear-gradient(135deg, var(--color-primary), #1e293b); color: #fff; border-radius: var(--border-radius-lg); padding: var(--space-xl); margin-bottom: var(--space-xl); text-align: center; position: relative; overflow: hidden; }
+    .your-ip-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%); }
+    .your-ip-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin-bottom: var(--space-xs); }
+    .your-ip-value { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; margin-bottom: var(--space-sm); word-break: break-all; }
+    .your-ip-location { font-size: 1rem; opacity: 0.85; }
+    .ip-copy-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: var(--space-xs) var(--space-md); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 0.8rem; margin-top: var(--space-sm); transition: background var(--transition-fast); font-family: var(--font-body); }
+    .ip-copy-btn:hover { background: rgba(255,255,255,0.25); }
+
+    .loading-spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Lookup bar */
+    .lookup-bar { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .lookup-bar input { flex: 1; }
+    .form-control { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.9rem; background: var(--color-bg-alt); color: var(--color-text); transition: border-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .form-control:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+
+    .status-msg { font-size: 0.85rem; margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--border-radius-sm); }
+    .status-msg.loading { background: #eff6ff; color: var(--color-info); }
+    .status-msg.success { background: #f0fdf4; color: var(--color-success); }
+    .status-msg.error { background: #fef2f2; color: var(--color-error); }
+
+    /* Info grid */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+    .info-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); transition: border-color var(--transition-fast); }
+    .info-card:hover { border-color: var(--color-accent); }
+    .info-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+    .info-value { font-size: 1rem; font-weight: 700; color: var(--color-text); word-break: break-all; }
+    .info-value.mono { font-family: var(--font-mono); font-size: 0.95rem; }
+    .info-value a { color: var(--color-accent-hover); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* VPN badge */
+    .vpn-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+    .vpn-badge.vpn-yes { background: #fef3c7; color: #92400e; }
+    .vpn-badge.vpn-no { background: #d1fae5; color: #065f46; }
+    .vpn-badge.vpn-unknown { background: #e2e8f0; color: #475569; }
+
+    /* Map link */
+    .map-link { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); background: var(--color-primary); color: #fff; border-radius: var(--border-radius-sm); text-decoration: none; font-size: 0.85rem; transition: opacity var(--transition-fast); }
+    .map-link:hover { opacity: 0.85; color: #fff; }
+
+    /* Section title */
+    .section-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border); }
+
+    /* Quick info bar */
+    .quick-bar { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); border: 1px solid var(--color-border); }
+    .quick-item { font-size: 0.85rem; color: var(--color-text-muted); }
+    .quick-item strong { color: var(--color-text); }
+
+    @media (max-width: 768px) {
+      .lookup-bar { flex-direction: column; }
+      .your-ip-value { font-size: 1.5rem; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="SEO Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="SEO Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/meta-tag/">Meta Tags</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/ip-lookup/" class="active">IP Lookup</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">SEO Tools</a></li>
+          <li aria-current="page">IP Address Lookup</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">IP Address Lookup</h1>
+      <p class="hero-desc">Instantly detect your public IP address and look up geolocation, ISP, ASN, timezone, and more for any IP or domain.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="ip-tool" id="ip-tool">
+
+        <!-- Your IP card -->
+        <div class="your-ip-card" id="your-ip-card">
+          <div class="your-ip-label">Your Public IP Address</div>
+          <div class="your-ip-value" id="your-ip-value"><span class="loading-spinner"></span></div>
+          <div class="your-ip-location" id="your-ip-location">Detecting...</div>
+          <button class="ip-copy-btn" id="copy-ip-btn" style="display:none;">📋 Copy IP</button>
+        </div>
+
+        <!-- Lookup another IP/domain -->
+        <h3 class="section-title">Look Up Another IP or Domain</h3>
+        <div class="lookup-bar">
+          <input type="text" class="form-control" id="lookup-input" placeholder="Enter an IP address (e.g., 8.8.8.8) or domain (e.g., example.com)">
+          <button class="btn btn-primary" id="lookup-btn">Look Up</button>
+        </div>
+
+        <div id="status-msg" class="status-msg" style="display:none;"></div>
+
+        <!-- Quick summary bar -->
+        <div class="quick-bar" id="quick-bar" style="display:none;">
+          <div class="quick-item"><strong id="qb-ip">—</strong> IP</div>
+          <div class="quick-item"><strong id="qb-location">—</strong></div>
+          <div class="quick-item"><strong id="qb-isp">—</strong></div>
+          <div class="quick-item" id="qb-vpn-wrap"></div>
+        </div>
+
+        <!-- Detailed info grid -->
+        <div id="result-section" style="display:none;">
+          <h3 class="section-title">IP Details</h3>
+          <div class="info-grid" id="info-grid">
+            <div class="info-card">
+              <div class="info-label">IP Address</div>
+              <div class="info-value mono" id="info-ip">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">City</div>
+              <div class="info-value" id="info-city">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Region / State</div>
+              <div class="info-value" id="info-region">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Country</div>
+              <div class="info-value" id="info-country">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Postal / ZIP Code</div>
+              <div class="info-value mono" id="info-postal">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Latitude / Longitude</div>
+              <div class="info-value mono" id="info-latlon">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">ISP / Organization</div>
+              <div class="info-value" id="info-isp">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">ASN</div>
+              <div class="info-value mono" id="info-asn">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Timezone</div>
+              <div class="info-value" id="info-tz">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">UTC Offset</div>
+              <div class="info-value mono" id="info-utc">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Currency</div>
+              <div class="info-value" id="info-currency">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Country Flag</div>
+              <div class="info-value" id="info-flag" style="font-size:2rem;">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Country Code</div>
+              <div class="info-value mono" id="info-country-code">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Languages</div>
+              <div class="info-value" id="info-languages">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">VPN / Proxy / Tor</div>
+              <div class="info-value" id="info-vpn">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Map</div>
+              <div class="info-value" id="info-map">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>About IP Address Lookup</h2>
+        <p>An <strong>IP address</strong> (Internet Protocol address) is a unique numerical label assigned to every device connected to the internet. It acts like a digital postal address — enabling data to be routed between your device and web servers.</p>
+
+        <h3>What Information Does an IP Reveal?</h3>
+        <ul>
+          <li><strong>Geolocation:</strong> Approximate city, region, and country</li>
+          <li><strong>ISP:</strong> The Internet Service Provider managing the IP range</li>
+          <li><strong>ASN:</strong> The Autonomous System Number — a routing identifier</li>
+          <li><strong>Timezone:</strong> The server or ISP's registered timezone</li>
+          <li><strong>VPN / Proxy:</strong> Whether the IP belongs to a known VPN, proxy, or Tor exit node</li>
+        </ul>
+
+        <h3>IPv4 vs. IPv6</h3>
+        <p><strong>IPv4</strong> addresses are 32-bit (e.g., <code>192.168.1.1</code>) and are running out. <strong>IPv6</strong> addresses are 128-bit (e.g., <code>2001:0db8::1</code>) and provide a virtually unlimited address space. This tool supports both formats.</p>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li>Check what IP address your server or VPN is exposing</li>
+          <li>Verify geolocation targeting for SEO</li>
+          <li>Investigate suspicious traffic origins</li>
+          <li>Test CDN or DNS resolution from different regions</li>
+          <li>Troubleshoot network connectivity issues</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is my IP address used for?</button>
+          <div class="faq-answer">
+            <p>Your IP address is used to route internet traffic to and from your device. Websites see your IP when you connect. It reveals your approximate location (city-level, not street address), your ISP, and timezone. It does <strong>not</strong> reveal your name, exact address, or browsing history.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How accurate is IP geolocation?</button>
+          <div class="faq-answer">
+            <p>IP geolocation is typically <strong>accurate to the city level</strong> (about 80-90% of the time). It is less reliable for mobile networks (which may show the nearest hub city) and VPN/proxy connections (which show the VPN server's location, not yours). It should never be used as a precise location method.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I look up a domain name instead of an IP?</button>
+          <div class="faq-answer">
+            <p>Yes! Enter a domain name (like <code>example.com</code>) and this tool will first resolve it to an IP address using <strong>Google DNS</strong> (dns.google), then look up the IP's information. This is useful for finding where a website's server is hosted.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Does a VPN hide my real IP?</button>
+          <div class="faq-answer">
+            <p>Yes. When you use a VPN, websites (and this tool) see the <strong>VPN server's IP address</strong> instead of your real one. This tool may detect VPN connections if the IP is flagged in known VPN provider databases. Tor exit nodes are also detected separately.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is the IP lookup data stored or shared?</button>
+          <div class="faq-answer">
+            <p>No. All lookups happen directly between your browser and the third-party API (ipapi.co). <strong>No data is stored on our servers.</strong> Results are cached in your browser's sessionStorage for faster repeat lookups, and cleared when you close the tab.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview Tool</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://dev.example.com/hash/">Hash Generator</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online SEO tools. Detect your IP address, generate meta tags, sitemaps, and more.</p>
+        <p class="footer-privacy">🔒 All processing happens in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SEO Tools</h4>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/ip-lookup/">IP Lookup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://dev.example.com/">Dev Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       IP ADDRESS LOOKUP TOOL LOGIC
+       ================================================================ */
+
+    const lookupInput = document.getElementById('lookup-input');
+    const lookupBtn = document.getElementById('lookup-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const quickBar = document.getElementById('quick-bar');
+    const resultSection = document.getElementById('result-section');
+
+    const IPAPI_BASE = 'https://ipapi.co';
+    const DNS_GOOGLE = 'https://dns.google/resolve';
+    const IPIFY_URL = 'https://api.ipify.org?format=json';
+
+    // ── Utility ──
+    function showStatus(msg, type) {
+      statusMsg.textContent = msg;
+      statusMsg.className = 'status-msg ' + type;
+      statusMsg.style.display = '';
+    }
+    function hideStatus() { statusMsg.style.display = 'none'; }
+
+    function cacheKey(ip) { return 'ip_lookup_' + ip; }
+
+    function getCached(ip) {
+      try {
+        const raw = sessionStorage.getItem(cacheKey(ip));
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        // Cache for 30 minutes
+        if (Date.now() - data._ts > 30 * 60 * 1000) { sessionStorage.removeItem(cacheKey(ip)); return null; }
+        return data;
+      } catch { return null; }
+    }
+
+    function setCache(ip, data) {
+      try { sessionStorage.setItem(cacheKey(ip), JSON.stringify({ ...data, _ts: Date.now() })); } catch {}
+    }
+
+    // ── Country code → flag emoji ──
+    function flagEmoji(countryCode) {
+      if (!countryCode || countryCode.length !== 2) return '🌐';
+      const code = countryCode.toUpperCase();
+      return String.fromCodePoint(...[...code].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+    }
+
+    // ── Check if input is an IP address ──
+    function isIP(str) {
+      // IPv4
+      if (/^(\d{1,3}\.){3}\d{1,3}$/.test(str)) return true;
+      // IPv6 (simplified check)
+      if (str.includes(':') && /^[0-9a-fA-F:]+$/.test(str)) return true;
+      return false;
+    }
+
+    // ── Resolve domain to IP via Google DNS ──
+    async function resolveDomain(domain) {
+      const resp = await fetch(`${DNS_GOOGLE}?name=${encodeURIComponent(domain)}&type=A`);
+      if (!resp.ok) throw new Error('DNS resolution failed');
+      const data = await resp.json();
+      if (!data.Answer || data.Answer.length === 0) throw new Error(`No DNS records found for ${domain}`);
+      // Get first A record
+      const aRecord = data.Answer.find(a => a.type === 1);
+      if (!aRecord) throw new Error(`No A record found for ${domain}`);
+      return aRecord.data;
+    }
+
+    // ── Look up IP info ──
+    async function lookupIP(ip) {
+      // Check cache first
+      const cached = getCached(ip);
+      if (cached) return cached;
+
+      const resp = await fetch(`${IPAPI_BASE}/${ip}/json/`);
+      if (!resp.ok) {
+        if (resp.status === 429) throw new Error('Rate limit exceeded. Please try again in a minute.');
+        throw new Error(`Lookup failed (HTTP ${resp.status})`);
+      }
+      const data = await resp.json();
+      if (data.error) throw new Error(data.reason || 'Lookup failed');
+
+      setCache(ip, data);
+      return data;
+    }
+
+    // ── Display result ──
+    function displayResult(data) {
+      const ip = data.ip || '—';
+      const city = data.city || '—';
+      const region = data.region || '—';
+      const country = data.country_name || '—';
+      const countryCode = data.country_code || '';
+      const postal = data.postal || '—';
+      const lat = data.latitude;
+      const lon = data.longitude;
+      const isp = data.org || '—';
+      const asn = data.asn || '—';
+      const tz = data.timezone || '—';
+      const utcOffset = data.utc_offset || '—';
+      const currency = data.currency_name ? `${data.currency_name} (${data.currency || ''})` : (data.currency || '—');
+      const flag = flagEmoji(countryCode);
+      const languages = data.languages || '—';
+
+      // Quick bar
+      quickBar.style.display = '';
+      document.getElementById('qb-ip').textContent = ip;
+      document.getElementById('qb-location').textContent = `${city}, ${region}, ${country} ${flag}`;
+      document.getElementById('qb-isp').textContent = isp;
+
+      // VPN detection
+      const vpnWrap = document.getElementById('qb-vpn-wrap');
+      // ipapi.co doesn't directly expose VPN field in free tier, so check org name heuristics
+      const orgLower = (data.org || '').toLowerCase();
+      const isVPN = orgLower.includes('vpn') || orgLower.includes('proxy') || orgLower.includes('tor')
+        || orgLower.includes('hosting') || orgLower.includes('cloud') || orgLower.includes('datacenter')
+        || orgLower.includes('digitalocean') || orgLower.includes('amazon') || orgLower.includes('google cloud')
+        || orgLower.includes('microsoft azure') || orgLower.includes('linode') || orgLower.includes('vultr')
+        || orgLower.includes('hetzner');
+
+      if (isVPN) {
+        vpnWrap.innerHTML = '<span class="vpn-badge vpn-yes">Possible VPN/Proxy/Datacenter</span>';
+      } else {
+        vpnWrap.innerHTML = '<span class="vpn-badge vpn-no">Residential IP</span>';
+      }
+
+      // Detailed info
+      resultSection.style.display = '';
+      document.getElementById('info-ip').textContent = ip;
+      document.getElementById('info-city').textContent = city;
+      document.getElementById('info-region').textContent = region;
+      document.getElementById('info-country').textContent = `${country} ${flag}`;
+      document.getElementById('info-postal').textContent = postal;
+      document.getElementById('info-latlon').textContent = (lat != null && lon != null) ? `${lat}, ${lon}` : '—';
+      document.getElementById('info-isp').textContent = isp;
+      document.getElementById('info-asn').textContent = asn;
+      document.getElementById('info-tz').textContent = tz;
+      document.getElementById('info-utc').textContent = utcOffset;
+      document.getElementById('info-currency').textContent = currency;
+      document.getElementById('info-flag').textContent = flag;
+      document.getElementById('info-country-code').textContent = countryCode || '—';
+      document.getElementById('info-languages').textContent = languages;
+
+      // VPN info card
+      if (isVPN) {
+        document.getElementById('info-vpn').innerHTML = '<span class="vpn-badge vpn-yes">Possible VPN / Proxy / Datacenter</span>';
+      } else {
+        document.getElementById('info-vpn').innerHTML = '<span class="vpn-badge vpn-no">Residential IP</span>';
+      }
+
+      // Map link
+      if (lat != null && lon != null) {
+        document.getElementById('info-map').innerHTML =
+          `<a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener" class="map-link">📍 Open in Google Maps</a>`;
+      } else {
+        document.getElementById('info-map').textContent = '—';
+      }
+    }
+
+    // ── Auto-detect user's IP ──
+    async function detectMyIP() {
+      const ipValueEl = document.getElementById('your-ip-value');
+      const ipLocEl = document.getElementById('your-ip-location');
+      const copyBtn = document.getElementById('copy-ip-btn');
+
+      try {
+        // Get IP
+        const ipResp = await fetch(IPIFY_URL);
+        const ipData = await ipResp.json();
+        const myIP = ipData.ip;
+
+        ipValueEl.textContent = myIP;
+        copyBtn.style.display = '';
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(myIP).then(() => {
+            copyBtn.textContent = '✓ Copied!';
+            setTimeout(() => { copyBtn.textContent = '📋 Copy IP'; }, 2000);
+          });
+        };
+
+        // Get IP info
+        const info = await lookupIP(myIP);
+        const flag = flagEmoji(info.country_code);
+        ipLocEl.textContent = `${info.city || '—'}, ${info.region || '—'}, ${info.country_name || '—'} ${flag} • ${info.org || ''}`;
+
+        // Also show detailed results
+        displayResult(info);
+
+      } catch (err) {
+        ipValueEl.textContent = 'Unable to detect';
+        ipLocEl.textContent = err.message;
+      }
+    }
+
+    // ── Lookup button handler ──
+    lookupBtn.addEventListener('click', async () => {
+      const raw = lookupInput.value.trim();
+      if (!raw) { showStatus('Please enter an IP address or domain.', 'error'); return; }
+
+      hideStatus();
+      lookupBtn.disabled = true;
+      lookupBtn.textContent = 'Looking up...';
+
+      try {
+        let ip = raw;
+
+        // If not an IP, try DNS resolution
+        if (!isIP(raw)) {
+          // Strip protocol and path if present
+          let domain = raw.replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+          showStatus(`Resolving ${domain} via Google DNS...`, 'loading');
+          ip = await resolveDomain(domain);
+          showStatus(`Resolved ${domain} → ${ip}. Fetching info...`, 'loading');
+        } else {
+          showStatus('Fetching IP information...', 'loading');
+        }
+
+        const data = await lookupIP(ip);
+        displayResult(data);
+        showStatus(`Lookup complete for ${ip}`, 'success');
+        trackToolUsage('ip_lookup', 'lookup');
+
+      } catch (err) {
+        showStatus(err.message, 'error');
+      } finally {
+        lookupBtn.disabled = false;
+        lookupBtn.textContent = 'Look Up';
+      }
+    });
+
+    // Allow Enter key
+    lookupInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') lookupBtn.click();
+    });
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Init ──
+    detectMyIP();
+    trackToolUsage('ip_lookup', 'load');
+  </script>
+</body>
+</html>

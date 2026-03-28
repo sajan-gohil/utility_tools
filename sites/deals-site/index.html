@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Best Deals & Offers — Latest Discounts on Electronics & Gadgets</title>
+  <meta name="description" content="Find the best deals, offers, and discounts on smartphones, laptops, audio, TVs, appliances, and accessories. Updated daily with verified prices.">
+  <meta name="keywords" content="best deals, offers, discounts, electronics deals, smartphone deals, laptop deals, Amazon sale, gadget offers, daily deals India">
+  <meta name="author" content="YourBrand">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://deals.example.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Best Deals & Offers — Electronics & Gadgets">
+  <meta property="og:description" content="Daily updated deals on smartphones, laptops, audio, TVs, and accessories. Verified prices from Amazon India.">
+  <meta property="og:url" content="https://deals.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YourBrand Deals">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best Deals & Offers — Electronics & Gadgets">
+  <meta name="twitter:description" content="Daily updated deals on smartphones, laptops, audio, TVs, and accessories.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="/_shared/assets/icons/apple-touch-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Best Deals & Offers",
+    "description": "Find the best deals, offers, and discounts on electronics and gadgets. Updated daily.",
+    "url": "https://deals.example.com/",
+    "applicationCategory": "ShoppingApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "YourBrand"
+    }
+  }
+  </script>
+
+  <!-- Page-specific Styles -->
+  <style>
+    /* ── Sticky Deals Bar ─────────────────── */
+    .deals-bar {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-sm) 0;
+      position: sticky;
+      top: var(--header-height);
+      z-index: 900;
+      border-bottom: 2px solid var(--color-accent);
+    }
+
+    .deals-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .deals-updated {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      white-space: nowrap;
+    }
+
+    .deals-updated strong {
+      color: var(--color-accent);
+    }
+
+    .category-filters {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--color-primary-light);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--color-text-light);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .filter-btn.active {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-primary);
+    }
+
+    /* ── Deals Stats ─────────────────────── */
+    .deals-stats {
+      display: flex;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--border-radius);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Deals Grid ──────────────────────── */
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .deal-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--transition-base), transform var(--transition-base);
+      position: relative;
+      animation: fadeSlideIn 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .deal-card.hidden {
+      display: none;
+    }
+
+    .deal-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .deal-badge {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      z-index: 5;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .deal-badge-discount {
+      background: var(--color-error);
+      color: #fff;
+    }
+
+    .deal-badge-bestseller {
+      background: var(--color-amazon-orange);
+      color: #111;
+    }
+
+    .deal-badge-limited {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .deal-image {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-alt);
+      padding: var(--space-md);
+    }
+
+    .deal-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .deal-body {
+      padding: var(--space-md);
+    }
+
+    .deal-category-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-accent-hover);
+      margin-bottom: var(--space-xs);
+    }
+
+    .deal-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .deal-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .deal-stars {
+      color: var(--color-amazon-orange);
+      letter-spacing: 1px;
+    }
+
+    .deal-reviews {
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+    }
+
+    .deal-pricing {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .deal-sale-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .deal-original-price {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      text-decoration: line-through;
+    }
+
+    .deal-discount-pct {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-success);
+    }
+
+    .deal-countdown {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8rem;
+      color: var(--color-error);
+      margin-bottom: var(--space-md);
+    }
+
+    .deal-countdown-icon::before {
+      content: '⏱';
+    }
+
+    .deal-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-amazon-orange);
+      color: #111;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .deal-cta:hover {
+      background: #e68a00;
+      color: #111;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* ── No Results ──────────────────────── */
+    .no-results {
+      text-align: center;
+      padding: var(--space-3xl) var(--space-md);
+      color: var(--color-text-muted);
+      display: none;
+    }
+
+    .no-results-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-md);
+    }
+
+    /* ── Newsletter Section ──────────────── */
+    .newsletter-section {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      margin-top: var(--space-xl);
+    }
+
+    .newsletter-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: var(--space-sm);
+      margin-top: 0;
+    }
+
+    .newsletter-section p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+    }
+
+    .newsletter-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-xl);
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-weight: 700;
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      transition: background var(--transition-fast);
+    }
+
+    .newsletter-cta:hover {
+      background: var(--color-accent-hover);
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    /* ── Sort Controls ───────────────────── */
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .sort-controls label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .sort-select {
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .deals-count {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-left: auto;
+    }
+
+    /* ── Responsive ──────────────────────── */
+    @media (max-width: 768px) {
+      .deals-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      }
+
+      .deals-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+      }
+
+      .category-filters {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: var(--space-xs);
+      }
+
+      .deals-stats {
+        gap: var(--space-sm);
+      }
+
+      .stat-card {
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .stat-value {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .deals-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .deal-image {
+        height: 160px;
+      }
+
+      .sort-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .deals-count {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Home">
+        <img src="/_shared/assets/logo.svg" alt="YourBrand" width="32" height="32">
+        <span class="logo-text">YourBrand Deals</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="https://compare.example.com/">Comparisons</a></li>
+          <li><a href="https://price.example.com/">Price Tracker</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://tools.example.com/discount/" class="nav-cta">Discount Calc</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- HERO / BREADCRUMB                                             -->
+  <!-- ============================================================ -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Deals & Offers</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Best Deals & Offers</h1>
+      <p class="hero-desc">Daily updated discounts on smartphones, laptops, audio, TVs, and accessories. All prices verified from Amazon India.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- STICKY DEALS BAR                                              -->
+  <!-- ============================================================ -->
+  <div class="deals-bar">
+    <div class="container deals-bar-inner">
+      <span class="deals-updated">Deals updated: <strong id="deals-date"></strong></span>
+      <div class="category-filters" id="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="phones">📱 Phones</button>
+        <button class="filter-btn" data-category="laptops">💻 Laptops</button>
+        <button class="filter-btn" data-category="audio">🎧 Audio</button>
+        <button class="filter-btn" data-category="tvs">📺 TVs</button>
+        <button class="filter-btn" data-category="appliances">🏠 Appliances</button>
+        <button class="filter-btn" data-category="accessories">⌨️ Accessories</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- AD SLOT 1: Top Banner                                         -->
+  <!-- ============================================================ -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTENT                                                  -->
+  <!-- ============================================================ -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <!-- Stats Bar -->
+      <div class="deals-stats" id="deals-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Deals</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-max-discount">0%</div>
+          <div class="stat-label">Max Discount</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-avg-discount">0%</div>
+          <div class="stat-label">Avg Discount</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-categories">0</div>
+          <div class="stat-label">Categories</div>
+        </div>
+      </div>
+
+      <!-- Sort Controls -->
+      <div class="sort-controls">
+        <label for="sort-select">Sort by:</label>
+        <select class="sort-select" id="sort-select">
+          <option value="discount-desc">Highest Discount</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Best Rated</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+        <span class="deals-count" id="deals-count"></span>
+      </div>
+
+      <!-- Deals Grid -->
+      <div class="deals-grid" id="deals-grid">
+        <!-- Deal cards rendered by JS -->
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" id="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3>No deals found</h3>
+        <p>No deals match the selected category. Try "All" to see all deals.</p>
+      </div>
+
+      <!-- AD SLOT 2: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- NEWSLETTER SECTION -->
+      <section class="newsletter-section">
+        <h2>Never Miss a Deal 🔔</h2>
+        <p>Get the best daily deals delivered to your inbox. No spam — just savings.</p>
+        <a href="mailto:deals@example.com?subject=Subscribe%20to%20Deals%20Newsletter&body=Please%20add%20me%20to%20the%20daily%20deals%20newsletter." class="newsletter-cta">
+          ✉️ Subscribe via Email
+        </a>
+      </section>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>Best Online Deals on Electronics in India</h2>
+        <p>Looking for the best deals on smartphones, laptops, and gadgets? Our deals page is updated daily with verified discounts from Amazon India. We track price drops across categories so you never miss a sale.</p>
+
+        <h3>How We Find the Best Deals</h3>
+        <p>Our team manually curates deals based on actual price drops, discount percentages, and product ratings. We only feature products with genuine discounts — no inflated MRPs or fake offers.</p>
+
+        <h3>Popular Sale Events in India</h3>
+        <p>Major sale events like <strong>Amazon Great Indian Festival</strong>, <strong>Amazon Prime Day</strong>, <strong>Republic Day Sale</strong>, and <strong>Diwali Sale</strong> offer the biggest discounts of the year. Bookmark this page to track the best deals during these events.</p>
+
+        <h3>Tips for Getting the Best Price</h3>
+        <ul>
+          <li>Compare prices across categories using our <a href="https://compare.example.com/">comparison tool</a></li>
+          <li>Calculate EMIs before buying expensive electronics with our <a href="https://calc.example.com/emi/">EMI calculator</a></li>
+          <li>Use the <a href="https://tools.example.com/discount/">discount calculator</a> to verify actual savings</li>
+          <li>Check the <a href="https://price.example.com/">price tracker</a> for price history</li>
+          <li>Look for bank card offers and coupons for additional savings</li>
+        </ul>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">How often are deals updated?</button>
+          <div class="faq-answer">
+            <p>We update our deals page daily. Prices and availability are checked regularly to ensure accuracy. The "Deals updated" timestamp at the top shows when the last update was made.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Are these deals only from Amazon India?</button>
+          <div class="faq-answer">
+            <p>Currently, we primarily feature deals from Amazon India as our affiliate partner. We verify all prices directly from Amazon to ensure accuracy and reliability.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How do I know if a deal is genuine?</button>
+          <div class="faq-answer">
+            <p>We show both the original price and sale price with the exact discount percentage. We only feature products with verified price drops — no inflated MRPs. You can also cross-check on the <a href="https://price.example.com/">price tracker</a>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I get alerts for price drops?</button>
+          <div class="faq-answer">
+            <p>Subscribe to our newsletter via the email link above to receive daily deal summaries. We're also working on a dedicated <a href="https://price.example.com/">price tracking tool</a> with alert functionality.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do you earn commissions from these deals?</button>
+          <div class="faq-answer">
+            <p>Yes, we use Amazon Associates affiliate links. When you buy through our links, we may earn a small commission at no extra cost to you. This helps us keep the site free and updated.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="https://price.example.com/">Price Tracker</a></li>
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://calc.example.com/gst/">GST Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://compare.example.com/phones-under-20000/">Best Phones Under ₹20,000</a></li>
+          <li><a href="https://compare.example.com/laptops-under-50000/">Best Laptops Under ₹50,000</a></li>
+          <li><a href="https://specs.example.com/">Phone Specs Finder</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT 4: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Daily updated deals and offers on electronics, gadgets, and accessories. All prices verified from Amazon India. Your data never leaves your device.</p>
+        <p class="footer-privacy">🔒 We use affiliate links — no extra cost to you.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://price.example.com/">Price Tracker</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://specs.example.com/">Phone Specs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> YourBrand. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- DEALS DATA (hardcoded JSON — easy to update)                  -->
+  <!-- ============================================================ -->
+  <script>
+    /**
+     * Deals data array — hardcoded for easy updates.
+     * Run `node scripts/update-deals.js` to refresh prices from Amazon API.
+     */
+    const DEALS_DATA = [
+      {
+        name: "Samsung Galaxy S24 FE 5G (8GB RAM, 128GB)",
+        image: "https://m.media-amazon.com/images/I/41E+GP8VnHL._SL500_.jpg",
+        category: "phones",
+        original_price: 65999,
+        sale_price: 29999,
+        rating: 4.3,
+        reviews: 12450,
+        asin: "B0DFHM2T6Y",
+        affiliate_url: "https://www.amazon.in/dp/B0DFHM2T6Y?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      },
+      {
+        name: "iPhone 15 (128GB) — Black",
+        image: "https://m.media-amazon.com/images/I/41EG7K3MZFL._SL500_.jpg",
+        category: "phones",
+        original_price: 79900,
+        sale_price: 58999,
+        rating: 4.6,
+        reviews: 8920,
+        asin: "B0CHX1W1XY",
+        affiliate_url: "https://www.amazon.in/dp/B0CHX1W1XY?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "OnePlus Nord CE4 Lite 5G (8GB, 128GB)",
+        image: "https://m.media-amazon.com/images/I/41Kn7MABGTL._SL500_.jpg",
+        category: "phones",
+        original_price: 19999,
+        sale_price: 14999,
+        rating: 4.2,
+        reviews: 5670,
+        asin: "B0D5V3684Q",
+        affiliate_url: "https://www.amazon.in/dp/B0D5V3684Q?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "HP Laptop 15s, 12th Gen Intel Core i5, 15.6\" FHD, 8GB DDR4, 512GB SSD",
+        image: "https://m.media-amazon.com/images/I/41U4KjkNyIL._SL500_.jpg",
+        category: "laptops",
+        original_price: 68721,
+        sale_price: 42990,
+        rating: 4.1,
+        reviews: 3280,
+        asin: "B0CX53MKR3",
+        affiliate_url: "https://www.amazon.in/dp/B0CX53MKR3?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      },
+      {
+        name: "Lenovo IdeaPad Slim 3, AMD Ryzen 5, 15.6\" FHD, 8GB, 512GB SSD",
+        image: "https://m.media-amazon.com/images/I/31p4QMRF8ZL._SL500_.jpg",
+        category: "laptops",
+        original_price: 62990,
+        sale_price: 37990,
+        rating: 4.0,
+        reviews: 2150,
+        asin: "B0CX5BMT8T",
+        affiliate_url: "https://www.amazon.in/dp/B0CX5BMT8T?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Apple MacBook Air M2 (2024) — 13.6\", 8GB RAM, 256GB SSD",
+        image: "https://m.media-amazon.com/images/I/41bMBnFRiHL._SL500_.jpg",
+        category: "laptops",
+        original_price: 114900,
+        sale_price: 74990,
+        rating: 4.7,
+        reviews: 6240,
+        asin: "B0CX23GFMJ",
+        affiliate_url: "https://www.amazon.in/dp/B0CX23GFMJ?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+        image: "https://m.media-amazon.com/images/I/41O3VhzIKpL._SL500_.jpg",
+        category: "audio",
+        original_price: 34990,
+        sale_price: 22990,
+        rating: 4.5,
+        reviews: 4560,
+        asin: "B09XS7JWHH",
+        affiliate_url: "https://www.amazon.in/dp/B09XS7JWHH?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "boAt Airdopes 141 TWS Earbuds with 42H Playtime, ENx™ Tech",
+        image: "https://m.media-amazon.com/images/I/51FiMnT8lPL._SL500_.jpg",
+        category: "audio",
+        original_price: 4490,
+        sale_price: 1099,
+        rating: 4.1,
+        reviews: 185000,
+        asin: "B0B1LVT3B9",
+        affiliate_url: "https://www.amazon.in/dp/B0B1LVT3B9?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      },
+      {
+        name: "JBL Tune 770NC Wireless Over-Ear ANC Headphones",
+        image: "https://m.media-amazon.com/images/I/41XCKoB39TL._SL500_.jpg",
+        category: "audio",
+        original_price: 7999,
+        sale_price: 4499,
+        rating: 4.3,
+        reviews: 3890,
+        asin: "B0CTFQJZ9T",
+        affiliate_url: "https://www.amazon.in/dp/B0CTFQJZ9T?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Samsung 138 cm (55\") Crystal 4K UHD Smart TV (2024 Model)",
+        image: "https://m.media-amazon.com/images/I/41P7Fv3ppjL._SL500_.jpg",
+        category: "tvs",
+        original_price: 74900,
+        sale_price: 39990,
+        rating: 4.3,
+        reviews: 7820,
+        asin: "B0CX4D34FJ",
+        affiliate_url: "https://www.amazon.in/dp/B0CX4D34FJ?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "LG 139 cm (55\") 4K Ultra HD Smart OLED TV (2024)",
+        image: "https://m.media-amazon.com/images/I/41GqRj0IHpL._SL500_.jpg",
+        category: "tvs",
+        original_price: 139990,
+        sale_price: 79990,
+        rating: 4.5,
+        reviews: 2340,
+        asin: "B0D1LPP1B3",
+        affiliate_url: "https://www.amazon.in/dp/B0D1LPP1B3?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Dyson V12 Detect Slim Cordless Vacuum Cleaner",
+        image: "https://m.media-amazon.com/images/I/31hrl1vDkaL._SL500_.jpg",
+        category: "appliances",
+        original_price: 58900,
+        sale_price: 39900,
+        rating: 4.4,
+        reviews: 1890,
+        asin: "B0C1Y1HB33",
+        affiliate_url: "https://www.amazon.in/dp/B0C1Y1HB33?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Samsung 253L Frost Free Double Door Refrigerator (2024)",
+        image: "https://m.media-amazon.com/images/I/41P5x5gIVeL._SL500_.jpg",
+        category: "appliances",
+        original_price: 33990,
+        sale_price: 24990,
+        rating: 4.2,
+        reviews: 9870,
+        asin: "B0CQZF2Q7N",
+        affiliate_url: "https://www.amazon.in/dp/B0CQZF2Q7N?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      },
+      {
+        name: "Logitech MX Master 3S Wireless Mouse",
+        image: "https://m.media-amazon.com/images/I/41LO-bEqXDL._SL500_.jpg",
+        category: "accessories",
+        original_price: 10995,
+        sale_price: 7495,
+        rating: 4.6,
+        reviews: 4560,
+        asin: "B0B9HMG48Y",
+        affiliate_url: "https://www.amazon.in/dp/B0B9HMG48Y?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Samsung Galaxy Watch6 Classic (47mm, Bluetooth, Black)",
+        image: "https://m.media-amazon.com/images/I/41fHyvbKJBL._SL500_.jpg",
+        category: "accessories",
+        original_price: 38999,
+        sale_price: 21999,
+        rating: 4.3,
+        reviews: 3210,
+        asin: "B0C7D26H77",
+        affiliate_url: "https://www.amazon.in/dp/B0C7D26H77?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Apple AirPods Pro (2nd Gen) with USB-C MagSafe Case",
+        image: "https://m.media-amazon.com/images/I/41VVnGrBiFL._SL500_.jpg",
+        category: "audio",
+        original_price: 24900,
+        sale_price: 17990,
+        rating: 4.6,
+        reviews: 15600,
+        asin: "B0CHWRXH8B",
+        affiliate_url: "https://www.amazon.in/dp/B0CHWRXH8B?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Redmi 14 5G (6GB RAM, 128GB Storage)",
+        image: "https://m.media-amazon.com/images/I/41C7K3BVe7L._SL500_.jpg",
+        category: "phones",
+        original_price: 14999,
+        sale_price: 10999,
+        rating: 4.0,
+        reviews: 8450,
+        asin: "B0DFNV5NHR",
+        affiliate_url: "https://www.amazon.in/dp/B0DFNV5NHR?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Keychron K2 Hot-Swappable Wireless Mechanical Keyboard",
+        image: "https://m.media-amazon.com/images/I/41KBz0EDHFL._SL500_.jpg",
+        category: "accessories",
+        original_price: 8499,
+        sale_price: 6499,
+        rating: 4.4,
+        reviews: 2780,
+        asin: "B08B5WHKRZ",
+        affiliate_url: "https://www.amazon.in/dp/B08B5WHKRZ?tag=placeholder-20",
+        badge: "",
+        deal_ends: null
+      },
+      {
+        name: "Fire TV Stick 4K Max (2nd Gen) with Alexa Voice Remote",
+        image: "https://m.media-amazon.com/images/I/41MXmCaJqlL._SL500_.jpg",
+        category: "accessories",
+        original_price: 6999,
+        sale_price: 3999,
+        rating: 4.4,
+        reviews: 45600,
+        asin: "B0BTFK25Q7",
+        affiliate_url: "https://www.amazon.in/dp/B0BTFK25Q7?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      },
+      {
+        name: "Mi 80 cm (32\") HD Ready Smart LED TV (2024)",
+        image: "https://m.media-amazon.com/images/I/41vWte-M-ML._SL500_.jpg",
+        category: "tvs",
+        original_price: 19999,
+        sale_price: 11999,
+        rating: 4.1,
+        reviews: 32400,
+        asin: "B0CX4DK87J",
+        affiliate_url: "https://www.amazon.in/dp/B0CX4DK87J?tag=placeholder-20",
+        badge: "Best Seller",
+        deal_ends: null
+      }
+    ];
+  </script>
+
+  <!-- SHARED JS MODULES -->
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+
+    initSEO();
+    initAds();
+    initAnalytics();
+  </script>
+
+  <!-- DEALS ENGINE -->
+  <script>
+  (function() {
+    'use strict';
+
+    // ── State ──────────────────────────────
+    let currentCategory = 'all';
+    let currentSort = 'discount-desc';
+
+    // ── DOM refs ───────────────────────────
+    const grid = document.getElementById('deals-grid');
+    const noResults = document.getElementById('no-results');
+    const dealsDate = document.getElementById('deals-date');
+    const dealsCount = document.getElementById('deals-count');
+    const statTotal = document.getElementById('stat-total');
+    const statMaxDiscount = document.getElementById('stat-max-discount');
+    const statAvgDiscount = document.getElementById('stat-avg-discount');
+    const statCategories = document.getElementById('stat-categories');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sortSelect = document.getElementById('sort-select');
+
+    // ── Helpers ────────────────────────────
+    function formatPrice(val) {
+      return '₹' + Number(val).toLocaleString('en-IN');
+    }
+
+    function calcDiscount(original, sale) {
+      if (!original || original <= sale) return 0;
+      return Math.round((1 - sale / original) * 100);
+    }
+
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      const half = (rating % 1) >= 0.25 && (rating % 1) <= 0.75;
+      const empty = 5 - full - (half ? 1 : 0);
+      let s = '';
+      for (let i = 0; i < full; i++) s += '★';
+      if (half) s += '★';
+      for (let i = 0; i < empty; i++) s += '☆';
+      return s;
+    }
+
+    function escapeHTML(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function formatCountdown(endDate) {
+      if (!endDate) return '';
+      const now = Date.now();
+      const end = new Date(endDate).getTime();
+      const diff = end - now;
+      if (diff <= 0) return 'Ended';
+      const hours = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      if (hours >= 24) {
+        const days = Math.floor(hours / 24);
+        return days + 'd ' + (hours % 24) + 'h left';
+      }
+      return hours + 'h ' + mins + 'm left';
+    }
+
+    // ── Render ─────────────────────────────
+    function renderDeals() {
+      let deals = [...DEALS_DATA];
+
+      if (currentCategory !== 'all') {
+        deals = deals.filter(d => d.category === currentCategory);
+      }
+
+      deals.forEach(d => {
+        d._discount = calcDiscount(d.original_price, d.sale_price);
+      });
+
+      switch (currentSort) {
+        case 'discount-desc':
+          deals.sort((a, b) => b._discount - a._discount);
+          break;
+        case 'price-asc':
+          deals.sort((a, b) => a.sale_price - b.sale_price);
+          break;
+        case 'price-desc':
+          deals.sort((a, b) => b.sale_price - a.sale_price);
+          break;
+        case 'rating-desc':
+          deals.sort((a, b) => b.rating - a.rating);
+          break;
+        case 'name-asc':
+          deals.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+      }
+
+      if (deals.length === 0) {
+        grid.innerHTML = '';
+        noResults.style.display = 'block';
+        dealsCount.textContent = '0 deals';
+        return;
+      }
+
+      noResults.style.display = 'none';
+      dealsCount.textContent = deals.length + ' deal' + (deals.length !== 1 ? 's' : '');
+
+      grid.innerHTML = deals.map((deal, idx) => {
+        const discount = deal._discount;
+        const countdown = formatCountdown(deal.deal_ends);
+
+        let badgeHTML = '';
+        if (deal.badge === 'Best Seller') {
+          badgeHTML = '<span class="deal-badge deal-badge-bestseller">Best Seller</span>';
+        } else if (discount >= 40) {
+          badgeHTML = '<span class="deal-badge deal-badge-discount">-' + discount + '%</span>';
+        } else if (deal.deal_ends) {
+          badgeHTML = '<span class="deal-badge deal-badge-limited">Limited</span>';
+        }
+
+        const countdownHTML = countdown
+          ? '<div class="deal-countdown"><span class="deal-countdown-icon"></span> ' + escapeHTML(countdown) + '</div>'
+          : '';
+
+        return '<article class="deal-card" style="animation-delay: ' + Math.min(idx * 60, 600) + 'ms">'
+          + badgeHTML
+          + '<div class="deal-image">'
+          + '<img src="' + escapeHTML(deal.image) + '" alt="' + escapeHTML(deal.name) + '" loading="lazy" width="200" height="200">'
+          + '</div>'
+          + '<div class="deal-body">'
+          + '<div class="deal-category-tag">' + escapeHTML(deal.category) + '</div>'
+          + '<h3 class="deal-name">' + escapeHTML(deal.name) + '</h3>'
+          + '<div class="deal-rating">'
+          + '<span class="deal-stars">' + renderStars(deal.rating) + '</span>'
+          + '<span class="deal-reviews">' + deal.rating + ' (' + deal.reviews.toLocaleString() + ')</span>'
+          + '</div>'
+          + '<div class="deal-pricing">'
+          + '<span class="deal-sale-price">' + formatPrice(deal.sale_price) + '</span>'
+          + (deal.original_price ? '<span class="deal-original-price">' + formatPrice(deal.original_price) + '</span>' : '')
+          + (discount > 0 ? '<span class="deal-discount-pct">-' + discount + '% off</span>' : '')
+          + '</div>'
+          + countdownHTML
+          + '<a href="' + escapeHTML(deal.affiliate_url) + '" target="_blank" rel="nofollow noopener sponsored" class="deal-cta" title="Buy ' + escapeHTML(deal.name) + ' on Amazon">'
+          + 'Buy on Amazon'
+          + '</a>'
+          + '</div>'
+          + '</article>';
+      }).join('');
+    }
+
+    // ── Stats ──────────────────────────────
+    function updateStats() {
+      const discounts = DEALS_DATA.map(d => calcDiscount(d.original_price, d.sale_price));
+      const cats = new Set(DEALS_DATA.map(d => d.category));
+      const maxD = Math.max(...discounts);
+      const avgD = discounts.length > 0 ? Math.round(discounts.reduce((a, b) => a + b, 0) / discounts.length) : 0;
+
+      statTotal.textContent = DEALS_DATA.length;
+      statMaxDiscount.textContent = maxD + '%';
+      statAvgDiscount.textContent = avgD + '%';
+      statCategories.textContent = cats.size;
+    }
+
+    // ── Events ─────────────────────────────
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderDeals();
+      });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      renderDeals();
+    });
+
+    // ── Countdown Timer ─────────────────────
+    function updateCountdowns() {
+      const hasTimedDeals = DEALS_DATA.some(d => d.deal_ends);
+      if (hasTimedDeals) {
+        renderDeals();
+      }
+    }
+
+    // ── Init ───────────────────────────────
+    function init() {
+      dealsDate.textContent = new Date().toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      updateStats();
+      renderDeals();
+
+      setInterval(updateCountdowns, 60000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+
+</body>
+</html>

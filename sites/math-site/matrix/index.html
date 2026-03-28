@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Matrix Calculator — Free Online Matrix Operations | Math Tools</title>
+  <meta name="description" content="Free online matrix calculator. Perform addition, subtraction, multiplication, transpose, determinant, inverse, rank, eigenvalues, and more with step-by-step solutions.">
+  <meta name="keywords" content="matrix calculator, determinant calculator, inverse matrix, matrix multiplication, transpose matrix, eigenvalue calculator, Gaussian elimination, linear algebra calculator">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://math.example.com/matrix/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Matrix Calculator — Free Online Matrix Operations">
+  <meta property="og:description" content="Add, subtract, multiply matrices. Find determinant, inverse, transpose, rank, eigenvalues with step-by-step working.">
+  <meta property="og:url" content="https://math.example.com/matrix/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Math Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matrix Calculator — Free Online Matrix Operations">
+  <meta name="twitter:description" content="Add, subtract, multiply matrices. Find determinant, inverse, transpose, rank, eigenvalues.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Matrix Calculator",
+    "description": "Free online matrix calculator with determinant, inverse, transpose, rank, eigenvalues, and step-by-step solutions.",
+    "url": "https://math.example.com/matrix/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* ── Matrix Calculator Styles ── */
+    .matrix-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .matrix-section { margin-bottom: var(--space-xl); }
+    .matrix-section h3 { margin-top: 0; margin-bottom: var(--space-md); }
+
+    /* Dimension controls */
+    .dim-controls { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .dim-controls label { font-weight: 600; font-size: 0.9rem; color: var(--color-text); }
+    .dim-select { width: 60px; padding: var(--space-xs) var(--space-sm); border: 2px solid var(--color-border); border-radius: var(--border-radius-sm); font-family: var(--font-body); font-size: 0.9rem; text-align: center; }
+    .dim-select:focus { border-color: var(--color-accent); outline: none; }
+
+    /* Matrix Grid */
+    .matrix-grid-wrap { overflow-x: auto; margin-bottom: var(--space-md); }
+    .matrix-grid { display: inline-grid; gap: 4px; }
+    .matrix-grid input {
+      width: 64px; height: 40px; text-align: center; border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-sm); font-family: var(--font-mono); font-size: 0.9rem;
+      background: var(--color-bg); color: var(--color-text); outline: none; transition: border-color var(--transition-fast);
+    }
+    .matrix-grid input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-light); }
+    .matrix-bracket { display: flex; align-items: stretch; gap: var(--space-sm); }
+    .bracket-left, .bracket-right {
+      width: 8px; border: 2px solid var(--color-primary); flex-shrink: 0;
+    }
+    .bracket-left { border-right: none; border-radius: 4px 0 0 4px; }
+    .bracket-right { border-left: none; border-radius: 0 4px 4px 0; }
+
+    /* Single matrix ops */
+    .single-ops { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .dual-ops { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+
+    /* Result matrix */
+    .result-matrix-wrap { margin-top: var(--space-lg); }
+    .result-matrix-wrap h4 { margin-bottom: var(--space-sm); color: var(--color-primary); }
+    .result-grid { display: inline-grid; gap: 4px; }
+    .result-grid .cell {
+      width: 80px; height: 40px; display: flex; align-items: center; justify-content: center;
+      background: var(--color-accent-light); border: 1px solid var(--color-accent); border-radius: var(--border-radius-sm);
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--color-primary);
+    }
+    .scalar-result { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-accent-hover); padding: var(--space-md); background: var(--color-accent-light); border-radius: var(--border-radius); display: inline-block; }
+
+    /* Steps */
+    .steps-toggle { margin-top: var(--space-md); }
+    .steps-content { display: none; margin-top: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; white-space: pre-wrap; line-height: 1.8; max-height: 400px; overflow-y: auto; }
+    .steps-content.open { display: block; }
+
+    /* Error */
+    .matrix-error { color: var(--color-error); font-weight: 600; padding: var(--space-md); background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--border-radius); margin-top: var(--space-md); }
+    .matrix-error.hidden { display: none; }
+
+    /* Two-matrix layout */
+    .matrices-row { display: flex; gap: var(--space-xl); flex-wrap: wrap; align-items: flex-start; }
+    .matrix-col { flex: 1; min-width: 260px; }
+
+    @media (max-width: 768px) {
+      .matrix-grid input { width: 52px; height: 36px; font-size: 0.8rem; }
+      .result-grid .cell { width: 64px; font-size: 0.8rem; }
+      .matrices-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Math Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/scientific-calc/">Scientific</a></li>
+          <li><a href="/matrix/" class="active">Matrix</a></li>
+          <li><a href="/statistics/">Statistics</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Math Tools</a></li>
+          <li aria-current="page">Matrix Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Matrix Calculator</h1>
+      <p class="hero-desc">Perform matrix operations — add, subtract, multiply, transpose, determinant, inverse, rank, eigenvalues — with step-by-step working.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="matrix-tool" id="matrix-tool">
+
+        <!-- ═══ MATRIX A + B INPUT ═══ -->
+        <div class="matrices-row">
+          <!-- Matrix A -->
+          <div class="matrix-col">
+            <div class="matrix-section">
+              <h3>Matrix A</h3>
+              <div class="dim-controls">
+                <label>Rows:</label>
+                <select class="dim-select" id="a-rows">
+                  <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+                <span>×</span>
+                <label>Cols:</label>
+                <select class="dim-select" id="a-cols">
+                  <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+                <button class="btn btn-outline btn-sm" id="a-random">Random</button>
+                <button class="btn btn-outline btn-sm" id="a-clear">Clear</button>
+                <button class="btn btn-outline btn-sm" id="a-identity">I</button>
+              </div>
+              <div class="matrix-grid-wrap">
+                <div class="matrix-bracket">
+                  <div class="bracket-left"></div>
+                  <div class="matrix-grid" id="grid-a"></div>
+                  <div class="bracket-right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matrix B -->
+          <div class="matrix-col">
+            <div class="matrix-section">
+              <h3>Matrix B</h3>
+              <div class="dim-controls">
+                <label>Rows:</label>
+                <select class="dim-select" id="b-rows">
+                  <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+                <span>×</span>
+                <label>Cols:</label>
+                <select class="dim-select" id="b-cols">
+                  <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+                <button class="btn btn-outline btn-sm" id="b-random">Random</button>
+                <button class="btn btn-outline btn-sm" id="b-clear">Clear</button>
+                <button class="btn btn-outline btn-sm" id="b-identity">I</button>
+              </div>
+              <div class="matrix-grid-wrap">
+                <div class="matrix-bracket">
+                  <div class="bracket-left"></div>
+                  <div class="matrix-grid" id="grid-b"></div>
+                  <div class="bracket-right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ OPERATIONS ON A ONLY ═══ -->
+        <div class="matrix-section">
+          <h3>Operations on Matrix A</h3>
+          <div class="single-ops">
+            <button class="btn btn-primary btn-sm" data-op="det">Determinant</button>
+            <button class="btn btn-primary btn-sm" data-op="inv">Inverse</button>
+            <button class="btn btn-primary btn-sm" data-op="trans-a">Transpose</button>
+            <button class="btn btn-primary btn-sm" data-op="rank">Rank</button>
+            <button class="btn btn-primary btn-sm" data-op="ref">Row Echelon</button>
+            <button class="btn btn-primary btn-sm" data-op="eigen">Eigenvalues</button>
+            <button class="btn btn-primary btn-sm" data-op="trace">Trace</button>
+          </div>
+        </div>
+
+        <!-- ═══ OPERATIONS ON A + B ═══ -->
+        <div class="matrix-section">
+          <h3>Operations on A and B</h3>
+          <div class="dual-ops">
+            <button class="btn btn-secondary btn-sm" data-op="add">A + B</button>
+            <button class="btn btn-secondary btn-sm" data-op="sub">A − B</button>
+            <button class="btn btn-secondary btn-sm" data-op="mul">A × B</button>
+            <button class="btn btn-secondary btn-sm" data-op="scalar">Scalar × A</button>
+          </div>
+          <div class="dim-controls" id="scalar-input-wrap" style="display:none;">
+            <label>Scalar value:</label>
+            <input type="number" class="form-control" id="scalar-value" value="2" style="width:100px;">
+          </div>
+        </div>
+
+        <!-- ═══ RESULT ═══ -->
+        <div class="matrix-error hidden" id="matrix-error"></div>
+        <div class="result-matrix-wrap" id="result-area" style="display:none;">
+          <h4 id="result-title">Result</h4>
+          <div id="result-content"></div>
+
+          <!-- Step-by-step -->
+          <div class="steps-toggle">
+            <button class="btn btn-outline btn-sm" id="toggle-steps-btn">Show Steps</button>
+          </div>
+          <div class="steps-content" id="steps-content"></div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>What Is a Matrix Calculator?</h2>
+        <p>A matrix calculator helps you perform <strong>linear algebra operations</strong> on matrices (rectangular arrays of numbers). This tool supports matrices from 1×1 up to 6×6, covering common operations needed in mathematics, physics, engineering, and computer science.</p>
+
+        <h3>Supported Operations</h3>
+        <ul>
+          <li><strong>Determinant:</strong> Find the determinant using cofactor expansion, with step-by-step working.</li>
+          <li><strong>Inverse:</strong> Calculate the inverse matrix using Gaussian elimination (augmented matrix method).</li>
+          <li><strong>Transpose:</strong> Flip rows and columns of a matrix.</li>
+          <li><strong>Rank:</strong> Find the rank via row echelon form.</li>
+          <li><strong>Row Echelon Form:</strong> Reduce matrix using Gaussian elimination.</li>
+          <li><strong>Eigenvalues:</strong> Compute eigenvalues for 2×2 and 3×3 matrices using the characteristic equation.</li>
+          <li><strong>Trace:</strong> Sum of diagonal elements.</li>
+          <li><strong>Addition &amp; Subtraction:</strong> Element-wise operations on same-dimension matrices.</li>
+          <li><strong>Multiplication:</strong> Standard matrix multiplication (A×B where cols(A) = rows(B)).</li>
+          <li><strong>Scalar Multiplication:</strong> Multiply every element by a constant.</li>
+        </ul>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Set the dimensions for Matrix A (and Matrix B if needed).</li>
+          <li>Enter values in the grid cells. Use <strong>Random</strong> to fill with sample values or <strong>I</strong> for identity matrix.</li>
+          <li>Click an operation button. The result appears below with an optional step-by-step explanation.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What size matrices are supported?</button>
+          <div class="faq-answer">
+            <p>This calculator supports matrices from <strong>1×1 to 6×6</strong>. For determinant, inverse, and eigenvalue calculations, the matrix must be square. For multiplication, the number of columns in A must equal the number of rows in B.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How are eigenvalues calculated?</button>
+          <div class="faq-answer">
+            <p>Eigenvalues are computed by solving the <strong>characteristic equation</strong> det(A − λI) = 0. For 2×2 matrices, this gives a quadratic equation. For 3×3 matrices, it gives a cubic equation solved analytically. Larger matrices are not supported for eigenvalue computation in this tool.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What happens if the matrix is singular?</button>
+          <div class="faq-answer">
+            <p>A singular matrix (determinant = 0) does not have an inverse. The tool will display an error message explaining this. Other operations like transpose, rank, and row echelon form still work on singular matrices.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Are step-by-step solutions provided?</button>
+          <div class="faq-answer">
+            <p>Yes! Click <strong>"Show Steps"</strong> after computing an operation to see the step-by-step working. Steps are available for determinant (cofactor expansion), inverse (Gaussian elimination), and row echelon form.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data stored or sent anywhere?</button>
+          <div class="faq-answer">
+            <p>No. All calculations happen <strong>entirely in your browser</strong>. No data is sent to any server.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="/statistics/">Statistics Calculator</a></li>
+          <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+          <li><a href="https://tools.example.com/unit/">Unit Converter</a></li>
+          <li><a href="https://dev.example.com/hash/">Hash Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://tools.example.com/currency/">Currency Converter</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online math tools for students and professionals. No sign-up needed. All calculations happen in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><a href="/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="/matrix/">Matrix Calculator</a></li>
+          <li><a href="/statistics/">Statistics Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Finance Calculators</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+
+  <script>
+  /* ================================================================
+     MATRIX CALCULATOR — Full Linear Algebra Engine
+     ================================================================ */
+  (function() {
+    'use strict';
+
+    // ── DOM References ──
+    const gridA = document.getElementById('grid-a');
+    const gridB = document.getElementById('grid-b');
+    const aRowsSel = document.getElementById('a-rows');
+    const aColsSel = document.getElementById('a-cols');
+    const bRowsSel = document.getElementById('b-rows');
+    const bColsSel = document.getElementById('b-cols');
+    const resultArea = document.getElementById('result-area');
+    const resultTitle = document.getElementById('result-title');
+    const resultContent = document.getElementById('result-content');
+    const errorEl = document.getElementById('matrix-error');
+    const stepsContent = document.getElementById('steps-content');
+    const scalarWrap = document.getElementById('scalar-input-wrap');
+    const scalarInput = document.getElementById('scalar-value');
+
+    // ── Grid Builders ──
+    function buildGrid(container, rows, cols) {
+      container.innerHTML = '';
+      container.style.gridTemplateColumns = `repeat(${cols}, 64px)`;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.value = '0';
+          inp.dataset.row = r;
+          inp.dataset.col = c;
+          inp.setAttribute('aria-label', `Row ${r+1}, Column ${c+1}`);
+          container.appendChild(inp);
+        }
+      }
+    }
+
+    function getMatrix(container, rows, cols) {
+      const inputs = container.querySelectorAll('input');
+      const m = [];
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        const row = [];
+        for (let c = 0; c < cols; c++) {
+          row.push(parseFloat(inputs[idx++].value) || 0);
+        }
+        m.push(row);
+      }
+      return m;
+    }
+
+    function getDimA() { return { rows: parseInt(aRowsSel.value), cols: parseInt(aColsSel.value) }; }
+    function getDimB() { return { rows: parseInt(bRowsSel.value), cols: parseInt(bColsSel.value) }; }
+    function getA() { const d = getDimA(); return getMatrix(gridA, d.rows, d.cols); }
+    function getB() { const d = getDimB(); return getMatrix(gridB, d.rows, d.cols); }
+
+    function rebuildA() { const d = getDimA(); buildGrid(gridA, d.rows, d.cols); }
+    function rebuildB() { const d = getDimB(); buildGrid(gridB, d.rows, d.cols); }
+
+    aRowsSel.addEventListener('change', rebuildA);
+    aColsSel.addEventListener('change', rebuildA);
+    bRowsSel.addEventListener('change', rebuildB);
+    bColsSel.addEventListener('change', rebuildB);
+
+    // Random fill
+    function randomFill(container, rows, cols) {
+      const inputs = container.querySelectorAll('input');
+      inputs.forEach(inp => { inp.value = Math.floor(Math.random() * 19) - 9; });
+    }
+    document.getElementById('a-random').addEventListener('click', () => { const d = getDimA(); randomFill(gridA, d.rows, d.cols); });
+    document.getElementById('b-random').addEventListener('click', () => { const d = getDimB(); randomFill(gridB, d.rows, d.cols); });
+
+    // Clear
+    document.getElementById('a-clear').addEventListener('click', () => { gridA.querySelectorAll('input').forEach(i => i.value = '0'); });
+    document.getElementById('b-clear').addEventListener('click', () => { gridB.querySelectorAll('input').forEach(i => i.value = '0'); });
+
+    // Identity
+    function fillIdentity(container, rows, cols) {
+      const inputs = container.querySelectorAll('input');
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          inputs[idx++].value = r === c ? '1' : '0';
+        }
+      }
+    }
+    document.getElementById('a-identity').addEventListener('click', () => { const d = getDimA(); fillIdentity(gridA, d.rows, d.cols); });
+    document.getElementById('b-identity').addEventListener('click', () => { const d = getDimB(); fillIdentity(gridB, d.rows, d.cols); });
+
+    // ── Display Helpers ──
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+      resultArea.style.display = 'none';
+      stepsContent.classList.remove('open');
+    }
+
+    function hideError() { errorEl.classList.add('hidden'); }
+
+    function fmt(n) {
+      if (Math.abs(n) < 1e-10) return '0';
+      if (Number.isInteger(n)) return n.toString();
+      return parseFloat(n.toFixed(6)).toString();
+    }
+
+    function renderMatrixResult(m, title) {
+      hideError();
+      resultArea.style.display = 'block';
+      resultTitle.textContent = title || 'Result';
+      const rows = m.length, cols = m[0].length;
+      let html = '<div class="matrix-bracket"><div class="bracket-left"></div><div class="result-grid" style="grid-template-columns:repeat(' + cols + ', 80px);">';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          html += '<div class="cell">' + fmt(m[r][c]) + '</div>';
+        }
+      }
+      html += '</div><div class="bracket-right"></div></div>';
+      resultContent.innerHTML = html;
+    }
+
+    function renderScalarResult(val, title) {
+      hideError();
+      resultArea.style.display = 'block';
+      resultTitle.textContent = title || 'Result';
+      resultContent.innerHTML = '<div class="scalar-result">' + fmt(val) + '</div>';
+    }
+
+    // ── Matrix Operations ──
+    function deepCopy(m) { return m.map(row => [...row]); }
+
+    // Transpose
+    function transpose(m) {
+      const rows = m.length, cols = m[0].length;
+      const t = [];
+      for (let c = 0; c < cols; c++) {
+        t.push([]);
+        for (let r = 0; r < rows; r++) {
+          t[c].push(m[r][c]);
+        }
+      }
+      return t;
+    }
+
+    // Trace
+    function trace(m) {
+      let t = 0;
+      for (let i = 0; i < Math.min(m.length, m[0].length); i++) t += m[i][i];
+      return t;
+    }
+
+    // Determinant (cofactor expansion with steps)
+    function determinant(m, steps) {
+      const n = m.length;
+      if (n === 1) return m[0][0];
+      if (n === 2) {
+        const val = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+        if (steps) steps.push(`det(2×2) = (${fmt(m[0][0])})(${fmt(m[1][1])}) - (${fmt(m[0][1])})(${fmt(m[1][0])}) = ${fmt(val)}`);
+        return val;
+      }
+
+      let det = 0;
+      if (steps) steps.push(`Expanding along row 1 of ${n}×${n} matrix:`);
+      for (let c = 0; c < n; c++) {
+        // Minor matrix
+        const minor = [];
+        for (let r = 1; r < n; r++) {
+          const row = [];
+          for (let j = 0; j < n; j++) {
+            if (j !== c) row.push(m[r][j]);
+          }
+          minor.push(row);
+        }
+        const sign = c % 2 === 0 ? 1 : -1;
+        const cofactor = sign * m[0][c] * determinant(minor, null);
+        det += cofactor;
+        if (steps) steps.push(`  ${sign > 0 ? '+' : '-'} ${fmt(Math.abs(m[0][c]))} × M(1,${c+1}) = ${fmt(cofactor)}`);
+      }
+      if (steps) steps.push(`Determinant = ${fmt(det)}`);
+      return det;
+    }
+
+    // Gaussian elimination → row echelon form (with steps)
+    function rowEchelon(m, steps) {
+      const a = deepCopy(m);
+      const rows = a.length, cols = a[0].length;
+      let pivotRow = 0;
+
+      for (let col = 0; col < cols && pivotRow < rows; col++) {
+        // Find pivot
+        let maxRow = pivotRow;
+        for (let r = pivotRow + 1; r < rows; r++) {
+          if (Math.abs(a[r][col]) > Math.abs(a[maxRow][col])) maxRow = r;
+        }
+        if (Math.abs(a[maxRow][col]) < 1e-10) continue;
+
+        // Swap
+        if (maxRow !== pivotRow) {
+          [a[pivotRow], a[maxRow]] = [a[maxRow], a[pivotRow]];
+          if (steps) steps.push(`Swap R${pivotRow+1} ↔ R${maxRow+1}`);
+        }
+
+        // Eliminate below
+        for (let r = pivotRow + 1; r < rows; r++) {
+          if (Math.abs(a[r][col]) < 1e-10) continue;
+          const factor = a[r][col] / a[pivotRow][col];
+          if (steps) steps.push(`R${r+1} = R${r+1} - (${fmt(factor)}) × R${pivotRow+1}`);
+          for (let j = col; j < cols; j++) {
+            a[r][j] -= factor * a[pivotRow][j];
+          }
+          a[r][col] = 0; // Ensure exact zero
+        }
+        pivotRow++;
+      }
+      return a;
+    }
+
+    // Rank
+    function rank(m) {
+      const ref = rowEchelon(m, null);
+      let r = 0;
+      for (const row of ref) {
+        if (row.some(v => Math.abs(v) > 1e-10)) r++;
+      }
+      return r;
+    }
+
+    // Inverse using augmented matrix [A | I] → [I | A⁻¹]
+    function inverse(m, steps) {
+      const n = m.length;
+      if (n !== m[0].length) return null;
+      const det = determinant(m, null);
+      if (Math.abs(det) < 1e-10) return null;
+
+      // Build augmented matrix
+      const aug = [];
+      for (let r = 0; r < n; r++) {
+        const row = [...m[r]];
+        for (let c = 0; c < n; c++) row.push(r === c ? 1 : 0);
+        aug.push(row);
+      }
+
+      if (steps) steps.push('Augmented matrix [A | I]:');
+      if (steps) steps.push(matrixToString(aug));
+
+      // Forward elimination
+      for (let col = 0; col < n; col++) {
+        // Partial pivoting
+        let maxRow = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(aug[r][col]) > Math.abs(aug[maxRow][col])) maxRow = r;
+        }
+        if (maxRow !== col) {
+          [aug[col], aug[maxRow]] = [aug[maxRow], aug[col]];
+          if (steps) steps.push(`Swap R${col+1} ↔ R${maxRow+1}`);
+        }
+
+        const pivot = aug[col][col];
+        if (Math.abs(pivot) < 1e-10) return null;
+
+        // Scale pivot row
+        if (steps) steps.push(`R${col+1} = R${col+1} / ${fmt(pivot)}`);
+        for (let j = 0; j < 2 * n; j++) aug[col][j] /= pivot;
+
+        // Eliminate column
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const factor = aug[r][col];
+          if (Math.abs(factor) < 1e-10) continue;
+          if (steps) steps.push(`R${r+1} = R${r+1} - (${fmt(factor)}) × R${col+1}`);
+          for (let j = 0; j < 2 * n; j++) aug[r][j] -= factor * aug[col][j];
+        }
+      }
+
+      // Extract inverse
+      const inv = [];
+      for (let r = 0; r < n; r++) {
+        inv.push(aug[r].slice(n));
+      }
+      if (steps) steps.push('\nInverse matrix:');
+      if (steps) steps.push(matrixToString(inv));
+      return inv;
+    }
+
+    // Eigenvalues (2×2 and 3×3 only)
+    function eigenvalues(m, steps) {
+      const n = m.length;
+      if (n !== m[0].length) return null;
+
+      if (n === 2) {
+        // λ² - trace·λ + det = 0
+        const tr = m[0][0] + m[1][1];
+        const d = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+        const disc = tr * tr - 4 * d;
+        if (steps) {
+          steps.push('Characteristic equation: λ² - (trace)λ + det = 0');
+          steps.push(`trace = ${fmt(tr)}, det = ${fmt(d)}`);
+          steps.push(`λ² - ${fmt(tr)}λ + ${fmt(d)} = 0`);
+          steps.push(`Discriminant = ${fmt(tr)}² - 4(${fmt(d)}) = ${fmt(disc)}`);
+        }
+        if (disc < -1e-10) {
+          const real = tr / 2;
+          const imag = Math.sqrt(-disc) / 2;
+          if (steps) steps.push(`λ₁ = ${fmt(real)} + ${fmt(imag)}i, λ₂ = ${fmt(real)} - ${fmt(imag)}i`);
+          return [{ real, imag }, { real, imag: -imag }];
+        }
+        const sqrtDisc = Math.sqrt(Math.max(0, disc));
+        const l1 = (tr + sqrtDisc) / 2;
+        const l2 = (tr - sqrtDisc) / 2;
+        if (steps) steps.push(`λ₁ = ${fmt(l1)}, λ₂ = ${fmt(l2)}`);
+        return [{ real: l1, imag: 0 }, { real: l2, imag: 0 }];
+      }
+
+      if (n === 3) {
+        // Characteristic polynomial: -λ³ + (tr)λ² - (M₁₁+M₂₂+M₃₃)λ + det
+        // where Mᵢᵢ are cofactors of diagonal
+        const a = m[0][0], b = m[0][1], c = m[0][2];
+        const d = m[1][0], e = m[1][1], f = m[1][2];
+        const g = m[2][0], h = m[2][1], k = m[2][2];
+
+        const tr = a + e + k;
+        const cofSum = (e*k - f*h) + (a*k - c*g) + (a*e - b*d);
+        const det3 = a*(e*k - f*h) - b*(d*k - f*g) + c*(d*h - e*g);
+
+        if (steps) {
+          steps.push('Characteristic equation: -λ³ + pλ² + qλ + r = 0');
+          steps.push(`p (trace) = ${fmt(tr)}`);
+          steps.push(`q (sum of 2×2 cofactors) = -${fmt(cofSum)}`);
+          steps.push(`r (determinant) = ${fmt(det3)}`);
+        }
+
+        // Solve cubic: λ³ - tr·λ² + cofSum·λ - det = 0
+        const roots = solveCubic(1, -tr, cofSum, -det3);
+        if (steps) {
+          steps.push('Eigenvalues:');
+          roots.forEach((r, i) => {
+            if (r.imag === 0) steps.push(`  λ${i+1} = ${fmt(r.real)}`);
+            else steps.push(`  λ${i+1} = ${fmt(r.real)} ${r.imag >= 0 ? '+' : '-'} ${fmt(Math.abs(r.imag))}i`);
+          });
+        }
+        return roots;
+      }
+
+      return null;
+    }
+
+    // Solve cubic a·x³ + b·x² + c·x + d = 0
+    function solveCubic(a, b, c, d) {
+      // Normalize
+      b /= a; c /= a; d /= a;
+      const p = c - b * b / 3;
+      const q = 2 * b * b * b / 27 - b * c / 3 + d;
+      const disc = q * q / 4 + p * p * p / 27;
+
+      if (disc > 1e-10) {
+        // One real root, two complex conjugates
+        const sqrtDisc = Math.sqrt(disc);
+        const u = Math.cbrt(-q / 2 + sqrtDisc);
+        const v = Math.cbrt(-q / 2 - sqrtDisc);
+        const x1 = u + v - b / 3;
+        const realPart = -(u + v) / 2 - b / 3;
+        const imagPart = (u - v) * Math.sqrt(3) / 2;
+        return [
+          { real: x1, imag: 0 },
+          { real: realPart, imag: imagPart },
+          { real: realPart, imag: -imagPart }
+        ];
+      } else if (disc < -1e-10) {
+        // Three real roots (casus irreducibilis)
+        const r = Math.sqrt(-p * p * p / 27);
+        const theta = Math.acos(-q / (2 * r));
+        const m = 2 * Math.cbrt(r);
+        return [
+          { real: m * Math.cos(theta / 3) - b / 3, imag: 0 },
+          { real: m * Math.cos((theta + 2 * Math.PI) / 3) - b / 3, imag: 0 },
+          { real: m * Math.cos((theta + 4 * Math.PI) / 3) - b / 3, imag: 0 }
+        ];
+      } else {
+        // Multiple root
+        const u = Math.cbrt(-q / 2);
+        return [
+          { real: 2 * u - b / 3, imag: 0 },
+          { real: -u - b / 3, imag: 0 },
+          { real: -u - b / 3, imag: 0 }
+        ];
+      }
+    }
+
+    // Addition
+    function matAdd(a, b) {
+      return a.map((row, r) => row.map((v, c) => v + b[r][c]));
+    }
+
+    // Subtraction
+    function matSub(a, b) {
+      return a.map((row, r) => row.map((v, c) => v - b[r][c]));
+    }
+
+    // Multiplication
+    function matMul(a, b) {
+      const rowsA = a.length, colsA = a[0].length, colsB = b[0].length;
+      const result = [];
+      for (let r = 0; r < rowsA; r++) {
+        const row = [];
+        for (let c = 0; c < colsB; c++) {
+          let sum = 0;
+          for (let k = 0; k < colsA; k++) sum += a[r][k] * b[k][c];
+          row.push(sum);
+        }
+        result.push(row);
+      }
+      return result;
+    }
+
+    // Scalar multiplication
+    function matScalar(m, s) {
+      return m.map(row => row.map(v => v * s));
+    }
+
+    // Matrix to string (for steps display)
+    function matrixToString(m) {
+      const maxLen = Math.max(...m.flat().map(v => fmt(v).length));
+      return m.map(row => '| ' + row.map(v => fmt(v).padStart(maxLen, ' ')).join('  ') + ' |').join('\n');
+    }
+
+    // ── Operation Handler ──
+    function handleOp(op) {
+      hideError();
+      stepsContent.classList.remove('open');
+      const steps = [];
+      const dA = getDimA();
+      const dB = getDimB();
+
+      try {
+        switch (op) {
+          case 'det': {
+            if (dA.rows !== dA.cols) { showError('Determinant requires a square matrix.'); return; }
+            const A = getA();
+            steps.push('Computing determinant using cofactor expansion:\n');
+            const d = determinant(A, steps);
+            renderScalarResult(d, 'Determinant of A');
+            break;
+          }
+          case 'inv': {
+            if (dA.rows !== dA.cols) { showError('Inverse requires a square matrix.'); return; }
+            const A = getA();
+            steps.push('Computing inverse using Gauss-Jordan elimination:\n');
+            const inv_ = inverse(A, steps);
+            if (!inv_) { showError('Matrix is singular (determinant = 0). No inverse exists.'); return; }
+            renderMatrixResult(inv_, 'Inverse of A');
+            break;
+          }
+          case 'trans-a': {
+            const A = getA();
+            const t = transpose(A);
+            steps.push('Transpose: flip rows and columns.\nA[i][j] → Aᵀ[j][i]\n');
+            steps.push('Original:\n' + matrixToString(A));
+            steps.push('\nTranspose:\n' + matrixToString(t));
+            renderMatrixResult(t, 'Transpose of A');
+            break;
+          }
+          case 'rank': {
+            const A = getA();
+            steps.push('Finding rank via row echelon form:\n');
+            const ref_ = rowEchelon(A, steps);
+            const r = rank(A);
+            steps.push('\nRow echelon form:\n' + matrixToString(ref_));
+            steps.push(`\nRank = number of non-zero rows = ${r}`);
+            renderScalarResult(r, 'Rank of A');
+            break;
+          }
+          case 'ref': {
+            const A = getA();
+            steps.push('Gaussian elimination → Row Echelon Form:\n');
+            const ref_ = rowEchelon(A, steps);
+            steps.push('\nResult:\n' + matrixToString(ref_));
+            renderMatrixResult(ref_, 'Row Echelon Form of A');
+            break;
+          }
+          case 'eigen': {
+            if (dA.rows !== dA.cols) { showError('Eigenvalues require a square matrix.'); return; }
+            if (dA.rows > 3) { showError('Eigenvalue computation is supported for 2×2 and 3×3 matrices only.'); return; }
+            const A = getA();
+            steps.push('Computing eigenvalues via characteristic equation:\ndet(A − λI) = 0\n');
+            const eigs = eigenvalues(A, steps);
+            if (!eigs) { showError('Could not compute eigenvalues.'); return; }
+            // Display eigenvalues
+            hideError();
+            resultArea.style.display = 'block';
+            resultTitle.textContent = 'Eigenvalues of A';
+            let html = '<div style="display:flex;gap:var(--space-md);flex-wrap:wrap;">';
+            eigs.forEach((ev, i) => {
+              let valStr = fmt(ev.real);
+              if (Math.abs(ev.imag) > 1e-10) {
+                valStr += (ev.imag >= 0 ? ' + ' : ' − ') + fmt(Math.abs(ev.imag)) + 'i';
+              }
+              html += `<div class="scalar-result" style="font-size:1.2rem;">λ<sub>${i+1}</sub> = ${valStr}</div>`;
+            });
+            html += '</div>';
+            resultContent.innerHTML = html;
+            break;
+          }
+          case 'trace': {
+            if (dA.rows !== dA.cols) { showError('Trace requires a square matrix.'); return; }
+            const A = getA();
+            const t = trace(A);
+            const diagStr = [];
+            for (let i = 0; i < dA.rows; i++) diagStr.push(fmt(A[i][i]));
+            steps.push('Trace = sum of diagonal elements');
+            steps.push(`trace(A) = ${diagStr.join(' + ')} = ${fmt(t)}`);
+            renderScalarResult(t, 'Trace of A');
+            break;
+          }
+          case 'add': {
+            if (dA.rows !== dB.rows || dA.cols !== dB.cols) { showError('Addition requires matrices of the same dimensions.'); return; }
+            const A = getA(), B = getB();
+            const r = matAdd(A, B);
+            steps.push('A + B: element-wise addition\n');
+            steps.push('A:\n' + matrixToString(A) + '\n\nB:\n' + matrixToString(B) + '\n\nA + B:\n' + matrixToString(r));
+            renderMatrixResult(r, 'A + B');
+            break;
+          }
+          case 'sub': {
+            if (dA.rows !== dB.rows || dA.cols !== dB.cols) { showError('Subtraction requires matrices of the same dimensions.'); return; }
+            const A = getA(), B = getB();
+            const r = matSub(A, B);
+            steps.push('A - B: element-wise subtraction\n');
+            steps.push('A:\n' + matrixToString(A) + '\n\nB:\n' + matrixToString(B) + '\n\nA - B:\n' + matrixToString(r));
+            renderMatrixResult(r, 'A − B');
+            break;
+          }
+          case 'mul': {
+            if (dA.cols !== dB.rows) {
+              showError(`Multiplication requires cols(A) = rows(B). Currently A is ${dA.rows}×${dA.cols} and B is ${dB.rows}×${dB.cols}.`);
+              return;
+            }
+            const A = getA(), B = getB();
+            const r = matMul(A, B);
+            steps.push(`A (${dA.rows}×${dA.cols}) × B (${dB.rows}×${dB.cols}) = Result (${dA.rows}×${dB.cols})\n`);
+            steps.push('A:\n' + matrixToString(A) + '\n\nB:\n' + matrixToString(B) + '\n\nA × B:\n' + matrixToString(r));
+            renderMatrixResult(r, 'A × B');
+            break;
+          }
+          case 'scalar': {
+            const s = parseFloat(scalarInput.value) || 0;
+            const A = getA();
+            const r = matScalar(A, s);
+            steps.push(`Scalar multiplication: ${fmt(s)} × A\n`);
+            steps.push('A:\n' + matrixToString(A) + '\n\nResult:\n' + matrixToString(r));
+            renderMatrixResult(r, `${fmt(s)} × A`);
+            break;
+          }
+        }
+
+        stepsContent.textContent = steps.join('\n');
+      } catch (e) {
+        showError('Calculation error: ' + e.message);
+      }
+    }
+
+    // ── Event Delegation for Ops ──
+    document.querySelectorAll('[data-op]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const op = btn.dataset.op;
+        if (op === 'scalar') scalarWrap.style.display = 'flex';
+        else scalarWrap.style.display = 'none';
+        handleOp(op);
+      });
+    });
+
+    // Toggle scalar input display
+    document.querySelectorAll('[data-op="scalar"]').forEach(btn => {
+      btn.addEventListener('mouseenter', () => { scalarWrap.style.display = 'flex'; });
+    });
+
+    // Steps toggle
+    document.getElementById('toggle-steps-btn').addEventListener('click', () => {
+      stepsContent.classList.toggle('open');
+      document.getElementById('toggle-steps-btn').textContent = stepsContent.classList.contains('open') ? 'Hide Steps' : 'Show Steps';
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => { btn.parentElement.classList.toggle('open'); });
+    });
+
+    // ── Initialize ──
+    rebuildA();
+    rebuildB();
+
+  })();
+  </script>
+</body>
+</html>

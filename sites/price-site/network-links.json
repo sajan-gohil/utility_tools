@@ -1,0 +1,28 @@
+{
+  "self_domain": "price.example.com",
+  "site_name": "Price Tracker",
+  "site_id": "price-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Deals & Offers", "url": "https://deals.example.com/" },
+      { "name": "Product Comparisons", "url": "https://compare.example.com/" },
+      { "name": "EMI Calculator", "url": "https://calc.example.com/emi/" }
+    ],
+    "related_tools": []
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": []
+}

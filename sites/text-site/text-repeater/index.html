@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Repeater — Repeat Text N Times with Separator | TextTools</title>
+  <meta name="description" content="Free online text repeater. Repeat any text up to 10,000 times with custom separators, prefix/suffix, numbered repetitions, and pattern modes. Download as .txt.">
+  <meta name="keywords" content="text repeater, repeat text online, text multiplier, text repeat tool, copy paste repeater, numbered list generator, text pattern generator">
+  <meta name="author" content="TextTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://text.example.com/text-repeater/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Text Repeater — Repeat Text N Times">
+  <meta property="og:description" content="Repeat any text up to 10,000 times with custom separators, numbering, and pattern modes. Free online tool.">
+  <meta property="og:url" content="https://text.example.com/text-repeater/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Repeater">
+  <meta name="twitter:description" content="Repeat text N times with separators, numbering, and patterns. Free tool.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Text Repeater",
+    "description": "Repeat any text up to 10,000 times with custom separators, prefix/suffix, numbered repetitions, and pattern modes.",
+    "url": "https://text.example.com/text-repeater/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "TextTools" }
+  }
+  </script>
+
+  <style>
+    /* ── Tabs ── */
+    .rep-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--color-border);
+      margin-bottom: var(--space-lg);
+    }
+    .rep-tab {
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .rep-tab:hover { color: var(--color-text); }
+    .rep-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+    .rep-panel { display: none; }
+    .rep-panel.active { display: block; }
+
+    /* ── Input area ── */
+    .rep-input {
+      width: 100%;
+      min-height: 100px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      outline: none;
+      resize: vertical;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: border-color var(--transition-fast);
+    }
+    .rep-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    /* ── Controls ── */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+    }
+    .control-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .control-group input,
+    .control-group select {
+      padding: 8px 12px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      font-size: 0.95rem;
+      outline: none;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+    }
+    .control-group input:focus,
+    .control-group select:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .options-row label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+    .options-row label input { cursor: pointer; }
+
+    .gen-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ── Output ── */
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .output-header .label { font-weight: 600; }
+    .output-header .actions { display: flex; gap: var(--space-xs); }
+    .output-stats {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    .output-stats strong { color: var(--color-text); }
+
+    .output-text {
+      width: 100%;
+      min-height: 200px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      background: var(--color-bg-alt);
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ── Pattern preview ── */
+    .pattern-preview {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+      word-break: break-all;
+    }
+
+    /* ── Quick presets ── */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .preset-btn {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .preset-btn:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-light);
+      color: var(--color-text);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--color-primary); color: var(--color-text-inverse);
+      padding: 10px 20px; border-radius: var(--border-radius);
+      font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(12px); transition: all 0.3s ease;
+      pointer-events: none; z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+      .gen-row { flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="TextTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/text-case/">Case</a>
+        <a href="/lorem-ipsum/">Lorem</a>
+        <a href="/markdown-html/">MD→HTML</a>
+        <a href="/text-repeater/">Repeater</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Text Repeater</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Text Repeater</h1>
+      <p class="hero-desc">Repeat any text up to 10,000 times with custom separator, prefix/suffix, numbering, and pattern modes.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="privacy-banner">🔒 All processing happens in your browser. Your text never leaves your device.</div>
+
+      <!-- Tabs -->
+      <div class="rep-tabs">
+        <button class="rep-tab active" data-tab="basic">Basic Repeater</button>
+        <button class="rep-tab" data-tab="numbered">Numbered List</button>
+        <button class="rep-tab" data-tab="pattern">Pattern Repeater</button>
+      </div>
+
+      <!-- ─── BASIC REPEATER ─── -->
+      <div class="rep-panel active" id="panel-basic">
+        <div class="form-group">
+          <label style="font-weight:600;margin-bottom:var(--space-xs);display:block;">Text to Repeat</label>
+          <textarea class="rep-input" id="basic-text" placeholder="Enter your text here..."></textarea>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="basic-count">Repeat Count</label>
+            <input type="number" id="basic-count" min="1" max="10000" value="10">
+          </div>
+          <div class="control-group">
+            <label for="basic-sep">Separator</label>
+            <select id="basic-sep">
+              <option value="">None</option>
+              <option value="\n" selected>New Line</option>
+              <option value=", ">Comma</option>
+              <option value=" ">Space</option>
+              <option value=" | ">Pipe</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+          <div class="control-group" id="basic-custom-sep-group" style="display:none;">
+            <label for="basic-custom-sep">Custom Separator</label>
+            <input type="text" id="basic-custom-sep" placeholder="e.g. -->">
+          </div>
+          <div class="control-group">
+            <label for="basic-prefix">Prefix (per line)</label>
+            <input type="text" id="basic-prefix" placeholder="e.g. - ">
+          </div>
+          <div class="control-group">
+            <label for="basic-suffix">Suffix (per line)</label>
+            <input type="text" id="basic-suffix" placeholder="e.g. ;"> 
+          </div>
+        </div>
+
+        <div class="options-row">
+          <label><input type="checkbox" id="basic-numbered"> Add numbering (#1, #2, ...)</label>
+          <label><input type="checkbox" id="basic-trim"> Trim whitespace</label>
+        </div>
+
+        <div class="presets-row">
+          <span style="font-size:0.82rem;font-weight:600;color:var(--color-text-muted);margin-right:var(--space-sm);">Presets:</span>
+          <button class="preset-btn" data-preset="emoji-flood">Emoji Flood 🎉×100</button>
+          <button class="preset-btn" data-preset="line-break">Line Break ×50</button>
+          <button class="preset-btn" data-preset="bullet-list">Bullet List ×10</button>
+          <button class="preset-btn" data-preset="csv-row">CSV Row ×20</button>
+          <button class="preset-btn" data-preset="sql-insert">SQL Values ×5</button>
+        </div>
+
+        <div class="gen-row">
+          <button class="btn btn-primary btn-lg" id="btn-gen-basic">🔁 Repeat Text</button>
+        </div>
+      </div>
+
+      <!-- ─── NUMBERED LIST ─── -->
+      <div class="rep-panel" id="panel-numbered">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="num-start">Start Number</label>
+            <input type="number" id="num-start" value="1" min="-10000" max="10000">
+          </div>
+          <div class="control-group">
+            <label for="num-end">End Number</label>
+            <input type="number" id="num-end" value="20" min="-10000" max="100000">
+          </div>
+          <div class="control-group">
+            <label for="num-step">Step</label>
+            <input type="number" id="num-step" value="1" min="1" max="1000">
+          </div>
+          <div class="control-group">
+            <label for="num-format">Format</label>
+            <select id="num-format">
+              <option value="{n}">Just number ({n})</option>
+              <option value="{n}. ">Numbered list ({n}.)</option>
+              <option value="Item {n}">Item {n}</option>
+              <option value="Step {n}:">Step {n}:</option>
+              <option value="custom">Custom format...</option>
+            </select>
+          </div>
+          <div class="control-group" id="num-custom-format-group" style="display:none;">
+            <label for="num-custom-format">Custom (use {n})</label>
+            <input type="text" id="num-custom-format" placeholder="e.g. Row {n} - ">
+          </div>
+        </div>
+        <div class="options-row">
+          <label><input type="checkbox" id="num-pad"> Zero-pad numbers (01, 02...)</label>
+        </div>
+        <div class="gen-row">
+          <button class="btn btn-primary btn-lg" id="btn-gen-numbered">📝 Generate List</button>
+        </div>
+      </div>
+
+      <!-- ─── PATTERN REPEATER ─── -->
+      <div class="rep-panel" id="panel-pattern">
+        <div class="form-group">
+          <label style="font-weight:600;margin-bottom:var(--space-xs);display:block;">Texts (comma-separated)</label>
+          <textarea class="rep-input" id="pattern-texts" placeholder="A, B, C" style="min-height:60px;">A, B</textarea>
+        </div>
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="pattern-type">Pattern</label>
+            <select id="pattern-type">
+              <option value="ABAB">ABAB... (alternating)</option>
+              <option value="AABB">AABB... (pairs)</option>
+              <option value="ABCABC">ABCABC... (cycle)</option>
+              <option value="ABBA">ABBA... (mirror)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="pattern-total">Total items</label>
+            <input type="number" id="pattern-total" value="20" min="1" max="10000">
+          </div>
+          <div class="control-group">
+            <label for="pattern-sep">Separator</label>
+            <select id="pattern-sep">
+              <option value="\n">New Line</option>
+              <option value=", ">Comma</option>
+              <option value=" ">Space</option>
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+        <div class="pattern-preview" id="pattern-preview">Preview: A, B, A, B, A, B, ...</div>
+        <div class="gen-row">
+          <button class="btn btn-primary btn-lg" id="btn-gen-pattern">🔁 Generate Pattern</button>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="output-header">
+        <span class="label">Output</span>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" id="btn-copy">📋 Copy</button>
+          <button class="btn btn-outline btn-sm" id="btn-download">⬇ Download .txt</button>
+        </div>
+      </div>
+      <div class="output-stats">
+        <strong id="out-reps">0</strong> repetitions · <strong id="out-chars">0</strong> characters · <strong id="out-lines">0</strong> lines
+      </div>
+      <textarea class="output-text" id="output" readonly placeholder="Repeated text will appear here..."></textarea>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>About Text Repeater</h2>
+        <p>This free online text repeater lets you repeat any text string multiple times with customizable separators, prefix/suffix, and numbering options. It's perfect for generating test data, creating bulk content, or having fun with emoji floods.</p>
+
+        <h3>Features</h3>
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Basic Repeater</td><td>Repeat text N times (1-10,000) with separator, prefix, suffix, and optional numbering.</td></tr>
+            <tr><td>Numbered List</td><td>Generate numbered sequences with custom format, step, and zero-padding.</td></tr>
+            <tr><td>Pattern Repeater</td><td>Create patterns like ABAB, AABB, ABCABC, or ABBA from multiple text inputs.</td></tr>
+            <tr><td>Quick Presets</td><td>One-click presets for common use cases: emoji flood, bullet lists, CSV rows, SQL values.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Testing:</strong> Generate large blocks of text to test UI overflow, word wrapping, or database limits.</li>
+          <li><strong>Social media:</strong> Create eye-catching repeated emoji or text patterns for posts.</li>
+          <li><strong>Development:</strong> Generate test data, SQL inserts, CSV dummy rows, or repeated code patterns.</li>
+          <li><strong>Content creation:</strong> Create numbered lists, bullet points, or structural outlines.</li>
+          <li><strong>Fun:</strong> Send silly repeated messages or emoji floods to friends.</li>
+        </ul>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Choose a mode: Basic Repeater, Numbered List, or Pattern Repeater.</li>
+          <li>Enter your text and configure options (count, separator, prefix/suffix).</li>
+          <li>Click the generate button to create the repeated output.</li>
+          <li>Copy the result or download as a .txt file.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">What's the maximum number of repetitions?</button>
+          <div class="faq-answer"><p>You can repeat text up to 10,000 times. Since everything runs in your browser, very large outputs might cause brief slowness but will still work. For most use cases, even 1,000 repetitions generate instantly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I use emojis?</button>
+          <div class="faq-answer"><p>Absolutely! Enter any emoji in the text input and it will be repeated. The "Emoji Flood" preset is a quick shortcut for this — it repeats 🎉 100 times.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is the Pattern Repeater?</button>
+          <div class="faq-answer"><p>The Pattern Repeater lets you enter multiple texts (e.g., "A, B, C") and generate them in patterns like ABAB (alternating), AABB (pairs), ABCABC (cycling), or ABBA (mirror). It's useful for creating test data or rhythmic text patterns.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How does the Numbered List work?</button>
+          <div class="faq-answer"><p>The Numbered List generates a sequence of numbers in a custom format. You set the start, end, step, and format template (e.g., "Item {n}"). It can also zero-pad numbers like 01, 02, 03.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my text stored anywhere?</button>
+          <div class="faq-answer"><p>No. Everything happens in your browser. Your text is never sent to any server or stored anywhere.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/text-case/">Text Case Converter</a></li>
+          <li><a href="/lorem-ipsum/">Lorem Ipsum Generator</a></li>
+          <li><a href="/markdown-html/">Markdown to HTML</a></li>
+          <li><a href="https://tools.example.com/wordcount/">Word Counter</a></li>
+          <li><a href="https://dev.example.com/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://seo-example.com/">SEO Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online text tools for writers, developers, and content creators. No sign-up, no data collection.</p><p class="footer-privacy">🔒 Your data never leaves your device.</p></div>
+      <div class="footer-col"><h4>Text Tools</h4><ul><li><a href="/text-case/">Case Converter</a></li><li><a href="/lorem-ipsum/">Lorem Ipsum</a></li><li><a href="/markdown-html/">MD → HTML</a></li><li><a href="/text-repeater/">Text Repeater</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://dev.example.com/">Dev Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://img.example.com/">Image Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> TextTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What's the maximum number of repetitions?", "acceptedAnswer": {"@type": "Answer", "text": "You can repeat text up to 10,000 times. Everything runs in your browser."}},
+      {"@type": "Question", "name": "Can I use emojis?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely! Enter any emoji and it will be repeated. The Emoji Flood preset repeats 🎉 100 times."}},
+      {"@type": "Question", "name": "What is the Pattern Repeater?", "acceptedAnswer": {"@type": "Answer", "text": "It generates patterns like ABAB, AABB, ABCABC, or ABBA from multiple text inputs."}},
+      {"@type": "Question", "name": "How does the Numbered List work?", "acceptedAnswer": {"@type": "Answer", "text": "It generates a number sequence with custom format, start, end, step, and optional zero-padding."}},
+      {"@type": "Question", "name": "Is my text stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Nothing is sent to any server."}}
+    ]
+  }
+  </script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Tool JS -->
+  <script>
+  (function() {
+    'use strict';
+
+    // ── Elements ──
+    const outputEl = document.getElementById('output');
+    const outReps = document.getElementById('out-reps');
+    const outChars = document.getElementById('out-chars');
+    const outLines = document.getElementById('out-lines');
+    const toast = document.getElementById('toast');
+
+    // ── Tab switching ──
+    document.querySelectorAll('.rep-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.rep-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.rep-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Utility ──
+    function setOutput(text, reps) {
+      outputEl.value = text;
+      outReps.textContent = reps;
+      outChars.textContent = text.length.toLocaleString();
+      outLines.textContent = text ? text.split('\n').length : 0;
+    }
+
+    function getSep(selectEl, customEl) {
+      const val = selectEl.value;
+      if (val === 'custom') return customEl ? customEl.value : '';
+      return val.replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+    }
+
+    // ── BASIC REPEATER ──
+    const basicSepSelect = document.getElementById('basic-sep');
+    const basicCustomSepGroup = document.getElementById('basic-custom-sep-group');
+
+    basicSepSelect.addEventListener('change', () => {
+      basicCustomSepGroup.style.display = basicSepSelect.value === 'custom' ? '' : 'none';
+    });
+
+    document.getElementById('btn-gen-basic').addEventListener('click', generateBasic);
+
+    function generateBasic() {
+      const text = document.getElementById('basic-text').value;
+      if (!text) { showToast('Enter some text first'); return; }
+
+      const count = Math.min(10000, Math.max(1, parseInt(document.getElementById('basic-count').value) || 10));
+      const sep = getSep(basicSepSelect, document.getElementById('basic-custom-sep'));
+      const prefix = document.getElementById('basic-prefix').value;
+      const suffix = document.getElementById('basic-suffix').value;
+      const numbered = document.getElementById('basic-numbered').checked;
+      const trim = document.getElementById('basic-trim').checked;
+
+      const parts = [];
+      for (let i = 0; i < count; i++) {
+        let line = text;
+        if (trim) line = line.trim();
+        if (numbered) line = `#${i + 1} ${line}`;
+        if (prefix) line = prefix + line;
+        if (suffix) line = line + suffix;
+        parts.push(line);
+      }
+
+      setOutput(parts.join(sep), count);
+    }
+
+    // ── Presets ──
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        const textEl = document.getElementById('basic-text');
+        const countEl = document.getElementById('basic-count');
+        const prefixEl = document.getElementById('basic-prefix');
+        const suffixEl = document.getElementById('basic-suffix');
+        const numberedEl = document.getElementById('basic-numbered');
+
+        // Reset
+        prefixEl.value = '';
+        suffixEl.value = '';
+        numberedEl.checked = false;
+        basicSepSelect.value = '\n';
+        basicCustomSepGroup.style.display = 'none';
+
+        switch(preset) {
+          case 'emoji-flood':
+            textEl.value = '🎉';
+            countEl.value = 100;
+            basicSepSelect.value = '';
+            break;
+          case 'line-break':
+            textEl.value = '';
+            countEl.value = 50;
+            basicSepSelect.value = '\n';
+            break;
+          case 'bullet-list':
+            textEl.value = 'Item';
+            countEl.value = 10;
+            prefixEl.value = '• ';
+            numberedEl.checked = true;
+            break;
+          case 'csv-row':
+            textEl.value = 'John,Doe,john@example.com,Active';
+            countEl.value = 20;
+            break;
+          case 'sql-insert':
+            textEl.value = "('John', 'Doe', 'john@example.com')";
+            countEl.value = 5;
+            basicSepSelect.value = ',\n';
+            basicSepSelect.value = 'custom';
+            basicCustomSepGroup.style.display = '';
+            document.getElementById('basic-custom-sep').value = ',\n';
+            break;
+        }
+
+        generateBasic();
+      });
+    });
+
+    // ── NUMBERED LIST ──
+    const numFormatSelect = document.getElementById('num-format');
+    const numCustomFormatGroup = document.getElementById('num-custom-format-group');
+
+    numFormatSelect.addEventListener('change', () => {
+      numCustomFormatGroup.style.display = numFormatSelect.value === 'custom' ? '' : 'none';
+    });
+
+    document.getElementById('btn-gen-numbered').addEventListener('click', () => {
+      const start = parseInt(document.getElementById('num-start').value) || 1;
+      const end = parseInt(document.getElementById('num-end').value) || 20;
+      const step = Math.max(1, parseInt(document.getElementById('num-step').value) || 1);
+      let format = numFormatSelect.value;
+      if (format === 'custom') format = document.getElementById('num-custom-format').value || '{n}';
+      const zeroPad = document.getElementById('num-pad').checked;
+
+      const maxDigits = Math.max(String(start).length, String(end).length);
+      const lines = [];
+      let count = 0;
+
+      if (start <= end) {
+        for (let n = start; n <= end; n += step) {
+          const numStr = zeroPad ? String(n).padStart(maxDigits, '0') : String(n);
+          lines.push(format.replace(/\{n\}/g, numStr));
+          count++;
+          if (count > 10000) break;
+        }
+      } else {
+        for (let n = start; n >= end; n -= step) {
+          const numStr = zeroPad ? String(Math.abs(n)).padStart(maxDigits, '0') : String(n);
+          lines.push(format.replace(/\{n\}/g, numStr));
+          count++;
+          if (count > 10000) break;
+        }
+      }
+
+      setOutput(lines.join('\n'), count);
+    });
+
+    // ── PATTERN REPEATER ──
+    const patternType = document.getElementById('pattern-type');
+    const patternTexts = document.getElementById('pattern-texts');
+    const patternTotal = document.getElementById('pattern-total');
+    const patternSep = document.getElementById('pattern-sep');
+    const patternPreview = document.getElementById('pattern-preview');
+
+    function updatePatternPreview() {
+      const raw = patternTexts.value;
+      const items = raw.split(',').map(s => s.trim()).filter(s => s);
+      if (items.length === 0) { patternPreview.textContent = 'Preview: (enter texts above)'; return; }
+
+      const type = patternType.value;
+      const total = 8; // preview count
+      const seq = generatePatternSequence(items, type, total);
+      patternPreview.textContent = 'Preview: ' + seq.join(', ') + ', ...';
+    }
+
+    function generatePatternSequence(items, type, total) {
+      const result = [];
+      if (type === 'ABAB') {
+        for (let i = 0; i < total; i++) result.push(items[i % items.length]);
+      } else if (type === 'AABB') {
+        let idx = 0, count = 0;
+        for (let i = 0; i < total; i++) {
+          result.push(items[idx]);
+          count++;
+          if (count >= 2) { count = 0; idx = (idx + 1) % items.length; }
+        }
+      } else if (type === 'ABCABC') {
+        for (let i = 0; i < total; i++) result.push(items[i % items.length]);
+      } else if (type === 'ABBA') {
+        const forward = [...items];
+        const backward = [...items].reverse().slice(1);
+        const cycle = [...forward, ...backward];
+        for (let i = 0; i < total; i++) result.push(cycle[i % cycle.length]);
+      }
+      return result;
+    }
+
+    patternType.addEventListener('change', updatePatternPreview);
+    patternTexts.addEventListener('input', updatePatternPreview);
+
+    document.getElementById('btn-gen-pattern').addEventListener('click', () => {
+      const raw = patternTexts.value;
+      const items = raw.split(',').map(s => s.trim()).filter(s => s);
+      if (items.length === 0) { showToast('Enter some texts first'); return; }
+
+      const total = Math.min(10000, Math.max(1, parseInt(patternTotal.value) || 20));
+      const type = patternType.value;
+      const sep = patternSep.value.replace(/\\n/g, '\n');
+
+      const seq = generatePatternSequence(items, type, total);
+      setOutput(seq.join(sep), total);
+    });
+
+    updatePatternPreview();
+
+    // ── Copy / Download ──
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to copy'); return; }
+      navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => showToast('Copy failed'));
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to download'); return; }
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'repeated-text.txt'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // ── Init ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+  })();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

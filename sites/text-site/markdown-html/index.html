@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown to HTML Converter — Live Preview & Editor | TextTools</title>
+  <meta name="description" content="Free online Markdown to HTML converter with live side-by-side preview. Supports GFM, tables, code blocks, and exports. Includes Markdown toolbar.">
+  <meta name="keywords" content="markdown to html, markdown converter, markdown preview, markdown editor, gfm, github flavored markdown, markdown to html online, markdown tool">
+  <meta name="author" content="TextTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://text.example.com/markdown-html/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Markdown to HTML Converter — Live Preview & Editor">
+  <meta property="og:description" content="Convert Markdown to HTML with live preview, GFM support, toolbar, and HTML export. Free online tool.">
+  <meta property="og:url" content="https://text.example.com/markdown-html/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown to HTML Converter">
+  <meta name="twitter:description" content="Convert Markdown to HTML instantly with live preview. Free, browser-based.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- marked.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js" defer></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Markdown to HTML Converter",
+    "description": "Convert Markdown to HTML with live side-by-side preview, GFM support, toolbar buttons, and HTML export.",
+    "url": "https://text.example.com/markdown-html/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "TextTools" }
+  }
+  </script>
+
+  <style>
+    /* ── Three-panel layout ── */
+    .md-editor-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      min-height: 500px;
+      margin-bottom: var(--space-md);
+    }
+
+    .md-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 400px;
+    }
+    .md-panel + .md-panel {
+      border-left: 2px solid var(--color-border);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-alt);
+      border-bottom: 1px solid var(--color-border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      min-height: 38px;
+    }
+    .panel-header .actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .panel-header .actions button {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+    .panel-header .actions button:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    /* ── Toolbar ── */
+    .md-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--color-bg-alt);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .md-toolbar button {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: var(--border-radius-sm);
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+      font-weight: 600;
+      min-width: 28px;
+      text-align: center;
+    }
+    .md-toolbar button:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+    .md-toolbar .sep {
+      width: 1px;
+      background: var(--color-border);
+      margin: 2px 4px;
+      align-self: stretch;
+    }
+
+    /* ── Editor textarea ── */
+    .md-editor {
+      flex: 1;
+      width: 100%;
+      border: none;
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      resize: none;
+      outline: none;
+      background: var(--color-bg);
+      color: var(--color-text);
+      tab-size: 2;
+    }
+
+    /* ── Preview ── */
+    .md-preview {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-md);
+      background: var(--color-bg);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .md-preview h1 { font-size: 1.6rem; margin: 0.8rem 0 0.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.3rem; }
+    .md-preview h2 { font-size: 1.3rem; margin: 0.7rem 0 0.4rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.2rem; }
+    .md-preview h3 { font-size: 1.1rem; margin: 0.6rem 0 0.3rem; }
+    .md-preview p { margin: 0 0 var(--space-md); }
+    .md-preview ul, .md-preview ol { margin: 0 0 var(--space-md); padding-left: 1.5rem; }
+    .md-preview li { margin-bottom: 0.3rem; }
+    .md-preview code {
+      background: var(--color-bg-alt);
+      padding: 2px 6px;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+    }
+    .md-preview pre {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-md);
+      border-radius: var(--border-radius);
+      overflow-x: auto;
+      margin: 0 0 var(--space-md);
+    }
+    .md-preview pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .md-preview blockquote {
+      border-left: 4px solid var(--color-accent);
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-accent-light);
+      color: var(--color-text-muted);
+    }
+    .md-preview table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 var(--space-md);
+    }
+    .md-preview th, .md-preview td {
+      border: 1px solid var(--color-border);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+    }
+    .md-preview th { background: var(--color-bg-alt); font-weight: 600; }
+    .md-preview img { max-width: 100%; border-radius: var(--border-radius-sm); }
+    .md-preview a { color: var(--color-accent-hover); }
+    .md-preview hr { border: none; border-top: 2px solid var(--color-border); margin: var(--space-lg) 0; }
+
+    /* ── Preview theme toggle ── */
+    .md-preview.dark-theme {
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+    .md-preview.dark-theme h1, .md-preview.dark-theme h2, .md-preview.dark-theme h3 { color: #e2e8f0; border-color: #444; }
+    .md-preview.dark-theme code { background: #2d2d2d; color: #d4d4d4; }
+    .md-preview.dark-theme pre { background: #111; }
+    .md-preview.dark-theme blockquote { background: #2d2d2d; border-color: #f59e0b; color: #a0aec0; }
+    .md-preview.dark-theme th { background: #2d2d2d; }
+    .md-preview.dark-theme td, .md-preview.dark-theme th { border-color: #444; }
+    .md-preview.dark-theme a { color: #60a5fa; }
+
+    /* ── View mode tabs ── */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: var(--space-md);
+    }
+    .view-tab {
+      padding: 8px 16px;
+      border: 2px solid var(--color-border);
+      background: var(--color-bg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+    .view-tab:first-child { border-radius: var(--border-radius) 0 0 var(--border-radius); }
+    .view-tab:last-child { border-radius: 0 var(--border-radius) var(--border-radius) 0; border-left: none; }
+    .view-tab.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+
+    /* ── HTML source ── */
+    .html-source {
+      display: none;
+      margin-bottom: var(--space-md);
+    }
+    .html-source.visible { display: block; }
+    .html-source textarea {
+      width: 100%;
+      min-height: 250px;
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      background: var(--color-bg-alt);
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ── Stats ── */
+    .md-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    .md-stats strong { color: var(--color-text); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--color-primary); color: var(--color-text-inverse);
+      padding: 10px 20px; border-radius: var(--border-radius);
+      font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(12px); transition: all 0.3s ease;
+      pointer-events: none; z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .md-editor-wrap { grid-template-columns: 1fr; min-height: 300px; }
+      .md-panel + .md-panel { border-left: none; border-top: 2px solid var(--color-border); }
+      .md-panel { min-height: 250px; }
+      .md-toolbar { overflow-x: auto; flex-wrap: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="TextTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/text-case/">Case</a>
+        <a href="/lorem-ipsum/">Lorem</a>
+        <a href="/markdown-html/">MD→HTML</a>
+        <a href="/text-repeater/">Repeater</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Markdown to HTML</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Markdown to HTML Converter</h1>
+      <p class="hero-desc">Write Markdown and see the live HTML preview side-by-side. Supports GFM tables, code blocks, task lists, and more.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="privacy-banner">🔒 All conversion happens in your browser. Nothing is sent to any server.</div>
+
+      <!-- View mode -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-md);">
+        <div class="view-tabs">
+          <button class="view-tab active" data-view="split">Split View</button>
+          <button class="view-tab" data-view="source">HTML Source</button>
+        </div>
+        <div style="display:flex;gap:var(--space-xs);align-items:center;">
+          <label style="font-size:0.85rem;color:var(--color-text-muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="dark-preview"> Dark Preview
+          </label>
+        </div>
+      </div>
+
+      <!-- Editor + Preview -->
+      <div class="md-editor-wrap" id="editor-wrap">
+        <!-- Editor panel -->
+        <div class="md-panel">
+          <div class="panel-header">
+            <span>Markdown Editor</span>
+            <div class="actions">
+              <button id="btn-paste">Paste</button>
+              <button id="btn-clear">Clear</button>
+              <button id="btn-sample">Sample</button>
+            </div>
+          </div>
+          <div class="md-toolbar" id="md-toolbar">
+            <button data-action="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button data-action="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button data-action="strikethrough" title="Strikethrough"><s>S</s></button>
+            <div class="sep"></div>
+            <button data-action="h1" title="Heading 1">H1</button>
+            <button data-action="h2" title="Heading 2">H2</button>
+            <button data-action="h3" title="Heading 3">H3</button>
+            <div class="sep"></div>
+            <button data-action="link" title="Link">🔗</button>
+            <button data-action="image" title="Image">🖼</button>
+            <button data-action="code" title="Inline Code">&lt;/&gt;</button>
+            <button data-action="codeblock" title="Code Block">```</button>
+            <div class="sep"></div>
+            <button data-action="ul" title="Bullet List">• List</button>
+            <button data-action="ol" title="Numbered List">1. List</button>
+            <button data-action="task" title="Task List">☑ Task</button>
+            <div class="sep"></div>
+            <button data-action="quote" title="Blockquote">" Quote</button>
+            <button data-action="hr" title="Horizontal Rule">— HR</button>
+            <button data-action="table" title="Table">⊞ Table</button>
+          </div>
+          <textarea class="md-editor" id="md-input" placeholder="Type your Markdown here..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- Preview panel -->
+        <div class="md-panel">
+          <div class="panel-header">
+            <span>Live Preview</span>
+          </div>
+          <div class="md-preview" id="md-preview">
+            <p style="color:var(--color-text-muted);font-style:italic;">Preview will appear here as you type...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HTML Source -->
+      <div class="html-source" id="html-source-wrap">
+        <div class="panel-header" style="border:2px solid var(--color-border);border-bottom:1px solid var(--color-border);border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;">
+          <span>HTML Source</span>
+          <div class="actions">
+            <button id="btn-copy-html">Copy</button>
+            <button id="btn-download-html">Download</button>
+          </div>
+        </div>
+        <textarea class="html-source-area" id="html-output" readonly style="width:100%;min-height:250px;padding:var(--space-md);font-family:var(--font-mono);font-size:0.85rem;line-height:1.6;border:2px solid var(--color-border);border-top:none;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg);background:var(--color-bg-alt);color:var(--color-text);resize:vertical;outline:none;"></textarea>
+      </div>
+
+      <!-- Stats -->
+      <div class="md-stats">
+        <span>Words: <strong id="stat-words">0</strong></span>
+        <span>Characters: <strong id="stat-chars">0</strong></span>
+        <span>Lines: <strong id="stat-lines">0</strong></span>
+        <span>HTML size: <strong id="stat-html-size">0 B</strong></span>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-bottom:var(--space-lg);">
+        <button class="btn btn-primary" id="btn-copy-md">📋 Copy Markdown</button>
+        <button class="btn btn-primary" id="btn-copy-html2">📋 Copy HTML</button>
+        <button class="btn btn-outline" id="btn-download-md">⬇ Download .md</button>
+        <button class="btn btn-outline" id="btn-download-html2">⬇ Download .html</button>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>What is Markdown?</h2>
+        <p>Markdown is a lightweight markup language created by John Gruber in 2004. It lets you write formatted text using plain text syntax. Markdown files use the <code>.md</code> or <code>.markdown</code> extension and are widely used in documentation, README files, blogging platforms, and note-taking apps.</p>
+
+        <h3>Markdown Syntax Quick Reference</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Element</th><th>Markdown Syntax</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bold</td><td><code>**bold text**</code></td><td><strong>bold text</strong></td></tr>
+            <tr><td>Italic</td><td><code>*italic text*</code></td><td><em>italic text</em></td></tr>
+            <tr><td>Heading 1</td><td><code># Heading</code></td><td>Large heading</td></tr>
+            <tr><td>Heading 2</td><td><code>## Heading</code></td><td>Medium heading</td></tr>
+            <tr><td>Link</td><td><code>[text](url)</code></td><td>Hyperlink</td></tr>
+            <tr><td>Image</td><td><code>![alt](url)</code></td><td>Embedded image</td></tr>
+            <tr><td>Code</td><td><code>`code`</code></td><td>Inline code</td></tr>
+            <tr><td>Code Block</td><td><code>```lang ... ```</code></td><td>Code block</td></tr>
+            <tr><td>Blockquote</td><td><code>> quote text</code></td><td>Indented quote</td></tr>
+            <tr><td>Bullet List</td><td><code>- item</code></td><td>Unordered list</td></tr>
+            <tr><td>Numbered List</td><td><code>1. item</code></td><td>Ordered list</td></tr>
+            <tr><td>Horizontal Rule</td><td><code>---</code></td><td>Divider line</td></tr>
+          </tbody>
+        </table>
+
+        <h3>GFM (GitHub Flavored Markdown)</h3>
+        <p>This tool supports GFM extensions including tables, task lists (<code>- [x] done</code>), strikethrough (<code>~~text~~</code>), and auto-linked URLs.</p>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Type or paste your Markdown in the editor panel on the left.</li>
+          <li>See the live HTML preview on the right panel.</li>
+          <li>Use toolbar buttons to quickly insert Markdown syntax.</li>
+          <li>Switch to "HTML Source" view to see the raw HTML output.</li>
+          <li>Copy or download the output in Markdown or HTML format.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">What Markdown features are supported?</button>
+          <div class="faq-answer"><p>This tool supports the full CommonMark spec plus GitHub Flavored Markdown (GFM) extensions including tables, task lists, strikethrough, and auto-linked URLs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I use this for README files?</button>
+          <div class="faq-answer"><p>Absolutely! This is a great tool for writing and previewing GitHub README files. The preview closely matches how GitHub renders Markdown.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is the HTML output clean and production-ready?</button>
+          <div class="faq-answer"><p>Yes. The HTML output is generated by the marked.js library and produces clean, semantic HTML that you can use directly in web pages or email templates.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does the dark preview mode affect the output?</button>
+          <div class="faq-answer"><p>No, dark preview mode only changes the preview panel's appearance. The actual HTML output remains the same regardless of the preview theme.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my content stored or sent anywhere?</button>
+          <div class="faq-answer"><p>No. All Markdown parsing and HTML conversion happens locally in your browser using the marked.js library. Nothing is sent to any server.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/text-case/">Text Case Converter</a></li>
+          <li><a href="/lorem-ipsum/">Lorem Ipsum Generator</a></li>
+          <li><a href="/text-repeater/">Text Repeater</a></li>
+          <li><a href="https://dev.example.com/html-formatter/">HTML Formatter</a></li>
+          <li><a href="https://dev.example.com/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://seo-example.com/">SEO Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online text tools for writers, developers, and content creators. No sign-up, no data collection.</p><p class="footer-privacy">🔒 Your data never leaves your device.</p></div>
+      <div class="footer-col"><h4>Text Tools</h4><ul><li><a href="/text-case/">Case Converter</a></li><li><a href="/lorem-ipsum/">Lorem Ipsum</a></li><li><a href="/markdown-html/">MD → HTML</a></li><li><a href="/text-repeater/">Text Repeater</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://dev.example.com/">Dev Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://img.example.com/">Image Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> TextTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What Markdown features are supported?", "acceptedAnswer": {"@type": "Answer", "text": "This tool supports the full CommonMark spec plus GFM extensions including tables, task lists, strikethrough, and auto-linked URLs."}},
+      {"@type": "Question", "name": "Can I use this for README files?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely! This is a great tool for writing and previewing GitHub README files."}},
+      {"@type": "Question", "name": "Is the HTML output clean and production-ready?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The HTML output is generated by marked.js and produces clean, semantic HTML."}},
+      {"@type": "Question", "name": "Does the dark preview mode affect the output?", "acceptedAnswer": {"@type": "Answer", "text": "No, dark preview mode only changes the preview appearance. The HTML output stays the same."}},
+      {"@type": "Question", "name": "Is my content stored or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. All conversion happens locally in your browser. Nothing is sent to any server."}}
+    ]
+  }
+  </script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Tool JS -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    'use strict';
+
+    // ── Elements ──
+    const mdInput = document.getElementById('md-input');
+    const mdPreview = document.getElementById('md-preview');
+    const htmlOutput = document.getElementById('html-output');
+    const htmlSourceWrap = document.getElementById('html-source-wrap');
+    const editorWrap = document.getElementById('editor-wrap');
+    const statWords = document.getElementById('stat-words');
+    const statChars = document.getElementById('stat-chars');
+    const statLines = document.getElementById('stat-lines');
+    const statHtmlSize = document.getElementById('stat-html-size');
+    const toastEl = document.getElementById('toast');
+
+    // ── Configure marked.js ──
+    if (typeof marked !== 'undefined') {
+      marked.setOptions({
+        breaks: true,
+        gfm: true,
+        headerIds: true,
+        mangle: false
+      });
+    }
+
+    // ── Sample Markdown ──
+    const SAMPLE_MD = `# Welcome to Markdown
+
+This is a **live preview** of your Markdown content. Edit on the left and see the result here.
+
+## Features
+
+- **Bold** and *italic* text
+- ~~Strikethrough~~ text
+- [Links](https://example.com)
+- Inline \`code\` formatting
+
+### Code Block
+
+\`\`\`javascript
+function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+console.log(greet('World'));
+\`\`\`
+
+### Table
+
+| Feature | Supported |
+|---------|-----------|
+| GFM Tables | ✅ |
+| Task Lists | ✅ |
+| Code Blocks | ✅ |
+| Blockquotes | ✅ |
+
+### Blockquote
+
+> "The best way to predict the future is to invent it."
+> — Alan Kay
+
+### Task List
+
+- [x] Write Markdown
+- [x] Preview in real-time
+- [ ] Copy HTML output
+- [ ] Share with team
+
+---
+
+*Made with ❤️ using TextTools Markdown Converter*`;
+
+    // ── Convert Markdown to HTML ──
+    let debounceTimer = null;
+    function convertMarkdown() {
+      const md = mdInput.value;
+      let html = '';
+      try {
+        if (typeof marked !== 'undefined') {
+          html = marked.parse(md);
+        } else {
+          html = '<p style="color:var(--color-error)">marked.js is loading...</p>';
+        }
+      } catch(e) {
+        html = `<p style="color:var(--color-error)">Parse error: ${escapeHtml(e.message)}</p>`;
+      }
+      mdPreview.innerHTML = html;
+      htmlOutput.value = html;
+      updateStats(md, html);
+    }
+
+    mdInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(convertMarkdown, 150);
+    });
+
+    // ── Stats ──
+    function updateStats(md, html) {
+      statChars.textContent = md.length;
+      statWords.textContent = md.trim() ? md.trim().split(/\s+/).length : 0;
+      statLines.textContent = md ? md.split('\n').length : 0;
+      statHtmlSize.textContent = formatBytes(new Blob([html]).size);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    // ── View tabs ──
+    document.querySelectorAll('.view-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const view = tab.dataset.view;
+        if (view === 'split') {
+          editorWrap.style.display = '';
+          htmlSourceWrap.classList.remove('visible');
+        } else {
+          editorWrap.style.display = '';
+          htmlSourceWrap.classList.add('visible');
+        }
+      });
+    });
+
+    // ── Dark preview toggle ──
+    document.getElementById('dark-preview').addEventListener('change', (e) => {
+      mdPreview.classList.toggle('dark-theme', e.target.checked);
+    });
+
+    // ── Toolbar ──
+    const toolbarActions = {
+      bold: { before: '**', after: '**', placeholder: 'bold text' },
+      italic: { before: '*', after: '*', placeholder: 'italic text' },
+      strikethrough: { before: '~~', after: '~~', placeholder: 'strikethrough' },
+      h1: { before: '# ', after: '', placeholder: 'Heading 1', line: true },
+      h2: { before: '## ', after: '', placeholder: 'Heading 2', line: true },
+      h3: { before: '### ', after: '', placeholder: 'Heading 3', line: true },
+      link: { before: '[', after: '](https://)', placeholder: 'link text' },
+      image: { before: '![', after: '](https://image-url.png)', placeholder: 'alt text' },
+      code: { before: '`', after: '`', placeholder: 'code' },
+      codeblock: { before: '```\n', after: '\n```', placeholder: 'code here', line: true },
+      ul: { before: '- ', after: '', placeholder: 'List item', line: true },
+      ol: { before: '1. ', after: '', placeholder: 'List item', line: true },
+      task: { before: '- [ ] ', after: '', placeholder: 'Task item', line: true },
+      quote: { before: '> ', after: '', placeholder: 'Quote text', line: true },
+      hr: { before: '\n---\n', after: '', placeholder: '', line: true },
+      table: { before: '\n| Header 1 | Header 2 | Header 3 |\n|----------|----------|----------|\n| Cell 1   | Cell 2   | Cell 3   |\n', after: '', placeholder: '', line: true }
+    };
+
+    document.getElementById('md-toolbar').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.action) return;
+      const action = toolbarActions[btn.dataset.action];
+      if (!action) return;
+
+      const start = mdInput.selectionStart;
+      const end = mdInput.selectionEnd;
+      const selected = mdInput.value.substring(start, end);
+      const text = selected || action.placeholder;
+      const insertion = action.before + text + action.after;
+
+      mdInput.setRangeText(insertion, start, end, 'end');
+      mdInput.focus();
+
+      // Select the placeholder text if nothing was selected
+      if (!selected && action.placeholder) {
+        const newStart = start + action.before.length;
+        mdInput.setSelectionRange(newStart, newStart + action.placeholder.length);
+      }
+
+      convertMarkdown();
+    });
+
+    // ── Keyboard shortcuts ──
+    mdInput.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        if (e.key === 'b') { e.preventDefault(); insertToolbar('bold'); }
+        if (e.key === 'i') { e.preventDefault(); insertToolbar('italic'); }
+      }
+      // Tab support
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = mdInput.selectionStart;
+        mdInput.setRangeText('  ', start, start, 'end');
+        convertMarkdown();
+      }
+    });
+
+    function insertToolbar(actionName) {
+      const action = toolbarActions[actionName];
+      if (!action) return;
+      const start = mdInput.selectionStart;
+      const end = mdInput.selectionEnd;
+      const selected = mdInput.value.substring(start, end);
+      const text = selected || action.placeholder;
+      mdInput.setRangeText(action.before + text + action.after, start, end, 'end');
+      if (!selected && action.placeholder) {
+        const newStart = start + action.before.length;
+        mdInput.setSelectionRange(newStart, newStart + action.placeholder.length);
+      }
+      convertMarkdown();
+    }
+
+    // ── Action buttons ──
+    document.getElementById('btn-paste').addEventListener('click', async () => {
+      try {
+        mdInput.value = await navigator.clipboard.readText();
+        convertMarkdown();
+      } catch(e) { showToast('Clipboard access denied'); }
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      mdInput.value = '';
+      convertMarkdown();
+    });
+
+    document.getElementById('btn-sample').addEventListener('click', () => {
+      mdInput.value = SAMPLE_MD;
+      convertMarkdown();
+    });
+
+    // Copy buttons
+    document.getElementById('btn-copy-md').addEventListener('click', () => copyText(mdInput.value, 'Markdown copied!'));
+    document.getElementById('btn-copy-html2').addEventListener('click', () => copyText(htmlOutput.value, 'HTML copied!'));
+    document.getElementById('btn-copy-html').addEventListener('click', () => copyText(htmlOutput.value, 'HTML copied!'));
+
+    // Download buttons
+    document.getElementById('btn-download-md').addEventListener('click', () => downloadFile(mdInput.value, 'document.md', 'text/markdown'));
+    document.getElementById('btn-download-html2').addEventListener('click', () => downloadFile(htmlOutput.value, 'document.html', 'text/html'));
+    document.getElementById('btn-download-html').addEventListener('click', () => downloadFile(htmlOutput.value, 'document.html', 'text/html'));
+
+    function copyText(text, msg) {
+      if (!text) { showToast('Nothing to copy'); return; }
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast('Copy failed'));
+    }
+
+    function downloadFile(content, filename, type) {
+      if (!content) { showToast('Nothing to download'); return; }
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    // ── Escape HTML ──
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ── Init ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // Load sample on start
+    mdInput.value = SAMPLE_MD;
+    // Wait a frame for marked.js to be ready
+    requestAnimationFrame(() => {
+      convertMarkdown();
+    });
+  });
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

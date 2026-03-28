@@ -1,0 +1,34 @@
+{
+  "self_domain": "username.github.io",
+  "site_name": "Color Picker",
+  "site_id": "github-tools",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Image Tools", "url": "https://img.example.com/" },
+      { "name": "Color Palette Extractor", "url": "https://img.example.com/color-palette/" },
+      { "name": "CSS ↔ Tailwind", "url": "https://dev.example.com/css-tailwind/" }
+    ],
+    "related_tools": [
+      { "name": "Color Palette Extractor", "url": "https://img.example.com/color-palette/", "path": "/color-palette/" },
+      { "name": "CSS ↔ Tailwind Converter", "url": "https://dev.example.com/css-tailwind/", "path": "/css-tailwind/" },
+      { "name": "Image Converter", "url": "https://img.example.com/converter/", "path": "/converter/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Color Picker", "path": "/colorpicker/", "description": "Pick colors with HEX, RGB, HSL values" }
+  ]
+}

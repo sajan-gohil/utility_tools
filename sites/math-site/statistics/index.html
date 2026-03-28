@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Statistics Calculator — Free Online Statistics &amp; Regression Tool | Math Tools</title>
+  <meta name="description" content="Free online statistics calculator. Compute mean, median, mode, standard deviation, variance, quartiles, percentiles, linear regression, and probability distributions with histograms.">
+  <meta name="keywords" content="statistics calculator, mean median mode, standard deviation calculator, variance calculator, linear regression, histogram, probability distribution, quartile calculator, outlier detection">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://math.example.com/statistics/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Statistics Calculator — Free Online Statistics & Regression Tool">
+  <meta property="og:description" content="Calculate mean, median, mode, standard deviation, quartiles, regression. Canvas histograms and scatter plots.">
+  <meta property="og:url" content="https://math.example.com/statistics/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Math Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Statistics Calculator — Free Online Statistics & Regression Tool">
+  <meta name="twitter:description" content="Calculate mean, median, mode, standard deviation, quartiles, regression and more.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Statistics Calculator",
+    "description": "Free online statistics calculator with descriptive stats, probability distributions, and linear regression.",
+    "url": "https://math.example.com/statistics/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* ── Statistics Calculator Styles ── */
+    .stats-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Data input */
+    .data-input-area { margin-bottom: var(--space-lg); }
+    .data-input-area label { font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: var(--space-xs); }
+    .data-input-area textarea { min-height: 80px; font-family: var(--font-mono); font-size: 0.9rem; resize: vertical; }
+    .data-input-hint { font-size: 0.8rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
+    .data-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    /* Stats results grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-sm); margin: var(--space-lg) 0; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .stat-card .stat-label { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 2px; }
+    .stat-card .stat-value { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+    .stat-card.highlight { background: var(--color-accent-light); border-color: var(--color-accent); }
+    .stat-card.highlight .stat-value { color: var(--color-accent-hover); }
+
+    /* Canvas chart */
+    .chart-wrap { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); margin: var(--space-lg) 0; text-align: center; }
+    .chart-wrap h4 { margin-bottom: var(--space-sm); font-size: 1rem; }
+    .chart-wrap canvas { max-width: 100%; }
+
+    /* Outliers */
+    .outlier-list { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+    .outlier-badge { display: inline-block; background: #fef2f2; color: var(--color-error); border: 1px solid #fecaca; border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 600; }
+    .no-outliers { color: var(--color-success); font-weight: 600; font-size: 0.9rem; }
+
+    /* Probability tab */
+    .prob-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-lg); }
+    .prob-form .form-group { margin-bottom: 0; }
+    .prob-result { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--color-accent-hover); margin-top: var(--space-md); }
+
+    /* Regression tab */
+    .reg-input-area { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .reg-input-area textarea { min-height: 120px; }
+    .reg-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-sm); margin: var(--space-lg) 0; }
+    .reg-equation { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); background: var(--color-accent-light); padding: var(--space-md); border-radius: var(--border-radius); margin: var(--space-md) 0; display: inline-block; }
+
+    /* Error */
+    .stats-error { color: var(--color-error); font-weight: 600; padding: var(--space-md); background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--border-radius); margin-top: var(--space-md); display: none; }
+    .stats-error.visible { display: block; }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .prob-form { grid-template-columns: 1fr; }
+      .reg-input-area { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Math Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/scientific-calc/">Scientific</a></li>
+          <li><a href="/matrix/">Matrix</a></li>
+          <li><a href="/statistics/" class="active">Statistics</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Math Tools</a></li>
+          <li aria-current="page">Statistics Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Statistics Calculator</h1>
+      <p class="hero-desc">Descriptive statistics, probability distributions, and linear regression — with histograms and scatter plots.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="stats-tool" id="stats-tool">
+        <!-- Tabs -->
+        <div class="tab-group">
+          <button class="tab-btn active" data-tab="descriptive">Descriptive Stats</button>
+          <button class="tab-btn" data-tab="probability">Probability</button>
+          <button class="tab-btn" data-tab="regression">Linear Regression</button>
+        </div>
+
+        <!-- ═══ TAB 1: DESCRIPTIVE STATISTICS ═══ -->
+        <div class="tab-panel active" id="tab-descriptive">
+          <div class="data-input-area">
+            <label for="data-input">Enter your data</label>
+            <textarea class="form-control" id="data-input" placeholder="Enter numbers separated by commas, spaces, or newlines. Example: 5, 12, 8, 23, 16, 4, 19, 7, 11, 26">5, 12, 8, 23, 16, 4, 19, 7, 11, 26</textarea>
+            <div class="data-input-hint">Separate values with commas, spaces, tabs, or newlines.</div>
+            <div class="data-actions">
+              <button class="btn btn-primary" id="calc-stats-btn">Calculate</button>
+              <button class="btn btn-outline btn-sm" id="sort-data-btn">Sort Data</button>
+              <button class="btn btn-outline btn-sm" id="sample-data-btn">Sample Data</button>
+              <button class="btn btn-outline btn-sm" id="clear-data-btn">Clear</button>
+            </div>
+          </div>
+
+          <div class="stats-error" id="desc-error"></div>
+
+          <div id="desc-results" style="display:none;">
+            <!-- Stats Grid -->
+            <div class="stats-grid" id="stats-grid"></div>
+
+            <!-- Histogram -->
+            <div class="chart-wrap">
+              <h4>Distribution Histogram</h4>
+              <canvas id="histogram-canvas" width="600" height="300"></canvas>
+            </div>
+
+            <!-- Outliers -->
+            <div style="margin-top:var(--space-md);">
+              <h4 style="margin-bottom:var(--space-xs);">Outliers (IQR method)</h4>
+              <div id="outlier-area"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB 2: PROBABILITY DISTRIBUTIONS ═══ -->
+        <div class="tab-panel" id="tab-probability">
+          <div class="tab-group" style="border-bottom:1px solid var(--color-border); margin-bottom:var(--space-lg);">
+            <button class="tab-btn active" data-subtab="normal">Normal</button>
+            <button class="tab-btn" data-subtab="binomial">Binomial</button>
+            <button class="tab-btn" data-subtab="poisson">Poisson</button>
+          </div>
+
+          <!-- Normal Distribution -->
+          <div class="subtab-panel active" id="subtab-normal">
+            <div class="prob-form">
+              <div class="form-group">
+                <label>Mean (μ)</label>
+                <input type="number" class="form-control" id="norm-mean" value="0" step="any">
+              </div>
+              <div class="form-group">
+                <label>Std Deviation (σ)</label>
+                <input type="number" class="form-control" id="norm-sd" value="1" step="any" min="0.001">
+              </div>
+              <div class="form-group">
+                <label>X value</label>
+                <input type="number" class="form-control" id="norm-x" value="1" step="any">
+              </div>
+              <div class="form-group">
+                <label>Calculate</label>
+                <select class="form-control" id="norm-type">
+                  <option value="less">P(X &lt; x)</option>
+                  <option value="greater">P(X &gt; x)</option>
+                  <option value="between">P(x₁ &lt; X &lt; x₂)</option>
+                </select>
+              </div>
+              <div class="form-group" id="norm-x2-group" style="display:none;">
+                <label>X₂ value</label>
+                <input type="number" class="form-control" id="norm-x2" value="2" step="any">
+              </div>
+            </div>
+            <button class="btn btn-primary" id="calc-normal-btn">Calculate Probability</button>
+            <div class="prob-result" id="normal-result"></div>
+            <div class="chart-wrap" style="margin-top:var(--space-md);">
+              <canvas id="normal-canvas" width="500" height="250"></canvas>
+            </div>
+          </div>
+
+          <!-- Binomial Distribution -->
+          <div class="subtab-panel" id="subtab-binomial" style="display:none;">
+            <div class="prob-form">
+              <div class="form-group">
+                <label>Number of trials (n)</label>
+                <input type="number" class="form-control" id="binom-n" value="10" min="1" max="1000">
+              </div>
+              <div class="form-group">
+                <label>Probability of success (p)</label>
+                <input type="number" class="form-control" id="binom-p" value="0.5" min="0" max="1" step="0.01">
+              </div>
+              <div class="form-group">
+                <label>Number of successes (k)</label>
+                <input type="number" class="form-control" id="binom-k" value="5" min="0">
+              </div>
+              <div class="form-group">
+                <label>Calculate</label>
+                <select class="form-control" id="binom-type">
+                  <option value="exact">P(X = k)</option>
+                  <option value="leq">P(X ≤ k)</option>
+                  <option value="geq">P(X ≥ k)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="calc-binom-btn">Calculate Probability</button>
+            <div class="prob-result" id="binom-result"></div>
+            <div class="text-sm text-muted mt-md" id="binom-stats"></div>
+          </div>
+
+          <!-- Poisson Distribution -->
+          <div class="subtab-panel" id="subtab-poisson" style="display:none;">
+            <div class="prob-form">
+              <div class="form-group">
+                <label>Average rate (λ)</label>
+                <input type="number" class="form-control" id="pois-lambda" value="3" min="0.01" step="0.1">
+              </div>
+              <div class="form-group">
+                <label>Number of events (k)</label>
+                <input type="number" class="form-control" id="pois-k" value="4" min="0">
+              </div>
+              <div class="form-group">
+                <label>Calculate</label>
+                <select class="form-control" id="pois-type">
+                  <option value="exact">P(X = k)</option>
+                  <option value="leq">P(X ≤ k)</option>
+                  <option value="geq">P(X ≥ k)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="calc-pois-btn">Calculate Probability</button>
+            <div class="prob-result" id="pois-result"></div>
+            <div class="text-sm text-muted mt-md" id="pois-stats"></div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB 3: LINEAR REGRESSION ═══ -->
+        <div class="tab-panel" id="tab-regression">
+          <div class="reg-input-area">
+            <div class="form-group">
+              <label for="reg-x">X values</label>
+              <textarea class="form-control" id="reg-x" placeholder="1, 2, 3, 4, 5, 6, 7, 8">1, 2, 3, 4, 5, 6, 7, 8</textarea>
+            </div>
+            <div class="form-group">
+              <label for="reg-y">Y values</label>
+              <textarea class="form-control" id="reg-y" placeholder="2.1, 4.0, 5.8, 8.2, 9.7, 12.1, 14.0, 15.5">2.1, 4.0, 5.8, 8.2, 9.7, 12.1, 14.0, 15.5</textarea>
+            </div>
+          </div>
+          <div class="data-actions">
+            <button class="btn btn-primary" id="calc-reg-btn">Calculate Regression</button>
+            <button class="btn btn-outline btn-sm" id="sample-reg-btn">Sample Data</button>
+          </div>
+
+          <div class="stats-error" id="reg-error"></div>
+
+          <div id="reg-results" style="display:none;">
+            <div class="reg-equation" id="reg-equation"></div>
+            <div class="reg-results" id="reg-stats-grid"></div>
+            <div class="chart-wrap">
+              <h4>Scatter Plot with Regression Line</h4>
+              <canvas id="scatter-canvas" width="600" height="350"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>What Is a Statistics Calculator?</h2>
+        <p>A statistics calculator helps analyze data sets by computing <strong>measures of central tendency</strong> (mean, median, mode), <strong>measures of dispersion</strong> (variance, standard deviation, range), <strong>distribution properties</strong> (skewness, kurtosis), and <strong>positional measures</strong> (quartiles, percentiles, IQR).</p>
+
+        <h3>Features of This Tool</h3>
+        <ul>
+          <li><strong>Descriptive Statistics:</strong> Count, sum, min, max, range, mean, median, mode, geometric &amp; harmonic mean, variance (population &amp; sample), standard deviation, coefficient of variation, skewness, kurtosis, quartiles, IQR, and outlier detection.</li>
+          <li><strong>Histogram:</strong> Visualize data distribution with a canvas-rendered histogram.</li>
+          <li><strong>Probability Distributions:</strong> Normal (z-table lookup), Binomial (exact + cumulative), and Poisson distributions with formulas.</li>
+          <li><strong>Linear Regression:</strong> Compute slope, intercept, R², correlation coefficient, and display a scatter plot with the best-fit line on a canvas chart.</li>
+        </ul>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li><strong>Descriptive:</strong> Paste or type your numbers (comma, space, or newline separated). Click "Calculate" to see all statistics and a histogram.</li>
+          <li><strong>Probability:</strong> Select a distribution type, enter parameters, and click "Calculate Probability".</li>
+          <li><strong>Regression:</strong> Enter X and Y values (same count). Click "Calculate Regression" for slope, intercept, R², and scatter plot.</li>
+        </ol>
+
+        <h3>Understanding Key Statistics</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Statistic</th><th>What It Measures</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mean</strong></td><td>Average of all values (sum ÷ count).</td></tr>
+            <tr><td><strong>Median</strong></td><td>Middle value when data is sorted. Not affected by outliers.</td></tr>
+            <tr><td><strong>Mode</strong></td><td>Most frequently occurring value(s).</td></tr>
+            <tr><td><strong>Standard Deviation</strong></td><td>How spread out values are from the mean.</td></tr>
+            <tr><td><strong>Variance</strong></td><td>Average of squared deviations from the mean (SD²).</td></tr>
+            <tr><td><strong>Skewness</strong></td><td>Asymmetry of distribution. Positive = right tail, Negative = left tail.</td></tr>
+            <tr><td><strong>Kurtosis</strong></td><td>Tailedness of distribution. High = heavy tails (outlier-prone).</td></tr>
+            <tr><td><strong>IQR</strong></td><td>Interquartile range (Q3 − Q1). Used to detect outliers.</td></tr>
+            <tr><td><strong>R²</strong></td><td>Coefficient of determination. How well regression line fits data (0–1).</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the difference between population and sample variance?</button>
+          <div class="faq-answer">
+            <p><strong>Population variance</strong> divides the sum of squared deviations by N (total count). <strong>Sample variance</strong> divides by N−1 (Bessel's correction) to provide an unbiased estimate when working with a sample rather than the entire population. This tool shows both.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How are outliers detected?</button>
+          <div class="faq-answer">
+            <p>Outliers are detected using the <strong>IQR method</strong>: any value below Q1 − 1.5×IQR or above Q3 + 1.5×IQR is considered an outlier. This is the same method used in box-and-whisker plots.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How many data points can I enter?</button>
+          <div class="faq-answer">
+            <p>There is no hard limit, but for best performance and chart readability we recommend up to <strong>10,000 data points</strong>. The tool processes everything in your browser.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is R² in linear regression?</button>
+          <div class="faq-answer">
+            <p><strong>R² (coefficient of determination)</strong> ranges from 0 to 1 and indicates how well the regression line fits the data. R² = 1 means a perfect fit. R² = 0 means the line explains none of the variance in Y.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data stored or sent anywhere?</button>
+          <div class="faq-answer">
+            <p>No. All calculations and charts are generated <strong>entirely in your browser</strong>. No data is sent to any server.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="/matrix/">Matrix Calculator</a></li>
+          <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+          <li><a href="https://tools.example.com/unit/">Unit Converter</a></li>
+          <li><a href="https://tools.example.com/wordcount/">Word Counter</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online math tools for students and professionals. No sign-up needed. All calculations happen in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><a href="/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="/matrix/">Matrix Calculator</a></li>
+          <li><a href="/statistics/">Statistics Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Finance Calculators</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+
+  <script>
+  /* ================================================================
+     STATISTICS CALCULATOR
+     ================================================================ */
+  (function() {
+    'use strict';
+
+    // ── Tab System ──
+    document.querySelectorAll('.tab-group .tab-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-group .tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Probability sub-tabs
+    document.querySelectorAll('.tab-btn[data-subtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-subtab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.subtab-panel').forEach(p => p.style.display = 'none');
+        btn.classList.add('active');
+        document.getElementById('subtab-' + btn.dataset.subtab).style.display = 'block';
+      });
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => { btn.parentElement.classList.toggle('open'); });
+    });
+
+    // ── Parse Data ──
+    function parseData(str) {
+      return str.split(/[\s,;\t\n]+/).map(s => s.trim()).filter(s => s !== '' && !isNaN(s)).map(Number);
+    }
+
+    // ── Formatting ──
+    function fmt(n, decimals) {
+      if (n === undefined || n === null || isNaN(n)) return '—';
+      if (!isFinite(n)) return n > 0 ? '∞' : '-∞';
+      decimals = decimals !== undefined ? decimals : 4;
+      return parseFloat(n.toFixed(decimals)).toString();
+    }
+
+    // ══════════════════════════════════════════════
+    //  TAB 1: DESCRIPTIVE STATISTICS
+    // ══════════════════════════════════════════════
+
+    const dataInput = document.getElementById('data-input');
+    const statsGrid = document.getElementById('stats-grid');
+    const descResults = document.getElementById('desc-results');
+    const descError = document.getElementById('desc-error');
+    const outlierArea = document.getElementById('outlier-area');
+
+    document.getElementById('calc-stats-btn').addEventListener('click', calcDescriptive);
+    document.getElementById('sort-data-btn').addEventListener('click', () => {
+      const data = parseData(dataInput.value);
+      data.sort((a, b) => a - b);
+      dataInput.value = data.join(', ');
+    });
+    document.getElementById('clear-data-btn').addEventListener('click', () => {
+      dataInput.value = '';
+      descResults.style.display = 'none';
+      descError.classList.remove('visible');
+    });
+    document.getElementById('sample-data-btn').addEventListener('click', () => {
+      const samples = [
+        '12, 15, 18, 22, 25, 28, 30, 32, 35, 38, 40, 42, 45, 48, 50',
+        '3.5, 4.2, 5.1, 3.8, 4.7, 5.5, 6.1, 4.0, 3.9, 5.3, 4.8, 5.0',
+        '100, 200, 150, 300, 250, 175, 225, 190, 280, 160, 350, 120, 500, 210, 270',
+        '72, 85, 91, 60, 78, 95, 88, 73, 65, 82, 79, 90, 68, 76, 84, 93, 70, 87'
+      ];
+      dataInput.value = samples[Math.floor(Math.random() * samples.length)];
+    });
+
+    function calcDescriptive() {
+      const data = parseData(dataInput.value);
+      if (data.length < 2) {
+        descError.textContent = 'Please enter at least 2 numbers.';
+        descError.classList.add('visible');
+        descResults.style.display = 'none';
+        return;
+      }
+      descError.classList.remove('visible');
+      descResults.style.display = 'block';
+
+      const sorted = [...data].sort((a, b) => a - b);
+      const n = data.length;
+      const sum = data.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const min = sorted[0];
+      const max = sorted[n - 1];
+      const range = max - min;
+
+      // Median
+      const median = n % 2 === 0 ? (sorted[n/2 - 1] + sorted[n/2]) / 2 : sorted[Math.floor(n/2)];
+
+      // Mode
+      const freq = {};
+      data.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      const maxFreq = Math.max(...Object.values(freq));
+      const modes = Object.keys(freq).filter(k => freq[k] === maxFreq).map(Number);
+      const modeStr = maxFreq === 1 ? 'None' : modes.join(', ');
+
+      // Geometric Mean (only for positive values)
+      const allPositive = data.every(v => v > 0);
+      let geometricMean = NaN;
+      if (allPositive) {
+        const logSum = data.reduce((a, v) => a + Math.log(v), 0);
+        geometricMean = Math.exp(logSum / n);
+      }
+
+      // Harmonic Mean (only for positive values)
+      let harmonicMean = NaN;
+      if (allPositive) {
+        const recipSum = data.reduce((a, v) => a + 1/v, 0);
+        harmonicMean = n / recipSum;
+      }
+
+      // Variance & Std Dev
+      const sumSqDiff = data.reduce((a, v) => a + (v - mean) ** 2, 0);
+      const variancePop = sumSqDiff / n;
+      const varianceSample = sumSqDiff / (n - 1);
+      const stdDevPop = Math.sqrt(variancePop);
+      const stdDevSample = Math.sqrt(varianceSample);
+      const cv = (stdDevSample / mean) * 100;
+
+      // Skewness (Fisher)
+      const m3 = data.reduce((a, v) => a + ((v - mean) / stdDevPop) ** 3, 0) / n;
+      const skewness = m3;
+
+      // Kurtosis (excess)
+      const m4 = data.reduce((a, v) => a + ((v - mean) / stdDevPop) ** 4, 0) / n;
+      const kurtosis = m4 - 3;
+
+      // Quartiles
+      function percentile(arr, p) {
+        const idx = (p / 100) * (arr.length - 1);
+        const lo = Math.floor(idx);
+        const hi = Math.ceil(idx);
+        if (lo === hi) return arr[lo];
+        return arr[lo] + (arr[hi] - arr[lo]) * (idx - lo);
+      }
+      const q1 = percentile(sorted, 25);
+      const q3 = percentile(sorted, 75);
+      const iqr = q3 - q1;
+
+      // Outliers
+      const lowerFence = q1 - 1.5 * iqr;
+      const upperFence = q3 + 1.5 * iqr;
+      const outliers = data.filter(v => v < lowerFence || v > upperFence);
+
+      // Render stats grid
+      const stats = [
+        { label: 'Count', value: n, highlight: false },
+        { label: 'Sum', value: fmt(sum, 4), highlight: false },
+        { label: 'Min', value: fmt(min, 4), highlight: false },
+        { label: 'Max', value: fmt(max, 4), highlight: false },
+        { label: 'Range', value: fmt(range, 4), highlight: false },
+        { label: 'Mean', value: fmt(mean, 4), highlight: true },
+        { label: 'Median', value: fmt(median, 4), highlight: true },
+        { label: 'Mode', value: modeStr, highlight: false },
+        { label: 'Geometric Mean', value: allPositive ? fmt(geometricMean, 4) : 'N/A (needs +)', highlight: false },
+        { label: 'Harmonic Mean', value: allPositive ? fmt(harmonicMean, 4) : 'N/A (needs +)', highlight: false },
+        { label: 'Variance (Pop)', value: fmt(variancePop, 4), highlight: false },
+        { label: 'Variance (Sample)', value: fmt(varianceSample, 4), highlight: false },
+        { label: 'Std Dev (Pop)', value: fmt(stdDevPop, 4), highlight: true },
+        { label: 'Std Dev (Sample)', value: fmt(stdDevSample, 4), highlight: true },
+        { label: 'Coeff. of Variation', value: fmt(cv, 2) + '%', highlight: false },
+        { label: 'Skewness', value: fmt(skewness, 4), highlight: false },
+        { label: 'Kurtosis (Excess)', value: fmt(kurtosis, 4), highlight: false },
+        { label: 'Q1 (25th %ile)', value: fmt(q1, 4), highlight: false },
+        { label: 'Q3 (75th %ile)', value: fmt(q3, 4), highlight: false },
+        { label: 'IQR', value: fmt(iqr, 4), highlight: false },
+      ];
+
+      statsGrid.innerHTML = stats.map(s =>
+        `<div class="stat-card${s.highlight ? ' highlight' : ''}"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div></div>`
+      ).join('');
+
+      // Outliers
+      if (outliers.length === 0) {
+        outlierArea.innerHTML = '<div class="no-outliers">No outliers detected</div>';
+      } else {
+        outlierArea.innerHTML = '<div class="outlier-list">' + outliers.map(v => `<span class="outlier-badge">${fmt(v, 4)}</span>`).join('') + '</div>';
+      }
+
+      // Histogram
+      drawHistogram(sorted, mean, stdDevPop);
+    }
+
+    function drawHistogram(sorted, mean, sd) {
+      const canvas = document.getElementById('histogram-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const n = sorted.length;
+      const min = sorted[0], max = sorted[n - 1];
+      const binCount = Math.max(5, Math.min(20, Math.ceil(Math.sqrt(n))));
+      const binWidth = (max - min) / binCount || 1;
+
+      const bins = new Array(binCount).fill(0);
+      sorted.forEach(v => {
+        let idx = Math.floor((v - min) / binWidth);
+        if (idx >= binCount) idx = binCount - 1;
+        bins[idx]++;
+      });
+      const maxBin = Math.max(...bins);
+
+      const padLeft = 50, padRight = 20, padTop = 20, padBottom = 40;
+      const chartW = W - padLeft - padRight;
+      const chartH = H - padTop - padBottom;
+      const barW = chartW / binCount;
+
+      // Axes
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, H - padBottom);
+      ctx.lineTo(W - padRight, H - padBottom);
+      ctx.stroke();
+
+      // Bars
+      const barColor = '#f59e0b';
+      const barHover = '#d97706';
+      bins.forEach((count, i) => {
+        const barH = maxBin > 0 ? (count / maxBin) * chartH : 0;
+        const x = padLeft + i * barW;
+        const y = H - padBottom - barH;
+        ctx.fillStyle = barColor;
+        ctx.fillRect(x + 1, y, barW - 2, barH);
+        ctx.strokeStyle = barHover;
+        ctx.strokeRect(x + 1, y, barW - 2, barH);
+
+        // Count label
+        if (count > 0) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '11px "DM Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(count, x + barW / 2, y - 4);
+        }
+      });
+
+      // X labels
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= binCount; i += Math.max(1, Math.floor(binCount / 6))) {
+        const val = min + i * binWidth;
+        const x = padLeft + i * barW;
+        ctx.fillText(fmt(val, 1), x, H - padBottom + 14);
+      }
+
+      // Y labels
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round(maxBin * i / 4);
+        const y = H - padBottom - (i / 4) * chartH;
+        ctx.fillText(val, padLeft - 6, y + 4);
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(W - padRight, y);
+        ctx.stroke();
+      }
+
+      // Mean line
+      if (maxBin > 0) {
+        const meanX = padLeft + ((mean - min) / (max - min || 1)) * chartW;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(meanX, padTop);
+        ctx.lineTo(meanX, H - padBottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 11px "DM Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Mean', meanX, padTop - 4);
+      }
+    }
+
+    // ══════════════════════════════════════════════
+    //  TAB 2: PROBABILITY DISTRIBUTIONS
+    // ══════════════════════════════════════════════
+
+    // ── Normal Distribution ──
+    // CDF using error function approximation
+    function erf(x) {
+      const a1 =  0.254829592;
+      const a2 = -0.284496736;
+      const a3 =  1.421413741;
+      const a4 = -1.453152027;
+      const a5 =  1.061405429;
+      const p  =  0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      x = Math.abs(x);
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function normalPDF(x, mu, sigma) {
+      return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+    }
+
+    document.getElementById('norm-type').addEventListener('change', () => {
+      document.getElementById('norm-x2-group').style.display =
+        document.getElementById('norm-type').value === 'between' ? 'block' : 'none';
+    });
+
+    document.getElementById('calc-normal-btn').addEventListener('click', () => {
+      const mu = parseFloat(document.getElementById('norm-mean').value);
+      const sigma = parseFloat(document.getElementById('norm-sd').value);
+      const x = parseFloat(document.getElementById('norm-x').value);
+      const type = document.getElementById('norm-type').value;
+
+      let prob;
+      let label;
+      if (type === 'less') {
+        prob = normalCDF(x, mu, sigma);
+        label = `P(X < ${fmt(x, 2)}) = ${fmt(prob, 6)}`;
+      } else if (type === 'greater') {
+        prob = 1 - normalCDF(x, mu, sigma);
+        label = `P(X > ${fmt(x, 2)}) = ${fmt(prob, 6)}`;
+      } else {
+        const x2 = parseFloat(document.getElementById('norm-x2').value);
+        prob = normalCDF(x2, mu, sigma) - normalCDF(x, mu, sigma);
+        label = `P(${fmt(x, 2)} < X < ${fmt(x2, 2)}) = ${fmt(prob, 6)}`;
+      }
+
+      document.getElementById('normal-result').textContent = label;
+      drawNormalCurve(mu, sigma, x, type === 'between' ? parseFloat(document.getElementById('norm-x2').value) : null, type);
+    });
+
+    function drawNormalCurve(mu, sigma, x1, x2, type) {
+      const canvas = document.getElementById('normal-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = 40;
+      const chartW = W - 2 * pad;
+      const chartH = H - 2 * pad;
+
+      const xMin = mu - 4 * sigma;
+      const xMax = mu + 4 * sigma;
+      const yMax = normalPDF(mu, mu, sigma) * 1.15;
+
+      function toCanvasX(x) { return pad + ((x - xMin) / (xMax - xMin)) * chartW; }
+      function toCanvasY(y) { return H - pad - (y / yMax) * chartH; }
+
+      // Shaded area
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.3)';
+      ctx.beginPath();
+      const step = (xMax - xMin) / 200;
+      let startShade, endShade;
+      if (type === 'less') { startShade = xMin; endShade = x1; }
+      else if (type === 'greater') { startShade = x1; endShade = xMax; }
+      else { startShade = x1; endShade = x2; }
+
+      ctx.moveTo(toCanvasX(startShade), toCanvasY(0));
+      for (let x = startShade; x <= endShade; x += step) {
+        ctx.lineTo(toCanvasX(x), toCanvasY(normalPDF(x, mu, sigma)));
+      }
+      ctx.lineTo(toCanvasX(endShade), toCanvasY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Curve
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = xMin; x <= xMax; x += step) {
+        const cx = toCanvasX(x);
+        const cy = toCanvasY(normalPDF(x, mu, sigma));
+        if (x === xMin) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+
+      // Axis
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, H - pad);
+      ctx.lineTo(W - pad, H - pad);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = -3; i <= 3; i++) {
+        const val = mu + i * sigma;
+        ctx.fillText(fmt(val, 1), toCanvasX(val), H - pad + 14);
+      }
+    }
+
+    // ── Binomial Distribution ──
+    function factorial(n) {
+      if (n <= 1) return 1;
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+
+    function binomCoeff(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      // Use log for large n to avoid overflow
+      if (n > 170) {
+        let logC = 0;
+        for (let i = 0; i < k; i++) {
+          logC += Math.log(n - i) - Math.log(i + 1);
+        }
+        return Math.exp(logC);
+      }
+      let r = 1;
+      for (let i = 0; i < k; i++) {
+        r *= (n - i);
+        r /= (i + 1);
+      }
+      return r;
+    }
+
+    function binomPMF(k, n, p) {
+      return binomCoeff(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+    }
+
+    document.getElementById('calc-binom-btn').addEventListener('click', () => {
+      const n = parseInt(document.getElementById('binom-n').value);
+      const p = parseFloat(document.getElementById('binom-p').value);
+      const k = parseInt(document.getElementById('binom-k').value);
+      const type = document.getElementById('binom-type').value;
+
+      let prob;
+      let label;
+      if (type === 'exact') {
+        prob = binomPMF(k, n, p);
+        label = `P(X = ${k}) = ${fmt(prob, 8)}`;
+      } else if (type === 'leq') {
+        prob = 0;
+        for (let i = 0; i <= k; i++) prob += binomPMF(i, n, p);
+        label = `P(X ≤ ${k}) = ${fmt(prob, 8)}`;
+      } else {
+        prob = 0;
+        for (let i = k; i <= n; i++) prob += binomPMF(i, n, p);
+        label = `P(X ≥ ${k}) = ${fmt(prob, 8)}`;
+      }
+
+      document.getElementById('binom-result').textContent = label;
+      document.getElementById('binom-stats').innerHTML = `Mean = np = ${fmt(n*p, 4)} &nbsp;|&nbsp; Variance = np(1-p) = ${fmt(n*p*(1-p), 4)} &nbsp;|&nbsp; Std Dev = ${fmt(Math.sqrt(n*p*(1-p)), 4)}`;
+    });
+
+    // ── Poisson Distribution ──
+    function poissonPMF(k, lambda) {
+      return Math.exp(-lambda) * Math.pow(lambda, k) / factorial(k);
+    }
+
+    document.getElementById('calc-pois-btn').addEventListener('click', () => {
+      const lambda = parseFloat(document.getElementById('pois-lambda').value);
+      const k = parseInt(document.getElementById('pois-k').value);
+      const type = document.getElementById('pois-type').value;
+
+      let prob;
+      let label;
+      if (type === 'exact') {
+        prob = poissonPMF(k, lambda);
+        label = `P(X = ${k}) = ${fmt(prob, 8)}`;
+      } else if (type === 'leq') {
+        prob = 0;
+        for (let i = 0; i <= k; i++) prob += poissonPMF(i, lambda);
+        label = `P(X ≤ ${k}) = ${fmt(prob, 8)}`;
+      } else {
+        prob = 0;
+        for (let i = 0; i <= k - 1; i++) prob += poissonPMF(i, lambda);
+        prob = 1 - prob;
+        label = `P(X ≥ ${k}) = ${fmt(prob, 8)}`;
+      }
+
+      document.getElementById('pois-result').textContent = label;
+      document.getElementById('pois-stats').innerHTML = `Mean = λ = ${fmt(lambda, 4)} &nbsp;|&nbsp; Variance = λ = ${fmt(lambda, 4)} &nbsp;|&nbsp; Std Dev = √λ = ${fmt(Math.sqrt(lambda), 4)}`;
+    });
+
+    // ══════════════════════════════════════════════
+    //  TAB 3: LINEAR REGRESSION
+    // ══════════════════════════════════════════════
+
+    const regXInput = document.getElementById('reg-x');
+    const regYInput = document.getElementById('reg-y');
+    const regResults = document.getElementById('reg-results');
+    const regError = document.getElementById('reg-error');
+
+    document.getElementById('sample-reg-btn').addEventListener('click', () => {
+      regXInput.value = '1, 2, 3, 4, 5, 6, 7, 8, 9, 10';
+      regYInput.value = '2.3, 4.1, 5.5, 8.0, 9.8, 12.3, 13.9, 16.0, 17.6, 20.2';
+    });
+
+    document.getElementById('calc-reg-btn').addEventListener('click', () => {
+      const xData = parseData(regXInput.value);
+      const yData = parseData(regYInput.value);
+
+      if (xData.length < 2 || yData.length < 2) {
+        regError.textContent = 'Please enter at least 2 data points for both X and Y.';
+        regError.classList.add('visible');
+        regResults.style.display = 'none';
+        return;
+      }
+      if (xData.length !== yData.length) {
+        regError.textContent = `X has ${xData.length} values but Y has ${yData.length} values. They must be equal.`;
+        regError.classList.add('visible');
+        regResults.style.display = 'none';
+        return;
+      }
+
+      regError.classList.remove('visible');
+      regResults.style.display = 'block';
+
+      const n = xData.length;
+      const sumX = xData.reduce((a, b) => a + b, 0);
+      const sumY = yData.reduce((a, b) => a + b, 0);
+      const sumXY = xData.reduce((a, v, i) => a + v * yData[i], 0);
+      const sumX2 = xData.reduce((a, v) => a + v * v, 0);
+      const sumY2 = yData.reduce((a, v) => a + v * v, 0);
+
+      const meanX = sumX / n;
+      const meanY = sumY / n;
+
+      // Slope and intercept
+      const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+      const intercept = meanY - slope * meanX;
+
+      // R² (Coefficient of determination)
+      const ssRes = xData.reduce((a, x, i) => {
+        const yPred = slope * x + intercept;
+        return a + (yData[i] - yPred) ** 2;
+      }, 0);
+      const ssTot = yData.reduce((a, y) => a + (y - meanY) ** 2, 0);
+      const r2 = ssTot > 0 ? 1 - ssRes / ssTot : 0;
+
+      // Correlation coefficient
+      const r = (n * sumXY - sumX * sumY) / Math.sqrt((n * sumX2 - sumX**2) * (n * sumY2 - sumY**2));
+
+      // Standard error
+      const se = Math.sqrt(ssRes / (n - 2));
+
+      // Display equation
+      const sign = intercept >= 0 ? '+' : '−';
+      document.getElementById('reg-equation').textContent = `ŷ = ${fmt(slope, 4)}x ${sign} ${fmt(Math.abs(intercept), 4)}`;
+
+      // Stats
+      const regStats = [
+        { label: 'Slope (m)', value: fmt(slope, 6) },
+        { label: 'Intercept (b)', value: fmt(intercept, 6) },
+        { label: 'R² ', value: fmt(r2, 6) },
+        { label: 'Correlation (r)', value: fmt(r, 6) },
+        { label: 'Std Error', value: fmt(se, 4) },
+        { label: 'Data Points', value: n },
+      ];
+      document.getElementById('reg-stats-grid').innerHTML = regStats.map(s =>
+        `<div class="stat-card"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div></div>`
+      ).join('');
+
+      // Scatter plot
+      drawScatterPlot(xData, yData, slope, intercept);
+    });
+
+    function drawScatterPlot(xData, yData, slope, intercept) {
+      const canvas = document.getElementById('scatter-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pad = { left: 60, right: 30, top: 20, bottom: 45 };
+      const chartW = W - pad.left - pad.right;
+      const chartH = H - pad.top - pad.bottom;
+
+      const xMin = Math.min(...xData) - (Math.max(...xData) - Math.min(...xData)) * 0.1;
+      const xMax = Math.max(...xData) + (Math.max(...xData) - Math.min(...xData)) * 0.1;
+      const yMin = Math.min(...yData) - (Math.max(...yData) - Math.min(...yData)) * 0.1;
+      const yMax = Math.max(...yData) + (Math.max(...yData) - Math.min(...yData)) * 0.1;
+
+      function toX(v) { return pad.left + ((v - xMin) / (xMax - xMin || 1)) * chartW; }
+      function toY(v) { return H - pad.bottom - ((v - yMin) / (yMax - yMin || 1)) * chartH; }
+
+      // Grid
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + (i / 5) * chartH;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+        const val = yMax - (i / 5) * (yMax - yMin);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px "DM Sans", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(fmt(val, 1), pad.left - 8, y + 4);
+      }
+      for (let i = 0; i <= 5; i++) {
+        const x = pad.left + (i / 5) * chartW;
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, H - pad.bottom); ctx.stroke();
+        const val = xMin + (i / 5) * (xMax - xMin);
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.fillText(fmt(val, 1), x, H - pad.bottom + 14);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, H - pad.bottom);
+      ctx.lineTo(W - pad.right, H - pad.bottom);
+      ctx.stroke();
+
+      // Regression line
+      const lineX1 = xMin, lineX2 = xMax;
+      const lineY1 = slope * lineX1 + intercept;
+      const lineY2 = slope * lineX2 + intercept;
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(toX(lineX1), toY(lineY1));
+      ctx.lineTo(toX(lineX2), toY(lineY2));
+      ctx.stroke();
+
+      // Data points
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.5;
+      xData.forEach((x, i) => {
+        ctx.beginPath();
+        ctx.arc(toX(x), toY(yData[i]), 5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Labels
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('X', W / 2, H - 5);
+      ctx.save();
+      ctx.translate(14, H / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Y', 0, 0);
+      ctx.restore();
+    }
+
+    // Initialize: Run descriptive stats on the default data
+    calcDescriptive();
+
+  })();
+  </script>
+</body>
+</html>

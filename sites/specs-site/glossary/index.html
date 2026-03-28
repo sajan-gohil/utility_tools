@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Glossary — Understand Every Smartphone Specification</title>
+  <meta name="description" content="Comprehensive tech glossary explaining smartphone and gadget specifications in simple language. Learn what AMOLED, refresh rate, IP rating, mAh, and more really mean.">
+  <meta name="keywords" content="tech glossary, smartphone specs explained, AMOLED meaning, refresh rate, IP rating, mAh, processor explained, tech terms">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://specs.example.com/glossary/">
+  <meta property="og:title" content="Tech Glossary — Understand Every Specification">
+  <meta property="og:description" content="Comprehensive tech glossary explaining smartphone and gadget specifications in simple language.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://specs.example.com/glossary/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tech Glossary — Understand Every Specification">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tech Glossary",
+    "description": "Comprehensive tech glossary of smartphone and gadget specifications explained in simple language",
+    "url": "https://specs.example.com/glossary/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .glossary-search {
+      margin-bottom: var(--space-lg);
+    }
+    .glossary-search input {
+      width: 100%; padding: 0.85rem 1.25rem; font-size: 1.05rem;
+      border: 2px solid var(--color-border); border-radius: var(--border-radius);
+      font-family: var(--font-body); transition: border-color var(--transition-fast);
+      background: var(--color-bg);
+    }
+    .glossary-search input:focus {
+      outline: none; border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    }
+
+    .alpha-index {
+      display: flex; flex-wrap: wrap; gap: var(--space-xs);
+      margin-bottom: var(--space-xl); padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .alpha-btn {
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--color-border); border-radius: var(--border-radius-sm);
+      background: var(--color-bg); cursor: pointer; font-family: var(--font-heading);
+      font-weight: 600; font-size: 0.875rem; color: var(--color-text-muted);
+      transition: all var(--transition-fast); text-decoration: none;
+    }
+    .alpha-btn:hover, .alpha-btn.active {
+      background: var(--color-accent); border-color: var(--color-accent); color: #fff;
+    }
+    .alpha-btn.disabled {
+      opacity: 0.35; cursor: default; pointer-events: none;
+    }
+
+    .category-filter {
+      display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xl);
+    }
+    .cat-btn {
+      padding: 0.4rem 1rem; border: 1px solid var(--color-border);
+      border-radius: 9999px; background: var(--color-bg); cursor: pointer;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+      color: var(--color-text-muted); transition: all var(--transition-fast);
+    }
+    .cat-btn:hover { border-color: var(--color-accent); color: var(--color-text); }
+    .cat-btn.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+    .glossary-letter-group { margin-bottom: var(--space-xl); scroll-margin-top: 100px; }
+    .glossary-letter-group h2 {
+      font-family: var(--font-heading); font-size: 1.75rem;
+      color: var(--color-accent); border-bottom: 2px solid var(--color-accent);
+      padding-bottom: var(--space-xs); margin-bottom: var(--space-md);
+      display: inline-block;
+    }
+
+    .glossary-entry {
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg); padding: var(--space-lg);
+      margin-bottom: var(--space-md); transition: box-shadow var(--transition-base);
+    }
+    .glossary-entry:hover { box-shadow: var(--shadow-md); }
+    .glossary-entry h3 {
+      font-family: var(--font-heading); font-size: 1.15rem;
+      color: var(--color-text); margin-bottom: var(--space-xs);
+    }
+    .glossary-entry .term-category {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--color-accent-hover); background: var(--color-accent-light);
+      padding: 0.15rem 0.6rem; border-radius: 9999px; margin-bottom: var(--space-sm);
+    }
+    .glossary-entry p {
+      color: var(--color-text-muted); line-height: 1.7; margin-bottom: var(--space-sm);
+    }
+    .glossary-entry p:last-child { margin-bottom: 0; }
+    .glossary-entry .term-example {
+      background: var(--color-bg-alt); border-left: 3px solid var(--color-accent);
+      padding: var(--space-sm) var(--space-md); border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+      font-size: 0.9rem; color: var(--color-text-muted); margin-top: var(--space-sm);
+    }
+    .glossary-entry .see-also {
+      margin-top: var(--space-sm); font-size: 0.85rem;
+    }
+    .glossary-entry .see-also a {
+      color: var(--color-accent-hover); text-decoration: underline;
+    }
+
+    .results-count {
+      font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: var(--space-md);
+    }
+    .no-results {
+      text-align: center; padding: var(--space-3xl) var(--space-xl); color: var(--color-text-muted);
+    }
+    .no-results-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .alpha-btn { width: 32px; height: 32px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Specs Finder</a>
+        <a href="/glossary/">Tech Glossary</a>
+        <a href="https://compare.example.com/">Comparisons</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Specs</a></li>
+          <li aria-current="page">Tech Glossary</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Tech Glossary</h1>
+      <p class="hero-desc">Understand every tech specification in simple language. From AMOLED to Wi-Fi 7, learn what specs really mean.</p>
+    </div>
+  </section>
+
+  <div class="container ad-container" id="ad-top-banner"></div>
+
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="glossary-search">
+        <input type="text" id="glossarySearch" placeholder="Search tech terms (e.g., AMOLED, 5G, refresh rate)..." aria-label="Search glossary">
+      </div>
+
+      <div class="alpha-index" id="alphaIndex"></div>
+
+      <div class="category-filter" id="categoryFilter">
+        <button class="cat-btn active" data-cat="all">All</button>
+      </div>
+
+      <div class="results-count" id="resultsCount"></div>
+
+      <div id="glossaryContent"></div>
+
+      <div class="no-results" id="noResults" style="display:none;">
+        <div class="no-results-icon">📖</div>
+        <h3>No terms found</h3>
+        <p>Try a different search or category.</p>
+      </div>
+
+      <div class="ad-container" id="ad-after-tool"></div>
+
+      <section class="seo-content">
+        <h2>Why Understanding Tech Specs Matters</h2>
+        <p>When shopping for a new smartphone, laptop, or gadget, understanding specifications helps you make the right purchase decision. Many retailers list specs like "120Hz AMOLED" or "Snapdragon 8 Gen 3" without explaining what they mean. Our glossary bridges that gap.</p>
+        <h3>How to Use This Glossary</h3>
+        <p>Search for any tech term using the search box, browse alphabetically using the letter index, or filter by category (Display, Processor, Camera, etc.). Each entry includes a clear explanation and real-world examples to help you understand the specification.</p>
+        <h3>Making Better Purchase Decisions</h3>
+        <p>After understanding specs, visit our <a href="/">Phone Specs Finder</a> to search and compare smartphones, or check out our <a href="https://compare.example.com/">product comparisons</a> for curated buying guides within your budget.</p>
+      </section>
+
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What's the difference between AMOLED and LCD?</button>
+          <div class="faq-answer"><p>AMOLED displays use organic compounds that emit light individually, giving deeper blacks, higher contrast, and better battery efficiency. LCD uses a backlight behind liquid crystals, which means blacks appear as dark gray. AMOLED is generally preferred for premium smartphones.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Does higher megapixel count mean better camera?</button>
+          <div class="faq-answer"><p>Not necessarily. While more megapixels mean higher resolution, image quality depends more on sensor size, pixel size, lens quality, and image processing. A 50MP sensor with larger pixels often takes better photos than a 108MP sensor with tiny pixels.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Is 5G worth it in India right now?</button>
+          <div class="faq-answer"><p>5G coverage in India is expanding rapidly in major cities. If you plan to keep your phone for 2-3 years, buying a 5G phone is future-proof. However, in areas without 5G coverage, you won't notice a difference in daily use.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">How much RAM do I need in a smartphone?</button>
+          <div class="faq-answer"><p>For basic use: 4-6GB. For moderate use with social media and gaming: 6-8GB. For heavy multitasking and gaming: 8-12GB. Beyond 12GB offers diminishing returns for most users. Android's RAM management has improved significantly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What does fast charging wattage mean?</button>
+          <div class="faq-answer"><p>Wattage (W) indicates charging speed. 18W is standard fast charging (~2 hours for full charge). 67W is very fast (~45 minutes). 120W+ can charge to 100% in about 20-25 minutes. Higher wattage means faster charging but may generate more heat.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related Tools</h3>
+        <ul>
+          <li><a href="/">Phone Specs Finder</a></li>
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20K</a></li>
+          <li><a href="https://price.example.com/">Price Tracker</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-panel" id="also-like"><h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://deals.example.com/">Best Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="container ad-container" id="ad-before-footer"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free phone specs finder and tech glossary. Search, compare, and understand smartphone specifications before you buy.</p><p class="footer-privacy">🔒 No data collection. Everything runs in your browser.</p></div>
+      <div class="footer-col"><h4>Tools</h4>
+        <ul>
+          <li><a href="/">Phone Specs Finder</a></li>
+          <li><a href="/glossary/">Tech Glossary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://deals.example.com/">Deals & Offers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+
+  <script>
+    /* ──────────────────────────────────────────
+       Tech Glossary — Terms Database & Logic
+    ────────────────────────────────────────── */
+
+    const glossaryTerms = [
+      // ── Display ──
+      { term: "AMOLED", category: "Display", definition: "Active-Matrix Organic Light-Emitting Diode. A display technology where each pixel produces its own light, resulting in true blacks, infinite contrast ratio, and vibrant colors. Used in premium smartphones like Samsung Galaxy S series and OnePlus flagships.", example: "Samsung Galaxy S24 uses a Dynamic AMOLED 2X display with 2600 nits peak brightness.", see_also: ["OLED", "LCD", "Refresh Rate"] },
+      { term: "OLED", category: "Display", definition: "Organic Light-Emitting Diode. The base technology behind AMOLED. Each pixel emits its own light without needing a backlight. Results in thinner displays, better contrast, and lower power consumption (especially with dark themes).", example: "iPhone 15 Pro Max uses a Super Retina XDR OLED display.", see_also: ["AMOLED", "LCD"] },
+      { term: "LCD", category: "Display", definition: "Liquid Crystal Display. Uses a backlight behind liquid crystals to produce images. Cannot achieve true black (shows dark gray instead). More affordable than OLED/AMOLED but generally lower contrast and viewing angles.", example: "Budget phones under ₹10,000 typically use IPS LCD displays.", see_also: ["AMOLED", "OLED", "IPS"] },
+      { term: "IPS", category: "Display", definition: "In-Plane Switching. A type of LCD technology that provides better color accuracy and wider viewing angles compared to standard TN (Twisted Nematic) LCDs. Common in mid-range phones and most computer monitors.", example: "The Redmi 12 uses a 6.79\" IPS LCD with 90Hz refresh rate.", see_also: ["LCD", "AMOLED"] },
+      { term: "Refresh Rate", category: "Display", definition: "How many times per second the display updates its image, measured in Hertz (Hz). Higher refresh rates (90Hz, 120Hz, 144Hz) make animations, scrolling, and gaming feel smoother. 60Hz is standard, 120Hz is now common in mid-range and above.", example: "A 120Hz display refreshes 120 times per second — double the smoothness of a 60Hz screen.", see_also: ["Touch Sampling Rate", "LTPO"] },
+      { term: "LTPO", category: "Display", definition: "Low-Temperature Polycrystalline Oxide. An advanced display backplane technology that allows variable refresh rate (1Hz to 120Hz), dynamically adjusting based on content. Saves significant battery compared to fixed refresh rate displays.", example: "OnePlus 12 uses an LTPO AMOLED that drops to 1Hz on static content and ramps to 120Hz during scrolling.", see_also: ["Refresh Rate", "AMOLED"] },
+      { term: "HDR10+", category: "Display", definition: "High Dynamic Range 10+. A display standard that supports dynamic metadata for scene-by-scene brightness and color adjustment. Provides more vivid, lifelike colors and better contrast in supported content (Netflix, YouTube HDR videos).", example: "Samsung Galaxy S24 Ultra supports HDR10+ for enhanced video streaming quality.", see_also: ["Dolby Vision", "Peak Brightness"] },
+      { term: "Dolby Vision", category: "Display", definition: "A premium HDR format developed by Dolby Laboratories. Supports dynamic metadata with up to 12-bit color depth and 10,000 nits brightness. Considered superior to HDR10+ in color grading precision. Requires licensing.", example: "iPhone 15 can record and play back Dolby Vision HDR video.", see_also: ["HDR10+", "Peak Brightness"] },
+      { term: "Peak Brightness", category: "Display", definition: "The maximum brightness a display can achieve, measured in nits. Higher peak brightness improves outdoor visibility and HDR content quality. Typical phones: 500-1000 nits. Flagships: 1500-6000 nits peak.", example: "Realme GT 6T claims 6000 nits peak brightness for excellent outdoor visibility.", see_also: ["HDR10+", "AMOLED"] },
+      { term: "Gorilla Glass", category: "Display", definition: "Corning's brand of chemically strengthened glass used to protect smartphone screens. Each generation improves scratch and drop resistance. Gorilla Glass Victus 2 (latest) can survive drops up to 1 meter on rough surfaces.", example: "Samsung Galaxy S24 uses Gorilla Glass Victus 2 on front and back.", see_also: ["Ceramic Shield"] },
+      { term: "Ceramic Shield", category: "Display", definition: "Apple's proprietary screen protection technology, developed with Corning. Uses nano-ceramic crystals embedded in glass for improved drop resistance. Exclusive to iPhone.", example: "iPhone 15 features Ceramic Shield front cover for durability.", see_also: ["Gorilla Glass"] },
+      { term: "Touch Sampling Rate", category: "Display", definition: "How many times per second the screen detects touch input, measured in Hz. Higher rates (240Hz, 480Hz) improve responsiveness, especially for gaming. Different from refresh rate — touch sampling can be higher.", example: "Gaming phones like iQOO 12 offer 480Hz touch sampling rate for faster response in competitive games.", see_also: ["Refresh Rate"] },
+
+      // ── Processor ──
+      { term: "SoC", category: "Processor", definition: "System on a Chip. A single chip that integrates the CPU, GPU, AI engine, modem, ISP (image signal processor), and more. Modern phone processors like Snapdragon 8 Gen 3 or Apple A17 Pro are all SoCs.", example: "The Snapdragon 8 Gen 3 SoC includes an Adreno 750 GPU, Hexagon AI processor, and X75 5G modem.", see_also: ["CPU", "GPU", "NPU"] },
+      { term: "CPU", category: "Processor", definition: "Central Processing Unit. The main processing brain that handles general computing tasks — opening apps, calculations, system operations. Multi-core designs (typically 8 cores) allow parallel processing. Measured by architecture (Cortex-X4, A17) and clock speed (GHz).", example: "Snapdragon 8 Gen 3 has 1× Cortex-X4 prime core at 3.3GHz + 3× A720 + 4× A520 cores.", see_also: ["SoC", "GPU"] },
+      { term: "GPU", category: "Processor", definition: "Graphics Processing Unit. Handles rendering graphics, games, videos, and visual effects. Key for gaming performance and camera processing. Mobile GPUs include Adreno (Qualcomm), Mali (ARM), and Apple GPU.", example: "The Adreno 750 GPU in Snapdragon 8 Gen 3 delivers console-quality mobile gaming performance.", see_also: ["SoC", "CPU"] },
+      { term: "NPU", category: "Processor", definition: "Neural Processing Unit. A dedicated AI accelerator chip for machine learning tasks — face detection, voice recognition, camera scene optimization, on-device AI features. Increasingly important for AI-powered phones.", example: "Google Tensor G3's TPU (NPU) powers real-time language translation and photo editing in Pixel 8a.", see_also: ["SoC", "AI"] },
+      { term: "Fabrication Process (nm)", category: "Processor", definition: "The manufacturing technology used to build the chip, measured in nanometers (nm). Smaller numbers (4nm, 3nm) mean more transistors packed closer together — resulting in better performance and power efficiency.", example: "Apple A17 Pro is built on TSMC's 3nm process — the first in any smartphone, offering huge efficiency gains.", see_also: ["SoC"] },
+
+      // ── Memory & Storage ──
+      { term: "RAM", category: "Memory", definition: "Random Access Memory. The phone's short-term working memory that keeps apps, data, and system processes loaded for quick access. More RAM allows more apps to stay open simultaneously without reloading. Measured in GB.", example: "8GB RAM is now the sweet spot for most users; 12GB+ benefits heavy multitaskers and gamers.", see_also: ["Storage", "Virtual RAM"] },
+      { term: "Virtual RAM", category: "Memory", definition: "A software feature that uses a portion of storage as additional RAM. Also called RAM expansion or extended memory. Adds 2-8GB of \"virtual\" RAM but is slower than physical RAM since storage is slower.", example: "Samsung and Xiaomi phones let you add 4-8GB virtual RAM from storage in settings.", see_also: ["RAM", "Storage"] },
+      { term: "UFS 4.0", category: "Memory", definition: "Universal Flash Storage 4.0. The latest standard for smartphone internal storage — up to 4.2 GB/s sequential read speed. Faster storage means quicker app launches, file transfers, and camera burst shots.", example: "Samsung Galaxy S24 Ultra uses UFS 4.0 storage for blazing-fast read/write speeds.", see_also: ["Storage", "RAM"] },
+      { term: "Storage", category: "Memory", definition: "Internal storage capacity where apps, photos, videos, and files are permanently saved (unlike RAM). Measured in GB. Common options: 64GB, 128GB, 256GB, 512GB, 1TB. Consider your usage — each minute of 4K video takes ~375MB.", example: "128GB is minimum recommended; choose 256GB if you take lots of photos and videos.", see_also: ["RAM", "UFS 4.0", "microSD"] },
+      { term: "microSD", category: "Memory", definition: "A removable memory card slot that allows expandable storage. Common in mid-range and budget phones, but increasingly absent in flagships. Adds up to 1TB of additional storage.", example: "Samsung Galaxy A55 supports microSD expansion up to 1TB, but Galaxy S24 does not.", see_also: ["Storage"] },
+
+      // ── Camera ──
+      { term: "Megapixel (MP)", category: "Camera", definition: "A unit of image resolution equal to one million pixels. Higher MP means more detail. However, pixel size and sensor quality matter more than raw count. 50MP with large pixels often beats 108MP with tiny pixels.", example: "Samsung Galaxy S24 Ultra's 200MP camera captures extreme detail for cropping.", see_also: ["Sensor Size", "Pixel Binning"] },
+      { term: "Sensor Size", category: "Camera", definition: "The physical size of the camera sensor. Larger sensors capture more light, resulting in better low-light performance and natural background blur. Common sizes: 1/1.56\" (flagship), 1/2.0\" (mid-range).", example: "Xiaomi 14's 1/1.31\" Sony LYT-900 sensor is among the largest in smartphones.", see_also: ["Megapixel", "Aperture"] },
+      { term: "Aperture", category: "Camera", definition: "The size of the lens opening that controls how much light reaches the sensor, written as f/number. Lower number = wider opening = more light. f/1.4 lets in much more light than f/2.4, improving low-light shots.", example: "Samsung Galaxy S24 Ultra main camera has f/1.7 aperture for excellent low-light photography.", see_also: ["Sensor Size", "OIS"] },
+      { term: "OIS", category: "Camera", definition: "Optical Image Stabilization. A hardware mechanism that physically moves the lens or sensor to counteract hand shake, reducing blur in photos and stabilizing video. Essential for low-light photography and video recording.", example: "iPhone 15 Pro Max uses sensor-shift OIS — the entire sensor moves for maximum stabilization.", see_also: ["EIS", "Aperture"] },
+      { term: "EIS", category: "Camera", definition: "Electronic Image Stabilization. Software-based stabilization that crops and shifts the frame digitally to reduce shake. Less effective than OIS but available on all cameras. Most phones use OIS + EIS together.", example: "Budget phones rely on EIS alone, while flagships combine OIS + EIS for best results.", see_also: ["OIS"] },
+      { term: "Pixel Binning", category: "Camera", definition: "A technique that combines data from multiple small pixels into one larger virtual pixel. A 50MP camera using 4-in-1 pixel binning outputs 12.5MP photos with larger effective pixels — capturing more light.", example: "Samsung 200MP sensors use 16-in-1 pixel binning to produce 12.5MP images with excellent dynamic range.", see_also: ["Megapixel", "Sensor Size"] },
+      { term: "Optical Zoom", category: "Camera", definition: "Zoom achieved by physical lens elements (telephoto lens), maintaining full image quality. Different from digital zoom which just crops and enlarges. Common: 2x, 3x, 5x optical zoom.", example: "iPhone 15 Pro Max offers 5x optical zoom via its periscope telephoto lens.", see_also: ["Periscope Lens", "Digital Zoom"] },
+      { term: "Periscope Lens", category: "Camera", definition: "A telephoto lens design that uses a prism/mirror to bend light 90°, allowing longer focal lengths (5x-10x optical zoom) in a thin phone body. Premium feature found in flagship phones.", example: "Samsung Galaxy S24 Ultra's periscope lens provides 5x optical and up to 100x Space Zoom.", see_also: ["Optical Zoom"] },
+
+      // ── Battery & Charging ──
+      { term: "mAh", category: "Battery", definition: "Milliampere-hour. A unit measuring battery capacity — how much charge the battery can hold. Higher mAh generally means longer battery life, but actual endurance depends on display, processor efficiency, and software optimization.", example: "A 5000mAh battery typically provides 1-2 days of moderate use on modern smartphones.", see_also: ["Fast Charging", "Watt"] },
+      { term: "Fast Charging", category: "Battery", definition: "Technology that increases charging speed beyond the standard 5W/10W USB charging. Uses higher voltage and/or current. Protocols include Qualcomm Quick Charge, USB Power Delivery, VOOC/SUPERVOOC (OnePlus), and SuperCharge (Realme).", example: "OnePlus 12 supports 100W SUPERVOOC — charges 5400mAh from 0 to 100% in about 26 minutes.", see_also: ["mAh", "Watt", "Wireless Charging"] },
+      { term: "Watt (W)", category: "Battery", definition: "Unit of power measuring charging speed. Higher wattage = faster charging. Common tiers: 18W (basic fast), 33W (fast), 67W (very fast), 100W+ (ultra fast). The phone and charger must both support the wattage.", example: "Realme GT 6T's 120W charger can fully charge the phone in approximately 20 minutes.", see_also: ["Fast Charging", "mAh"] },
+      { term: "Wireless Charging", category: "Battery", definition: "Charging without cables using electromagnetic induction (Qi standard). Place phone on a charging pad. Typically 7.5W-15W (Qi), up to 50W (proprietary). Apple adds MagSafe for magnetic alignment.", example: "iPhone 15 supports 15W MagSafe wireless charging and 7.5W standard Qi charging.", see_also: ["Fast Charging", "MagSafe"] },
+      { term: "MagSafe", category: "Battery", definition: "Apple's magnetic charging and accessory system. A ring of magnets perfectly aligns the iPhone on wireless chargers for efficient 15W charging. Also enables snap-on cases, wallets, and mounts.", example: "MagSafe charger snaps magnetically to iPhone 15 for perfectly aligned wireless charging.", see_also: ["Wireless Charging"] },
+
+      // ── Connectivity ──
+      { term: "5G", category: "Connectivity", definition: "Fifth-generation cellular network technology. Offers significantly faster data speeds (up to 10 Gbps theoretical), lower latency, and more capacity than 4G LTE. Two types: Sub-6 GHz (wider coverage) and mmWave (faster but shorter range).", example: "Jio and Airtel 5G in India use Sub-6 GHz bands — available in 700+ cities.", see_also: ["4G LTE", "SA/NSA"] },
+      { term: "4G LTE", category: "Connectivity", definition: "Fourth-generation Long-Term Evolution. Current standard for mobile data in India with speeds of 5-50 Mbps typical. Sufficient for streaming, social media, and most daily tasks. All modern phones support 4G.", example: "In areas without 5G, your phone falls back to 4G LTE which is still fast enough for most activities.", see_also: ["5G"] },
+      { term: "Wi-Fi 6 / 6E / 7", category: "Connectivity", definition: "Wi-Fi standards for wireless internet. Wi-Fi 6 (802.11ax): faster speeds, better in crowded networks. Wi-Fi 6E: adds 6GHz band for less interference. Wi-Fi 7 (802.11be): up to 46 Gbps theoretical, multi-link operation.", example: "OnePlus 12 supports Wi-Fi 7 for the fastest home network speeds available.", see_also: ["5G", "Bluetooth"] },
+      { term: "Bluetooth", category: "Connectivity", definition: "Short-range wireless technology for connecting devices (headphones, speakers, watches, cars). Version 5.3 is current — offers better range, speed, and power efficiency. Higher versions are backward compatible.", example: "Bluetooth 5.3 in Samsung Galaxy S24 provides more stable connections with Galaxy Buds.", see_also: ["NFC", "Wi-Fi 6 / 6E / 7"] },
+      { term: "NFC", category: "Connectivity", definition: "Near Field Communication. Very short-range wireless technology (few centimeters) used for contactless payments (Google Pay, Apple Pay), transit cards, and quick device pairing. Essential for tap-to-pay.", example: "Tap your NFC-enabled phone on a payment terminal to pay via Google Pay or PhonePe.", see_also: ["Bluetooth", "UPI"] },
+      { term: "USB-C", category: "Connectivity", definition: "Universal Serial Bus Type-C. The modern reversible connector standard for charging and data transfer. USB-C 3.2 supports up to 20 Gbps data transfer. All new phones (including iPhone 15+) now use USB-C.", example: "iPhone 15 switched from Lightning to USB-C, joining Android phones in using the universal connector.", see_also: ["USB 3.2"] },
+      { term: "eSIM", category: "Connectivity", definition: "Embedded SIM. A digital SIM built into the phone that can be activated without a physical card. Allows multiple numbers/carriers on one phone. Supports remote provisioning — activate plans without visiting a store.", example: "Airtel and Jio support eSIM in India. You can have one physical SIM + one eSIM for dual connectivity.", see_also: ["5G"] },
+
+      // ── Build & Design ──
+      { term: "IP Rating", category: "Build", definition: "Ingress Protection rating. A two-digit code: first digit = dust protection (6 = dust-tight), second = water protection (7 = 30min at 1m, 8 = 30min at 1.5m+). IP68 is the highest common rating in phones.", example: "IP68 on Samsung Galaxy S24: fully dust-tight and survives 30 minutes submerged in 1.5m fresh water.", see_also: ["Gorilla Glass"] },
+      { term: "Refresh Rate", category: "Build", definition: "See Display category for full explanation. In build context, it affects perceived smoothness of the UI and impacts battery life.", see_also: ["LTPO"] },
+
+      // ── Software ──
+      { term: "Android", category: "Software", definition: "Google's open-source mobile operating system used by most phone brands. Each manufacturer adds their own UI layer (One UI, OxygenOS, MIUI, etc.). Android 14 is the current major version.", example: "Samsung offers 4 years of Android OS updates + 5 years of security patches on Galaxy A55.", see_also: ["iOS", "One UI", "OxygenOS"] },
+      { term: "iOS", category: "Software", definition: "Apple's proprietary mobile operating system exclusively for iPhone. Known for smooth performance, strong privacy features, long software support (5-6 years), and tight ecosystem integration with Mac, iPad, Apple Watch.", example: "iPhone 15 runs iOS 17 with features like StandBy mode and Contact Posters.", see_also: ["Android"] },
+      { term: "One UI", category: "Software", definition: "Samsung's custom Android skin. Features one-handed usability design, Samsung DeX (desktop mode), enhanced multitasking, Samsung Knox security, and Galaxy AI features. Current version: One UI 6.1.", example: "One UI 6.1 on Galaxy S24 includes Galaxy AI for real-time translation during phone calls.", see_also: ["Android", "OxygenOS"] },
+      { term: "OxygenOS", category: "Software", definition: "OnePlus's custom Android skin. Known for clean, near-stock Android experience with thoughtful customization options, fast performance, and smooth animations. Now shares codebase with ColorOS (Oppo).", example: "OxygenOS 14 on OnePlus 12 offers a clean interface with Smart Cutout and AI Eraser.", see_also: ["Android", "One UI"] },
+
+      // ── Audio & Misc ──
+      { term: "Stereo Speakers", category: "Audio", definition: "Two speakers positioned to create spatial sound — typically one earpiece speaker and one bottom-firing speaker. Provides wider soundstage and better media experience compared to single (mono) speakers.", example: "Samsung Galaxy S24 has stereo speakers tuned by AKG for immersive audio.", see_also: ["Dolby Atmos"] },
+      { term: "Dolby Atmos", category: "Audio", definition: "A spatial audio technology that creates immersive 3D sound from stereo speakers by processing audio to simulate sounds coming from different directions and heights.", example: "OnePlus 12 supports Dolby Atmos for an immersive audio experience with supported content.", see_also: ["Stereo Speakers"] },
+
+      // ── Security ──
+      { term: "Biometrics", category: "Security", definition: "Authentication methods using unique physical characteristics — fingerprint scanner (optical, ultrasonic, side-mounted), face recognition (2D or 3D structured light), and iris scanning. More secure than PINs/passwords.", example: "Samsung Galaxy S24 Ultra has an ultrasonic under-display fingerprint sensor — works even with wet fingers.", see_also: ["Face ID"] },
+      { term: "Face ID", category: "Security", definition: "Apple's 3D facial recognition system using a TrueDepth camera with dot projector, infrared camera, and flood illuminator. Creates a 3D map of your face with 30,000+ points. Much more secure than 2D face unlock.", example: "Face ID on iPhone 15 can authenticate in the dark and works with masks and glasses.", see_also: ["Biometrics"] }
+    ];
+
+    // Initialize
+    const categories = [...new Set(glossaryTerms.map(t => t.category))].sort();
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function init() {
+      buildCategoryFilter();
+      buildAlphaIndex();
+      renderGlossary();
+
+      document.getElementById('glossarySearch').addEventListener('input', debounce(() => {
+        searchQuery = document.getElementById('glossarySearch').value.toLowerCase().trim();
+        renderGlossary();
+      }, 250));
+    }
+
+    function buildCategoryFilter() {
+      const container = document.getElementById('categoryFilter');
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-btn';
+        btn.dataset.cat = cat;
+        btn.textContent = cat;
+        container.appendChild(btn);
+      });
+      container.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('cat-btn')) return;
+        container.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        activeCategory = e.target.dataset.cat;
+        renderGlossary();
+      });
+    }
+
+    function buildAlphaIndex() {
+      const container = document.getElementById('alphaIndex');
+      const usedLetters = new Set(glossaryTerms.map(t => t.term[0].toUpperCase()));
+      for (let i = 65; i <= 90; i++) {
+        const letter = String.fromCharCode(i);
+        const btn = document.createElement('a');
+        btn.className = 'alpha-btn' + (usedLetters.has(letter) ? '' : ' disabled');
+        btn.textContent = letter;
+        btn.href = '#letter-' + letter;
+        btn.onclick = (e) => {
+          e.preventDefault();
+          const target = document.getElementById('letter-' + letter);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Clear search and category to show all
+          document.getElementById('glossarySearch').value = '';
+          searchQuery = '';
+          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
+          activeCategory = 'all';
+          renderGlossary();
+          setTimeout(() => {
+            const t2 = document.getElementById('letter-' + letter);
+            if (t2) t2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        };
+        container.appendChild(btn);
+      }
+    }
+
+    function renderGlossary() {
+      let filtered = glossaryTerms.filter(t => {
+        if (activeCategory !== 'all' && t.category !== activeCategory) return false;
+        if (searchQuery) {
+          const fields = [t.term, t.category, t.definition, t.example || ''].join(' ').toLowerCase();
+          return fields.includes(searchQuery);
+        }
+        return true;
+      });
+
+      const content = document.getElementById('glossaryContent');
+      const noResults = document.getElementById('noResults');
+      const countEl = document.getElementById('resultsCount');
+
+      if (filtered.length === 0) {
+        content.innerHTML = '';
+        noResults.style.display = 'block';
+        countEl.textContent = '';
+        return;
+      }
+
+      noResults.style.display = 'none';
+      countEl.textContent = `Showing ${filtered.length} of ${glossaryTerms.length} terms`;
+
+      // Group by first letter
+      const grouped = {};
+      filtered.forEach(t => {
+        const letter = t.term[0].toUpperCase();
+        if (!grouped[letter]) grouped[letter] = [];
+        grouped[letter].push(t);
+      });
+
+      const sortedLetters = Object.keys(grouped).sort();
+      let html = '';
+
+      sortedLetters.forEach(letter => {
+        html += `<div class="glossary-letter-group" id="letter-${letter}">`;
+        html += `<h2>${letter}</h2>`;
+        grouped[letter].sort((a, b) => a.term.localeCompare(b.term)).forEach(entry => {
+          html += buildEntryHTML(entry);
+        });
+        html += '</div>';
+      });
+
+      content.innerHTML = html;
+    }
+
+    function buildEntryHTML(entry) {
+      const exampleHTML = entry.example
+        ? `<div class="term-example"><strong>Example:</strong> ${escapeHTML(entry.example)}</div>`
+        : '';
+      const seeAlsoHTML = entry.see_also && entry.see_also.length
+        ? `<div class="see-also"><strong>See also:</strong> ${entry.see_also.map(s => `<a href="#" onclick="searchFor('${escapeHTML(s)}');return false;">${escapeHTML(s)}</a>`).join(', ')}</div>`
+        : '';
+
+      return `
+        <div class="glossary-entry" id="term-${entry.term.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase()}">
+          <span class="term-category">${escapeHTML(entry.category)}</span>
+          <h3>${escapeHTML(entry.term)}</h3>
+          <p>${escapeHTML(entry.definition)}</p>
+          ${exampleHTML}
+          ${seeAlsoHTML}
+        </div>`;
+    }
+
+    function searchFor(term) {
+      const input = document.getElementById('glossarySearch');
+      input.value = term;
+      searchQuery = term.toLowerCase();
+      // Reset category filter
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
+      activeCategory = 'all';
+      renderGlossary();
+      input.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function escapeHTML(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function debounce(fn, ms) {
+      let timer;
+      return function(...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), ms); };
+    }
+
+    init();
+  </script>
+</body>
+</html>

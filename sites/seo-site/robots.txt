@@ -1,0 +1,9 @@
+# robots.txt for seo-site
+User-agent: *
+Allow: /
+
+# Block shared assets from indexing
+Disallow: /_shared/js/
+Disallow: /_shared/styles/
+
+Sitemap: https://seo.example.com/sitemap.xml

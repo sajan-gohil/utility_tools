@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator — Calculate Your Exact Age | ToolSite</title>
+  <meta name="description" content="Free online age calculator. Calculate your exact age in years, months, and days from your date of birth. See next birthday countdown and fun facts.">
+  <meta name="keywords" content="age calculator, calculate age, date of birth calculator, exact age, birthday countdown, age in days, age calculator online">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/age/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Age Calculator — Calculate Your Exact Age">
+  <meta property="og:description" content="Free online age calculator. Find your exact age in years, months, days. Next birthday countdown included.">
+  <meta property="og:url" content="https://tools.example.com/age/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Age Calculator — Calculate Your Exact Age">
+  <meta name="twitter:description" content="Free online age calculator. Find your exact age in years, months, days.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Age Calculator",
+    "description": "Free online age calculator. Calculate your exact age in years, months, and days from your date of birth.",
+    "url": "https://tools.example.com/age/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .age-tool { max-width: 700px; }
+
+    .dob-input-area { display: flex; gap: var(--space-md); align-items: flex-end; flex-wrap: wrap; }
+    .dob-input-area .form-group { flex: 1; min-width: 200px; }
+
+    .age-results { display: none; margin-top: var(--space-xl); }
+
+    .age-primary { text-align: center; padding: var(--space-xl); background: var(--color-accent-light); border: 2px solid var(--color-accent); border-radius: var(--border-radius-lg); margin-bottom: var(--space-lg); }
+    .age-primary .age-big { font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: var(--color-primary); line-height: 1.2; }
+    .age-primary .age-sub { font-size: 1rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
+
+    .age-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg); }
+    .age-detail-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); text-align: center; }
+    .age-detail-card .value { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .age-detail-card .label { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 2px; }
+
+    .birthday-section { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .birthday-section h3 { margin: 0 0 var(--space-md); font-size: 1.1rem; }
+
+    .countdown-row { display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap; }
+    .countdown-unit { text-align: center; }
+    .countdown-unit .num { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-accent-hover); display: block; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); width: 64px; height: 64px; line-height: 64px; margin: 0 auto var(--space-xs); }
+    .countdown-unit .unit { font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .fun-facts { list-style: none; padding: 0; margin: 0; }
+    .fun-facts li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border); font-size: 0.95rem; display: flex; gap: var(--space-sm); align-items: flex-start; }
+    .fun-facts li:last-child { border-bottom: none; }
+    .fun-facts .emoji { font-size: 1.2rem; flex-shrink: 0; }
+
+    .zodiac-badge { display: inline-flex; align-items: center; gap: var(--space-xs); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; font-weight: 600; }
+
+    @media (max-width: 480px) {
+      .age-primary .age-big { font-size: 2rem; }
+      .countdown-unit .num { font-size: 1.5rem; width: 52px; height: 52px; line-height: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/percent/">Percentage</a>
+        <a href="/age/">Age</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Age Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Age Calculator</h1>
+      <p class="hero-desc">Calculate your exact age in years, months, and days. See your next birthday countdown and fun facts.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="age-tool">
+
+        <!-- Input -->
+        <div class="dob-input-area">
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" class="form-control" id="dob">
+          </div>
+          <div class="form-group">
+            <label for="age-as-of">Calculate age as of</label>
+            <input type="date" class="form-control" id="age-as-of">
+          </div>
+          <div class="form-group" style="flex: 0 0 auto;">
+            <label>&nbsp;</label>
+            <button class="btn btn-primary" id="calc-age-btn">Calculate</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="age-results" id="age-results">
+
+          <!-- Primary age display -->
+          <div class="age-primary">
+            <div class="age-big" id="age-big"></div>
+            <div class="age-sub" id="age-sub"></div>
+          </div>
+
+          <!-- Detail cards -->
+          <div class="age-details-grid">
+            <div class="age-detail-card"><div class="value" id="total-months">—</div><div class="label">Total Months</div></div>
+            <div class="age-detail-card"><div class="value" id="total-weeks">—</div><div class="label">Total Weeks</div></div>
+            <div class="age-detail-card"><div class="value" id="total-days">—</div><div class="label">Total Days</div></div>
+            <div class="age-detail-card"><div class="value" id="total-hours">—</div><div class="label">Total Hours</div></div>
+            <div class="age-detail-card"><div class="value" id="total-minutes">—</div><div class="label">Total Minutes</div></div>
+          </div>
+
+          <!-- Birthday countdown -->
+          <div class="birthday-section">
+            <h3>🎂 Next Birthday Countdown</h3>
+            <div class="countdown-row" id="countdown-row">
+              <div class="countdown-unit"><span class="num" id="cd-days">—</span><span class="unit">Days</span></div>
+              <div class="countdown-unit"><span class="num" id="cd-hours">—</span><span class="unit">Hours</span></div>
+              <div class="countdown-unit"><span class="num" id="cd-mins">—</span><span class="unit">Minutes</span></div>
+              <div class="countdown-unit"><span class="num" id="cd-secs">—</span><span class="unit">Seconds</span></div>
+            </div>
+            <p class="text-center text-muted text-sm mt-md" id="next-bday-date"></p>
+          </div>
+
+          <!-- Fun facts -->
+          <div class="birthday-section">
+            <h3>✨ Fun Facts</h3>
+            <ul class="fun-facts" id="fun-facts"></ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How Does the Age Calculator Work?</h2>
+        <p>This calculator finds the exact difference between your date of birth and today (or any chosen date). It accounts for leap years, varying month lengths, and displays your age in multiple units.</p>
+
+        <h3>Age Calculation Method</h3>
+        <p>The calculator subtracts the birth date from the target date, computing the exact number of complete years, remaining months, and remaining days. This is the same method used on official documents and age verification systems.</p>
+
+        <h3>Why Exact Age Matters</h3>
+        <ul>
+          <li><strong>Legal purposes:</strong> Voting eligibility, driving license age, legal drinking age</li>
+          <li><strong>Government schemes:</strong> Many Indian government welfare schemes have specific age criteria</li>
+          <li><strong>Insurance:</strong> Premiums are calculated based on exact age</li>
+          <li><strong>Education:</strong> School admission cutoff dates require precise age</li>
+          <li><strong>Retirement planning:</strong> Knowing your exact age helps plan finances</li>
+        </ul>
+
+        <h3>Age Requirements in India</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Activity</th><th>Minimum Age</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Voting</td><td>18 years</td></tr>
+            <tr><td>Driving (with gear)</td><td>18 years</td></tr>
+            <tr><td>Driving (without gear)</td><td>16 years</td></tr>
+            <tr><td>Marriage (Male)</td><td>21 years</td></tr>
+            <tr><td>Marriage (Female)</td><td>18 years</td></tr>
+            <tr><td>Aadhar Card</td><td>Any age</td></tr>
+            <tr><td>PAN Card</td><td>18 years (minor PAN via guardian)</td></tr>
+            <tr><td>Senior Citizen Status</td><td>60 years</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How accurate is this age calculator?</button>
+          <div class="faq-answer"><p>This calculator is accurate to the day. It correctly handles leap years and varying month lengths (28, 29, 30, 31 days).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does it account for leap years?</button>
+          <div class="faq-answer"><p>Yes. The calculator properly handles February 29 and leap year calculations using the Gregorian calendar rules.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I calculate age for a future date?</button>
+          <div class="faq-answer"><p>Yes! Change the "Calculate age as of" date to any future date to see how old you'll be then.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What zodiac sign information is shown?</button>
+          <div class="faq-answer"><p>The calculator shows both your Western zodiac sign (based on birth month/day) and Chinese zodiac animal (based on birth year).</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/timer/">Timer / Stopwatch</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://dev.example.com/unix-timestamp/">Unix Timestamp Converter</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/budget/">Budget Planner</a></li>
+          <li><a href="https://math.example.com/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate is this age calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator is accurate to the day. It correctly handles leap years and varying month lengths."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it account for leap years?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the calculator properly handles February 29 and leap year calculations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I calculate age for a future date?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Change the Calculate age as of date to any future date to see how old you'll be then."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What zodiac sign information is shown?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator shows both your Western zodiac sign and Chinese zodiac animal."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+    });
+
+    // ── Set default "as of" date to today ──
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+    document.getElementById('age-as-of').value = todayStr;
+
+    // ── Zodiac Signs ──
+    function getWesternZodiac(month, day) {
+      const signs = [
+        { sign: 'Capricorn', symbol: '♑', start: [1,1], end: [1,19] },
+        { sign: 'Aquarius', symbol: '♒', start: [1,20], end: [2,18] },
+        { sign: 'Pisces', symbol: '♓', start: [2,19], end: [3,20] },
+        { sign: 'Aries', symbol: '♈', start: [3,21], end: [4,19] },
+        { sign: 'Taurus', symbol: '♉', start: [4,20], end: [5,20] },
+        { sign: 'Gemini', symbol: '♊', start: [5,21], end: [6,20] },
+        { sign: 'Cancer', symbol: '♋', start: [6,21], end: [7,22] },
+        { sign: 'Leo', symbol: '♌', start: [7,23], end: [8,22] },
+        { sign: 'Virgo', symbol: '♍', start: [8,23], end: [9,22] },
+        { sign: 'Libra', symbol: '♎', start: [9,23], end: [10,22] },
+        { sign: 'Scorpio', symbol: '♏', start: [10,23], end: [11,21] },
+        { sign: 'Sagittarius', symbol: '♐', start: [11,22], end: [12,21] },
+        { sign: 'Capricorn', symbol: '♑', start: [12,22], end: [12,31] },
+      ];
+      for (const z of signs) {
+        const [sm, sd] = z.start;
+        const [em, ed] = z.end;
+        if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
+      }
+      return signs[0];
+    }
+
+    function getChineseZodiac(year) {
+      const animals = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+      const emojis = ['🐀', '🐂', '🐅', '🐇', '🐉', '🐍', '🐴', '🐐', '🐒', '🐓', '🐕', '🐖'];
+      const idx = (year - 4) % 12;
+      return { animal: animals[idx], emoji: emojis[idx] };
+    }
+
+    function getDayOfWeek(date) {
+      return date.toLocaleDateString('en-US', { weekday: 'long' });
+    }
+
+    function getDaysInMonth(year, month) {
+      return new Date(year, month, 0).getDate();
+    }
+
+    // ── Calculate precise age ──
+    function calcAge(birth, asOf) {
+      let years = asOf.getFullYear() - birth.getFullYear();
+      let months = asOf.getMonth() - birth.getMonth();
+      let days = asOf.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months--;
+        // Days in the previous month of asOf
+        const prevMonth = asOf.getMonth() === 0 ? 12 : asOf.getMonth();
+        const prevYear = asOf.getMonth() === 0 ? asOf.getFullYear() - 1 : asOf.getFullYear();
+        days += getDaysInMonth(prevYear, prevMonth);
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      return { years, months, days };
+    }
+
+    // ── Next birthday ──
+    function getNextBirthday(birth, asOf) {
+      let nextBday = new Date(asOf.getFullYear(), birth.getMonth(), birth.getDate());
+      if (nextBday <= asOf) {
+        nextBday = new Date(asOf.getFullYear() + 1, birth.getMonth(), birth.getDate());
+      }
+      return nextBday;
+    }
+
+    // ── Format number with commas ──
+    function fmtNum(n) {
+      return n.toLocaleString('en-IN');
+    }
+
+    // ── Countdown timer ──
+    let countdownInterval = null;
+
+    function startCountdown(nextBday) {
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      function update() {
+        const now = new Date();
+        const diff = nextBday - now;
+        if (diff <= 0) {
+          document.getElementById('cd-days').textContent = '0';
+          document.getElementById('cd-hours').textContent = '0';
+          document.getElementById('cd-mins').textContent = '0';
+          document.getElementById('cd-secs').textContent = '0';
+          clearInterval(countdownInterval);
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('cd-days').textContent = d;
+        document.getElementById('cd-hours').textContent = h;
+        document.getElementById('cd-mins').textContent = m;
+        document.getElementById('cd-secs').textContent = s;
+      }
+
+      update();
+      countdownInterval = setInterval(update, 1000);
+    }
+
+    // ── Main calculation ──
+    function calculateAge() {
+      const dobVal = document.getElementById('dob').value;
+      const asOfVal = document.getElementById('age-as-of').value;
+      if (!dobVal) return;
+
+      const birth = new Date(dobVal + 'T00:00:00');
+      const asOf = asOfVal ? new Date(asOfVal + 'T00:00:00') : new Date();
+
+      if (birth > asOf) return;
+
+      const age = calcAge(birth, asOf);
+
+      // Total values
+      const diffMs = asOf - birth;
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalWeeks = Math.floor(totalDays / 7);
+      const totalMonths = age.years * 12 + age.months;
+      const totalHours = totalDays * 24;
+      const totalMinutes = totalHours * 60;
+
+      // Display primary age
+      document.getElementById('age-big').textContent = `${age.years} Years, ${age.months} Months, ${age.days} Days`;
+      document.getElementById('age-sub').textContent = `Born on ${getDayOfWeek(birth)}, ${birth.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+
+      // Detail cards
+      document.getElementById('total-months').textContent = fmtNum(totalMonths);
+      document.getElementById('total-weeks').textContent = fmtNum(totalWeeks);
+      document.getElementById('total-days').textContent = fmtNum(totalDays);
+      document.getElementById('total-hours').textContent = fmtNum(totalHours);
+      document.getElementById('total-minutes').textContent = fmtNum(totalMinutes);
+
+      // Next birthday countdown
+      const nextBday = getNextBirthday(birth, new Date());
+      const turningAge = nextBday.getFullYear() - birth.getFullYear();
+      document.getElementById('next-bday-date').textContent =
+        `Your ${turningAge}${getOrdinalSuffix(turningAge)} birthday is on ${nextBday.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+      startCountdown(nextBday);
+
+      // Fun facts
+      const western = getWesternZodiac(birth.getMonth() + 1, birth.getDate());
+      const chinese = getChineseZodiac(birth.getFullYear());
+      const birthSeason = getBirthSeason(birth.getMonth() + 1);
+      const heartbeats = fmtNum(totalMinutes * 72);  // avg 72 bpm
+      const breaths = fmtNum(totalMinutes * 16);      // avg 16 per min
+      const sleepYears = (age.years * 0.33).toFixed(1); // ~1/3 of life
+
+      const facts = [
+        { emoji: '📅', text: `You were born on a <strong>${getDayOfWeek(birth)}</strong>` },
+        { emoji: western.symbol, text: `Western Zodiac: <strong>${western.sign}</strong>` },
+        { emoji: chinese.emoji, text: `Chinese Zodiac: <strong>${chinese.animal}</strong>` },
+        { emoji: '🌤️', text: `Birth season: <strong>${birthSeason}</strong>` },
+        { emoji: '💓', text: `Your heart has beaten approximately <strong>${heartbeats}</strong> times` },
+        { emoji: '🌬️', text: `You have taken approximately <strong>${breaths}</strong> breaths` },
+        { emoji: '😴', text: `You've slept approximately <strong>${sleepYears} years</strong> of your life` },
+        { emoji: '🌍', text: `You've lived through <strong>${countLeapYears(birth.getFullYear(), asOf.getFullYear())}</strong> leap years` },
+      ];
+
+      document.getElementById('fun-facts').innerHTML = facts.map(f =>
+        `<li><span class="emoji">${f.emoji}</span><span>${f.text}</span></li>`
+      ).join('');
+
+      // Show results
+      document.getElementById('age-results').style.display = 'block';
+    }
+
+    function getOrdinalSuffix(n) {
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = n % 100;
+      return s[(v - 20) % 10] || s[v] || s[0];
+    }
+
+    function getBirthSeason(month) {
+      // India / Northern Hemisphere seasons
+      if (month >= 3 && month <= 5) return 'Spring 🌸';
+      if (month >= 6 && month <= 8) return 'Summer/Monsoon ☀️';
+      if (month >= 9 && month <= 11) return 'Autumn 🍂';
+      return 'Winter ❄️';
+    }
+
+    function countLeapYears(startYear, endYear) {
+      let count = 0;
+      for (let y = startYear; y <= endYear; y++) {
+        if ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) count++;
+      }
+      return count;
+    }
+
+    // ── Event listeners ──
+    document.getElementById('calc-age-btn').addEventListener('click', calculateAge);
+    document.getElementById('dob').addEventListener('change', calculateAge);
+    document.getElementById('age-as-of').addEventListener('change', calculateAge);
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

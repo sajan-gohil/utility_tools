@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Specs Finder — Search & Compare Smartphone Specifications</title>
+  <meta name="description" content="Search and compare smartphone specifications for 20+ popular phones in India. View full specs, compare side-by-side, and buy on Amazon.">
+  <meta name="keywords" content="phone specs, smartphone specifications, compare phones, mobile specs India, phone finder">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://specs.example.com/">
+  <meta property="og:title" content="Phone Specs Finder — Search & Compare Smartphones">
+  <meta property="og:description" content="Search and compare smartphone specifications. View full specs, compare side-by-side, and buy on Amazon.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://specs.example.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phone Specs Finder — Search & Compare Smartphones">
+  <meta name="twitter:description" content="Search and compare smartphone specifications for 20+ popular phones in India.">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Phone Specs Finder",
+    "description": "Search and compare smartphone specifications for popular phones in India",
+    "url": "https://specs.example.com/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* ── Specs Finder Styles ── */
+    .search-area { margin-bottom: var(--space-xl); }
+    .search-box {
+      display: flex; gap: var(--space-sm); margin-bottom: var(--space-md);
+    }
+    .search-box input {
+      flex: 1; padding: 0.85rem 1.25rem; font-size: 1.05rem;
+      border: 2px solid var(--color-border); border-radius: var(--border-radius);
+      font-family: var(--font-body); transition: border-color var(--transition-fast);
+      background: var(--color-bg);
+    }
+    .search-box input:focus {
+      outline: none; border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    }
+    .search-box input::placeholder { color: var(--color-text-muted); }
+
+    .brand-filters {
+      display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-lg);
+    }
+    .brand-btn {
+      padding: 0.4rem 1rem; border: 1px solid var(--color-border);
+      border-radius: 9999px; background: var(--color-bg); cursor: pointer;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+      color: var(--color-text-muted); transition: all var(--transition-fast);
+    }
+    .brand-btn:hover { border-color: var(--color-accent); color: var(--color-text); }
+    .brand-btn.active {
+      background: var(--color-accent); border-color: var(--color-accent); color: #fff;
+    }
+
+    .phones-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+    }
+    .phone-card {
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg); overflow: hidden;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      cursor: pointer; position: relative;
+    }
+    .phone-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .phone-card-inner {
+      display: flex; padding: var(--space-lg); gap: var(--space-lg);
+    }
+    .phone-card .phone-img {
+      width: 120px; height: 120px; object-fit: contain; flex-shrink: 0;
+      border-radius: var(--border-radius); background: #f8f9fa;
+    }
+    .phone-card-info { flex: 1; min-width: 0; }
+    .phone-card-info h3 {
+      font-family: var(--font-heading); font-size: 1.1rem;
+      margin-bottom: var(--space-xs); color: var(--color-text); line-height: 1.3;
+    }
+    .phone-brand-label {
+      font-size: 0.8rem; color: var(--color-text-muted); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-xs);
+    }
+    .phone-quick-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1rem;
+      margin: var(--space-sm) 0; font-size: 0.85rem; color: var(--color-text-muted);
+    }
+    .phone-quick-specs span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phone-price-row {
+      display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm);
+    }
+    .phone-price {
+      font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary);
+    }
+    .phone-rating {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.85rem; color: var(--color-text-muted);
+    }
+    .phone-rating .star-icon { color: var(--color-accent); }
+    .phone-card-actions {
+      display: flex; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg);
+    }
+    .phone-card-actions .btn { flex: 1; font-size: 0.875rem; padding: 0.55rem 1rem; text-align: center; }
+
+    .compare-checkbox {
+      position: absolute; top: var(--space-md); right: var(--space-md);
+      display: flex; align-items: center; gap: var(--space-xs);
+      font-size: 0.8rem; color: var(--color-text-muted); z-index: 2;
+    }
+    .compare-checkbox input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--color-accent); cursor: pointer;
+    }
+
+    .phone-full-specs {
+      display: none; padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--color-border);
+    }
+    .phone-card.expanded .phone-full-specs { display: block; padding-top: var(--space-lg); }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .spec-table tr { border-bottom: 1px solid var(--color-border); }
+    .spec-table td { padding: 0.55rem 0.75rem; vertical-align: top; }
+    .spec-table td:first-child { font-weight: 600; color: var(--color-text); width: 40%; white-space: nowrap; }
+    .spec-table td:last-child { color: var(--color-text-muted); }
+    .highlight-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+    .highlight-chip {
+      background: var(--color-accent-light); color: var(--color-accent-hover);
+      padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500;
+    }
+
+    .compare-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--color-primary); color: var(--color-text-inverse);
+      padding: var(--space-md) var(--space-lg);
+      display: none; align-items: center; justify-content: space-between;
+      z-index: 100; box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+    }
+    .compare-bar.visible { display: flex; }
+    .compare-bar-info { font-size: 0.95rem; }
+    .compare-bar-info strong { color: var(--color-accent); }
+    .compare-bar-actions { display: flex; gap: var(--space-sm); }
+    .compare-bar .btn { font-size: 0.875rem; padding: 0.5rem 1.25rem; }
+
+    .compare-modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: flex-start;
+      padding: var(--space-xl);
+    }
+    .compare-modal-overlay.visible { display: flex; }
+    .compare-modal {
+      background: var(--color-bg); border-radius: var(--border-radius-lg);
+      max-width: 900px; width: 100%; max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    }
+    .compare-modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: var(--space-lg); border-bottom: 1px solid var(--color-border);
+      position: sticky; top: 0; background: var(--color-bg); z-index: 1;
+    }
+    .compare-modal-header h2 { font-family: var(--font-heading); font-size: 1.35rem; margin: 0; }
+    .compare-modal-close {
+      background: none; border: none; font-size: 1.5rem; cursor: pointer;
+      color: var(--color-text-muted); padding: 0.25rem;
+    }
+    .compare-modal-close:hover { color: var(--color-text); }
+    .compare-table-wrap { padding: var(--space-lg); overflow-x: auto; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 500px; }
+    .compare-table th, .compare-table td {
+      padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--color-border);
+    }
+    .compare-table th {
+      background: var(--color-bg-alt); font-weight: 600; color: var(--color-text);
+      position: sticky; left: 0; z-index: 1;
+    }
+    .compare-table thead th {
+      font-family: var(--font-heading); font-size: 0.95rem;
+      background: var(--color-primary); color: var(--color-text-inverse);
+    }
+    .compare-table thead th:first-child { border-radius: var(--border-radius) 0 0 0; }
+    .compare-table thead th:last-child { border-radius: 0 var(--border-radius) 0 0; }
+    .compare-table td:first-child { font-weight: 600; white-space: nowrap; width: 140px; min-width: 140px; }
+    .compare-table .phone-thumb { width: 60px; height: 60px; object-fit: contain; }
+
+    .no-results { text-align: center; padding: var(--space-3xl) var(--space-xl); color: var(--color-text-muted); }
+    .no-results-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+    .results-count { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: var(--space-md); }
+
+    .sort-controls { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .sort-controls label { font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); }
+    .sort-controls select {
+      padding: 0.4rem 0.75rem; border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm); font-family: var(--font-body);
+      font-size: 0.875rem; background: var(--color-bg); cursor: pointer;
+    }
+
+    .tool-hub-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem; margin: var(--space-xl) 0;
+    }
+    .tool-hub-card {
+      display: block; background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg); padding: 2rem 1.5rem;
+      text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tool-hub-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .tool-hub-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .tool-hub-card h2 { font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--color-primary); }
+    .tool-hub-card p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.5; }
+
+    @media (max-width: 768px) {
+      .phones-grid { grid-template-columns: 1fr; }
+      .phone-card-inner { flex-direction: column; align-items: center; text-align: center; }
+      .phone-quick-specs { grid-template-columns: 1fr; text-align: left; }
+      .search-box { flex-direction: column; }
+      .compare-bar { flex-direction: column; gap: var(--space-sm); text-align: center; }
+      .compare-modal { margin: var(--space-md); max-height: 90vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Specs Finder</a>
+        <a href="/glossary/">Tech Glossary</a>
+        <a href="https://compare.example.com/">Comparisons</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Phone Specs Finder</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Phone Specs Finder</h1>
+      <p class="hero-desc">Search &amp; compare specifications of 20 popular smartphones in India. Click any phone to view full specs or select phones to compare side-by-side.</p>
+    </div>
+  </section>
+
+  <div class="container ad-container" id="ad-top-banner"></div>
+
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="search-area">
+        <div class="search-box">
+          <input type="text" id="phoneSearch" placeholder="Search by phone name, brand, processor..." aria-label="Search phones">
+        </div>
+        <div class="brand-filters" id="brandFilters">
+          <button class="brand-btn active" data-brand="all">All</button>
+        </div>
+      </div>
+
+      <div class="sort-controls">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect">
+          <option value="name">Name (A-Z)</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Rating</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+
+      <div class="results-count" id="resultsCount"></div>
+
+      <div class="phones-grid" id="phonesGrid"></div>
+
+      <div class="no-results" id="noResults" style="display:none;">
+        <div class="no-results-icon">🔍</div>
+        <h3>No phones found</h3>
+        <p>Try a different search term or clear filters.</p>
+      </div>
+
+      <div class="ad-container" id="ad-after-tool"></div>
+
+      <div class="tool-hub-grid">
+        <a href="/glossary/" class="tool-hub-card">
+          <div class="tool-hub-icon">📖</div>
+          <h2>Tech Glossary</h2>
+          <p>Understand tech specs like AMOLED, refresh rate, IP rating, and more in simple language.</p>
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>How to Use the Phone Specs Finder</h2>
+        <p>Our Phone Specs Finder lets you quickly search, view, and compare smartphone specifications. Simply type a phone name or brand in the search box, or use the brand filters to narrow down results. Click any phone card to expand full specifications including display, processor, camera, battery, and connectivity details.</p>
+        <h3>Compare Phones Side by Side</h3>
+        <p>Select up to 4 phones using the compare checkboxes, then click "Compare Now" to see a detailed side-by-side comparison table. This helps you make informed buying decisions by seeing exactly how phones differ in specs and pricing.</p>
+        <h3>Popular Smartphone Specs to Consider</h3>
+        <ul>
+          <li><strong>Display:</strong> AMOLED vs LCD, refresh rate (60Hz / 90Hz / 120Hz), peak brightness</li>
+          <li><strong>Processor:</strong> Snapdragon 8 Gen 3, MediaTek Dimensity 9200+, Apple A17 Pro, Exynos 2400</li>
+          <li><strong>Camera:</strong> Megapixels, sensor size (Sony IMX890, Samsung ISOCELL), optical zoom</li>
+          <li><strong>Battery:</strong> Capacity (mAh), fast charging wattage (67W, 100W, 120W)</li>
+          <li><strong>5G Connectivity:</strong> SA/NSA support, Wi-Fi 6/6E/7, Bluetooth version</li>
+        </ul>
+      </section>
+
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">How often are phone specs updated?</button>
+          <div class="faq-answer"><p>We update our phone database regularly as new phones launch in India. All specifications are sourced from official manufacturer data.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I compare more than 2 phones?</button>
+          <div class="faq-answer"><p>Yes! You can select up to 4 phones simultaneously for a side-by-side comparison. Simply check the "Compare" checkbox on each phone card.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Are the prices shown accurate?</button>
+          <div class="faq-answer"><p>Prices shown are approximate MRP/launch prices. Actual prices on Amazon may vary due to sales, discounts, and availability. Click "Buy on Amazon" for the latest price.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What does IP68 water resistance mean?</button>
+          <div class="faq-answer"><p>IP68 means the phone can withstand submersion in fresh water up to 1.5 meters for 30 minutes. Check our <a href="/glossary/">Tech Glossary</a> for more explanations of common specs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Which processor is best for gaming?</button>
+          <div class="faq-answer"><p>For top-tier gaming: Snapdragon 8 Gen 3, Apple A17 Pro, or MediaTek Dimensity 9200+. For mid-range gaming: Snapdragon 7+ Gen 3 or Dimensity 8300 Ultra offer excellent performance.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related Tools</h3>
+        <ul>
+          <li><a href="/glossary/">Tech Glossary</a></li>
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20K</a></li>
+          <li><a href="https://compare.example.com/phones-under-30000/">Phones Under ₹30K</a></li>
+          <li><a href="https://price.example.com/">Price Tracker</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-panel" id="also-like"><h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://deals.example.com/">Best Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Compare floating bar -->
+  <div class="compare-bar" id="compareBar">
+    <div class="compare-bar-info"><strong id="compareCount">0</strong> phones selected for comparison</div>
+    <div class="compare-bar-actions">
+      <button class="btn btn-outline" onclick="clearCompare()">Clear</button>
+      <button class="btn btn-primary" onclick="showCompareModal()">Compare Now</button>
+    </div>
+  </div>
+
+  <!-- Compare modal -->
+  <div class="compare-modal-overlay" id="compareModal">
+    <div class="compare-modal">
+      <div class="compare-modal-header">
+        <h2>Side-by-Side Comparison</h2>
+        <button class="compare-modal-close" onclick="closeCompareModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <div class="container ad-container" id="ad-before-footer"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free phone specs finder and tech glossary. Search, compare, and understand smartphone specifications before you buy.</p><p class="footer-privacy">🔒 No data collection. Everything runs in your browser.</p></div>
+      <div class="footer-col"><h4>Tools</h4>
+        <ul>
+          <li><a href="/">Phone Specs Finder</a></li>
+          <li><a href="/glossary/">Tech Glossary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://compare.example.com/">Product Comparisons</a></li>
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://deals.example.com/">Deals & Offers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+
+  <script>
+    /* ──────────────────────────────────────────
+       Phone Specs Finder — Core Logic
+    ────────────────────────────────────────── */
+    let phones = [];
+    let compareSet = new Set();
+    const MAX_COMPARE = 4;
+
+    async function loadPhones() {
+      try {
+        const res = await fetch('/phones.json');
+        phones = await res.json();
+        initBrandFilters();
+        renderPhones();
+        injectProductSchemas();
+        handleHashNavigation();
+      } catch (e) {
+        console.error('Failed to load phones.json:', e);
+        document.getElementById('phonesGrid').innerHTML =
+          '<p style="color:var(--color-error);text-align:center;padding:2rem;">Failed to load phone data. Please refresh.</p>';
+      }
+    }
+
+    function initBrandFilters() {
+      const brands = [...new Set(phones.map(p => p.brand))].sort();
+      const container = document.getElementById('brandFilters');
+      brands.forEach(brand => {
+        const btn = document.createElement('button');
+        btn.className = 'brand-btn';
+        btn.dataset.brand = brand;
+        btn.textContent = brand;
+        container.appendChild(btn);
+      });
+      container.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('brand-btn')) return;
+        container.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        renderPhones();
+      });
+    }
+
+    document.getElementById('phoneSearch').addEventListener('input', debounce(renderPhones, 250));
+    document.getElementById('sortSelect').addEventListener('change', renderPhones);
+
+    function renderPhones() {
+      const query = document.getElementById('phoneSearch').value.toLowerCase().trim();
+      const activeBrand = document.querySelector('.brand-btn.active')?.dataset.brand || 'all';
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = phones.filter(p => {
+        const brandMatch = activeBrand === 'all' || p.brand === activeBrand;
+        if (!brandMatch) return false;
+        if (!query) return true;
+        const searchFields = [
+          p.name, p.brand, p.specs.processor, p.specs.display,
+          p.specs.ram, p.specs.battery, p.specs.rear_camera
+        ].join(' ').toLowerCase();
+        return searchFields.includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        switch (sortBy) {
+          case 'price-low': return a.price - b.price;
+          case 'price-high': return b.price - a.price;
+          case 'rating': return b.rating - a.rating;
+          case 'newest': return b.launched.localeCompare(a.launched);
+          default: return a.name.localeCompare(b.name);
+        }
+      });
+
+      const grid = document.getElementById('phonesGrid');
+      const noResults = document.getElementById('noResults');
+      const countEl = document.getElementById('resultsCount');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.style.display = 'block';
+        countEl.textContent = '';
+        return;
+      }
+
+      noResults.style.display = 'none';
+      countEl.textContent = `Showing ${filtered.length} of ${phones.length} phones`;
+      grid.innerHTML = filtered.map(phone => buildPhoneCard(phone)).join('');
+
+      // Restore compare checkboxes
+      grid.querySelectorAll('.compare-cb').forEach(cb => {
+        cb.checked = compareSet.has(cb.dataset.id);
+      });
+    }
+
+    function buildPhoneCard(phone) {
+      const s = phone.specs;
+      const priceStr = '₹' + phone.price.toLocaleString('en-IN');
+      const isExpanded = window.location.hash === '#' + phone.id;
+
+      return `
+        <div class="phone-card${isExpanded ? ' expanded' : ''}" id="card-${phone.id}" data-id="${phone.id}">
+          <label class="compare-checkbox" onclick="event.stopPropagation();">
+            <input type="checkbox" class="compare-cb" data-id="${phone.id}" onchange="toggleCompare(this)">
+            Compare
+          </label>
+          <div class="phone-card-inner" onclick="toggleExpand('${phone.id}')">
+            <img class="phone-img" src="${phone.image}" alt="${phone.name}" loading="lazy" width="120" height="120">
+            <div class="phone-card-info">
+              <div class="phone-brand-label">${phone.brand}</div>
+              <h3>${phone.name}</h3>
+              <div class="phone-quick-specs">
+                <span>📱 ${s.display.split(',')[0]}</span>
+                <span>⚡ ${s.processor}</span>
+                <span>📸 ${s.rear_camera.split('+')[0].trim()}</span>
+                <span>🔋 ${s.battery.split(',')[0]}</span>
+              </div>
+              <div class="phone-price-row">
+                <span class="phone-price">${priceStr}</span>
+                <span class="phone-rating">
+                  <span class="star-icon">★</span> ${phone.rating} (${phone.reviews.toLocaleString()})
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="phone-card-actions">
+            <button class="btn btn-outline" onclick="event.stopPropagation();toggleExpand('${phone.id}')">
+              ${isExpanded ? 'Hide Specs' : 'View Full Specs'}
+            </button>
+            <a href="${phone.amazon_url}" target="_blank" rel="nofollow noopener sponsored"
+               class="btn btn-amazon" onclick="event.stopPropagation();">Buy on Amazon</a>
+          </div>
+          <div class="phone-full-specs">
+            <table class="spec-table">
+              <tr><td>Display</td><td>${s.display}</td></tr>
+              <tr><td>Processor</td><td>${s.processor}</td></tr>
+              <tr><td>RAM</td><td>${s.ram}</td></tr>
+              <tr><td>Storage</td><td>${s.storage}</td></tr>
+              <tr><td>Rear Camera</td><td>${s.rear_camera}</td></tr>
+              <tr><td>Front Camera</td><td>${s.front_camera}</td></tr>
+              <tr><td>Battery</td><td>${s.battery}</td></tr>
+              <tr><td>OS</td><td>${s.os}</td></tr>
+              <tr><td>Weight</td><td>${s.weight}</td></tr>
+              <tr><td>Dimensions</td><td>${s.dimensions}</td></tr>
+              <tr><td>SIM</td><td>${s.sim}</td></tr>
+              <tr><td>Connectivity</td><td>${s.connectivity}</td></tr>
+              <tr><td>Water Resistance</td><td>${s.water_resistance}</td></tr>
+              <tr><td>Colors</td><td>${s.colors}</td></tr>
+            </table>
+            ${phone.highlights.length ? `
+              <div class="highlight-chips">
+                ${phone.highlights.map(h => `<span class="highlight-chip">${h}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>`;
+    }
+
+    function toggleExpand(id) {
+      const card = document.getElementById('card-' + id);
+      if (!card) return;
+      const wasExpanded = card.classList.contains('expanded');
+      card.classList.toggle('expanded');
+      if (!wasExpanded) {
+        history.replaceState(null, '', '#' + id);
+      } else {
+        history.replaceState(null, '', window.location.pathname);
+      }
+      const btn = card.querySelector('.phone-card-actions .btn-outline');
+      if (btn) btn.textContent = card.classList.contains('expanded') ? 'Hide Specs' : 'View Full Specs';
+    }
+
+    function handleHashNavigation() {
+      if (window.location.hash) {
+        const id = window.location.hash.slice(1);
+        const card = document.getElementById('card-' + id);
+        if (card) {
+          card.classList.add('expanded');
+          const btn = card.querySelector('.phone-card-actions .btn-outline');
+          if (btn) btn.textContent = 'Hide Specs';
+          setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+        }
+      }
+    }
+
+    function toggleCompare(checkbox) {
+      const id = checkbox.dataset.id;
+      if (checkbox.checked) {
+        if (compareSet.size >= MAX_COMPARE) {
+          checkbox.checked = false;
+          alert('You can compare up to ' + MAX_COMPARE + ' phones at a time.');
+          return;
+        }
+        compareSet.add(id);
+      } else {
+        compareSet.delete(id);
+      }
+      updateCompareBar();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById('compareBar');
+      document.getElementById('compareCount').textContent = compareSet.size;
+      bar.classList.toggle('visible', compareSet.size >= 2);
+    }
+
+    function clearCompare() {
+      compareSet.clear();
+      document.querySelectorAll('.compare-cb').forEach(cb => cb.checked = false);
+      updateCompareBar();
+      closeCompareModal();
+    }
+
+    function showCompareModal() {
+      if (compareSet.size < 2) return;
+      const selected = phones.filter(p => compareSet.has(p.id));
+      const specKeys = [
+        ['Display', 'display'], ['Processor', 'processor'], ['RAM', 'ram'],
+        ['Storage', 'storage'], ['Rear Camera', 'rear_camera'], ['Front Camera', 'front_camera'],
+        ['Battery', 'battery'], ['OS', 'os'], ['Weight', 'weight'],
+        ['Dimensions', 'dimensions'], ['SIM', 'sim'], ['Connectivity', 'connectivity'],
+        ['Water Resistance', 'water_resistance'], ['Colors', 'colors']
+      ];
+
+      let html = '<table class="compare-table"><thead><tr><th>Spec</th>';
+      selected.forEach(p => {
+        html += `<th>
+          <img class="phone-thumb" src="${p.image}" alt="${p.name}" loading="lazy"><br>
+          <strong>${p.name}</strong><br>
+          <span style="color:var(--color-accent);font-weight:700;">₹${p.price.toLocaleString('en-IN')}</span>
+        </th>`;
+      });
+      html += '</tr></thead><tbody>';
+
+      specKeys.forEach(([label, key]) => {
+        html += `<tr><td>${label}</td>`;
+        selected.forEach(p => { html += `<td>${p.specs[key] || '—'}</td>`; });
+        html += '</tr>';
+      });
+
+      html += '<tr><td>Buy</td>';
+      selected.forEach(p => {
+        html += `<td><a href="${p.amazon_url}" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon" style="font-size:0.8rem;padding:0.4rem 0.75rem;">Buy on Amazon</a></td>`;
+      });
+      html += '</tr></tbody></table>';
+
+      document.getElementById('compareTableWrap').innerHTML = html;
+      document.getElementById('compareModal').classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compareModal').classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('compareModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeCompareModal();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCompareModal(); });
+
+    function injectProductSchemas() {
+      phones.forEach(phone => {
+        const schema = {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": phone.name,
+          "brand": { "@type": "Brand", "name": phone.brand },
+          "image": phone.image,
+          "description": `${phone.name} with ${phone.specs.display}, ${phone.specs.processor}, ${phone.specs.ram} RAM, ${phone.specs.rear_camera} camera`,
+          "offers": {
+            "@type": "Offer",
+            "url": phone.amazon_url,
+            "priceCurrency": "INR",
+            "price": phone.price,
+            "availability": "https://schema.org/InStock"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": phone.rating,
+            "reviewCount": phone.reviews
+          }
+        };
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(schema);
+        document.head.appendChild(script);
+      });
+    }
+
+    function debounce(fn, ms) {
+      let timer;
+      return function(...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), ms); };
+    }
+
+    loadPhones();
+  </script>
+</body>
+</html>

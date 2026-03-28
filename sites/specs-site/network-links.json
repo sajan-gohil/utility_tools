@@ -1,0 +1,33 @@
+{
+  "self_domain": "specs.example.com",
+  "site_name": "Tech Specs & Glossary",
+  "site_id": "specs-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Product Comparisons", "url": "https://compare.example.com/" },
+      { "name": "Price Tracker", "url": "https://price.example.com/" },
+      { "name": "Best Phones Under ₹20,000", "url": "https://compare.example.com/phones-under-20000/" }
+    ],
+    "related_tools": [
+      { "name": "Tech Glossary", "url": "/glossary/", "path": "/glossary/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Phone Specs Finder", "path": "/", "description": "Search and compare phone specifications" },
+    { "name": "Tech Glossary", "path": "/glossary/", "description": "Searchable glossary of tech terms and specs" }
+  ]
+}

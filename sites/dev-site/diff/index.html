@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Diff Checker — Compare Text Side by Side | Developer Tools</title>
+  <meta name="description" content="Free online diff checker. Compare two texts side by side with highlighted differences. Word, character, and line diff modes with unified and split views.">
+  <meta name="keywords" content="diff checker, text diff, compare text, side by side diff, unified diff, word diff, line diff, text comparison, online diff tool">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://dev.example.com/diff/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Diff Checker — Compare Text Side by Side">
+  <meta property="og:description" content="Compare two texts with highlighted differences — word, character, and line modes.">
+  <meta property="og:url" content="https://dev.example.com/diff/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diff Checker — Compare Text Online">
+  <meta name="twitter:description" content="Compare text side by side with highlighted diffs — free and private.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- diff.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js" integrity="sha512-qeDavFENDj2OjnUnyFP6k+gv5D4bJCp6wUbJuIiGaclhYBYeRPGSQx1+y+QF7KDwMOR+Hh6VjIygHYjRBQSCg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Diff Checker",
+    "description": "Compare two texts side by side with highlighted differences. Supports word, character, and line diff modes.",
+    "url": "https://dev.example.com/diff/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Diff Tool-specific styles */
+    .diff-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Input textareas side by side */
+    .diff-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-lg); }
+    .diff-input-panel { display: flex; flex-direction: column; }
+    .diff-input-panel label { font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-xs); display: flex; align-items: center; justify-content: space-between; }
+    .diff-input-panel textarea { width: 100%; min-height: 200px; font-family: var(--font-mono); font-size: 0.85rem; padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); resize: vertical; background: var(--color-bg-alt); color: var(--color-text); line-height: 1.6; }
+    .diff-input-panel textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+
+    /* Controls bar */
+    .diff-controls { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; margin-bottom: var(--space-lg); }
+    .diff-controls .btn { font-size: 0.85rem; }
+    .mode-selector { display: flex; gap: 2px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; }
+    .mode-selector button { padding: var(--space-xs) var(--space-md); border: none; background: none; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--color-text-muted); transition: all var(--transition-fast); white-space: nowrap; }
+    .mode-selector button:hover { color: var(--color-text); }
+    .mode-selector button.active { background: var(--color-accent); color: #fff; }
+    .view-selector { display: flex; gap: 2px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-left: auto; }
+    .view-selector button { padding: var(--space-xs) var(--space-md); border: none; background: none; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--color-text-muted); transition: all var(--transition-fast); white-space: nowrap; }
+    .view-selector button:hover { color: var(--color-text); }
+    .view-selector button.active { background: var(--color-accent); color: #fff; }
+
+    /* Stats bar */
+    .diff-stats { display: flex; gap: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin-bottom: var(--space-lg); font-size: 0.85rem; flex-wrap: wrap; }
+    .diff-stats.hidden { display: none; }
+    .stat-item { display: flex; align-items: center; gap: var(--space-xs); }
+    .stat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .stat-dot.added { background: #22c55e; }
+    .stat-dot.removed { background: #ef4444; }
+    .stat-dot.unchanged { background: #94a3b8; }
+    .stat-label { color: var(--color-text-muted); }
+    .stat-value { font-weight: 700; font-family: var(--font-mono); }
+    .stat-similarity { margin-left: auto; font-weight: 700; }
+    .stat-similarity .pct { color: var(--color-accent); font-size: 1.1rem; }
+
+    /* Side-by-side diff output */
+    .diff-output-wrap { border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-bottom: var(--space-lg); }
+    .diff-output-wrap.hidden { display: none; }
+
+    /* Split view */
+    .diff-split { display: grid; grid-template-columns: 1fr 1fr; }
+    .diff-split-side { overflow-x: auto; }
+    .diff-split-side.left { border-right: 2px solid var(--color-border); }
+
+    .diff-line-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; }
+    .diff-line-table td { padding: 1px 8px; vertical-align: top; white-space: pre-wrap; word-break: break-all; }
+    .diff-line-num { width: 40px; min-width: 40px; text-align: right; color: var(--color-text-muted); user-select: none; background: var(--color-bg-alt); border-right: 1px solid var(--color-border); padding-right: 6px; font-size: 0.75rem; }
+    .diff-line-content { padding-left: 8px; }
+    .diff-line-prefix { width: 18px; min-width: 18px; text-align: center; user-select: none; font-weight: 700; }
+
+    /* Line bg colors */
+    .diff-line-added { background: #f0fdf4; }
+    .diff-line-added .diff-line-num { background: #dcfce7; }
+    .diff-line-removed { background: #fef2f2; }
+    .diff-line-removed .diff-line-num { background: #fecaca; }
+    .diff-line-empty { background: #f8fafc; }
+
+    /* Inline word/char highlights */
+    .diff-word-added { background: #bbf7d0; border-radius: 2px; padding: 0 1px; }
+    .diff-word-removed { background: #fecaca; border-radius: 2px; padding: 0 1px; }
+
+    /* Unified view */
+    .diff-unified { overflow-x: auto; }
+    .diff-unified .diff-line-table { width: 100%; }
+    .diff-unified .diff-line-added .diff-line-prefix { color: #16a34a; }
+    .diff-unified .diff-line-removed .diff-line-prefix { color: #dc2626; }
+    .diff-unified .diff-line-unchanged .diff-line-prefix { color: var(--color-text-muted); }
+
+    @media (max-width: 768px) {
+      .diff-inputs { grid-template-columns: 1fr; }
+      .diff-split { grid-template-columns: 1fr; }
+      .diff-split-side.left { border-right: none; border-bottom: 2px solid var(--color-border); }
+      .diff-controls { flex-direction: column; align-items: stretch; }
+      .view-selector { margin-left: 0; }
+      .diff-stats { flex-direction: column; gap: var(--space-sm); }
+      .stat-similarity { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Developer Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Developer Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/json-formatter/">JSON</a></li>
+          <li><a href="/regex/">Regex</a></li>
+          <li><a href="/diff/" class="active">Diff</a></li>
+          <li><a href="/hash/">Hash</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">Diff Checker</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Diff Checker</h1>
+      <p class="hero-desc">Compare two texts side by side with highlighted differences. Supports word, character, and line diff modes.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="diff-tool" id="diff-tool">
+
+        <!-- Input Textareas -->
+        <div class="diff-inputs">
+          <div class="diff-input-panel">
+            <label>
+              Original Text
+              <button class="btn btn-outline btn-xs" id="paste-original">Paste</button>
+            </label>
+            <textarea id="original-text" placeholder="Paste or type original text here..."></textarea>
+          </div>
+          <div class="diff-input-panel">
+            <label>
+              Modified Text
+              <button class="btn btn-outline btn-xs" id="paste-modified">Paste</button>
+            </label>
+            <textarea id="modified-text" placeholder="Paste or type modified text here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="diff-controls">
+          <button class="btn btn-primary" id="compare-btn">Compare</button>
+
+          <div class="mode-selector" role="group" aria-label="Diff mode">
+            <button class="active" data-mode="line" title="Compare line by line">Line</button>
+            <button data-mode="word" title="Compare word by word">Word</button>
+            <button data-mode="char" title="Compare character by character">Char</button>
+          </div>
+
+          <button class="btn btn-outline btn-sm" id="swap-btn" title="Swap original and modified text">⇄ Swap</button>
+          <button class="btn btn-outline btn-sm" id="clear-btn">Clear</button>
+          <button class="btn btn-outline btn-sm" id="sample-btn">Load Sample</button>
+          <button class="btn btn-outline btn-sm" id="copy-diff-btn" style="display:none;">Copy Diff</button>
+
+          <div class="view-selector" role="group" aria-label="View mode">
+            <button class="active" data-view="split" title="Side-by-side view">Split</button>
+            <button data-view="unified" title="Unified diff view">Unified</button>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="diff-stats hidden" id="diff-stats">
+          <div class="stat-item">
+            <span class="stat-dot added"></span>
+            <span class="stat-label">Added:</span>
+            <span class="stat-value" id="stat-added">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-dot removed"></span>
+            <span class="stat-label">Removed:</span>
+            <span class="stat-value" id="stat-removed">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-dot unchanged"></span>
+            <span class="stat-label">Unchanged:</span>
+            <span class="stat-value" id="stat-unchanged">0</span>
+          </div>
+          <div class="stat-similarity">
+            Similarity: <span class="pct" id="stat-similarity">100%</span>
+          </div>
+        </div>
+
+        <!-- Diff Output: Split View -->
+        <div class="diff-output-wrap hidden" id="split-view">
+          <div class="diff-split">
+            <div class="diff-split-side left">
+              <table class="diff-line-table" id="split-left-table">
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="diff-split-side right">
+              <table class="diff-line-table" id="split-right-table">
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diff Output: Unified View -->
+        <div class="diff-output-wrap hidden" id="unified-view">
+          <div class="diff-unified">
+            <table class="diff-line-table" id="unified-table">
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is a Diff Checker?</h2>
+        <p>A <strong>diff checker</strong> (or text comparison tool) shows the differences between two blocks of text. It highlights <strong>additions</strong>, <strong>deletions</strong>, and <strong>changes</strong> — just like the <code>diff</code> command in Unix/Linux or the comparison view in Git.</p>
+
+        <h3>Diff Modes Explained</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Compares By</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Line Diff</strong></td><td>Entire lines</td><td>Code changes, config files, log comparison</td></tr>
+            <tr><td><strong>Word Diff</strong></td><td>Individual words</td><td>Prose, documentation, paragraphs</td></tr>
+            <tr><td><strong>Character Diff</strong></td><td>Individual characters</td><td>Finding exact character-level changes</td></tr>
+          </tbody>
+        </table>
+
+        <h3>View Modes</h3>
+        <ul>
+          <li><strong>Split View (Side-by-Side):</strong> Shows original and modified text in two columns with matching line numbers. Removed lines appear on the left (red), added lines on the right (green).</li>
+          <li><strong>Unified View:</strong> Shows all changes in a single column, similar to <code>git diff</code> output. Lines prefixed with <code>-</code> are removed, <code>+</code> are added, and spaces are unchanged.</li>
+        </ul>
+
+        <h3>Common Use Cases</h3>
+        <ol>
+          <li><strong>Code Review:</strong> Compare two versions of source code to spot changes.</li>
+          <li><strong>Configuration Auditing:</strong> Check what changed in config files between deployments.</li>
+          <li><strong>Content Editing:</strong> See exactly what was edited in a document or article.</li>
+          <li><strong>Debugging:</strong> Compare expected vs actual output when troubleshooting.</li>
+          <li><strong>Version Comparison:</strong> Compare API responses, JSON payloads, or log outputs.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer">
+            <p>Yes. All comparison happens <strong>entirely in your browser</strong> using JavaScript. No data is sent to any server. Your text never leaves your device.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What's the difference between Split and Unified view?</button>
+          <div class="faq-answer">
+            <p><strong>Split view</strong> shows original and modified text in two columns side by side — great for visual comparison. <strong>Unified view</strong> shows all changes in a single column with <code>+</code> and <code>-</code> prefixes, similar to <code>git diff</code> output — better for copying and sharing diffs.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Which diff mode should I use?</button>
+          <div class="faq-answer">
+            <p>Use <strong>Line diff</strong> for code and structured text. Use <strong>Word diff</strong> for prose and documentation. Use <strong>Character diff</strong> when you need to find exact character-level changes (e.g., typos, encoding issues).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is there a size limit?</button>
+          <div class="faq-answer">
+            <p>There's no hard limit, but very large texts (50,000+ lines) may be slow to compare depending on your browser and hardware. For best performance, keep texts under 10,000 lines.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I compare files?</button>
+          <div class="faq-answer">
+            <p>This tool compares text. You can open your files in a text editor, copy the content, and paste it into the two text areas. For binary file comparison, use specialized tools.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/url-tools/">URL Encoder/Decoder</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on developer books and accessories.</p>
+        <a href="https://www.amazon.in/s?k=programming+books&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online developer tools. All processing happens in your browser — no data is sent to any server.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/url-tools/">URL Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       DIFF CHECKER LOGIC
+       ================================================================ */
+
+    // ── Elements ──
+    const originalText = document.getElementById('original-text');
+    const modifiedText = document.getElementById('modified-text');
+    const compareBtn = document.getElementById('compare-btn');
+    const swapBtn = document.getElementById('swap-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const sampleBtn = document.getElementById('sample-btn');
+    const copyDiffBtn = document.getElementById('copy-diff-btn');
+    const statsBar = document.getElementById('diff-stats');
+    const splitView = document.getElementById('split-view');
+    const unifiedView = document.getElementById('unified-view');
+    const splitLeftTbody = document.querySelector('#split-left-table tbody');
+    const splitRightTbody = document.querySelector('#split-right-table tbody');
+    const unifiedTbody = document.querySelector('#unified-table tbody');
+
+    let currentMode = 'line';
+    let currentView = 'split';
+    let lastDiffResult = null;
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Mode selector ──
+    document.querySelectorAll('.mode-selector button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-selector button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        // Re-run diff if we have content
+        if (originalText.value || modifiedText.value) runDiff();
+      });
+    });
+
+    // ── View selector ──
+    document.querySelectorAll('.view-selector button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-selector button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        updateView();
+      });
+    });
+
+    function updateView() {
+      if (!lastDiffResult) return;
+      if (currentView === 'split') {
+        splitView.classList.remove('hidden');
+        unifiedView.classList.add('hidden');
+      } else {
+        splitView.classList.add('hidden');
+        unifiedView.classList.remove('hidden');
+      }
+    }
+
+    // ── Helpers ──
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ── Paste buttons ──
+    document.getElementById('paste-original').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        originalText.value = text;
+      } catch { /* Clipboard permission denied */ }
+    });
+
+    document.getElementById('paste-modified').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        modifiedText.value = text;
+      } catch { /* Clipboard permission denied */ }
+    });
+
+    // ── Sample text ──
+    sampleBtn.addEventListener('click', () => {
+      originalText.value = `function greet(name) {
+  console.log("Hello, " + name);
+  return true;
+}
+
+const users = ["Alice", "Bob", "Charlie"];
+
+for (let i = 0; i < users.length; i++) {
+  greet(users[i]);
+}
+
+// End of script`;
+
+      modifiedText.value = `function greet(name, greeting = "Hello") {
+  console.log(greeting + ", " + name + "!");
+  return true;
+}
+
+const users = ["Alice", "Bob", "Charlie", "Diana"];
+
+for (const user of users) {
+  greet(user);
+}
+
+// Log completion
+console.log("Done greeting all users.");`;
+
+      runDiff();
+    });
+
+    // ── Swap ──
+    swapBtn.addEventListener('click', () => {
+      const temp = originalText.value;
+      originalText.value = modifiedText.value;
+      modifiedText.value = temp;
+      if (lastDiffResult) runDiff();
+    });
+
+    // ── Clear ──
+    clearBtn.addEventListener('click', () => {
+      originalText.value = '';
+      modifiedText.value = '';
+      statsBar.classList.add('hidden');
+      splitView.classList.add('hidden');
+      unifiedView.classList.add('hidden');
+      copyDiffBtn.style.display = 'none';
+      lastDiffResult = null;
+    });
+
+    // ── Compare button ──
+    compareBtn.addEventListener('click', () => runDiff());
+
+    // ── Main diff function ──
+    function runDiff() {
+      const original = originalText.value;
+      const modified = modifiedText.value;
+
+      let diffParts;
+      switch (currentMode) {
+        case 'word':
+          diffParts = Diff.diffWords(original, modified);
+          break;
+        case 'char':
+          diffParts = Diff.diffChars(original, modified);
+          break;
+        case 'line':
+        default:
+          diffParts = Diff.diffLines(original, modified);
+          break;
+      }
+
+      lastDiffResult = diffParts;
+
+      // Calculate stats
+      let addedCount = 0, removedCount = 0, unchangedCount = 0;
+      diffParts.forEach(part => {
+        const count = currentMode === 'line'
+          ? (part.value.match(/\n/g) || []).length + (part.value.endsWith('\n') ? 0 : 1)
+          : currentMode === 'word'
+            ? part.value.split(/\s+/).filter(Boolean).length
+            : part.value.length;
+
+        if (part.added) addedCount += count;
+        else if (part.removed) removedCount += count;
+        else unchangedCount += count;
+      });
+
+      const total = addedCount + removedCount + unchangedCount;
+      const similarity = total > 0 ? Math.round((unchangedCount / (unchangedCount + Math.max(addedCount, removedCount))) * 100) : 100;
+
+      const modeLabel = currentMode === 'line' ? ' lines' : currentMode === 'word' ? ' words' : ' chars';
+      document.getElementById('stat-added').textContent = addedCount + modeLabel;
+      document.getElementById('stat-removed').textContent = removedCount + modeLabel;
+      document.getElementById('stat-unchanged').textContent = unchangedCount + modeLabel;
+      document.getElementById('stat-similarity').textContent = similarity + '%';
+
+      statsBar.classList.remove('hidden');
+      copyDiffBtn.style.display = '';
+
+      // Render both views
+      renderSplitView(diffParts);
+      renderUnifiedView(diffParts);
+      updateView();
+
+      trackToolUsage('diff_checker', currentMode + '_' + currentView);
+    }
+
+    // ══════════════════════════════════════════════
+    // SPLIT (SIDE-BY-SIDE) VIEW
+    // ══════════════════════════════════════════════
+    function renderSplitView(diffParts) {
+      splitLeftTbody.innerHTML = '';
+      splitRightTbody.innerHTML = '';
+
+      if (currentMode === 'line') {
+        renderSplitLineMode(diffParts);
+      } else {
+        renderSplitInlineMode(diffParts);
+      }
+    }
+
+    function renderSplitLineMode(diffParts) {
+      let leftLineNum = 0;
+      let rightLineNum = 0;
+
+      // Build arrays of left/right lines
+      const leftLines = [];
+      const rightLines = [];
+
+      diffParts.forEach(part => {
+        const lines = part.value.replace(/\n$/, '').split('\n');
+
+        if (part.removed) {
+          lines.forEach(line => {
+            leftLineNum++;
+            leftLines.push({ num: leftLineNum, text: line, type: 'removed' });
+            rightLines.push({ num: '', text: '', type: 'empty' });
+          });
+        } else if (part.added) {
+          // Check if last entries on right are empty (pair with removed lines)
+          let paired = 0;
+          for (let i = rightLines.length - 1; i >= 0 && rightLines[i].type === 'empty'; i--) {
+            paired++;
+          }
+          const pairCount = Math.min(paired, lines.length);
+
+          // Fill paired empty slots
+          for (let i = 0; i < pairCount; i++) {
+            rightLineNum++;
+            const idx = rightLines.length - paired + i;
+            rightLines[idx] = { num: rightLineNum, text: lines[i], type: 'added' };
+          }
+
+          // Remaining added lines
+          for (let i = pairCount; i < lines.length; i++) {
+            rightLineNum++;
+            leftLines.push({ num: '', text: '', type: 'empty' });
+            rightLines.push({ num: rightLineNum, text: lines[i], type: 'added' });
+          }
+        } else {
+          lines.forEach(line => {
+            leftLineNum++;
+            rightLineNum++;
+            leftLines.push({ num: leftLineNum, text: line, type: 'unchanged' });
+            rightLines.push({ num: rightLineNum, text: line, type: 'unchanged' });
+          });
+        }
+      });
+
+      // Render
+      leftLines.forEach(line => {
+        const tr = document.createElement('tr');
+        tr.className = line.type === 'removed' ? 'diff-line-removed' : line.type === 'empty' ? 'diff-line-empty' : '';
+        tr.innerHTML = `<td class="diff-line-num">${line.num}</td><td class="diff-line-content">${escapeHtml(line.text)}</td>`;
+        splitLeftTbody.appendChild(tr);
+      });
+
+      rightLines.forEach(line => {
+        const tr = document.createElement('tr');
+        tr.className = line.type === 'added' ? 'diff-line-added' : line.type === 'empty' ? 'diff-line-empty' : '';
+        tr.innerHTML = `<td class="diff-line-num">${line.num}</td><td class="diff-line-content">${escapeHtml(line.text)}</td>`;
+        splitRightTbody.appendChild(tr);
+      });
+    }
+
+    function renderSplitInlineMode(diffParts) {
+      // For word/char mode, show side by side with inline highlights
+      let leftHtml = '';
+      let rightHtml = '';
+
+      diffParts.forEach(part => {
+        const text = escapeHtml(part.value);
+        if (part.removed) {
+          leftHtml += `<span class="diff-word-removed">${text}</span>`;
+        } else if (part.added) {
+          rightHtml += `<span class="diff-word-added">${text}</span>`;
+        } else {
+          leftHtml += text;
+          rightHtml += text;
+        }
+      });
+
+      // Split into lines for display
+      const leftLinesSrc = leftHtml.split('\n');
+      const rightLinesSrc = rightHtml.split('\n');
+      const maxLines = Math.max(leftLinesSrc.length, rightLinesSrc.length);
+
+      for (let i = 0; i < maxLines; i++) {
+        const leftTr = document.createElement('tr');
+        leftTr.innerHTML = `<td class="diff-line-num">${i + 1}</td><td class="diff-line-content">${leftLinesSrc[i] || ''}</td>`;
+        splitLeftTbody.appendChild(leftTr);
+
+        const rightTr = document.createElement('tr');
+        rightTr.innerHTML = `<td class="diff-line-num">${i + 1}</td><td class="diff-line-content">${rightLinesSrc[i] || ''}</td>`;
+        splitRightTbody.appendChild(rightTr);
+      }
+    }
+
+    // ══════════════════════════════════════════════
+    // UNIFIED VIEW
+    // ══════════════════════════════════════════════
+    function renderUnifiedView(diffParts) {
+      unifiedTbody.innerHTML = '';
+
+      if (currentMode === 'line') {
+        renderUnifiedLineMode(diffParts);
+      } else {
+        renderUnifiedInlineMode(diffParts);
+      }
+    }
+
+    function renderUnifiedLineMode(diffParts) {
+      let oldLineNum = 0;
+      let newLineNum = 0;
+
+      diffParts.forEach(part => {
+        const lines = part.value.replace(/\n$/, '').split('\n');
+
+        lines.forEach(line => {
+          const tr = document.createElement('tr');
+
+          if (part.removed) {
+            oldLineNum++;
+            tr.className = 'diff-line-removed';
+            tr.innerHTML = `<td class="diff-line-num">${oldLineNum}</td><td class="diff-line-num"></td><td class="diff-line-prefix">−</td><td class="diff-line-content">${escapeHtml(line)}</td>`;
+          } else if (part.added) {
+            newLineNum++;
+            tr.className = 'diff-line-added';
+            tr.innerHTML = `<td class="diff-line-num"></td><td class="diff-line-num">${newLineNum}</td><td class="diff-line-prefix">+</td><td class="diff-line-content">${escapeHtml(line)}</td>`;
+          } else {
+            oldLineNum++;
+            newLineNum++;
+            tr.className = 'diff-line-unchanged';
+            tr.innerHTML = `<td class="diff-line-num">${oldLineNum}</td><td class="diff-line-num">${newLineNum}</td><td class="diff-line-prefix"> </td><td class="diff-line-content">${escapeHtml(line)}</td>`;
+          }
+
+          unifiedTbody.appendChild(tr);
+        });
+      });
+    }
+
+    function renderUnifiedInlineMode(diffParts) {
+      // For word/char mode in unified view, render as a single block with inline highlights
+      let html = '';
+      diffParts.forEach(part => {
+        const text = escapeHtml(part.value);
+        if (part.removed) {
+          html += `<span class="diff-word-removed">${text}</span>`;
+        } else if (part.added) {
+          html += `<span class="diff-word-added">${text}</span>`;
+        } else {
+          html += text;
+        }
+      });
+
+      const lines = html.split('\n');
+      lines.forEach((line, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="diff-line-num">${i + 1}</td><td class="diff-line-num"></td><td class="diff-line-prefix"></td><td class="diff-line-content">${line}</td>`;
+        unifiedTbody.appendChild(tr);
+      });
+    }
+
+    // ── Copy diff as text ──
+    copyDiffBtn.addEventListener('click', () => {
+      if (!lastDiffResult) return;
+
+      let text = '';
+      if (currentMode === 'line') {
+        lastDiffResult.forEach(part => {
+          const lines = part.value.replace(/\n$/, '').split('\n');
+          lines.forEach(line => {
+            if (part.removed) text += '- ' + line + '\n';
+            else if (part.added) text += '+ ' + line + '\n';
+            else text += '  ' + line + '\n';
+          });
+        });
+      } else {
+        lastDiffResult.forEach(part => {
+          if (part.removed) text += '[-' + part.value + '-]';
+          else if (part.added) text += '[+' + part.value + '+]';
+          else text += part.value;
+        });
+      }
+
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyDiffBtn.textContent;
+        copyDiffBtn.textContent = '✓ Copied';
+        setTimeout(() => { copyDiffBtn.textContent = orig; }, 1500);
+      });
+    });
+
+    // ── Sync scroll for split view ──
+    const splitLeftSide = document.querySelector('.diff-split-side.left');
+    const splitRightSide = document.querySelector('.diff-split-side.right');
+    let isSyncing = false;
+
+    splitLeftSide.addEventListener('scroll', () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      splitRightSide.scrollTop = splitLeftSide.scrollTop;
+      splitRightSide.scrollLeft = splitLeftSide.scrollLeft;
+      requestAnimationFrame(() => { isSyncing = false; });
+    });
+
+    splitRightSide.addEventListener('scroll', () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      splitLeftSide.scrollTop = splitRightSide.scrollTop;
+      splitLeftSide.scrollLeft = splitRightSide.scrollLeft;
+      requestAnimationFrame(() => { isSyncing = false; });
+    });
+  </script>
+</body>
+</html>

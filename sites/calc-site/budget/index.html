@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Budget Planner for Gadgets — Can I Afford It? | Calculator Tools</title>
+  <meta name="description" content="Free gadget budget planner. Enter your income, expenses, and desired product price to find out if you can afford it, how long to save, and EMI options.">
+  <meta name="keywords" content="budget planner, gadget budget calculator, can I afford, savings calculator, monthly budget, purchase planner, EMI option, India">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://calc.example.com/budget/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Budget Planner for Gadgets — Can I Afford It?">
+  <meta property="og:description" content="Free budget planner to check if you can afford a gadget. Get savings timeline and EMI estimates.">
+  <meta property="og:url" content="https://calc.example.com/budget/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calculator Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Budget Planner for Gadgets — Can I Afford It?">
+  <meta name="twitter:description" content="Check if you can afford that gadget. Get savings timeline and EMI options.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Budget Planner for Gadgets",
+    "description": "Free gadget budget planner. Check if you can afford a product, calculate savings timeline, and estimate EMI options.",
+    "url": "https://calc.example.com/budget/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .budget-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+    .input-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); }
+    .input-card h3 { font-size: 1rem; margin: 0 0 var(--space-md); display: flex; align-items: center; gap: var(--space-sm); }
+    .input-card h3 .icon { font-size: 1.3rem; }
+    .input-card .form-group { margin-bottom: var(--space-md); }
+    .input-card .form-group:last-child { margin-bottom: 0; }
+    .input-card label { font-size: 0.85rem; color: var(--color-text-muted); font-weight: 500; }
+    .currency-input { position: relative; }
+    .currency-input .symbol { position: absolute; left: var(--space-sm); top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--color-text-muted); pointer-events: none; }
+    .currency-input input { padding-left: 2rem; font-weight: 600; }
+    .calculate-btn-wrap { text-align: center; margin: var(--space-xl) 0; }
+    .verdict-section { margin-top: var(--space-xl); }
+    .verdict-card { border-radius: var(--border-radius-lg); padding: var(--space-xl); text-align: center; margin-bottom: var(--space-lg); }
+    .verdict-card.can-afford { background: #ecfdf5; border: 2px solid #22c55e; }
+    .verdict-card.cannot-afford { background: #fef2f2; border: 2px solid #ef4444; }
+    .verdict-card.tight { background: #fefce8; border: 2px solid #f59e0b; }
+    .verdict-icon { font-size: 3rem; margin-bottom: var(--space-sm); }
+    .verdict-title { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-sm); }
+    .verdict-card.can-afford .verdict-title { color: #15803d; }
+    .verdict-card.cannot-afford .verdict-title { color: #dc2626; }
+    .verdict-card.tight .verdict-title { color: #b45309; }
+    .verdict-desc { color: var(--color-text-muted); font-size: 0.95rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); margin: var(--space-lg) 0; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); text-align: center; }
+    .stat-card .stat-label { font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-xs); }
+    .stat-card .stat-value { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .stat-card .stat-sub { font-size: 0.8rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
+    .emi-option { background: var(--color-accent-light); border: 1px solid var(--color-accent); border-radius: var(--border-radius-lg); padding: var(--space-lg); margin-top: var(--space-lg); }
+    .emi-option h3 { margin: 0 0 var(--space-md); font-size: 1.1rem; }
+    .emi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-sm); }
+    .emi-pill { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); text-align: center; }
+    .emi-pill .tenure { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+    .emi-pill .emi-val { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-primary); }
+    .tool-links { margin-top: var(--space-lg); display: flex; gap: var(--space-md); flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    @media (max-width: 768px) {
+      .input-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Calculator Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/emi/">EMI</a></li>
+          <li><a href="/gst/">GST</a></li>
+          <li><a href="/budget/" class="active">Budget</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Calculators</a></li>
+          <li aria-current="page">Budget Planner</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Budget Planner for Gadgets</h1>
+      <p class="hero-desc">"Can I afford this?" — Find out instantly. Plan your savings and explore EMI options.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="budget-tool" id="budget-tool">
+
+        <div class="input-grid">
+          <!-- Income & Expenses Card -->
+          <div class="input-card">
+            <h3><span class="icon">💼</span> Your Finances</h3>
+            <div class="form-group">
+              <label for="monthly-income">Monthly Income (after tax)</label>
+              <div class="currency-input">
+                <span class="symbol">₹</span>
+                <input type="number" id="monthly-income" class="form-control" value="50000" min="0" step="1000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="monthly-expenses">Monthly Expenses (rent, food, bills, etc.)</label>
+              <div class="currency-input">
+                <span class="symbol">₹</span>
+                <input type="number" id="monthly-expenses" class="form-control" value="30000" min="0" step="1000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="savings-goal">Monthly Savings Goal (emergency fund, etc.)</label>
+              <div class="currency-input">
+                <span class="symbol">₹</span>
+                <input type="number" id="savings-goal" class="form-control" value="5000" min="0" step="500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card -->
+          <div class="input-card">
+            <h3><span class="icon">🛒</span> Product Details</h3>
+            <div class="form-group">
+              <label for="product-name">Product Name (optional)</label>
+              <input type="text" id="product-name" class="form-control" placeholder="e.g., iPhone 15, MacBook Air" value="">
+            </div>
+            <div class="form-group">
+              <label for="product-price">Product Price</label>
+              <div class="currency-input">
+                <span class="symbol">₹</span>
+                <input type="number" id="product-price" class="form-control" value="70000" min="0" step="500">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="current-savings">Current Savings (towards this purchase)</label>
+              <div class="currency-input">
+                <span class="symbol">₹</span>
+                <input type="number" id="current-savings" class="form-control" value="0" min="0" step="500">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calculate-btn-wrap">
+          <button class="btn btn-primary btn-lg" id="calculate-btn">🧮 Check Affordability</button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="verdict-section hidden" id="verdict-section">
+
+          <!-- Verdict Card -->
+          <div class="verdict-card" id="verdict-card">
+            <div class="verdict-icon" id="verdict-icon">✅</div>
+            <div class="verdict-title" id="verdict-title">You Can Afford It!</div>
+            <div class="verdict-desc" id="verdict-desc"></div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Disposable Income</div>
+              <div class="stat-value" id="stat-disposable">₹15,000</div>
+              <div class="stat-sub">per month after expenses &amp; savings</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Amount Remaining</div>
+              <div class="stat-value" id="stat-remaining">₹70,000</div>
+              <div class="stat-sub">product price − current savings</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Months to Save</div>
+              <div class="stat-value" id="stat-months">5</div>
+              <div class="stat-sub" id="stat-months-sub">saving all disposable income</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">% of Monthly Income</div>
+              <div class="stat-value" id="stat-percent">140%</div>
+              <div class="stat-sub">product price vs monthly income</div>
+            </div>
+          </div>
+
+          <!-- EMI Option -->
+          <div class="emi-option">
+            <h3>💳 EMI Options (estimated @ 12% per annum)</h3>
+            <div class="emi-grid" id="emi-grid"></div>
+          </div>
+
+          <!-- Links to other tools -->
+          <div class="tool-links">
+            <a href="/emi/" class="btn btn-outline">📊 Detailed EMI Calculator</a>
+            <a href="https://deals.example.com" class="btn btn-amazon">🔥 Check Today's Deals</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>How to Plan Your Gadget Budget</h2>
+        <p>Before making a big purchase — whether it's a new smartphone, laptop, or gaming console — it's important to check if it fits your budget. This planner helps you make informed decisions by analyzing your monthly income, expenses, and savings capacity.</p>
+
+        <h3>The 50/30/20 Rule</h3>
+        <p>A popular budgeting approach, the <strong>50/30/20 rule</strong> suggests:</p>
+        <ul>
+          <li><strong>50%</strong> of income → Needs (rent, food, bills, transport)</li>
+          <li><strong>30%</strong> of income → Wants (entertainment, dining, gadgets)</li>
+          <li><strong>20%</strong> of income → Savings &amp; debt repayment</li>
+        </ul>
+        <p>Under this rule, gadget purchases fall under the "Wants" category. If a single gadget costs more than a few months of your "Wants" budget, consider an EMI option or delaying the purchase.</p>
+
+        <h3>When to Buy vs. When to Wait</h3>
+        <ul>
+          <li><strong>Buy now</strong> if the product price is less than 1 month of your disposable income and you have an emergency fund.</li>
+          <li><strong>Save and buy</strong> if it takes 1–3 months to save the amount.</li>
+          <li><strong>Use EMI</strong> if it takes 3+ months to save and you need the product urgently. Prefer no-cost EMI when available.</li>
+          <li><strong>Wait for a sale</strong> — Amazon Great Indian Festival, Flipkart Big Billion Days, and Republic Day sales can save you 10–30%.</li>
+        </ul>
+
+        <h3>Tips for Buying Electronics on a Budget</h3>
+        <ol>
+          <li>Use exchange offers to trade in your old device for a discount.</li>
+          <li>Check for bank card offers (extra 10% off with specific credit/debit cards).</li>
+          <li>Compare prices across Amazon, Flipkart, and brand stores.</li>
+          <li>Consider refurbished or open-box products from Amazon Renewed.</li>
+          <li>Use our <a href="/emi/">EMI Calculator</a> to check exact monthly costs.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">How is "disposable income" calculated?</button>
+          <div class="faq-answer">
+            <p>Disposable income = Monthly Income − Monthly Expenses − Monthly Savings Goal. This is the amount you have available each month for discretionary spending like gadget purchases.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What interest rate is used for EMI estimates?</button>
+          <div class="faq-answer">
+            <p>The EMI estimates use <strong>12% per annum</strong> as a standard reference rate, which is typical for personal loans and credit card EMI options in India. Actual rates may vary. Use our <a href="/emi/">EMI Calculator</a> for precise calculations with your specific interest rate.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is no-cost EMI?</button>
+          <div class="faq-answer">
+            <p>No-cost EMI means you pay only the product price divided by the number of months — no extra interest. The discount equivalent to the interest is given upfront by the seller. It's available on select products on Amazon and Flipkart with specific bank cards.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Should I use savings or EMI to buy a gadget?</button>
+          <div class="faq-answer">
+            <p>If you have enough savings beyond your emergency fund (3–6 months of expenses), paying outright saves you interest. If not, a short-tenure EMI (3–6 months) keeps the interest low. Avoid long EMI tenures (12+ months) for depreciating electronics.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Affiliate Section -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <h3>Popular Budget-Friendly Gadgets</h3>
+        <div class="affiliate-grid" id="budget-affiliate-cards"></div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/emi/">EMI Calculator</a></li>
+          <li><a href="/gst/">GST Calculator</a></li>
+          <li><a href="https://tools.example.com/discount/">Discount Calculator</a></li>
+          <li><a href="https://tools.example.com/percent/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Find budget-friendly electronics with easy EMI on Amazon.</p>
+        <a href="https://www.amazon.in/s?k=budget+smartphones&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse Deals</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://compare.example.com/phones-under-15000/">Best Phones Under ₹15,000</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Best Phones Under ₹20,000</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals &amp; Offers</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online calculator tools for finance, shopping, and budgeting. No sign-up needed. All calculations happen in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Our Tools</h4>
+        <ul>
+          <li><a href="/emi/">EMI Calculator</a></li>
+          <li><a href="/gst/">GST Calculator</a></li>
+          <li><a href="/budget/">Budget Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import { renderAffiliateCards } from '/_shared/js/affiliate-widget.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    // Affiliate placeholder products
+    renderAffiliateCards('budget-affiliate-cards', [
+      {
+        name: 'Redmi Note 13 Pro 5G',
+        image: 'https://via.placeholder.com/200x200?text=Redmi+Note13',
+        price: 21999,
+        original_price: 27999,
+        rating: 4.2,
+        reviews: 18500,
+        affiliate_url: 'https://www.amazon.in/dp/B0CTRGXFBM?tag=placeholder-20',
+        badge: 'Best Value'
+      },
+      {
+        name: 'realme Buds Air 5 Pro',
+        image: 'https://via.placeholder.com/200x200?text=Buds+Air5',
+        price: 3999,
+        original_price: 5999,
+        rating: 4.3,
+        reviews: 12300,
+        affiliate_url: 'https://www.amazon.in/dp/B0CK2YTC8X?tag=placeholder-20'
+      },
+      {
+        name: 'Samsung Galaxy Tab A9',
+        image: 'https://via.placeholder.com/200x200?text=Tab+A9',
+        price: 12999,
+        original_price: 17999,
+        rating: 4.1,
+        reviews: 8900,
+        affiliate_url: 'https://www.amazon.in/dp/B0CLDRSJ34?tag=placeholder-20'
+      }
+    ], { amazon_tag: 'placeholder-20' });
+
+    /* ================================================================
+       BUDGET PLANNER LOGIC
+       ================================================================ */
+
+    const incomeInput = document.getElementById('monthly-income');
+    const expensesInput = document.getElementById('monthly-expenses');
+    const savingsGoalInput = document.getElementById('savings-goal');
+    const productNameInput = document.getElementById('product-name');
+    const productPriceInput = document.getElementById('product-price');
+    const currentSavingsInput = document.getElementById('current-savings');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const verdictSection = document.getElementById('verdict-section');
+
+    // Format INR
+    function formatINR(num) {
+      num = Math.round(num);
+      const s = Math.abs(num).toString();
+      let result = '';
+      if (s.length <= 3) { result = s; }
+      else {
+        result = s.slice(-3);
+        let remaining = s.slice(0, -3);
+        while (remaining.length > 2) {
+          result = remaining.slice(-2) + ',' + result;
+          remaining = remaining.slice(0, -2);
+        }
+        if (remaining.length > 0) result = remaining + ',' + result;
+      }
+      return (num < 0 ? '-₹' : '₹') + result;
+    }
+
+    // EMI calculation
+    function calcEMI(P, annualRate, months) {
+      if (annualRate === 0) return P / months;
+      const r = annualRate / 12 / 100;
+      return P * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+    }
+
+    function calculate() {
+      const income = parseFloat(incomeInput.value) || 0;
+      const expenses = parseFloat(expensesInput.value) || 0;
+      const savingsGoal = parseFloat(savingsGoalInput.value) || 0;
+      const productPrice = parseFloat(productPriceInput.value) || 0;
+      const currentSavings = parseFloat(currentSavingsInput.value) || 0;
+      const productName = productNameInput.value.trim() || 'this product';
+
+      const disposable = income - expenses - savingsGoal;
+      const remaining = Math.max(productPrice - currentSavings, 0);
+      const percentOfIncome = income > 0 ? Math.round((productPrice / income) * 100) : 0;
+
+      let monthsToSave = 0;
+      if (disposable > 0 && remaining > 0) {
+        monthsToSave = Math.ceil(remaining / disposable);
+      } else if (remaining <= 0) {
+        monthsToSave = 0;
+      } else {
+        monthsToSave = Infinity;
+      }
+
+      // Determine verdict
+      const verdictCard = document.getElementById('verdict-card');
+      const verdictIcon = document.getElementById('verdict-icon');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictDesc = document.getElementById('verdict-desc');
+
+      verdictCard.classList.remove('can-afford', 'cannot-afford', 'tight');
+
+      if (remaining <= 0) {
+        verdictCard.classList.add('can-afford');
+        verdictIcon.textContent = '🎉';
+        verdictTitle.textContent = 'You Already Have Enough!';
+        verdictDesc.textContent = `Your current savings cover the price of ${productName}. You're good to buy!`;
+      } else if (disposable <= 0) {
+        verdictCard.classList.add('cannot-afford');
+        verdictIcon.textContent = '⚠️';
+        verdictTitle.textContent = 'Not Affordable Right Now';
+        verdictDesc.textContent = `Your monthly expenses and savings goal exceed your income. Consider reducing expenses or increasing income before purchasing ${productName}.`;
+      } else if (monthsToSave <= 1) {
+        verdictCard.classList.add('can-afford');
+        verdictIcon.textContent = '✅';
+        verdictTitle.textContent = 'Yes, You Can Afford It!';
+        verdictDesc.textContent = `You can buy ${productName} with just 1 month of saving your disposable income (${formatINR(disposable)}/month).`;
+      } else if (monthsToSave <= 3) {
+        verdictCard.classList.add('can-afford');
+        verdictIcon.textContent = '👍';
+        verdictTitle.textContent = 'Affordable with Short Saving';
+        verdictDesc.textContent = `Save for ${monthsToSave} months at ${formatINR(disposable)}/month to buy ${productName}. Or consider a short EMI option.`;
+      } else if (monthsToSave <= 6) {
+        verdictCard.classList.add('tight');
+        verdictIcon.textContent = '🤔';
+        verdictTitle.textContent = 'A Bit of a Stretch';
+        verdictDesc.textContent = `It will take ${monthsToSave} months to save for ${productName}. An EMI option might be more practical.`;
+      } else {
+        verdictCard.classList.add('cannot-afford');
+        verdictIcon.textContent = '❌';
+        verdictTitle.textContent = 'Consider Alternatives';
+        verdictDesc.textContent = `It would take ${monthsToSave === Infinity ? '∞' : monthsToSave} months to save for ${productName}. Consider a more affordable alternative or wait for a sale.`;
+      }
+
+      // Update stats
+      document.getElementById('stat-disposable').textContent = formatINR(disposable);
+      document.getElementById('stat-remaining').textContent = formatINR(remaining);
+      document.getElementById('stat-months').textContent = monthsToSave === Infinity ? '∞' : monthsToSave;
+      document.getElementById('stat-months-sub').textContent = disposable > 0
+        ? `saving ${formatINR(disposable)}/month`
+        : 'no disposable income available';
+      document.getElementById('stat-percent').textContent = percentOfIncome + '%';
+
+      // EMI Options
+      const emiGrid = document.getElementById('emi-grid');
+      const emiTenures = [3, 6, 9, 12, 18, 24];
+      const effectivePrice = Math.max(remaining, productPrice); // EMI on full product price
+
+      emiGrid.innerHTML = emiTenures.map(months => {
+        const emi = calcEMI(effectivePrice, 12, months);
+        const affordable = emi <= disposable;
+        return `
+          <div class="emi-pill" style="${affordable ? 'border-color: var(--color-success);' : ''}">
+            <div class="tenure">${months} Months</div>
+            <div class="emi-val">${formatINR(emi)}/mo</div>
+            ${affordable ? '<div style="font-size:0.75rem; color: var(--color-success); margin-top:4px;">✓ Fits budget</div>' : '<div style="font-size:0.75rem; color: var(--color-text-light); margin-top:4px;">Exceeds budget</div>'}
+          </div>
+        `;
+      }).join('');
+
+      // Show results
+      verdictSection.classList.remove('hidden');
+      verdictSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      trackToolUsage('budget_planner', 'calculate');
+    }
+
+    calculateBtn.addEventListener('click', calculate);
+
+    // Allow Enter key to trigger calculation
+    [incomeInput, expensesInput, savingsGoalInput, productPriceInput, currentSavingsInput].forEach(input => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') calculate();
+      });
+    });
+  </script>
+</body>
+</html>

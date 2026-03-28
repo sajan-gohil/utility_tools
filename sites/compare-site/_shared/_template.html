@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PAGE META — Override per tool -->
+  <title><!-- TOOL_TITLE --> | YourBrand</title>
+  <meta name="description" content="<!-- TOOL_META_DESCRIPTION -->">
+  <meta name="keywords" content="<!-- TOOL_KEYWORDS -->">
+  <meta name="author" content="YourBrand">
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="<!-- CANONICAL_URL -->">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="<!-- TOOL_TITLE -->">
+  <meta property="og:description" content="<!-- TOOL_META_DESCRIPTION -->">
+  <meta property="og:image" content="<!-- OG_IMAGE_URL -->">
+  <meta property="og:url" content="<!-- CANONICAL_URL -->">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YourBrand">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<!-- TOOL_TITLE -->">
+  <meta name="twitter:description" content="<!-- TOOL_META_DESCRIPTION -->">
+  <meta name="twitter:image" content="<!-- OG_IMAGE_URL -->">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/logo.svg">
+  <link rel="apple-touch-icon" href="/_shared/assets/icons/apple-touch-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Google AdSense -->
+  <!-- ADSENSE_SCRIPT: Replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 -->
+  <!-- GA4_SCRIPT: Replace G-XXXXXXXXXX with your measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- Schema.org JSON-LD — WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "<!-- TOOL_TITLE -->",
+    "description": "<!-- TOOL_META_DESCRIPTION -->",
+    "url": "<!-- CANONICAL_URL -->",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "YourBrand"
+    }
+  }
+  </script>
+
+  <!-- ADDITIONAL_HEAD — Insert per-tool styles/scripts here -->
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Home">
+        <img src="/_shared/assets/logo.svg" alt="YourBrand" width="32" height="32">
+        <span class="logo-text">YourBrand</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/calculators">Calculators</a></li>
+          <li><a href="/converters">Converters</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="https://deals.yourdomain.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- HERO / BREADCRUMB                                             -->
+  <!-- ============================================================ -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <!-- Breadcrumb injected by seo-utils.js -->
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="<!-- CATEGORY_URL -->"><!-- CATEGORY_NAME --></a></li>
+          <li aria-current="page"><!-- TOOL_TITLE --></li>
+        </ol>
+      </nav>
+      <h1 class="hero-title"><!-- TOOL_TITLE --></h1>
+      <p class="hero-desc"><!-- TOOL_SHORT_DESCRIPTION --></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- AD SLOT 1: Top Banner                                         -->
+  <!-- ============================================================ -->
+  <div class="container ad-container ad-top" id="ad-top">
+    <!-- AD_SLOT_TOP_BANNER -->
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTENT: Tool (70%) + Sidebar (30%)                      -->
+  <!-- ============================================================ -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <!-- TOOL_CONTENT_HERE -->
+      <div class="tool-placeholder">
+        <p>Tool content goes here. Replace this with the actual tool UI.</p>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- AD SLOT 2: After Tool Result                              -->
+      <!-- ======================================================== -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool">
+        <!-- AD_SLOT_AFTER_TOOL -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SEO CONTENT SECTION                                       -->
+      <!-- ======================================================== -->
+      <section class="seo-content">
+        <!-- SEO_CONTENT_HERE -->
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- FAQ SECTION (triggers rich results)                       -->
+      <!-- ======================================================== -->
+      <section class="faq-section" id="faq-section">
+        <!-- FAQ_CONTENT_HERE — seo-utils.js will also inject FAQPage JSON-LD -->
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- AFFILIATE WIDGETS                                         -->
+      <!-- ======================================================== -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <!-- AFFILIATE_WIDGETS_HERE — rendered by affiliate-widget.js -->
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <!-- ======================================================== -->
+      <!-- AD SLOT 3: Sidebar                                        -->
+      <!-- ======================================================== -->
+      <div class="ad-container ad-sidebar" id="ad-sidebar">
+        <!-- AD_SLOT_SIDEBAR -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- RELATED TOOLS                                             -->
+      <!-- ======================================================== -->
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <!-- RELATED_TOOLS_LIST — populated by seo-utils.js from network-links.json -->
+        </ul>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SHOP ON AMAZON WIDGET                                     -->
+      <!-- ======================================================== -->
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <!-- AMAZON_SIDEBAR_WIDGET — rendered by affiliate-widget.js -->
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- YOU MIGHT ALSO LIKE (backlinks)                           -->
+      <!-- ======================================================== -->
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <!-- ALSO_LIKE_LIST — populated from network-links.json backlinks.primary -->
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- AD SLOT 4: Before Footer                                      -->
+  <!-- ============================================================ -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer">
+    <!-- AD_SLOT_BEFORE_FOOTER -->
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online tools for everyday tasks. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool Categories</h4>
+        <ul id="footer-categories">
+          <li><a href="https://calc.yourdomain.com">Calculators</a></li>
+          <li><a href="https://tools.yourdomain.com">Utility Tools</a></li>
+          <li><a href="https://compare.yourdomain.com">Comparisons</a></li>
+          <li><a href="https://pdf-domain.com">PDF Tools</a></li>
+          <li><a href="https://img-domain.com">Image Tools</a></li>
+          <li><a href="https://dev-domain.com">Developer Tools</a></li>
+          <li><a href="https://text-domain.com">Text Tools</a></li>
+          <li><a href="https://math-domain.com">Math & Science</a></li>
+          <li><a href="https://seo-domain.com">SEO Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <!-- FOOTER_NETWORK_LINKS — populated from network-links.json -->
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year"></span> YourBrand. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- SHARED JS MODULES                                             -->
+  <!-- ============================================================ -->
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+
+    // Set footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+
+    // Initialize shared modules (they read config from network-links.json)
+    initSEO();
+    initAds();
+    initAnalytics();
+  </script>
+
+  <!-- ADDITIONAL_SCRIPTS — Insert per-tool scripts here -->
+</body>
+</html>

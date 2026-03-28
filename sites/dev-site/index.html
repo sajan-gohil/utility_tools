@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Developer Tools — JSON, YAML, Regex, Base64, Hash & More</title>
+  <meta name="description" content="Free online developer tools: JSON formatter, YAML converter, regex tester, Base64 encoder, hash generator, diff checker, cron builder, and more.">
+  <link rel="canonical" href="https://dev.example.com/">
+  <meta property="og:title" content="Free Developer Tools Online">
+  <meta property="og:description" content="JSON, YAML, regex, Base64, hash, diff, cron — all free in your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a><a href="/json-formatter/">JSON</a><a href="/regex/">Regex</a><a href="/base64/">Base64</a><a href="/diff/">Diff</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero"><div class="container"><h1>Developer Tools</h1><p>Free browser-based tools for developers. Format, convert, test, and debug — no installation needed.</p></div></section>
+  <div class="ad-container" id="ad-top-banner"></div>
+  <main class="container main-grid">
+    <div class="tool-area">
+      <div class="tool-hub-grid">
+        <a href="/json-formatter/" class="tool-hub-card"><div class="tool-hub-icon">{}</div><h2>JSON Formatter</h2><p>Format, validate, minify, and tree-view JSON data.</p></a>
+        <a href="/yaml-json/" class="tool-hub-card"><div class="tool-hub-icon">🔄</div><h2>YAML ↔ JSON</h2><p>Convert between YAML and JSON formats instantly.</p></a>
+        <a href="/html-formatter/" class="tool-hub-card"><div class="tool-hub-icon">&lt;/&gt;</div><h2>HTML Formatter</h2><p>Beautify and minify HTML with syntax highlighting.</p></a>
+        <a href="/css-tailwind/" class="tool-hub-card"><div class="tool-hub-icon">🎨</div><h2>CSS ↔ Tailwind</h2><p>Convert between standard CSS and Tailwind utility classes.</p></a>
+        <a href="/regex/" class="tool-hub-card"><div class="tool-hub-icon">.*</div><h2>Regex Tester</h2><p>Test regular expressions with real-time highlighting and match groups.</p></a>
+        <a href="/base64/" class="tool-hub-card"><div class="tool-hub-icon">🔤</div><h2>Base64 Encode/Decode</h2><p>Encode and decode Base64 strings with file support.</p></a>
+        <a href="/hash/" class="tool-hub-card"><div class="tool-hub-icon">#</div><h2>Hash Generator</h2><p>Generate MD5, SHA-1, SHA-256, SHA-512 hashes.</p></a>
+        <a href="/url-tools/" class="tool-hub-card"><div class="tool-hub-icon">🔗</div><h2>URL Encode/Decode</h2><p>Encode and decode URLs with component parsing.</p></a>
+        <a href="/diff/" class="tool-hub-card"><div class="tool-hub-icon">±</div><h2>Text Diff Checker</h2><p>Compare two texts side-by-side with highlighted differences.</p></a>
+        <a href="/cron/" class="tool-hub-card"><div class="tool-hub-icon">⏰</div><h2>Cron Expression Builder</h2><p>Build cron expressions visually with human-readable explanations.</p></a>
+        <a href="/unix-timestamp/" class="tool-hub-card"><div class="tool-hub-icon">🕐</div><h2>Unix Timestamp Converter</h2><p>Convert Unix timestamps to human-readable dates and back.</p></a>
+      </div>
+      <section class="seo-content">
+        <h2>Browser-Based Developer Utilities</h2>
+        <p>All tools run in your browser with no data sent to any server. Perfect for working with sensitive code and data. Bookmark and use anytime.</p>
+      </section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related</h3><ul>
+        <li><a href="https://text.example.com/">Text Tools</a></li>
+        <li><a href="https://seo.example.com/">SEO Tools</a></li>
+        <li><a href="https://username.github.io/colorpicker/">Color Picker</a></li>
+      </ul></div>
+    </aside>
+  </main>
+  <div class="ad-container" id="ad-before-footer"></div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free browser-based developer tools with privacy first.</p></div>
+      <div class="footer-col"><h4>Popular</h4><ul><li><a href="/json-formatter/">JSON Formatter</a></li><li><a href="/regex/">Regex Tester</a></li><li><a href="/diff/">Diff Checker</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://text.example.com/">Text Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('footer-year').textContent=new Date().getFullYear();document.getElementById('hamburger')?.addEventListener('click',()=>{document.getElementById('main-nav')?.classList.toggle('open');document.getElementById('hamburger')?.classList.toggle('active');});</script>
+  <script type="module">import{initSEO}from'/_shared/js/seo-utils.js';import{initAds}from'/_shared/js/ads.js';import{initAnalytics}from'/_shared/js/analytics.js';initSEO();initAds();initAnalytics();</script>
+  <style>.tool-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}.tool-hub-card{display:block;background:var(--white,#fff);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-lg,12px);padding:2rem 1.5rem;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.tool-hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg,0 10px 25px rgba(0,0,0,.1))}.tool-hub-icon{font-size:2.5rem;margin-bottom:.75rem}.tool-hub-card h2{font-family:var(--font-heading,'Sora',sans-serif);font-size:1.25rem;margin-bottom:.5rem;color:var(--navy,#0f172a)}.tool-hub-card p{font-size:.95rem;color:var(--text-muted,#64748b);line-height:1.5}</style>
+</body>
+</html>

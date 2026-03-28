@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator — Find %, Increase & Decrease | ToolSite</title>
+  <meta name="description" content="Free online percentage calculator. Calculate X% of Y, find what percentage Y is of X, or compute percentage change between two values instantly.">
+  <meta name="keywords" content="percentage calculator, percent of number, percentage change, percentage increase, percentage decrease, percent calculator online">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/percent/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Percentage Calculator — Find %, Increase & Decrease">
+  <meta property="og:description" content="Free online percentage calculator. Calculate X% of Y, find percentage, or compute percentage change instantly.">
+  <meta property="og:url" content="https://tools.example.com/percent/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Percentage Calculator — Find %, Increase & Decrease">
+  <meta name="twitter:description" content="Free online percentage calculator. Calculate X% of Y, find percentage, or compute percentage change instantly.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Percentage Calculator",
+    "description": "Free online percentage calculator. Calculate X% of Y, find what percentage Y is of X, or compute percentage change.",
+    "url": "https://tools.example.com/percent/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .percent-tool { max-width: 700px; }
+    .calc-sentence { font-size: 1.1rem; line-height: 2.2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .calc-sentence .inline-input { width: 120px; display: inline-block; }
+    .calc-sentence .form-control { text-align: center; font-size: 1.1rem; font-weight: 600; padding: var(--space-xs) var(--space-sm); }
+    .calc-sentence .is-text { font-weight: 500; color: var(--color-text); white-space: nowrap; }
+
+    .result-box { text-align: center; }
+    .result-box .value { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--color-primary); }
+    .result-box .formula { font-size: 0.85rem; color: var(--color-text-muted); margin-top: var(--space-xs); font-family: var(--font-mono); }
+
+    .pct-change-indicator { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 700; font-size: 0.9rem; padding: 2px 10px; border-radius: 999px; margin-left: var(--space-sm); }
+    .pct-change-indicator.increase { background: #dcfce7; color: #16a34a; }
+    .pct-change-indicator.decrease { background: #fee2e2; color: #dc2626; }
+    .pct-change-indicator.neutral { background: var(--color-bg-alt); color: var(--color-text-muted); }
+
+    .quick-ref { margin-top: var(--space-xl); }
+    .quick-ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-sm); }
+    .quick-ref-item { background: var(--color-bg-alt); border-radius: var(--border-radius-sm); padding: var(--space-sm) var(--space-md); font-size: 0.9rem; display: flex; justify-content: space-between; }
+    .quick-ref-item .q { color: var(--color-text-muted); }
+    .quick-ref-item .a { font-weight: 700; color: var(--color-primary); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/percent/">Percentage</a>
+        <a href="/age/">Age</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Percentage Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Percentage Calculator</h1>
+      <p class="hero-desc">Calculate X% of Y, find what percentage one number is of another, or compute percentage change.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="percent-tool">
+
+        <!-- Tabs -->
+        <div class="tab-group">
+          <button class="tab-btn active" data-tab="pct-of">X% of Y</button>
+          <button class="tab-btn" data-tab="pct-is">Y is X% of what?</button>
+          <button class="tab-btn" data-tab="pct-change">% Change</button>
+        </div>
+
+        <!-- TAB 1: X% of Y -->
+        <div class="tab-panel active" id="tab-pct-of">
+          <div class="calc-sentence">
+            <span class="is-text">What is</span>
+            <span class="inline-input"><input type="number" class="form-control" id="pof-x" placeholder="20" step="any"></span>
+            <span class="is-text">% of</span>
+            <span class="inline-input"><input type="number" class="form-control" id="pof-y" placeholder="500" step="any"></span>
+            <span class="is-text">?</span>
+          </div>
+          <div class="result-box" id="pof-result" style="display:none;">
+            <div class="value" id="pof-value">—</div>
+            <div class="formula" id="pof-formula"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Y is X% of what -->
+        <div class="tab-panel" id="tab-pct-is">
+          <div class="calc-sentence">
+            <span class="inline-input"><input type="number" class="form-control" id="pis-y" placeholder="150" step="any"></span>
+            <span class="is-text">is</span>
+            <span class="inline-input"><input type="number" class="form-control" id="pis-x" placeholder="25" step="any"></span>
+            <span class="is-text">% of what?</span>
+          </div>
+          <div class="result-box" id="pis-result" style="display:none;">
+            <div class="value" id="pis-value">—</div>
+            <div class="formula" id="pis-formula"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Percentage Change -->
+        <div class="tab-panel" id="tab-pct-change">
+          <div class="calc-sentence">
+            <span class="is-text">Change from</span>
+            <span class="inline-input"><input type="number" class="form-control" id="pch-from" placeholder="400" step="any"></span>
+            <span class="is-text">to</span>
+            <span class="inline-input"><input type="number" class="form-control" id="pch-to" placeholder="500" step="any"></span>
+          </div>
+          <div class="result-box" id="pch-result" style="display:none;">
+            <div class="value">
+              <span id="pch-value">—</span>
+              <span class="pct-change-indicator neutral" id="pch-indicator"></span>
+            </div>
+            <div class="formula" id="pch-formula"></div>
+          </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="quick-ref mt-xl">
+          <h3>Quick Reference</h3>
+          <div class="quick-ref-grid" id="quick-ref-grid"></div>
+        </div>
+
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How to Calculate Percentages</h2>
+        <p>A <strong>percentage</strong> is a way of expressing a number as a fraction of 100. The word comes from the Latin "per centum", meaning "by the hundred".</p>
+
+        <h3>Basic Percentage Formula</h3>
+        <p>To find X% of Y: <strong>Result = (X ÷ 100) × Y</strong></p>
+        <p>For example, 20% of 500 = (20 ÷ 100) × 500 = 100.</p>
+
+        <h3>Finding the Percentage</h3>
+        <p>To find what percentage Y is of X: <strong>Percentage = (Y ÷ X) × 100</strong></p>
+        <p>For example, 150 is what percent of 600? → (150 ÷ 600) × 100 = 25%.</p>
+
+        <h3>Percentage Change</h3>
+        <p>To find the percentage change between two values: <strong>Change % = ((New − Old) ÷ |Old|) × 100</strong></p>
+        <p>If positive, it's an increase. If negative, it's a decrease.</p>
+
+        <h3>Common Uses</h3>
+        <ul>
+          <li>Calculating discounts during sales</li>
+          <li>Working out tips at restaurants</li>
+          <li>Understanding interest rates on loans and savings</li>
+          <li>Analyzing exam scores and grades</li>
+          <li>Tracking investment gains/losses</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How do I find what percentage one number is of another?</button>
+          <div class="faq-answer"><p>Divide the first number by the second, then multiply by 100. For example, to find what percentage 30 is of 200: (30 ÷ 200) × 100 = 15%.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is percentage increase vs decrease?</button>
+          <div class="faq-answer"><p>If the new value is higher than the old value, it's an increase. If it's lower, it's a decrease. The formula is the same: ((New − Old) ÷ Old) × 100. A positive result means increase, negative means decrease.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I add a percentage to a number?</button>
+          <div class="faq-answer"><p>Multiply the number by (1 + percentage/100). For example, to add 18% tax to ₹1,000: 1000 × 1.18 = ₹1,180.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is this calculator free?</button>
+          <div class="faq-answer"><p>Yes, this tool is completely free and works entirely in your browser. No data is sent to any server.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="https://calc.example.com/gst/">GST Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="/unit/">Unit Converter</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://calc.example.com/budget/">Budget Planner</a></li>
+          <li><a href="https://math.example.com/scientific-calc/">Scientific Calculator</a></li>
+          <li><a href="https://math.example.com/statistics/">Statistics Calculator</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I find what percentage one number is of another?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the first number by the second, then multiply by 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is percentage increase vs decrease?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the new value is higher than the old value, it's an increase. If lower, it's a decrease. The formula is ((New − Old) ÷ Old) × 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add a percentage to a number?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply the number by (1 + percentage/100). For example, to add 18% tax to ₹1,000: 1000 × 1.18 = ₹1,180."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this calculator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, this tool is completely free and works entirely in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── Tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+    });
+
+    // ── Formatting ──
+    function fmtNum(n) {
+      if (Number.isInteger(n) && Math.abs(n) < 1e12) return n.toLocaleString('en-IN');
+      return Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    }
+
+    // ============================
+    // TAB 1: X% of Y
+    // ============================
+    const pofX = document.getElementById('pof-x');
+    const pofY = document.getElementById('pof-y');
+    const pofResult = document.getElementById('pof-result');
+
+    function calcPctOf() {
+      const x = parseFloat(pofX.value);
+      const y = parseFloat(pofY.value);
+      if (isNaN(x) || isNaN(y)) { pofResult.style.display = 'none'; return; }
+      const result = (x / 100) * y;
+      document.getElementById('pof-value').textContent = fmtNum(result);
+      document.getElementById('pof-formula').textContent = `(${x} ÷ 100) × ${y} = ${result}`;
+      pofResult.style.display = 'block';
+    }
+
+    pofX.addEventListener('input', calcPctOf);
+    pofY.addEventListener('input', calcPctOf);
+
+    // ============================
+    // TAB 2: Y is X% of what
+    // ============================
+    const pisY = document.getElementById('pis-y');
+    const pisX = document.getElementById('pis-x');
+    const pisResult = document.getElementById('pis-result');
+
+    function calcPctIs() {
+      const y = parseFloat(pisY.value);
+      const x = parseFloat(pisX.value);
+      if (isNaN(y) || isNaN(x) || x === 0) { pisResult.style.display = 'none'; return; }
+      const result = (y / x) * 100;
+      document.getElementById('pis-value').textContent = fmtNum(result);
+      document.getElementById('pis-formula').textContent = `(${y} ÷ ${x}) × 100 = ${result}`;
+      pisResult.style.display = 'block';
+    }
+
+    pisY.addEventListener('input', calcPctIs);
+    pisX.addEventListener('input', calcPctIs);
+
+    // ============================
+    // TAB 3: Percentage Change
+    // ============================
+    const pchFrom = document.getElementById('pch-from');
+    const pchTo = document.getElementById('pch-to');
+    const pchResult = document.getElementById('pch-result');
+
+    function calcPctChange() {
+      const from = parseFloat(pchFrom.value);
+      const to = parseFloat(pchTo.value);
+      if (isNaN(from) || isNaN(to) || from === 0) { pchResult.style.display = 'none'; return; }
+      const change = ((to - from) / Math.abs(from)) * 100;
+      document.getElementById('pch-value').textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+
+      const indicator = document.getElementById('pch-indicator');
+      indicator.className = 'pct-change-indicator';
+      if (change > 0) {
+        indicator.classList.add('increase');
+        indicator.textContent = '↑ Increase';
+      } else if (change < 0) {
+        indicator.classList.add('decrease');
+        indicator.textContent = '↓ Decrease';
+      } else {
+        indicator.classList.add('neutral');
+        indicator.textContent = '— No change';
+      }
+
+      document.getElementById('pch-formula').textContent = `((${to} − ${from}) ÷ |${from}|) × 100 = ${change.toFixed(2)}%`;
+      pchResult.style.display = 'block';
+    }
+
+    pchFrom.addEventListener('input', calcPctChange);
+    pchTo.addEventListener('input', calcPctChange);
+
+    // ============================
+    // Quick Reference Table
+    // ============================
+    (function buildQuickRef() {
+      const pairs = [
+        [5, 100], [10, 200], [15, 300], [20, 500],
+        [25, 400], [30, 600], [33.33, 900], [40, 250],
+        [50, 1000], [60, 800], [75, 1200], [80, 500],
+      ];
+      const grid = document.getElementById('quick-ref-grid');
+      grid.innerHTML = pairs.map(([pct, val]) => {
+        const result = (pct / 100) * val;
+        return `<div class="quick-ref-item"><span class="q">${pct}% of ${val}</span><span class="a">${fmtNum(result)}</span></div>`;
+      }).join('');
+    })();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

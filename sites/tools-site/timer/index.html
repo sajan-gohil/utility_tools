@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch & Timer Suite — Countdown, World Clock | ToolSite</title>
+  <meta name="description" content="Free online stopwatch, countdown timer with presets and sound alerts, and world clock with multiple timezones. Large display, lap tracking, precise to milliseconds.">
+  <meta name="keywords" content="stopwatch online, countdown timer, world clock, timer with alarm, lap timer, online timer, timezone clock">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/timer/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Stopwatch & Timer Suite — Countdown, World Clock">
+  <meta property="og:description" content="Free online stopwatch, countdown timer, and world clock. Large display, sound alerts, lap tracking.">
+  <meta property="og:url" content="https://tools.example.com/timer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stopwatch & Timer Suite">
+  <meta name="twitter:description" content="Free online stopwatch, countdown timer, and world clock.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Stopwatch & Timer Suite",
+    "description": "Free online stopwatch with lap tracking, countdown timer with presets and sound alerts, and world clock with multiple timezones.",
+    "url": "https://tools.example.com/timer/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .timer-tool { max-width: 700px; }
+
+    /* Dark themed timer display */
+    .timer-display-area { background: #0f172a; border-radius: var(--border-radius); padding: var(--space-xl) var(--space-lg); text-align: center; color: #f1f5f9; }
+
+    .time-display { font-family: 'Courier New', 'Lucida Console', monospace; font-size: 3.5rem; font-weight: 700; letter-spacing: 2px; line-height: 1.2; color: #e2e8f0; text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+    .time-display .ms { font-size: 2rem; color: #94a3b8; }
+
+    .timer-controls { margin-top: var(--space-lg); display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }
+    .timer-btn { padding: 10px 24px; border: none; border-radius: 999px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .timer-btn.start { background: #22c55e; color: #fff; }
+    .timer-btn.start:hover { background: #16a34a; }
+    .timer-btn.stop { background: #ef4444; color: #fff; }
+    .timer-btn.stop:hover { background: #dc2626; }
+    .timer-btn.lap { background: #3b82f6; color: #fff; }
+    .timer-btn.lap:hover { background: #2563eb; }
+    .timer-btn.reset { background: #475569; color: #fff; }
+    .timer-btn.reset:hover { background: #334155; }
+
+    /* Lap table */
+    .lap-section { margin-top: var(--space-lg); }
+    .lap-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .lap-table th { text-align: left; padding: 8px 12px; background: var(--color-bg-alt); border-bottom: 2px solid var(--color-border); font-weight: 600; }
+    .lap-table td { padding: 8px 12px; border-bottom: 1px solid var(--color-border); }
+    .lap-table .fastest { color: var(--color-success); font-weight: 600; }
+    .lap-table .slowest { color: var(--color-error); font-weight: 600; }
+    .lap-table-wrap { max-height: 300px; overflow-y: auto; }
+
+    /* Countdown Timer */
+    .countdown-presets { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .preset-btn { padding: 6px 16px; border: 1px solid #334155; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+    .preset-btn:hover, .preset-btn.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+
+    .countdown-custom { display: flex; align-items: center; gap: var(--space-sm); justify-content: center; margin-bottom: var(--space-lg); }
+    .countdown-input { width: 60px; padding: 8px; text-align: center; font-size: 1.1rem; font-family: monospace; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: var(--border-radius-sm); }
+    .countdown-input:focus { border-color: #6366f1; outline: none; }
+    .countdown-sep { color: #94a3b8; font-size: 1.2rem; font-weight: 700; }
+
+    /* Progress ring */
+    .progress-ring-wrap { margin: var(--space-md) auto; width: 200px; height: 200px; position: relative; }
+    .progress-ring { transform: rotate(-90deg); }
+    .progress-ring-bg { fill: none; stroke: #1e293b; stroke-width: 8; }
+    .progress-ring-fill { fill: none; stroke: #6366f1; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+    .progress-ring-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: monospace; font-size: 1.8rem; font-weight: 700; color: #e2e8f0; }
+
+    .countdown-status { margin-top: var(--space-sm); font-size: 0.9rem; color: #94a3b8; }
+
+    /* World Clock */
+    .world-clock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-md); }
+    .clock-card { background: #1e293b; border-radius: var(--border-radius); padding: var(--space-md); text-align: center; position: relative; }
+    .clock-card .city { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .clock-card .clock-time { font-family: monospace; font-size: 1.8rem; font-weight: 700; color: #e2e8f0; margin: var(--space-xs) 0; }
+    .clock-card .clock-date { font-size: 0.8rem; color: #64748b; }
+    .clock-card .clock-offset { font-size: 0.75rem; color: #6366f1; margin-top: 2px; }
+    .clock-remove { position: absolute; top: 6px; right: 8px; background: none; border: none; color: #64748b; cursor: pointer; font-size: 1rem; padding: 2px 6px; border-radius: 4px; }
+    .clock-remove:hover { color: #ef4444; background: #1e293b; }
+
+    .add-timezone { margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+    .add-timezone select { flex: 1; min-width: 200px; padding: 8px 12px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: var(--border-radius-sm); font-size: 0.9rem; }
+    .add-timezone select:focus { border-color: #6366f1; outline: none; }
+
+    /* Sound toggle */
+    .sound-toggle { display: flex; align-items: center; gap: var(--space-sm); justify-content: center; margin-top: var(--space-md); color: #94a3b8; font-size: 0.85rem; }
+    .sound-toggle input[type="checkbox"] { accent-color: #6366f1; }
+
+    @media (max-width: 600px) {
+      .time-display { font-size: 2.5rem; }
+      .time-display .ms { font-size: 1.4rem; }
+      .countdown-presets { justify-content: center; }
+      .progress-ring-wrap { width: 160px; height: 160px; }
+      .progress-ring-text { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/qr/">QR Code</a>
+        <a href="/password/">Password</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Stopwatch & Timer</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Stopwatch & Timer Suite</h1>
+      <p class="hero-desc">Precise stopwatch with lap tracking, countdown timer with presets and sound alerts, plus a world clock showing multiple timezones.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="timer-tool">
+
+        <!-- Tabs -->
+        <div class="tab-group">
+          <button class="tab-btn active" data-tab="stopwatch">⏱️ Stopwatch</button>
+          <button class="tab-btn" data-tab="countdown">⏳ Countdown</button>
+          <button class="tab-btn" data-tab="worldclock">🌍 World Clock</button>
+        </div>
+
+        <!-- ======================== -->
+        <!-- TAB 1: STOPWATCH -->
+        <!-- ======================== -->
+        <div class="tab-panel active" id="tab-stopwatch">
+          <div class="timer-display-area">
+            <div class="time-display" id="sw-display">00:00:00<span class="ms">.000</span></div>
+            <div class="timer-controls">
+              <button class="timer-btn start" id="sw-start">▶ Start</button>
+              <button class="timer-btn lap" id="sw-lap" disabled>🏁 Lap</button>
+              <button class="timer-btn reset" id="sw-reset" disabled>↻ Reset</button>
+            </div>
+          </div>
+
+          <div class="lap-section" id="sw-lap-section" style="display:none;">
+            <h3>Laps</h3>
+            <div class="lap-table-wrap">
+              <table class="lap-table">
+                <thead>
+                  <tr><th>#</th><th>Lap Time</th><th>Total Time</th></tr>
+                </thead>
+                <tbody id="sw-lap-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================== -->
+        <!-- TAB 2: COUNTDOWN -->
+        <!-- ======================== -->
+        <div class="tab-panel" id="tab-countdown">
+          <div class="timer-display-area">
+            <!-- Presets -->
+            <div class="countdown-presets">
+              <button class="preset-btn" data-seconds="30">30s</button>
+              <button class="preset-btn" data-seconds="60">1 min</button>
+              <button class="preset-btn" data-seconds="120">2 min</button>
+              <button class="preset-btn" data-seconds="180">3 min</button>
+              <button class="preset-btn" data-seconds="300">5 min</button>
+              <button class="preset-btn" data-seconds="600">10 min</button>
+              <button class="preset-btn" data-seconds="900">15 min</button>
+              <button class="preset-btn" data-seconds="1800">30 min</button>
+              <button class="preset-btn" data-seconds="3600">1 hr</button>
+            </div>
+
+            <!-- Custom input -->
+            <div class="countdown-custom">
+              <input type="number" class="countdown-input" id="cd-hours" min="0" max="23" value="0" placeholder="HH">
+              <span class="countdown-sep">:</span>
+              <input type="number" class="countdown-input" id="cd-minutes" min="0" max="59" value="5" placeholder="MM">
+              <span class="countdown-sep">:</span>
+              <input type="number" class="countdown-input" id="cd-seconds" min="0" max="59" value="0" placeholder="SS">
+            </div>
+
+            <!-- Progress ring -->
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" width="200" height="200">
+                <circle class="progress-ring-bg" cx="100" cy="100" r="90"></circle>
+                <circle class="progress-ring-fill" id="cd-ring" cx="100" cy="100" r="90" stroke-dasharray="565.49" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="progress-ring-text" id="cd-display">05:00</div>
+            </div>
+
+            <div class="countdown-status" id="cd-status">Set a time and press Start</div>
+
+            <div class="timer-controls">
+              <button class="timer-btn start" id="cd-start">▶ Start</button>
+              <button class="timer-btn reset" id="cd-reset" disabled>↻ Reset</button>
+            </div>
+
+            <div class="sound-toggle">
+              <label><input type="checkbox" id="cd-sound" checked> 🔔 Sound alert when finished</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================== -->
+        <!-- TAB 3: WORLD CLOCK -->
+        <!-- ======================== -->
+        <div class="tab-panel" id="tab-worldclock">
+          <div class="timer-display-area">
+            <div class="world-clock-grid" id="wc-grid"></div>
+            <div class="add-timezone">
+              <select id="wc-tz-select">
+                <option value="">— Add a timezone —</option>
+              </select>
+              <button class="timer-btn start" id="wc-add-btn">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>Online Stopwatch & Timer</h2>
+        <p>A full-featured timer suite that runs entirely in your browser. The <strong>stopwatch</strong> measures elapsed time with millisecond precision and supports lap tracking. The <strong>countdown timer</strong> lets you set custom durations or use quick presets, with a visual progress ring and optional sound alert. The <strong>world clock</strong> displays the current time in multiple cities and timezones simultaneously.</p>
+
+        <h2>Stopwatch Features</h2>
+        <ul>
+          <li>Precise to 1 millisecond using high-resolution browser timing</li>
+          <li>Lap tracking — records each lap time and total time</li>
+          <li>Fastest and slowest laps are highlighted</li>
+          <li>No limit on number of laps</li>
+        </ul>
+
+        <h2>Countdown Timer Features</h2>
+        <ul>
+          <li>Quick presets: 30s, 1min, 2min, 3min, 5min, 10min, 15min, 30min, 1hr</li>
+          <li>Custom time input: hours, minutes, and seconds</li>
+          <li>Visual SVG progress ring shows remaining time</li>
+          <li>Sound alert using AudioContext (browser beep, no file required)</li>
+          <li>Pause and resume functionality</li>
+        </ul>
+
+        <h2>World Clock Timezones</h2>
+        <p>By default, the world clock shows popular Indian and international timezones (IST, UTC, EST, PST, GMT, Dubai, Singapore, Tokyo). You can add any timezone from the dropdown — the tool supports all IANA timezone names supported by your browser.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How accurate is the stopwatch?</button>
+          <div class="faq-answer"><p>The stopwatch uses <code>performance.now()</code> which provides sub-millisecond precision. The display updates every 10ms. Accuracy depends on your browser and system, but is typically within ±1ms for most modern devices.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Will the timer keep running if I switch tabs?</button>
+          <div class="faq-answer"><p>Yes! The timer uses absolute timestamps rather than intervals, so it stays accurate even if the browser throttles the tab. The display updates when you return to the tab.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I set a custom countdown time?</button>
+          <div class="faq-answer"><p>Yes. Use the hours, minutes, and seconds input fields to set any custom duration. You can also click the preset buttons for common durations.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What sound does the timer alert use?</button>
+          <div class="faq-answer"><p>The alert uses the Web Audio API (AudioContext) to generate a beep tone directly in your browser — no audio file is downloaded. You can toggle the sound on/off with the checkbox.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does the world clock update in real time?</button>
+          <div class="faq-answer"><p>Yes, all clocks update every second using your device's system time and the Intl.DateTimeFormat API for accurate timezone conversion.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/unit/">Unit Converter</a></li>
+          <li><a href="/currency/">Currency Converter</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20,000</a></li>
+          <li><a href="https://math.example.com/">Math Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate is the stopwatch?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The stopwatch uses performance.now() for sub-millisecond precision. Display updates every 10ms." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the timer keep running if I switch tabs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer uses absolute timestamps, so it stays accurate even when the tab is in the background." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I set a custom countdown time?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the hours, minutes, and seconds fields to set any custom duration, or use preset buttons." }
+      },
+      {
+        "@type": "Question",
+        "name": "What sound does the timer alert use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The alert uses the Web Audio API to generate a beep tone in-browser. No audio file is needed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the world clock update in real time?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, all clocks update every second using your device's system time and the Intl.DateTimeFormat API." }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── Tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => { q.parentElement.classList.toggle('open'); });
+    });
+
+    // ═══════════════════════════════
+    // STOPWATCH
+    // ═══════════════════════════════
+    const swDisplay = document.getElementById('sw-display');
+    const swStartBtn = document.getElementById('sw-start');
+    const swLapBtn = document.getElementById('sw-lap');
+    const swResetBtn = document.getElementById('sw-reset');
+    const swLapBody = document.getElementById('sw-lap-body');
+    const swLapSection = document.getElementById('sw-lap-section');
+
+    let swRunning = false;
+    let swStartTime = 0;
+    let swElapsed = 0;
+    let swAccumulated = 0;
+    let swInterval = null;
+    let swLaps = [];
+    let swLastLapTime = 0;
+
+    function formatTime(ms) {
+      const totalMs = Math.floor(ms);
+      const hours = Math.floor(totalMs / 3600000);
+      const minutes = Math.floor((totalMs % 3600000) / 60000);
+      const seconds = Math.floor((totalMs % 60000) / 1000);
+      const millis = totalMs % 1000;
+      return {
+        str: String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0'),
+        ms: '.' + String(millis).padStart(3, '0')
+      };
+    }
+
+    function updateSwDisplay() {
+      swElapsed = swAccumulated + (performance.now() - swStartTime);
+      const t = formatTime(swElapsed);
+      swDisplay.innerHTML = t.str + '<span class="ms">' + t.ms + '</span>';
+    }
+
+    swStartBtn.addEventListener('click', () => {
+      if (!swRunning) {
+        swRunning = true;
+        swStartTime = performance.now();
+        swInterval = setInterval(updateSwDisplay, 10);
+        swStartBtn.textContent = '⏸ Pause';
+        swStartBtn.classList.remove('start');
+        swStartBtn.classList.add('stop');
+        swLapBtn.disabled = false;
+        swResetBtn.disabled = false;
+      } else {
+        swRunning = false;
+        swAccumulated += performance.now() - swStartTime;
+        clearInterval(swInterval);
+        swStartBtn.textContent = '▶ Resume';
+        swStartBtn.classList.remove('stop');
+        swStartBtn.classList.add('start');
+        swLapBtn.disabled = true;
+      }
+    });
+
+    swLapBtn.addEventListener('click', () => {
+      if (!swRunning) return;
+      const total = swAccumulated + (performance.now() - swStartTime);
+      const lapTime = total - swLastLapTime;
+      swLastLapTime = total;
+      swLaps.push({ lapTime, total });
+      renderLaps();
+    });
+
+    swResetBtn.addEventListener('click', () => {
+      swRunning = false;
+      clearInterval(swInterval);
+      swElapsed = 0;
+      swAccumulated = 0;
+      swLastLapTime = 0;
+      swLaps = [];
+      swDisplay.innerHTML = '00:00:00<span class="ms">.000</span>';
+      swStartBtn.textContent = '▶ Start';
+      swStartBtn.classList.remove('stop');
+      swStartBtn.classList.add('start');
+      swLapBtn.disabled = true;
+      swResetBtn.disabled = true;
+      swLapSection.style.display = 'none';
+      swLapBody.innerHTML = '';
+    });
+
+    function renderLaps() {
+      if (swLaps.length === 0) { swLapSection.style.display = 'none'; return; }
+      swLapSection.style.display = 'block';
+
+      let fastestIdx = 0, slowestIdx = 0;
+      swLaps.forEach((lap, i) => {
+        if (lap.lapTime < swLaps[fastestIdx].lapTime) fastestIdx = i;
+        if (lap.lapTime > swLaps[slowestIdx].lapTime) slowestIdx = i;
+      });
+
+      swLapBody.innerHTML = swLaps.map((lap, i) => {
+        const lt = formatTime(lap.lapTime);
+        const tt = formatTime(lap.total);
+        let cls = '';
+        if (swLaps.length > 2) {
+          if (i === fastestIdx) cls = 'fastest';
+          else if (i === slowestIdx) cls = 'slowest';
+        }
+        return `<tr class="${cls}">
+          <td>${i + 1}</td>
+          <td>${lt.str}${lt.ms}</td>
+          <td>${tt.str}${tt.ms}</td>
+        </tr>`;
+      }).reverse().join('');
+    }
+
+    // ═══════════════════════════════
+    // COUNTDOWN TIMER
+    // ═══════════════════════════════
+    const cdDisplay = document.getElementById('cd-display');
+    const cdRing = document.getElementById('cd-ring');
+    const cdStartBtn = document.getElementById('cd-start');
+    const cdResetBtn = document.getElementById('cd-reset');
+    const cdStatus = document.getElementById('cd-status');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMinutes = document.getElementById('cd-minutes');
+    const cdSeconds = document.getElementById('cd-seconds');
+    const cdSoundCheck = document.getElementById('cd-sound');
+
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 90; // ~565.49
+
+    let cdRunning = false;
+    let cdTotalMs = 0;
+    let cdRemainingMs = 0;
+    let cdEndTime = 0;
+    let cdInterval = null;
+    let cdPausedRemaining = 0;
+
+    function getInputMs() {
+      const h = parseInt(cdHours.value) || 0;
+      const m = parseInt(cdMinutes.value) || 0;
+      const s = parseInt(cdSeconds.value) || 0;
+      return (h * 3600 + m * 60 + s) * 1000;
+    }
+
+    function setInputFromMs(ms) {
+      const totalSec = Math.round(ms / 1000);
+      cdHours.value = Math.floor(totalSec / 3600);
+      cdMinutes.value = Math.floor((totalSec % 3600) / 60);
+      cdSeconds.value = totalSec % 60;
+    }
+
+    function updateCdDisplay() {
+      const now = Date.now();
+      cdRemainingMs = Math.max(0, cdEndTime - now);
+
+      const totalSec = Math.ceil(cdRemainingMs / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      if (h > 0) {
+        cdDisplay.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      } else {
+        cdDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      // Update ring
+      const progress = cdTotalMs > 0 ? cdRemainingMs / cdTotalMs : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - progress);
+      cdRing.style.strokeDashoffset = offset;
+
+      // Change ring color near end
+      if (cdRemainingMs < 10000 && cdRemainingMs > 0) {
+        cdRing.style.stroke = '#ef4444';
+      } else {
+        cdRing.style.stroke = '#6366f1';
+      }
+
+      if (cdRemainingMs <= 0) {
+        cdFinished();
+      }
+    }
+
+    function cdFinished() {
+      clearInterval(cdInterval);
+      cdRunning = false;
+      cdDisplay.textContent = '00:00';
+      cdRing.style.strokeDashoffset = RING_CIRCUMFERENCE;
+      cdRing.style.stroke = '#22c55e';
+      cdStatus.textContent = '✅ Time\'s up!';
+      cdStartBtn.textContent = '▶ Start';
+      cdStartBtn.classList.remove('stop');
+      cdStartBtn.classList.add('start');
+
+      // Sound alert
+      if (cdSoundCheck.checked) playAlarm();
+    }
+
+    function playAlarm() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const playBeep = (freq, start, duration) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.3, ctx.currentTime + start);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + start + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + start);
+          osc.stop(ctx.currentTime + start + duration);
+        };
+        // Play 3 beeps
+        playBeep(880, 0, 0.2);
+        playBeep(880, 0.3, 0.2);
+        playBeep(1100, 0.6, 0.4);
+      } catch (e) { /* AudioContext not available */ }
+    }
+
+    cdStartBtn.addEventListener('click', () => {
+      if (!cdRunning) {
+        let ms = cdPausedRemaining > 0 ? cdPausedRemaining : getInputMs();
+        if (ms <= 0) { cdStatus.textContent = 'Please set a time greater than 0'; return; }
+
+        if (cdPausedRemaining === 0) cdTotalMs = ms;
+        cdEndTime = Date.now() + ms;
+        cdRemainingMs = ms;
+        cdPausedRemaining = 0;
+        cdRunning = true;
+        cdInterval = setInterval(updateCdDisplay, 50);
+        updateCdDisplay();
+
+        cdStartBtn.textContent = '⏸ Pause';
+        cdStartBtn.classList.remove('start');
+        cdStartBtn.classList.add('stop');
+        cdResetBtn.disabled = false;
+        cdStatus.textContent = 'Counting down...';
+      } else {
+        // Pause
+        clearInterval(cdInterval);
+        cdRunning = false;
+        cdPausedRemaining = Math.max(0, cdEndTime - Date.now());
+        cdStartBtn.textContent = '▶ Resume';
+        cdStartBtn.classList.remove('stop');
+        cdStartBtn.classList.add('start');
+        cdStatus.textContent = 'Paused';
+      }
+    });
+
+    cdResetBtn.addEventListener('click', () => {
+      clearInterval(cdInterval);
+      cdRunning = false;
+      cdPausedRemaining = 0;
+      cdRemainingMs = 0;
+      const ms = getInputMs();
+      const totalSec = Math.round(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      cdDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      cdRing.style.strokeDashoffset = 0;
+      cdRing.style.stroke = '#6366f1';
+      cdStartBtn.textContent = '▶ Start';
+      cdStartBtn.classList.remove('stop');
+      cdStartBtn.classList.add('start');
+      cdResetBtn.disabled = true;
+      cdStatus.textContent = 'Set a time and press Start';
+    });
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sec = parseInt(btn.dataset.seconds);
+        setInputFromMs(sec * 1000);
+        // Update display
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        const h = Math.floor(sec / 3600);
+        if (h > 0) {
+          cdDisplay.textContent = String(h).padStart(2, '0') + ':' + String(Math.floor((sec % 3600) / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        } else {
+          cdDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+        // Reset if paused
+        if (!cdRunning && cdPausedRemaining > 0) {
+          cdPausedRemaining = 0;
+          cdRing.style.strokeDashoffset = 0;
+          cdRing.style.stroke = '#6366f1';
+          cdStatus.textContent = 'Set a time and press Start';
+        }
+      });
+    });
+
+    // ═══════════════════════════════
+    // WORLD CLOCK
+    // ═══════════════════════════════
+    const DEFAULT_CLOCKS = [
+      { tz: 'Asia/Kolkata', label: 'India (IST)' },
+      { tz: 'UTC', label: 'UTC' },
+      { tz: 'America/New_York', label: 'New York (EST)' },
+      { tz: 'America/Los_Angeles', label: 'Los Angeles (PST)' },
+      { tz: 'Europe/London', label: 'London (GMT)' },
+      { tz: 'Asia/Dubai', label: 'Dubai (GST)' },
+      { tz: 'Asia/Singapore', label: 'Singapore (SGT)' },
+      { tz: 'Asia/Tokyo', label: 'Tokyo (JST)' }
+    ];
+
+    // Common timezone list
+    const ALL_TIMEZONES = [
+      'Africa/Cairo', 'Africa/Johannesburg', 'Africa/Lagos', 'Africa/Nairobi',
+      'America/Anchorage', 'America/Argentina/Buenos_Aires', 'America/Bogota',
+      'America/Chicago', 'America/Denver', 'America/Halifax', 'America/Los_Angeles',
+      'America/Mexico_City', 'America/New_York', 'America/Sao_Paulo', 'America/Toronto',
+      'Asia/Bangkok', 'Asia/Colombo', 'Asia/Dhaka', 'Asia/Dubai', 'Asia/Hong_Kong',
+      'Asia/Jakarta', 'Asia/Karachi', 'Asia/Kolkata', 'Asia/Kuala_Lumpur',
+      'Asia/Manila', 'Asia/Riyadh', 'Asia/Seoul', 'Asia/Shanghai', 'Asia/Singapore',
+      'Asia/Taipei', 'Asia/Tehran', 'Asia/Tokyo',
+      'Australia/Melbourne', 'Australia/Perth', 'Australia/Sydney',
+      'Europe/Amsterdam', 'Europe/Berlin', 'Europe/Istanbul', 'Europe/London',
+      'Europe/Madrid', 'Europe/Moscow', 'Europe/Paris', 'Europe/Rome', 'Europe/Zurich',
+      'Pacific/Auckland', 'Pacific/Honolulu', 'UTC'
+    ];
+
+    let activeTz = [...DEFAULT_CLOCKS];
+    let wcInterval = null;
+
+    function populateTzSelect() {
+      const sel = document.getElementById('wc-tz-select');
+      sel.innerHTML = '<option value="">— Add a timezone —</option>';
+      ALL_TIMEZONES.forEach(tz => {
+        if (!activeTz.find(c => c.tz === tz)) {
+          const opt = document.createElement('option');
+          opt.value = tz;
+          opt.textContent = tz.replace(/_/g, ' ');
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function renderWorldClocks() {
+      const grid = document.getElementById('wc-grid');
+      const now = new Date();
+
+      grid.innerHTML = activeTz.map((clock, idx) => {
+        const timeStr = now.toLocaleTimeString('en-US', {
+          timeZone: clock.tz,
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: true
+        });
+        const dateStr = now.toLocaleDateString('en-US', {
+          timeZone: clock.tz,
+          weekday: 'short', month: 'short', day: 'numeric'
+        });
+
+        // Calculate UTC offset
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: clock.tz,
+          timeZoneName: 'shortOffset'
+        });
+        const parts = formatter.formatToParts(now);
+        const offsetPart = parts.find(p => p.type === 'timeZoneName');
+        const offset = offsetPart ? offsetPart.value : '';
+
+        return `<div class="clock-card">
+          <button class="clock-remove" data-idx="${idx}" title="Remove">&times;</button>
+          <div class="city">${clock.label}</div>
+          <div class="clock-time">${timeStr}</div>
+          <div class="clock-date">${dateStr}</div>
+          <div class="clock-offset">${offset}</div>
+        </div>`;
+      }).join('');
+
+      // Attach remove handlers
+      grid.querySelectorAll('.clock-remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTz.splice(parseInt(btn.dataset.idx), 1);
+          renderWorldClocks();
+          populateTzSelect();
+        });
+      });
+    }
+
+    // Add timezone
+    document.getElementById('wc-add-btn').addEventListener('click', () => {
+      const sel = document.getElementById('wc-tz-select');
+      const tz = sel.value;
+      if (!tz) return;
+      activeTz.push({ tz, label: tz.replace(/_/g, ' ').replace(/^.*\//, '') });
+      renderWorldClocks();
+      populateTzSelect();
+    });
+
+    // Init world clock
+    populateTzSelect();
+    renderWorldClocks();
+    wcInterval = setInterval(renderWorldClocks, 1000);
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# ──────────────────────────────────────────────
+# Cloudflare Worker: Amazon Creators API Proxy
+# ──────────────────────────────────────────────
+
+name = "cf-creators-proxy"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Account ID — set via env var or wrangler config
+# account_id = ""
+
+# KV Namespace binding for token cache & rate limiting
+# Create via: wrangler kv namespace create TOKEN_CACHE
+[[kv_namespaces]]
+binding = "TOKEN_CACHE"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"
+preview_id = "PLACEHOLDER_KV_PREVIEW_ID"
+
+# Secrets (set via `wrangler secret put`):
+#   CREATORS_CREDENTIAL_ID
+#   CREATORS_CREDENTIAL_SECRET
+#   ALLOWED_ORIGINS (comma-separated domains)
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
+RATE_LIMIT_MAX = "10"
+RATE_LIMIT_WINDOW = "60"
+
+# Custom domain (optional)
+# routes = [
+#   { pattern = "api.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+# Development overrides
+[env.dev]
+name = "cf-creators-proxy-dev"
+[env.dev.vars]
+ENVIRONMENT = "development"
+RATE_LIMIT_MAX = "100"
+RATE_LIMIT_WINDOW = "60"

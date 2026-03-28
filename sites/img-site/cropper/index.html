@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image Cropper — Crop, Rotate &amp; Resize Images Online | Image Tools</title>
+  <meta name="description" content="Free online image cropper. Crop, rotate, flip, and resize images with aspect ratio presets (1:1, 4:3, 16:9). 100% browser-based — files never leave your device.">
+  <meta name="keywords" content="image cropper, crop image online, resize image, rotate image, flip image, aspect ratio crop, 16:9 crop, 1:1 crop, square crop, online image cropper free">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://img.example.com/cropper/">
+
+  <meta property="og:title" content="Image Cropper — Crop, Rotate & Resize Images Online">
+  <meta property="og:description" content="Free online image cropper with aspect ratio presets. 100% private.">
+  <meta property="og:url" content="https://img.example.com/cropper/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Cropper — Crop, Rotate & Resize Images Online">
+  <meta name="twitter:description" content="Crop and resize images online — free and private.">
+
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Cropper.js CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Cropper",
+    "description": "Free online image cropper. Crop, rotate, flip and resize images with aspect ratio presets.",
+    "url": "https://img.example.com/cropper/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .cropper-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .crop-workspace { display: none; }
+    .crop-canvas-wrapper { background: #1e293b; border-radius: var(--border-radius); overflow: hidden; margin-bottom: var(--space-lg); max-height: 70vh; }
+    .crop-canvas-wrapper img { display: block; max-width: 100%; }
+    .crop-toolbar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-lg); align-items: center; }
+    .crop-toolbar .separator { width: 1px; height: 28px; background: var(--color-border); margin: 0 var(--space-sm); }
+    .toolbar-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 14px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .toolbar-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .toolbar-btn.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+    .aspect-ratios { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
+    .aspect-btn { padding: 6px 14px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition-fast); }
+    .aspect-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .aspect-btn.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+    .crop-info { display: flex; gap: var(--space-lg); flex-wrap: wrap; font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-md); }
+    .crop-info span { font-weight: 600; color: var(--color-text); }
+    .crop-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+    .output-settings { display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end; margin-bottom: var(--space-lg); }
+    .output-settings .form-group { min-width: 140px; }
+    @media (max-width: 480px) {
+      .crop-toolbar { gap: 4px; }
+      .toolbar-btn { padding: 4px 10px; font-size: 0.8rem; }
+      .crop-actions { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Image Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Image Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/compressor/">Compress</a></li>
+          <li><a href="/converter/">Convert</a></li>
+          <li><a href="/cropper/" class="active">Crop</a></li>
+          <li><a href="/bg-remover/">BG Remove</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Image Cropper</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Image Cropper</h1>
+      <p class="hero-desc">Crop, rotate, flip, and resize images with preset aspect ratios. Download in JPG, PNG, or WebP.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="cropper-tool">
+        <div class="privacy-banner">🔒 All processing happens in your browser. Your images are <strong>never uploaded</strong> to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone-icon">✂️</div>
+          <p><strong>Drop an image here</strong> or <span style="color:var(--color-accent-hover);text-decoration:underline;cursor:pointer" id="browseBtn">browse files</span></p>
+          <p style="font-size:0.85rem;margin-top:var(--space-xs)">Supports JPG, PNG, WebP, BMP, GIF</p>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+
+        <!-- Crop Workspace -->
+        <div class="crop-workspace" id="cropWorkspace">
+          <!-- Aspect Ratios -->
+          <label style="font-weight:500;font-size:0.9rem;margin-bottom:var(--space-xs);display:block;">Aspect Ratio:</label>
+          <div class="aspect-ratios" id="aspectRatios">
+            <button class="aspect-btn active" data-ratio="NaN">Free</button>
+            <button class="aspect-btn" data-ratio="1">1:1</button>
+            <button class="aspect-btn" data-ratio="1.3333">4:3</button>
+            <button class="aspect-btn" data-ratio="1.7778">16:9</button>
+            <button class="aspect-btn" data-ratio="0.5625">9:16</button>
+            <button class="aspect-btn" data-ratio="1.5">3:2</button>
+            <button class="aspect-btn" data-ratio="0.6667">2:3</button>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="crop-toolbar">
+            <button class="toolbar-btn" id="rotateLeft" title="Rotate Left">↺ -90°</button>
+            <button class="toolbar-btn" id="rotateRight" title="Rotate Right">↻ +90°</button>
+            <div class="separator"></div>
+            <button class="toolbar-btn" id="flipH" title="Flip Horizontal">↔ Flip H</button>
+            <button class="toolbar-btn" id="flipV" title="Flip Vertical">↕ Flip V</button>
+            <div class="separator"></div>
+            <button class="toolbar-btn" id="zoomIn" title="Zoom In">🔍+</button>
+            <button class="toolbar-btn" id="zoomOut" title="Zoom Out">🔍−</button>
+            <button class="toolbar-btn" id="resetCrop" title="Reset">⟲ Reset</button>
+          </div>
+
+          <!-- Cropper canvas -->
+          <div class="crop-canvas-wrapper" id="cropCanvasWrapper">
+            <img id="cropImage" alt="Image to crop">
+          </div>
+
+          <!-- Crop info -->
+          <div class="crop-info" id="cropInfo">
+            <div>Selection: <span id="cropWidth">0</span> × <span id="cropHeight">0</span> px</div>
+            <div>Original: <span id="origWidth">0</span> × <span id="origHeight">0</span> px</div>
+          </div>
+
+          <!-- Output settings -->
+          <div class="output-settings">
+            <div class="form-group">
+              <label>Format</label>
+              <select class="form-control" id="outputFormat">
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+            <div class="form-group" id="qualityGroup">
+              <label>Quality: <span id="qualityVal">92%</span></label>
+              <input type="range" id="qualitySlider" min="10" max="100" value="92" step="2">
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="crop-actions">
+            <button class="btn btn-primary btn-lg" id="cropBtn">✂️ Crop &amp; Download</button>
+            <button class="btn btn-outline" id="newImageBtn">Choose New Image</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How to Crop Images Online</h2>
+        <p>Upload your image, select the desired crop area with your mouse, and download the cropped result. Use the aspect ratio presets for common sizes like square (1:1) profile pictures, widescreen (16:9) banners, or portrait (9:16) stories.</p>
+
+        <h3>Common Aspect Ratios</h3>
+        <ul>
+          <li><strong>1:1 (Square)</strong> — Profile pictures for Instagram, Facebook, LinkedIn, WhatsApp.</li>
+          <li><strong>4:3</strong> — Standard photo format, presentation slides, iPad displays.</li>
+          <li><strong>16:9 (Widescreen)</strong> — YouTube thumbnails, desktop wallpapers, TV screens.</li>
+          <li><strong>9:16 (Portrait)</strong> — Instagram Stories, TikTok, Reels, phone wallpapers.</li>
+          <li><strong>3:2</strong> — Classic DSLR photo aspect ratio, 6×4 prints.</li>
+          <li><strong>2:3</strong> — Pinterest pins, portrait photography, book covers.</li>
+        </ul>
+
+        <h3>Tips</h3>
+        <ul>
+          <li>Use the zoom controls to focus on the area you want to crop.</li>
+          <li>Rotate the image if it was taken at the wrong orientation.</li>
+          <li>Choose PNG for lossless quality, JPEG for smaller file sizes, or WebP for the best of both worlds.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I crop to a custom aspect ratio?</button>
+          <div class="faq-answer"><p>Yes! Select "Free" mode to draw any crop area without constraints. You can also manually resize the selection by dragging its handles.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Does cropping reduce image quality?</button>
+          <div class="faq-answer"><p>If you export as PNG, there is no quality loss. For JPEG and WebP, set the quality slider to 90%+ for near-lossless results. The cropped area is exported at its original pixel resolution.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I rotate the image to any angle?</button>
+          <div class="faq-answer"><p>Currently, rotation supports 90° increments (left/right). This covers most use cases — portrait to landscape and back.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What is the maximum image size supported?</button>
+          <div class="faq-answer"><p>There's no hard limit, but very large images (50MP+) may be slow to process in the browser. For best performance, images under 8000×8000 pixels work smoothly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Are my images saved anywhere?</button>
+          <div class="faq-answer"><p>No. All processing runs in your browser. Once you close the page, the image is gone. Nothing is uploaded or stored on any server.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/compressor/">Image Compressor</a></li>
+          <li><a href="/converter/">Image Format Converter</a></li>
+          <li><a href="/bg-remover/">Background Remover</a></li>
+          <li><a href="/color-palette/">Color Palette Extractor</a></li>
+          <li><a href="/image-base64/">Image to Base64</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://username.github.io/colorpicker/">Color Picker</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="container ad-container" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online image tools. Process images in your browser — nothing uploaded.</p></div>
+      <div class="footer-col"><h4>Image Tools</h4><ul>
+        <li><a href="/compressor/">Compress</a></li><li><a href="/converter/">Convert</a></li>
+        <li><a href="/cropper/">Crop</a></li><li><a href="/bg-remover/">BG Remove</a></li>
+        <li><a href="/color-palette/">Colors</a></li><li><a href="/image-base64/">Base64</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network">
+        <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+        <li><a href="https://tools.example.com/">General Tools</a></li>
+        <li><a href="https://dev.example.com/">Dev Tools</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+
+  <!-- Cropper.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const browseBtn = document.getElementById('browseBtn');
+    const cropWorkspace = document.getElementById('cropWorkspace');
+    const cropImage = document.getElementById('cropImage');
+    const aspectBtns = document.querySelectorAll('.aspect-btn');
+    const outputFormat = document.getElementById('outputFormat');
+    const qualityGroup = document.getElementById('qualityGroup');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityVal = document.getElementById('qualityVal');
+    const cropBtn = document.getElementById('cropBtn');
+    const newImageBtn = document.getElementById('newImageBtn');
+    const cropWidthEl = document.getElementById('cropWidth');
+    const cropHeightEl = document.getElementById('cropHeight');
+    const origWidthEl = document.getElementById('origWidth');
+    const origHeightEl = document.getElementById('origHeight');
+
+    let cropper = null;
+    let currentFile = null;
+
+    // Drop zone
+    browseBtn.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => {
+      if (e.target === dropZone || e.target.closest('.drop-zone')) fileInput.click();
+    });
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = Array.from(e.dataTransfer.files).find(f => f.type.startsWith('image/'));
+      if (file) loadImage(file);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) loadImage(fileInput.files[0]);
+      fileInput.value = '';
+    });
+
+    function loadImage(file) {
+      currentFile = file;
+      if (cropper) { cropper.destroy(); cropper = null; }
+      const url = URL.createObjectURL(file);
+      cropImage.src = url;
+      cropImage.onload = () => {
+        origWidthEl.textContent = cropImage.naturalWidth;
+        origHeightEl.textContent = cropImage.naturalHeight;
+        dropZone.style.display = 'none';
+        cropWorkspace.style.display = '';
+
+        cropper = new Cropper(cropImage, {
+          viewMode: 1,
+          dragMode: 'move',
+          autoCropArea: 0.8,
+          responsive: true,
+          restore: false,
+          guides: true,
+          center: true,
+          highlight: true,
+          cropBoxMovable: true,
+          cropBoxResizable: true,
+          toggleDragModeOnDblclick: true,
+          crop(event) {
+            cropWidthEl.textContent = Math.round(event.detail.width);
+            cropHeightEl.textContent = Math.round(event.detail.height);
+          }
+        });
+      };
+    }
+
+    // Aspect ratio buttons
+    aspectBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        aspectBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const ratio = parseFloat(btn.dataset.ratio);
+        if (cropper) cropper.setAspectRatio(ratio);
+      });
+    });
+
+    // Toolbar actions
+    document.getElementById('rotateLeft').addEventListener('click', () => cropper?.rotate(-90));
+    document.getElementById('rotateRight').addEventListener('click', () => cropper?.rotate(90));
+    document.getElementById('flipH').addEventListener('click', () => {
+      if (!cropper) return;
+      const data = cropper.getData();
+      cropper.scaleX(data.scaleX === -1 ? 1 : -1);
+    });
+    document.getElementById('flipV').addEventListener('click', () => {
+      if (!cropper) return;
+      const data = cropper.getData();
+      cropper.scaleY(data.scaleY === -1 ? 1 : -1);
+    });
+    document.getElementById('zoomIn').addEventListener('click', () => cropper?.zoom(0.1));
+    document.getElementById('zoomOut').addEventListener('click', () => cropper?.zoom(-0.1));
+    document.getElementById('resetCrop').addEventListener('click', () => cropper?.reset());
+
+    // Quality slider
+    qualitySlider.addEventListener('input', () => {
+      qualityVal.textContent = qualitySlider.value + '%';
+    });
+
+    // Show/hide quality based on format
+    outputFormat.addEventListener('change', () => {
+      const fmt = outputFormat.value;
+      qualityGroup.style.display = (fmt === 'image/jpeg' || fmt === 'image/webp') ? '' : 'none';
+    });
+
+    // Crop & Download
+    cropBtn.addEventListener('click', () => {
+      if (!cropper) return;
+      const fmt = outputFormat.value;
+      const quality = (fmt === 'image/jpeg' || fmt === 'image/webp') ? parseInt(qualitySlider.value) / 100 : undefined;
+
+      const canvas = cropper.getCroppedCanvas({
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high'
+      });
+
+      canvas.toBlob(blob => {
+        if (!blob) return alert('Failed to export cropped image.');
+        const ext = fmt === 'image/png' ? '.png' : fmt === 'image/webp' ? '.webp' : '.jpg';
+        const name = (currentFile?.name || 'image').replace(/\.[^.]+$/, '') + '-cropped' + ext;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        trackToolUsage('image_cropper', 'crop');
+      }, fmt, quality);
+    });
+
+    // New image
+    newImageBtn.addEventListener('click', () => {
+      if (cropper) { cropper.destroy(); cropper = null; }
+      currentFile = null;
+      cropWorkspace.style.display = 'none';
+      dropZone.style.display = '';
+    });
+
+    // Nav toggle
+    document.querySelector('.nav-toggle')?.addEventListener('click', function() {
+      const nav = document.getElementById('main-nav');
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      nav?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

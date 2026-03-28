@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter — Length, Weight, Temperature & More | ToolSite</title>
+  <meta name="description" content="Free online unit converter. Convert between length, weight, temperature, area, speed, and digital storage units instantly. No sign-up required.">
+  <meta name="keywords" content="unit converter, length converter, weight converter, temperature converter, area converter, speed converter, storage converter, metric to imperial">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/unit/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Unit Converter — Length, Weight, Temperature & More">
+  <meta property="og:description" content="Free online unit converter for length, weight, temperature, area, speed, and storage.">
+  <meta property="og:url" content="https://tools.example.com/unit/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unit Converter — Length, Weight, Temperature & More">
+  <meta name="twitter:description" content="Free online unit converter for length, weight, temperature, area, speed, and storage.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Unit Converter",
+    "description": "Free online unit converter for length, weight, temperature, area, speed, and digital storage.",
+    "url": "https://tools.example.com/unit/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .unit-tool { max-width: 700px; }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .cat-btn {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent-hover);
+    }
+    .cat-btn .cat-icon { font-size: 1.1rem; }
+
+    .converter-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .converter-row .form-group { flex: 1; min-width: 160px; }
+
+    .swap-btn {
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 4px;
+    }
+    .swap-btn:hover { background: var(--color-accent-hover); transform: rotate(180deg); }
+
+    .result-display {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--color-accent-light);
+      border-radius: var(--border-radius);
+      text-align: center;
+    }
+    .result-display .from-value {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+    }
+    .result-display .to-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: var(--space-xs);
+    }
+    .result-display .formula {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-sm);
+      font-family: var(--font-mono);
+    }
+
+    .conv-table-wrap {
+      margin-top: var(--space-lg);
+      overflow-x: auto;
+    }
+    .conv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .conv-table th, .conv-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .conv-table th {
+      background: var(--color-bg-alt);
+      font-weight: 600;
+      color: var(--color-primary);
+      position: sticky;
+      top: 0;
+    }
+    .conv-table tbody tr:hover { background: var(--color-accent-light); }
+
+    @media (max-width: 600px) {
+      .converter-row { flex-direction: column; }
+      .swap-btn { align-self: center; transform: rotate(90deg); }
+      .swap-btn:hover { transform: rotate(270deg); }
+      .result-display .to-value { font-size: 1.5rem; }
+      .category-tabs { gap: var(--space-xs); }
+      .cat-btn { font-size: 0.8rem; padding: var(--space-xs) var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/unit/" class="active">Units</a>
+        <a href="/currency/">Currency</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Unit Converter</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Unit Converter</h1>
+      <p class="hero-desc">Convert between length, weight, temperature, area, speed, and digital storage units instantly.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="unit-tool">
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs">
+          <button class="cat-btn active" data-cat="length"><span class="cat-icon">📏</span> Length</button>
+          <button class="cat-btn" data-cat="weight"><span class="cat-icon">⚖️</span> Weight</button>
+          <button class="cat-btn" data-cat="temperature"><span class="cat-icon">🌡️</span> Temperature</button>
+          <button class="cat-btn" data-cat="area"><span class="cat-icon">📐</span> Area</button>
+          <button class="cat-btn" data-cat="speed"><span class="cat-icon">🏎️</span> Speed</button>
+          <button class="cat-btn" data-cat="storage"><span class="cat-icon">💾</span> Storage</button>
+        </div>
+
+        <!-- Converter -->
+        <div class="converter-row">
+          <div class="form-group">
+            <label for="unit-value">Value</label>
+            <input type="number" class="form-control" id="unit-value" value="1" step="any">
+          </div>
+          <div class="form-group">
+            <label for="unit-from">From</label>
+            <select class="form-control" id="unit-from"></select>
+          </div>
+          <button class="swap-btn" id="swap-btn" title="Swap units">⇄</button>
+          <div class="form-group">
+            <label for="unit-to">To</label>
+            <select class="form-control" id="unit-to"></select>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-display" id="result-display" style="display:none;">
+          <div class="from-value" id="from-label"></div>
+          <div class="to-value" id="to-label"></div>
+          <div class="formula" id="formula-label"></div>
+        </div>
+
+        <!-- Conversion Table -->
+        <div class="conv-table-wrap" id="conv-table-wrap" style="display:none;">
+          <h3>Conversion Table</h3>
+          <table class="conv-table">
+            <thead>
+              <tr>
+                <th id="table-from-header">From</th>
+                <th id="table-to-header">To</th>
+              </tr>
+            </thead>
+            <tbody id="conv-table-body"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How to Convert Units</h2>
+        <p>Unit conversion is the process of expressing a measurement in a different unit while keeping the same quantity. Our converter supports six major categories:</p>
+        <ul>
+          <li><strong>Length:</strong> Millimeters, centimeters, meters, kilometers, inches, feet, yards, miles, and nautical miles.</li>
+          <li><strong>Weight:</strong> Milligrams, grams, kilograms, metric tons, ounces, pounds, and stones.</li>
+          <li><strong>Temperature:</strong> Celsius, Fahrenheit, and Kelvin with accurate non-linear formulas.</li>
+          <li><strong>Area:</strong> Square millimeters to square miles, plus acres, hectares, and more.</li>
+          <li><strong>Speed:</strong> Meters per second, km/h, mph, knots, and the speed of light.</li>
+          <li><strong>Digital Storage:</strong> Bits, bytes, kilobytes, megabytes, gigabytes, terabytes, and petabytes.</li>
+        </ul>
+
+        <h2>Common Conversion Formulas</h2>
+        <ul>
+          <li><strong>1 inch = 2.54 cm</strong> — Multiply inches by 2.54 to get centimeters.</li>
+          <li><strong>1 km = 0.6214 miles</strong> — Multiply kilometers by 0.6214 for miles.</li>
+          <li><strong>1 kg = 2.2046 lbs</strong> — Multiply kilograms by 2.2046 for pounds.</li>
+          <li><strong>°C to °F:</strong> Multiply by 9/5, then add 32.</li>
+          <li><strong>°F to °C:</strong> Subtract 32, then multiply by 5/9.</li>
+          <li><strong>1 GB = 1024 MB</strong> — Digital storage uses binary (base-2) prefixes.</li>
+        </ul>
+
+        <h2>Why Unit Conversion Matters</h2>
+        <p>Whether you're shopping for a TV and need to convert screen sizes from inches to centimeters, comparing product weights, or checking storage capacity of a new phone — accurate unit conversion is essential. Bookmark this tool for quick reference whenever you need it.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How accurate are the conversions?</button>
+          <div class="faq-answer"><p>Our conversions use standard scientific conversion factors and are accurate to many decimal places. Temperature conversions use the exact formulas (not approximations).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What's the difference between metric and imperial?</button>
+          <div class="faq-answer"><p>The metric system (meters, kilograms, liters) is based on powers of 10 and is used in most of the world. The imperial system (inches, pounds, gallons) is primarily used in the US and UK for certain measurements.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does this converter use binary or decimal for storage?</button>
+          <div class="faq-answer"><p>We use binary (base-2) conversions: 1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB, etc. This matches how operating systems report storage.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer"><p>All conversions happen locally in your browser. No data is sent to any server.</p></div>
+        </div>
+      </section>
+
+      <!-- AFFILIATE -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <h3>🔥 Trending Deals</h3>
+        <p class="text-muted text-sm">Check out today's best deals on popular products.</p>
+        <div class="affiliate-grid" id="deals-grid"></div>
+        <div class="text-center mt-lg">
+          <a href="https://deals.example.com" class="btn btn-amazon btn-lg">Browse All Deals →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/currency/">Currency Converter</a></li>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://specs.example.com/">Phone Specs Finder</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20,000</a></li>
+          <li><a href="https://compare.example.com/laptops-under-50000/">Laptops Under ₹50,000</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/currency/">Currency Converter</a></li>
+          <li><a href="/unit/">Unit Converter</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate are the conversions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our conversions use standard scientific conversion factors and are accurate to many decimal places."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's the difference between metric and imperial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The metric system is based on powers of 10 and is used globally. The imperial system is primarily used in the US and UK."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this converter use binary or decimal for storage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We use binary (base-2) conversions: 1 KB = 1024 bytes, 1 MB = 1024 KB, etc."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All conversions happen locally in your browser. No data is sent to any server."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+    });
+
+    // ============================================================
+    // UNIT DATA — factor = how many of base unit equal 1 of this unit
+    // ============================================================
+    const CATEGORIES = {
+      length: {
+        name: 'Length',
+        base: 'meter',
+        units: {
+          millimeter:      { name: 'Millimeter (mm)',       factor: 0.001 },
+          centimeter:      { name: 'Centimeter (cm)',       factor: 0.01 },
+          meter:           { name: 'Meter (m)',             factor: 1 },
+          kilometer:       { name: 'Kilometer (km)',        factor: 1000 },
+          inch:            { name: 'Inch (in)',             factor: 0.0254 },
+          foot:            { name: 'Foot (ft)',             factor: 0.3048 },
+          yard:            { name: 'Yard (yd)',             factor: 0.9144 },
+          mile:            { name: 'Mile (mi)',             factor: 1609.344 },
+          nautical_mile:   { name: 'Nautical Mile (nmi)',   factor: 1852 },
+          micrometer:      { name: 'Micrometer (μm)',       factor: 0.000001 }
+        },
+        defaultFrom: 'kilometer',
+        defaultTo: 'mile'
+      },
+      weight: {
+        name: 'Weight',
+        base: 'kilogram',
+        units: {
+          milligram: { name: 'Milligram (mg)',    factor: 0.000001 },
+          gram:      { name: 'Gram (g)',          factor: 0.001 },
+          kilogram:  { name: 'Kilogram (kg)',     factor: 1 },
+          tonne:     { name: 'Metric Ton (t)',    factor: 1000 },
+          ounce:     { name: 'Ounce (oz)',        factor: 0.028349523125 },
+          pound:     { name: 'Pound (lb)',        factor: 0.45359237 },
+          stone:     { name: 'Stone (st)',        factor: 6.35029318 }
+        },
+        defaultFrom: 'kilogram',
+        defaultTo: 'pound'
+      },
+      temperature: {
+        name: 'Temperature',
+        base: null, // special handling
+        units: {
+          celsius:    { name: 'Celsius (°C)' },
+          fahrenheit: { name: 'Fahrenheit (°F)' },
+          kelvin:     { name: 'Kelvin (K)' }
+        },
+        defaultFrom: 'celsius',
+        defaultTo: 'fahrenheit'
+      },
+      area: {
+        name: 'Area',
+        base: 'sq_meter',
+        units: {
+          sq_millimeter: { name: 'Square Millimeter (mm²)', factor: 0.000001 },
+          sq_centimeter: { name: 'Square Centimeter (cm²)', factor: 0.0001 },
+          sq_meter:      { name: 'Square Meter (m²)',       factor: 1 },
+          sq_kilometer:  { name: 'Square Kilometer (km²)',  factor: 1000000 },
+          sq_inch:       { name: 'Square Inch (in²)',       factor: 0.00064516 },
+          sq_foot:       { name: 'Square Foot (ft²)',       factor: 0.09290304 },
+          sq_yard:       { name: 'Square Yard (yd²)',       factor: 0.83612736 },
+          sq_mile:       { name: 'Square Mile (mi²)',       factor: 2589988.110336 },
+          acre:          { name: 'Acre',                    factor: 4046.8564224 },
+          hectare:       { name: 'Hectare (ha)',            factor: 10000 }
+        },
+        defaultFrom: 'sq_foot',
+        defaultTo: 'sq_meter'
+      },
+      speed: {
+        name: 'Speed',
+        base: 'mps',
+        units: {
+          mps:        { name: 'Meters per Second (m/s)',   factor: 1 },
+          kmph:       { name: 'Kilometers per Hour (km/h)', factor: 0.277778 },
+          mph:        { name: 'Miles per Hour (mph)',      factor: 0.44704 },
+          knot:       { name: 'Knot (kn)',                 factor: 0.514444 },
+          fps:        { name: 'Feet per Second (ft/s)',    factor: 0.3048 },
+          mach:       { name: 'Mach (at sea level)',       factor: 340.29 },
+          lightspeed: { name: 'Speed of Light (c)',        factor: 299792458 }
+        },
+        defaultFrom: 'kmph',
+        defaultTo: 'mph'
+      },
+      storage: {
+        name: 'Digital Storage',
+        base: 'byte',
+        units: {
+          bit:      { name: 'Bit (b)',           factor: 0.125 },
+          byte:     { name: 'Byte (B)',          factor: 1 },
+          kilobyte: { name: 'Kilobyte (KB)',     factor: 1024 },
+          megabyte: { name: 'Megabyte (MB)',     factor: 1048576 },
+          gigabyte: { name: 'Gigabyte (GB)',     factor: 1073741824 },
+          terabyte: { name: 'Terabyte (TB)',     factor: 1099511627776 },
+          petabyte: { name: 'Petabyte (PB)',     factor: 1125899906842624 }
+        },
+        defaultFrom: 'gigabyte',
+        defaultTo: 'megabyte'
+      }
+    };
+
+    const TABLE_VALUES = [1, 5, 10, 25, 50, 100];
+
+    let currentCategory = 'length';
+
+    // ============================================================
+    // DOM ELEMENTS
+    // ============================================================
+    const valueInput = document.getElementById('unit-value');
+    const fromSelect = document.getElementById('unit-from');
+    const toSelect = document.getElementById('unit-to');
+    const swapBtn = document.getElementById('swap-btn');
+    const resultDisplay = document.getElementById('result-display');
+    const fromLabel = document.getElementById('from-label');
+    const toLabel = document.getElementById('to-label');
+    const formulaLabel = document.getElementById('formula-label');
+    const tableWrap = document.getElementById('conv-table-wrap');
+    const tableBody = document.getElementById('conv-table-body');
+    const tableFromHeader = document.getElementById('table-from-header');
+    const tableToHeader = document.getElementById('table-to-header');
+
+    // ============================================================
+    // TEMPERATURE SPECIAL CONVERSIONS
+    // ============================================================
+    function convertTemperature(value, from, to) {
+      if (from === to) return value;
+
+      // Convert to Celsius first
+      let celsius;
+      switch (from) {
+        case 'celsius':    celsius = value; break;
+        case 'fahrenheit': celsius = (value - 32) * 5 / 9; break;
+        case 'kelvin':     celsius = value - 273.15; break;
+      }
+
+      // Convert from Celsius to target
+      switch (to) {
+        case 'celsius':    return celsius;
+        case 'fahrenheit': return celsius * 9 / 5 + 32;
+        case 'kelvin':     return celsius + 273.15;
+      }
+    }
+
+    // ============================================================
+    // GENERAL CONVERSION
+    // ============================================================
+    function convert(value, from, to) {
+      if (currentCategory === 'temperature') {
+        return convertTemperature(value, from, to);
+      }
+      const cat = CATEGORIES[currentCategory];
+      const fromFactor = cat.units[from].factor;
+      const toFactor = cat.units[to].factor;
+      // value in base units, then to target
+      return (value * fromFactor) / toFactor;
+    }
+
+    // ============================================================
+    // FORMAT NUMBER
+    // ============================================================
+    function formatNum(n) {
+      if (n === 0) return '0';
+      const abs = Math.abs(n);
+      if (abs >= 0.01 && abs < 1e12) {
+        // Use locale string for readable numbers
+        const decimals = abs >= 100 ? 2 : abs >= 1 ? 4 : 6;
+        return n.toLocaleString('en-IN', { maximumFractionDigits: decimals });
+      }
+      // Scientific notation for very large/small
+      return n.toExponential(4);
+    }
+
+    // ============================================================
+    // POPULATE DROPDOWNS
+    // ============================================================
+    function populateUnits() {
+      const cat = CATEGORIES[currentCategory];
+      fromSelect.innerHTML = '';
+      toSelect.innerHTML = '';
+
+      Object.entries(cat.units).forEach(([key, unit]) => {
+        fromSelect.add(new Option(unit.name, key));
+        toSelect.add(new Option(unit.name, key));
+      });
+
+      fromSelect.value = cat.defaultFrom;
+      toSelect.value = cat.defaultTo;
+    }
+
+    // ============================================================
+    // GET FORMULA STRING
+    // ============================================================
+    function getFormula(from, to) {
+      const cat = CATEGORIES[currentCategory];
+      const fromName = cat.units[from].name;
+      const toName = cat.units[to].name;
+
+      if (currentCategory === 'temperature') {
+        if (from === 'celsius' && to === 'fahrenheit') return '°F = °C × 9/5 + 32';
+        if (from === 'fahrenheit' && to === 'celsius') return '°C = (°F − 32) × 5/9';
+        if (from === 'celsius' && to === 'kelvin') return 'K = °C + 273.15';
+        if (from === 'kelvin' && to === 'celsius') return '°C = K − 273.15';
+        if (from === 'fahrenheit' && to === 'kelvin') return 'K = (°F − 32) × 5/9 + 273.15';
+        if (from === 'kelvin' && to === 'fahrenheit') return '°F = (K − 273.15) × 9/5 + 32';
+        return '';
+      }
+
+      const factor = convert(1, from, to);
+      return `1 ${fromName.split('(')[0].trim()} = ${formatNum(factor)} ${toName.split('(')[0].trim()}`;
+    }
+
+    // ============================================================
+    // UPDATE DISPLAY
+    // ============================================================
+    function updateConversion() {
+      const value = parseFloat(valueInput.value);
+      const from = fromSelect.value;
+      const to = toSelect.value;
+
+      if (isNaN(value)) {
+        resultDisplay.style.display = 'none';
+        tableWrap.style.display = 'none';
+        return;
+      }
+
+      const cat = CATEGORIES[currentCategory];
+      const result = convert(value, from, to);
+      const fromName = cat.units[from].name;
+      const toName = cat.units[to].name;
+
+      fromLabel.textContent = `${formatNum(value)} ${fromName}`;
+      toLabel.textContent = `${formatNum(result)} ${toName}`;
+      formulaLabel.textContent = getFormula(from, to);
+      resultDisplay.style.display = 'block';
+
+      // Conversion table
+      const fromShort = fromName.match(/\(([^)]+)\)/)?.[1] || fromName;
+      const toShort = toName.match(/\(([^)]+)\)/)?.[1] || toName;
+      tableFromHeader.textContent = fromShort;
+      tableToHeader.textContent = toShort;
+
+      tableBody.innerHTML = TABLE_VALUES.map(amt => {
+        const conv = convert(amt, from, to);
+        return `<tr><td>${formatNum(amt)} ${fromShort}</td><td>${formatNum(conv)} ${toShort}</td></tr>`;
+      }).join('');
+      tableWrap.style.display = 'block';
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    // Category tabs
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        populateUnits();
+        updateConversion();
+      });
+    });
+
+    valueInput.addEventListener('input', updateConversion);
+    fromSelect.addEventListener('change', updateConversion);
+    toSelect.addEventListener('change', updateConversion);
+
+    swapBtn.addEventListener('click', () => {
+      const temp = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = temp;
+      updateConversion();
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    populateUnits();
+    updateConversion();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

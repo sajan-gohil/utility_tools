@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>URL Encoder/Decoder &amp; Parser — Encode, Decode, Parse URLs | Developer Tools</title>
+  <meta name="description" content="Free online URL encoder/decoder and parser. Encode and decode URLs, parse URL components, build URLs with query parameters and UTM tags.">
+  <meta name="keywords" content="url encoder, url decoder, url parser, query string builder, utm builder, encodeURIComponent, decodeURIComponent, url tools">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://dev.example.com/url-tools/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="URL Encoder/Decoder & Parser — Free Online Tool">
+  <meta property="og:description" content="Encode, decode, and parse URLs with visual component breakdown and UTM builder.">
+  <meta property="og:url" content="https://dev.example.com/url-tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL Encoder/Decoder & Parser">
+  <meta name="twitter:description" content="Encode, decode, parse URLs — free and private.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "URL Encoder/Decoder & Parser",
+    "description": "Encode, decode, and parse URLs with visual component breakdown, query string editor, and UTM builder.",
+    "url": "https://dev.example.com/url-tools/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* URL Tool-specific styles */
+    .url-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .tab-bar { display: flex; gap: var(--space-xs); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .tab-btn { padding: var(--space-sm) var(--space-lg); border: none; background: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color var(--transition-fast), border-color var(--transition-fast); white-space: nowrap; }
+    .tab-btn:hover { color: var(--color-text); }
+    .tab-btn.active { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Encode/Decode panel */
+    .encode-panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .encode-panel { display: flex; flex-direction: column; }
+    .encode-panel label { font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-xs); display: flex; align-items: center; gap: var(--space-sm); }
+    .encode-panel textarea { width: 100%; min-height: 140px; font-family: var(--font-mono); font-size: 0.85rem; padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); resize: vertical; background: var(--color-bg-alt); color: var(--color-text); }
+    .encode-panel textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .encode-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; margin-bottom: var(--space-md); }
+    .encode-options { display: flex; gap: var(--space-md); align-items: center; margin-bottom: var(--space-md); font-size: 0.85rem; }
+    .encode-options label { display: flex; align-items: center; gap: var(--space-xs); cursor: pointer; font-weight: 500; }
+
+    /* Diff highlight for encode/decode */
+    .diff-output { font-family: var(--font-mono); font-size: 0.85rem; word-break: break-all; padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); min-height: 40px; line-height: 1.6; }
+    .diff-output .diff-added { background: #bbf7d0; color: #166534; border-radius: 2px; padding: 0 1px; }
+    .diff-output .diff-removed { background: #fecaca; color: #991b1b; border-radius: 2px; padding: 0 1px; text-decoration: line-through; }
+
+    /* URL Parser panel */
+    .parser-input-row { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .parser-input-row input { flex: 1; font-family: var(--font-mono); font-size: 0.9rem; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg-alt); }
+    .parser-input-row input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .url-breakdown { margin-bottom: var(--space-lg); }
+    .url-breakdown-visual { font-family: var(--font-mono); font-size: 0.9rem; word-break: break-all; padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); line-height: 2; margin-bottom: var(--space-md); }
+    .url-part { padding: 2px 4px; border-radius: 3px; cursor: help; }
+    .url-part-protocol { background: #dbeafe; color: #1d4ed8; }
+    .url-part-host { background: #dcfce7; color: #166534; }
+    .url-part-port { background: #fef3c7; color: #92400e; }
+    .url-part-path { background: #f3e8ff; color: #7c3aed; }
+    .url-part-query { background: #ffe4e6; color: #be123c; }
+    .url-part-fragment { background: #fed7aa; color: #c2410c; }
+    .url-part-auth { background: #e0e7ff; color: #4338ca; }
+
+    .component-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .component-table th, .component-table td { text-align: left; padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); }
+    .component-table th { font-weight: 600; background: var(--color-bg-alt); color: var(--color-text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .component-table .comp-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.75rem; font-weight: 600; }
+    .component-table td:last-child { font-family: var(--font-mono); word-break: break-all; }
+    .component-table tr:last-child td { border-bottom: none; }
+
+    /* Query Params table */
+    .query-section { margin-top: var(--space-lg); }
+    .query-section h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-sm); }
+    .query-table { width: 100%; border-collapse: collapse; }
+    .query-table th, .query-table td { text-align: left; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); font-size: 0.85rem; }
+    .query-table th { background: var(--color-bg-alt); font-weight: 600; font-size: 0.8rem; }
+    .query-table input { width: 100%; border: none; background: none; font-family: var(--font-mono); font-size: 0.85rem; padding: 2px; color: var(--color-text); }
+    .query-table input:focus { outline: none; background: var(--color-accent-light); }
+    .query-table .delete-param { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 1rem; padding: 2px 6px; border-radius: 3px; }
+    .query-table .delete-param:hover { background: #fef2f2; }
+    .query-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); }
+
+    /* URL Builder panel */
+    .builder-form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .builder-row { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+    .builder-row .field { flex: 1; min-width: 200px; }
+    .builder-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .builder-row input, .builder-row select { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; background: var(--color-bg); }
+    .builder-row input:focus, .builder-row select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+
+    .params-builder { margin-top: var(--space-md); }
+    .params-builder h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-sm); }
+    .param-row { display: flex; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs); }
+    .param-row input { flex: 1; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; }
+    .param-row input:focus { outline: none; border-color: var(--color-accent); }
+    .param-row .remove-param { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 1.1rem; padding: 2px 6px; }
+
+    .utm-section { margin-top: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); }
+    .utm-section h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-sm); display: flex; align-items: center; gap: var(--space-sm); }
+    .utm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+    .utm-grid label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; color: var(--color-text-muted); }
+    .utm-grid input { width: 100%; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-size: 0.85rem; }
+    .utm-grid input:focus { outline: none; border-color: var(--color-accent); }
+
+    .builder-output { margin-top: var(--space-lg); }
+    .builder-output label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: var(--space-xs); }
+    .builder-output-url { font-family: var(--font-mono); font-size: 0.85rem; word-break: break-all; padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); min-height: 40px; line-height: 1.6; user-select: all; }
+
+    .action-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .encode-panels { grid-template-columns: 1fr; }
+      .builder-row { flex-direction: column; }
+      .utm-grid { grid-template-columns: 1fr; }
+      .tab-bar { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Developer Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Developer Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/json-formatter/">JSON</a></li>
+          <li><a href="/regex/">Regex</a></li>
+          <li><a href="/url-tools/" class="active">URL Tools</a></li>
+          <li><a href="/diff/">Diff</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">URL Encoder/Decoder &amp; Parser</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">URL Encoder/Decoder &amp; Parser</h1>
+      <p class="hero-desc">Encode and decode URLs, parse URL components, build URLs with query parameters, and add UTM tracking tags.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="url-tool" id="url-tool">
+        <!-- Tab Bar -->
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" role="tab" data-tab="encode" aria-selected="true">Encode / Decode</button>
+          <button class="tab-btn" role="tab" data-tab="parser" aria-selected="false">URL Parser</button>
+          <button class="tab-btn" role="tab" data-tab="builder" aria-selected="false">URL Builder</button>
+        </div>
+
+        <!-- TAB 1: Encode / Decode -->
+        <div class="tab-panel active" id="tab-encode" role="tabpanel">
+          <div class="encode-options">
+            <label><input type="radio" name="encode-method" value="component" checked> encodeURIComponent</label>
+            <label><input type="radio" name="encode-method" value="uri"> encodeURI</label>
+            <label><input type="checkbox" id="auto-detect"> Auto-detect (decode if encoded)</label>
+          </div>
+
+          <div class="encode-panels">
+            <div class="encode-panel">
+              <label>Decoded (Plain Text) <button class="btn btn-outline btn-xs" id="copy-decoded">Copy</button></label>
+              <textarea id="decoded-input" placeholder="Enter plain text / URL here..."></textarea>
+            </div>
+            <div class="encode-panel">
+              <label>Encoded <button class="btn btn-outline btn-xs" id="copy-encoded">Copy</button></label>
+              <textarea id="encoded-input" placeholder="Enter encoded text here..."></textarea>
+            </div>
+          </div>
+
+          <div class="encode-actions">
+            <button class="btn btn-primary" id="encode-btn">Encode →</button>
+            <button class="btn btn-primary" id="decode-btn">← Decode</button>
+            <button class="btn btn-outline btn-sm" id="swap-btn">⇄ Swap</button>
+            <button class="btn btn-outline btn-sm" id="clear-encode-btn">Clear</button>
+          </div>
+
+          <div id="diff-section" style="display:none;">
+            <h4 style="font-family:var(--font-heading);font-size:0.9rem;margin-bottom:var(--space-xs);">Difference Highlight</h4>
+            <div class="diff-output" id="diff-output"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: URL Parser -->
+        <div class="tab-panel" id="tab-parser" role="tabpanel">
+          <div class="parser-input-row">
+            <input type="text" id="parser-url-input" placeholder="Paste a URL here (e.g., https://example.com/path?key=value#section)">
+            <button class="btn btn-primary" id="parse-btn">Parse</button>
+            <button class="btn btn-outline btn-sm" id="clear-parser-btn">Clear</button>
+          </div>
+
+          <div id="parser-results" style="display:none;">
+            <!-- Visual breakdown -->
+            <div class="url-breakdown">
+              <h4 style="font-family:var(--font-heading);font-size:0.9rem;margin-bottom:var(--space-xs);">Visual Breakdown</h4>
+              <div class="url-breakdown-visual" id="url-visual-breakdown"></div>
+            </div>
+
+            <!-- Component table -->
+            <table class="component-table" id="component-table">
+              <thead>
+                <tr>
+                  <th style="width:120px;">Component</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="component-tbody"></tbody>
+            </table>
+
+            <!-- Query String Editor -->
+            <div class="query-section" id="query-section" style="display:none;">
+              <h4>Query Parameters</h4>
+              <table class="query-table">
+                <thead>
+                  <tr>
+                    <th style="width:35%;">Key</th>
+                    <th style="width:50%;">Value</th>
+                    <th style="width:15%;"></th>
+                  </tr>
+                </thead>
+                <tbody id="query-tbody"></tbody>
+              </table>
+              <div class="query-actions">
+                <button class="btn btn-outline btn-sm" id="add-query-param">+ Add Parameter</button>
+                <button class="btn btn-primary btn-sm" id="rebuild-url-btn">Rebuild URL</button>
+                <button class="btn btn-outline btn-sm" id="copy-rebuilt-url">Copy URL</button>
+              </div>
+              <div id="rebuilt-url" style="display:none;margin-top:var(--space-sm);">
+                <div class="builder-output-url" id="rebuilt-url-display"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: URL Builder -->
+        <div class="tab-panel" id="tab-builder" role="tabpanel">
+          <div class="builder-form">
+            <div class="builder-row">
+              <div class="field" style="max-width:140px;">
+                <label for="builder-protocol">Protocol</label>
+                <select id="builder-protocol">
+                  <option value="https://">https://</option>
+                  <option value="http://">http://</option>
+                  <option value="ftp://">ftp://</option>
+                  <option value="">None</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="builder-host">Host / Domain</label>
+                <input type="text" id="builder-host" placeholder="example.com">
+              </div>
+              <div class="field" style="max-width:100px;">
+                <label for="builder-port">Port</label>
+                <input type="text" id="builder-port" placeholder="(optional)">
+              </div>
+            </div>
+            <div class="builder-row">
+              <div class="field">
+                <label for="builder-path">Path</label>
+                <input type="text" id="builder-path" placeholder="/api/v1/users">
+              </div>
+              <div class="field" style="max-width:200px;">
+                <label for="builder-fragment">Fragment (#)</label>
+                <input type="text" id="builder-fragment" placeholder="section-id">
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Query Params -->
+          <div class="params-builder">
+            <h4>Query Parameters</h4>
+            <div id="builder-params-list">
+              <div class="param-row">
+                <input type="text" class="param-key" placeholder="key">
+                <input type="text" class="param-value" placeholder="value">
+                <button class="remove-param" title="Remove">×</button>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="add-builder-param" style="margin-top:var(--space-xs);">+ Add Parameter</button>
+          </div>
+
+          <!-- UTM Builder Shortcut -->
+          <div class="utm-section">
+            <h4>📊 UTM Parameters (optional)</h4>
+            <div class="utm-grid">
+              <div>
+                <label for="utm-source">utm_source</label>
+                <input type="text" id="utm-source" placeholder="google, newsletter, twitter">
+              </div>
+              <div>
+                <label for="utm-medium">utm_medium</label>
+                <input type="text" id="utm-medium" placeholder="cpc, email, social">
+              </div>
+              <div>
+                <label for="utm-campaign">utm_campaign</label>
+                <input type="text" id="utm-campaign" placeholder="spring_sale, launch_2026">
+              </div>
+              <div>
+                <label for="utm-term">utm_term</label>
+                <input type="text" id="utm-term" placeholder="running+shoes (optional)">
+              </div>
+              <div>
+                <label for="utm-content">utm_content</label>
+                <input type="text" id="utm-content" placeholder="logolink, textlink (optional)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Builder Output -->
+          <div class="builder-output">
+            <label>Generated URL</label>
+            <div class="builder-output-url" id="builder-result-url">—</div>
+            <div class="action-bar">
+              <button class="btn btn-primary" id="build-url-btn">Build URL</button>
+              <button class="btn btn-outline btn-sm" id="copy-built-url">Copy URL</button>
+              <button class="btn btn-outline btn-sm" id="clear-builder-btn">Clear All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>URL Encoding &amp; Decoding Explained</h2>
+        <p><strong>URL encoding</strong> (also called percent-encoding) is a mechanism for encoding information in a URI. Special characters are replaced with a <code>%</code> sign followed by two hexadecimal digits representing the ASCII code of the character.</p>
+
+        <h3>encodeURIComponent vs encodeURI</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Function</th>
+              <th>Encodes</th>
+              <th>Does NOT Encode</th>
+              <th>Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>encodeURIComponent</code></td><td>All special chars including <code>: / ? # & =</code></td><td><code>A-Z a-z 0-9 - _ . ! ~ * ' ( )</code></td><td>Query parameter values</td></tr>
+            <tr><td><code>encodeURI</code></td><td>Spaces and non-ASCII characters</td><td><code>: / ? # & = @ + $ , ;</code></td><td>Full URLs (preserves structure)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>URL Components</h3>
+        <p>A URL is made up of several parts:</p>
+        <pre style="background:var(--color-bg-alt);padding:var(--space-md);border-radius:var(--border-radius);font-family:var(--font-mono);font-size:0.85rem;overflow-x:auto;">
+  protocol://username:password@host:port/path?query=value&amp;key=val#fragment
+  └──┬───┘   └──────┬──────┘ └─┬─┘└┬─┘└─┬──┘└────────┬────────┘└──┬────┘
+  protocol       auth       host port path      query string    fragment</pre>
+
+        <h3>What Are UTM Parameters?</h3>
+        <p><strong>UTM parameters</strong> (Urchin Tracking Module) are query string tags added to URLs to track the effectiveness of marketing campaigns. They are used by Google Analytics and other analytics tools.</p>
+        <ul>
+          <li><strong>utm_source</strong> — Which site sent the traffic (e.g., google, newsletter)</li>
+          <li><strong>utm_medium</strong> — Marketing medium (e.g., cpc, email, social)</li>
+          <li><strong>utm_campaign</strong> — Campaign name (e.g., spring_sale)</li>
+          <li><strong>utm_term</strong> — Paid search keywords (optional)</li>
+          <li><strong>utm_content</strong> — Differentiate similar content (optional)</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">When should I use URL encoding?</button>
+          <div class="faq-answer">
+            <p>Use URL encoding when passing <strong>user input</strong> as query parameters, when URLs contain spaces or special characters, or when embedding URLs inside other URLs. Most web frameworks handle this automatically, but manual encoding is needed for API calls, link building, and debugging.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What's the difference between encodeURI and encodeURIComponent?</button>
+          <div class="faq-answer">
+            <p><code>encodeURI</code> encodes a <strong>full URI</strong> but preserves URI-significant characters like <code>:</code>, <code>/</code>, <code>?</code>, <code>#</code>, <code>&</code>. Use it for complete URLs. <code>encodeURIComponent</code> encodes <strong>everything</strong> except <code>A-Z a-z 0-9 - _ . ! ~ * ' ( )</code>. Use it for individual query parameter values.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer">
+            <p>Yes. All URL encoding, decoding, and parsing happens <strong>entirely in your browser</strong>. No data is sent to any server. Your URLs and parameters never leave your device.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Why do some characters become %20, %3A, etc.?</button>
+          <div class="faq-answer">
+            <p>These are <strong>percent-encoded</strong> representations. <code>%20</code> is a space, <code>%3A</code> is a colon, <code>%2F</code> is a forward slash. Each special character is represented by <code>%</code> followed by its two-digit hexadecimal ASCII code.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I use this tool to build tracking URLs?</button>
+          <div class="faq-answer">
+            <p>Yes! Use the <strong>URL Builder</strong> tab to construct URLs with custom query parameters and UTM tracking tags. This is useful for marketing campaigns, email links, and analytics tracking.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on developer books and accessories.</p>
+        <a href="https://www.amazon.in/s?k=programming+books&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online developer tools. All processing happens in your browser — no data is sent to any server.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/url-tools/">URL Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       URL ENCODER / DECODER / PARSER LOGIC
+       ================================================================ */
+
+    // ── Tab switching ──
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Clipboard helper ──
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      });
+    }
+
+    // ══════════════════════════════════════════════
+    // TAB 1: ENCODE / DECODE
+    // ══════════════════════════════════════════════
+    const decodedInput = document.getElementById('decoded-input');
+    const encodedInput = document.getElementById('encoded-input');
+    const encodeBtn = document.getElementById('encode-btn');
+    const decodeBtn = document.getElementById('decode-btn');
+    const swapBtn = document.getElementById('swap-btn');
+    const clearEncodeBtn = document.getElementById('clear-encode-btn');
+    const autoDetect = document.getElementById('auto-detect');
+    const diffSection = document.getElementById('diff-section');
+    const diffOutput = document.getElementById('diff-output');
+
+    function getEncodeMethod() {
+      return document.querySelector('input[name="encode-method"]:checked').value;
+    }
+
+    function encodeText(text) {
+      const method = getEncodeMethod();
+      return method === 'component' ? encodeURIComponent(text) : encodeURI(text);
+    }
+
+    function decodeText(text) {
+      const method = getEncodeMethod();
+      try {
+        return method === 'component' ? decodeURIComponent(text) : decodeURI(text);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showDiff(original, encoded) {
+      diffSection.style.display = '';
+      let html = '';
+      let i = 0, j = 0;
+      while (i < original.length && j < encoded.length) {
+        if (original[i] === encoded[j]) {
+          html += escapeHtml(original[i]);
+          i++; j++;
+        } else {
+          // Find encoded sequence (e.g., %20)
+          const percentMatch = encoded.substring(j).match(/^(%[0-9A-Fa-f]{2})+/);
+          if (percentMatch) {
+            html += `<span class="diff-removed">${escapeHtml(original[i])}</span>`;
+            html += `<span class="diff-added">${escapeHtml(percentMatch[0])}</span>`;
+            i++;
+            j += percentMatch[0].length;
+          } else {
+            html += escapeHtml(encoded[j]);
+            j++;
+          }
+        }
+      }
+      // Remaining characters
+      while (i < original.length) {
+        html += `<span class="diff-removed">${escapeHtml(original[i])}</span>`;
+        i++;
+      }
+      while (j < encoded.length) {
+        html += `<span class="diff-added">${escapeHtml(encoded[j])}</span>`;
+        j++;
+      }
+      diffOutput.innerHTML = html;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    encodeBtn.addEventListener('click', () => {
+      const text = decodedInput.value;
+      if (!text) return;
+      const encoded = encodeText(text);
+      encodedInput.value = encoded;
+      showDiff(text, encoded);
+      trackToolUsage('url_tools', 'encode');
+    });
+
+    decodeBtn.addEventListener('click', () => {
+      const text = encodedInput.value;
+      if (!text) return;
+      const decoded = decodeText(text);
+      if (decoded === null) {
+        alert('Invalid encoded string. Could not decode.');
+        return;
+      }
+      decodedInput.value = decoded;
+      showDiff(decoded, text);
+      trackToolUsage('url_tools', 'decode');
+    });
+
+    swapBtn.addEventListener('click', () => {
+      const temp = decodedInput.value;
+      decodedInput.value = encodedInput.value;
+      encodedInput.value = temp;
+    });
+
+    clearEncodeBtn.addEventListener('click', () => {
+      decodedInput.value = '';
+      encodedInput.value = '';
+      diffSection.style.display = 'none';
+    });
+
+    document.getElementById('copy-decoded').addEventListener('click', (e) => {
+      copyToClipboard(decodedInput.value, e.target);
+    });
+    document.getElementById('copy-encoded').addEventListener('click', (e) => {
+      copyToClipboard(encodedInput.value, e.target);
+    });
+
+    // Auto-detect on paste
+    decodedInput.addEventListener('paste', () => {
+      if (!autoDetect.checked) return;
+      setTimeout(() => {
+        const text = decodedInput.value;
+        if (/%[0-9A-Fa-f]{2}/.test(text)) {
+          // Looks encoded, move to encoded field and decode
+          encodedInput.value = text;
+          const decoded = decodeText(text);
+          if (decoded !== null) {
+            decodedInput.value = decoded;
+            showDiff(decoded, text);
+          }
+        }
+      }, 0);
+    });
+
+    encodedInput.addEventListener('paste', () => {
+      if (!autoDetect.checked) return;
+      setTimeout(() => {
+        const text = encodedInput.value;
+        const decoded = decodeText(text);
+        if (decoded !== null && decoded !== text) {
+          decodedInput.value = decoded;
+          showDiff(decoded, text);
+        }
+      }, 0);
+    });
+
+    // ══════════════════════════════════════════════
+    // TAB 2: URL PARSER
+    // ══════════════════════════════════════════════
+    const parserInput = document.getElementById('parser-url-input');
+    const parseBtn = document.getElementById('parse-btn');
+    const clearParserBtn = document.getElementById('clear-parser-btn');
+    const parserResults = document.getElementById('parser-results');
+    const urlVisualBreakdown = document.getElementById('url-visual-breakdown');
+    const componentTbody = document.getElementById('component-tbody');
+    const querySection = document.getElementById('query-section');
+    const queryTbody = document.getElementById('query-tbody');
+
+    let currentParsedUrl = null;
+
+    parseBtn.addEventListener('click', () => {
+      const raw = parserInput.value.trim();
+      if (!raw) { alert('Please paste a URL to parse.'); return; }
+
+      let url;
+      try {
+        url = new URL(raw);
+      } catch {
+        // Try prepending https://
+        try {
+          url = new URL('https://' + raw);
+        } catch {
+          alert('Invalid URL. Please provide a valid URL.');
+          return;
+        }
+      }
+
+      currentParsedUrl = url;
+      parserResults.style.display = '';
+
+      // Visual breakdown
+      let visual = '';
+      if (url.protocol) visual += `<span class="url-part url-part-protocol" title="Protocol">${escapeHtml(url.protocol + '//')}</span>`;
+      if (url.username) visual += `<span class="url-part url-part-auth" title="Auth">${escapeHtml(url.username)}${url.password ? ':' + escapeHtml(url.password) : ''}@</span>`;
+      if (url.hostname) visual += `<span class="url-part url-part-host" title="Host">${escapeHtml(url.hostname)}</span>`;
+      if (url.port) visual += `<span class="url-part url-part-port" title="Port">:${escapeHtml(url.port)}</span>`;
+      if (url.pathname && url.pathname !== '/') visual += `<span class="url-part url-part-path" title="Path">${escapeHtml(url.pathname)}</span>`;
+      else if (url.pathname === '/') visual += `<span class="url-part url-part-path" title="Path">/</span>`;
+      if (url.search) visual += `<span class="url-part url-part-query" title="Query">${escapeHtml(url.search)}</span>`;
+      if (url.hash) visual += `<span class="url-part url-part-fragment" title="Fragment">${escapeHtml(url.hash)}</span>`;
+      urlVisualBreakdown.innerHTML = visual;
+
+      // Component table
+      const components = [
+        { name: 'Protocol', value: url.protocol, badge: 'url-part-protocol' },
+        { name: 'Username', value: url.username || '—', badge: 'url-part-auth' },
+        { name: 'Password', value: url.password || '—', badge: 'url-part-auth' },
+        { name: 'Hostname', value: url.hostname, badge: 'url-part-host' },
+        { name: 'Port', value: url.port || '(default)', badge: 'url-part-port' },
+        { name: 'Origin', value: url.origin, badge: '' },
+        { name: 'Path', value: url.pathname, badge: 'url-part-path' },
+        { name: 'Search', value: url.search || '—', badge: 'url-part-query' },
+        { name: 'Fragment', value: url.hash || '—', badge: 'url-part-fragment' },
+        { name: 'Full URL', value: url.href, badge: '' }
+      ];
+
+      componentTbody.innerHTML = components.map(c => `
+        <tr>
+          <td><span class="comp-badge ${c.badge}">${c.name}</span></td>
+          <td>${escapeHtml(c.value)}</td>
+        </tr>
+      `).join('');
+
+      // Query parameters
+      const params = Array.from(url.searchParams.entries());
+      if (params.length > 0) {
+        querySection.style.display = '';
+        renderQueryTable(params);
+      } else {
+        querySection.style.display = 'none';
+      }
+
+      document.getElementById('rebuilt-url').style.display = 'none';
+      trackToolUsage('url_tools', 'parse');
+    });
+
+    function renderQueryTable(params) {
+      queryTbody.innerHTML = params.map(([key, value], i) => `
+        <tr data-index="${i}">
+          <td><input type="text" class="qp-key" value="${escapeHtml(key)}"></td>
+          <td><input type="text" class="qp-value" value="${escapeHtml(value)}"></td>
+          <td><button class="delete-param" data-index="${i}">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // Add query param row
+    document.getElementById('add-query-param').addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      const idx = queryTbody.children.length;
+      tr.dataset.index = idx;
+      tr.innerHTML = `
+        <td><input type="text" class="qp-key" placeholder="key"></td>
+        <td><input type="text" class="qp-value" placeholder="value"></td>
+        <td><button class="delete-param" data-index="${idx}">×</button></td>
+      `;
+      queryTbody.appendChild(tr);
+    });
+
+    // Delete query param
+    queryTbody.addEventListener('click', (e) => {
+      if (e.target.classList.contains('delete-param')) {
+        e.target.closest('tr').remove();
+      }
+    });
+
+    // Rebuild URL
+    document.getElementById('rebuild-url-btn').addEventListener('click', () => {
+      if (!currentParsedUrl) return;
+      const url = new URL(currentParsedUrl.origin + currentParsedUrl.pathname);
+      if (currentParsedUrl.hash) url.hash = currentParsedUrl.hash;
+
+      // Collect params from table
+      const rows = queryTbody.querySelectorAll('tr');
+      rows.forEach(row => {
+        const key = row.querySelector('.qp-key')?.value?.trim();
+        const value = row.querySelector('.qp-value')?.value || '';
+        if (key) url.searchParams.set(key, value);
+      });
+
+      const rebuilt = url.toString();
+      document.getElementById('rebuilt-url').style.display = '';
+      document.getElementById('rebuilt-url-display').textContent = rebuilt;
+    });
+
+    document.getElementById('copy-rebuilt-url').addEventListener('click', (e) => {
+      const text = document.getElementById('rebuilt-url-display').textContent;
+      if (text) copyToClipboard(text, e.target);
+    });
+
+    clearParserBtn.addEventListener('click', () => {
+      parserInput.value = '';
+      parserResults.style.display = 'none';
+      currentParsedUrl = null;
+    });
+
+    // ══════════════════════════════════════════════
+    // TAB 3: URL BUILDER
+    // ══════════════════════════════════════════════
+    const builderProtocol = document.getElementById('builder-protocol');
+    const builderHost = document.getElementById('builder-host');
+    const builderPort = document.getElementById('builder-port');
+    const builderPath = document.getElementById('builder-path');
+    const builderFragment = document.getElementById('builder-fragment');
+    const builderParamsList = document.getElementById('builder-params-list');
+    const builderResultUrl = document.getElementById('builder-result-url');
+
+    document.getElementById('add-builder-param').addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'param-row';
+      row.innerHTML = `
+        <input type="text" class="param-key" placeholder="key">
+        <input type="text" class="param-value" placeholder="value">
+        <button class="remove-param" title="Remove">×</button>
+      `;
+      builderParamsList.appendChild(row);
+    });
+
+    builderParamsList.addEventListener('click', (e) => {
+      if (e.target.classList.contains('remove-param')) {
+        const rows = builderParamsList.querySelectorAll('.param-row');
+        if (rows.length > 1) {
+          e.target.closest('.param-row').remove();
+        } else {
+          // Clear the last row instead of removing it
+          e.target.closest('.param-row').querySelectorAll('input').forEach(i => i.value = '');
+        }
+      }
+    });
+
+    document.getElementById('build-url-btn').addEventListener('click', () => {
+      const host = builderHost.value.trim();
+      if (!host) {
+        alert('Please enter a host/domain.');
+        return;
+      }
+
+      let url = builderProtocol.value + host;
+      if (builderPort.value.trim()) url += ':' + builderPort.value.trim();
+
+      let path = builderPath.value.trim();
+      if (path && !path.startsWith('/')) path = '/' + path;
+      url += path;
+
+      // Collect query params
+      const params = new URLSearchParams();
+      builderParamsList.querySelectorAll('.param-row').forEach(row => {
+        const key = row.querySelector('.param-key')?.value?.trim();
+        const value = row.querySelector('.param-value')?.value || '';
+        if (key) params.set(key, value);
+      });
+
+      // UTM params
+      const utmFields = [
+        { id: 'utm-source', param: 'utm_source' },
+        { id: 'utm-medium', param: 'utm_medium' },
+        { id: 'utm-campaign', param: 'utm_campaign' },
+        { id: 'utm-term', param: 'utm_term' },
+        { id: 'utm-content', param: 'utm_content' }
+      ];
+      utmFields.forEach(f => {
+        const val = document.getElementById(f.id).value.trim();
+        if (val) params.set(f.param, val);
+      });
+
+      const qs = params.toString();
+      if (qs) url += '?' + qs;
+
+      const fragment = builderFragment.value.trim();
+      if (fragment) url += '#' + fragment;
+
+      builderResultUrl.textContent = url;
+      trackToolUsage('url_tools', 'build');
+    });
+
+    document.getElementById('copy-built-url').addEventListener('click', (e) => {
+      const text = builderResultUrl.textContent;
+      if (text && text !== '—') copyToClipboard(text, e.target);
+    });
+
+    document.getElementById('clear-builder-btn').addEventListener('click', () => {
+      builderProtocol.value = 'https://';
+      builderHost.value = '';
+      builderPort.value = '';
+      builderPath.value = '';
+      builderFragment.value = '';
+      builderResultUrl.textContent = '—';
+      builderParamsList.innerHTML = `
+        <div class="param-row">
+          <input type="text" class="param-key" placeholder="key">
+          <input type="text" class="param-value" placeholder="value">
+          <button class="remove-param" title="Remove">×</button>
+        </div>
+      `;
+      ['utm-source', 'utm-medium', 'utm-campaign', 'utm-term', 'utm-content'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    });
+  </script>
+</body>
+</html>

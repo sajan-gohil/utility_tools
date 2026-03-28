@@ -1,0 +1,41 @@
+{
+  "self_domain": "img.example.com",
+  "site_name": "Image Tools",
+  "site_id": "img-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "PDF Tools", "url": "https://pdf.example.com/" },
+      { "name": "Color Picker", "url": "https://username.github.io/colorpicker/" },
+      { "name": "Base64 Encode/Decode", "url": "https://dev.example.com/base64/" }
+    ],
+    "related_tools": [
+      { "name": "Image Compressor", "url": "/compressor/", "path": "/compressor/" },
+      { "name": "Image Converter", "url": "/converter/", "path": "/converter/" },
+      { "name": "Image Cropper", "url": "/cropper/", "path": "/cropper/" },
+      { "name": "Background Remover", "url": "/bg-remover/", "path": "/bg-remover/" },
+      { "name": "Color Palette Extractor", "url": "/color-palette/", "path": "/color-palette/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Image Compressor", "path": "/compressor/", "description": "Compress images without losing quality" },
+    { "name": "Image Converter", "path": "/converter/", "description": "Convert between PNG, JPG, WebP, AVIF" },
+    { "name": "Image Cropper", "path": "/cropper/", "description": "Crop and resize images online" },
+    { "name": "Background Remover", "path": "/bg-remover/", "description": "Remove image backgrounds automatically" },
+    { "name": "Color Palette Extractor", "path": "/color-palette/", "description": "Extract dominant colors from images" },
+    { "name": "Image to Base64", "path": "/image-base64/", "description": "Convert images to Base64 and back" }
+  ]
+}

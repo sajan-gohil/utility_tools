@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Open Graph Preview Tool — Test Social Media Previews | SEO Tools</title>
+  <meta name="description" content="Free Open Graph preview tool. Fetch and preview how your pages look when shared on Facebook, Twitter/X, WhatsApp, Discord, and Google. Edit tags and test changes.">
+  <meta name="keywords" content="open graph preview, og preview, social media preview, Facebook preview, Twitter Card preview, WhatsApp preview, Discord preview, SERP preview">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://seo.example.com/og-preview/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Open Graph Preview Tool — Test Social Media Previews">
+  <meta property="og:description" content="Preview how your pages look when shared on Facebook, Twitter, WhatsApp, and Discord — free and instant.">
+  <meta property="og:url" content="https://seo.example.com/og-preview/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEO Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open Graph Preview Tool — Test Social Media Previews">
+  <meta name="twitter:description" content="Test how your website appears on social media platforms — free online tool.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Open Graph Preview Tool",
+    "description": "Fetch and preview Open Graph and Twitter Card tags. See how your pages look when shared on Facebook, Twitter, WhatsApp, Discord, and Google.",
+    "url": "https://seo.example.com/og-preview/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .og-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Fetch bar */
+    .fetch-bar { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .fetch-bar input { flex: 1; }
+    .form-control { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.9rem; background: var(--color-bg-alt); color: var(--color-text); transition: border-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .form-control:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+
+    .status-msg { font-size: 0.85rem; margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--border-radius-sm); }
+    .status-msg.loading { background: #eff6ff; color: var(--color-info); }
+    .status-msg.success { background: #f0fdf4; color: var(--color-success); }
+    .status-msg.error { background: #fef2f2; color: var(--color-error); }
+
+    /* Detected tags */
+    .tags-section { margin: var(--space-lg) 0; }
+    .section-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border); }
+    .tag-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .tag-table th { background: var(--color-bg-alt); padding: var(--space-sm) var(--space-md); text-align: left; font-weight: 600; border-bottom: 2px solid var(--color-border); }
+    .tag-table td { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    .tag-table .tag-name { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent-hover); white-space: nowrap; font-weight: 600; }
+    .tag-table .tag-value { font-size: 0.85rem; word-break: break-all; }
+    .tag-table .missing { color: var(--color-text-light); font-style: italic; }
+
+    /* Edit toggle */
+    .edit-toggle { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); font-size: 0.9rem; }
+    .toggle-switch { position: relative; width: 44px; height: 24px; cursor: pointer; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-track { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--color-border); border-radius: 12px; transition: background var(--transition-fast); }
+    .toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform var(--transition-fast); box-shadow: var(--shadow-sm); }
+    .toggle-switch input:checked + .toggle-track { background: var(--color-accent); }
+    .toggle-switch input:checked + .toggle-track::after { transform: translateX(20px); }
+
+    .edit-fields { display: none; }
+    .edit-fields.visible { display: block; }
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .edit-grid .full { grid-column: 1 / -1; }
+    .edit-group { margin-bottom: var(--space-sm); }
+    .edit-group label { display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .edit-group input, .edit-group textarea { width: 100%; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); font-size: 0.85rem; font-family: var(--font-body); }
+    .edit-group input:focus, .edit-group textarea:focus { outline: none; border-color: var(--color-accent); }
+
+    /* Preview tabs */
+    .preview-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .preview-tab { padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border); border-radius: 20px; font-size: 0.8rem; cursor: pointer; background: var(--color-bg); transition: all var(--transition-fast); font-family: var(--font-body); }
+    .preview-tab:hover { border-color: var(--color-accent); }
+    .preview-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+    .preview-panel { display: none; }
+    .preview-panel.active { display: block; }
+
+    /* Facebook preview */
+    .fb-card { background: #fff; border: 1px solid #dadde1; border-radius: 4px; max-width: 500px; overflow: hidden; }
+    .fb-img { width: 100%; height: 200px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; color: #65676b; font-size: 0.9rem; overflow: hidden; }
+    .fb-img img { width: 100%; height: 100%; object-fit: cover; }
+    .fb-body { padding: 10px 12px; background: #f2f3f5; }
+    .fb-domain { font-size: 12px; color: #65676b; text-transform: uppercase; letter-spacing: 0.3px; }
+    .fb-title { font-size: 16px; font-weight: 700; color: #1c1e21; line-height: 1.4; margin: 4px 0 3px; }
+    .fb-desc { font-size: 14px; color: #65676b; line-height: 1.4; }
+
+    /* Twitter preview */
+    .tw-card { background: #fff; border: 1px solid #cfd9de; border-radius: 16px; max-width: 500px; overflow: hidden; }
+    .tw-img { width: 100%; height: 200px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; color: #536471; overflow: hidden; }
+    .tw-img img { width: 100%; height: 100%; object-fit: cover; }
+    .tw-body { padding: 12px; }
+    .tw-domain { font-size: 13px; color: #536471; display: flex; align-items: center; gap: 4px; }
+    .tw-title { font-size: 15px; font-weight: 700; color: #0f1419; line-height: 1.3; margin: 2px 0; }
+    .tw-desc { font-size: 15px; color: #536471; line-height: 1.3; }
+
+    /* WhatsApp preview */
+    .wa-card { background: #fff; border: 1px solid #e2e5de; border-radius: 8px; max-width: 340px; overflow: hidden; border-left: 4px solid #25d366; }
+    .wa-img { width: 100%; height: 140px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .wa-img img { width: 100%; height: 100%; object-fit: cover; }
+    .wa-body { padding: 8px 12px; }
+    .wa-title { font-size: 14px; font-weight: 600; color: #111b21; line-height: 1.3; }
+    .wa-desc { font-size: 13px; color: #667781; line-height: 1.3; margin-top: 2px; }
+    .wa-domain { font-size: 12px; color: #667781; margin-top: 4px; opacity: 0.8; }
+
+    /* Discord preview */
+    .dc-card { background: #2f3136; border-left: 4px solid #5865f2; border-radius: 4px; max-width: 500px; padding: 12px; }
+    .dc-domain { font-size: 12px; color: #b5bac1; margin-bottom: 4px; }
+    .dc-title { font-size: 16px; font-weight: 700; color: #00aff4; line-height: 1.3; margin-bottom: 4px; }
+    .dc-desc { font-size: 14px; color: #dcddde; line-height: 1.4; margin-bottom: 8px; }
+    .dc-img { width: 100%; max-width: 400px; height: 160px; background: #40444b; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .dc-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Google SERP preview */
+    .serp-card { max-width: 600px; font-family: Arial, sans-serif; }
+    .serp-url-row { font-size: 14px; color: #202124; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .serp-favicon { width: 28px; height: 28px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .serp-domain-text { font-size: 12px; color: #4d5156; }
+    .serp-title-link { font-size: 20px; color: #1a0dab; line-height: 1.3; cursor: pointer; margin-bottom: 4px; }
+    .serp-title-link:hover { text-decoration: underline; }
+    .serp-desc-text { font-size: 14px; color: #4d5156; line-height: 1.58; }
+
+    .action-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .fetch-bar { flex-direction: column; }
+      .edit-grid { grid-template-columns: 1fr; }
+      .preview-tabs { gap: var(--space-xs); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="SEO Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="SEO Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/meta-tag/">Meta Tags</a></li>
+          <li><a href="/og-preview/" class="active">OG Preview</a></li>
+          <li><a href="/sitemap-gen/">Sitemap</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">SEO Tools</a></li>
+          <li aria-current="page">OG Preview Tool</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Open Graph Preview Tool</h1>
+      <p class="hero-desc">Fetch and preview how your pages look when shared on Facebook, Twitter/X, WhatsApp, Discord, and Google Search.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="og-tool" id="og-tool">
+
+        <!-- Fetch URL bar -->
+        <div class="fetch-bar">
+          <input type="url" class="form-control" id="url-input" placeholder="https://example.com/page/">
+          <button class="btn btn-primary" id="fetch-btn">Fetch OG Tags</button>
+        </div>
+
+        <div id="status-msg" class="status-msg" style="display:none;"></div>
+
+        <!-- Edit toggle -->
+        <div class="edit-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="edit-toggle">
+            <span class="toggle-track"></span>
+          </label>
+          <span>Edit manually</span>
+        </div>
+
+        <!-- Manual edit fields -->
+        <div class="edit-fields" id="edit-fields">
+          <div class="edit-grid">
+            <div class="edit-group full">
+              <label>og:title</label>
+              <input type="text" id="edit-og-title" placeholder="Page Title">
+            </div>
+            <div class="edit-group full">
+              <label>og:description</label>
+              <textarea id="edit-og-desc" rows="2" placeholder="Page description"></textarea>
+            </div>
+            <div class="edit-group full">
+              <label>og:image (URL)</label>
+              <input type="url" id="edit-og-image" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="edit-group">
+              <label>og:url</label>
+              <input type="url" id="edit-og-url" placeholder="https://example.com/page/">
+            </div>
+            <div class="edit-group">
+              <label>og:site_name</label>
+              <input type="text" id="edit-og-sitename" placeholder="My Website">
+            </div>
+            <div class="edit-group">
+              <label>twitter:card</label>
+              <input type="text" id="edit-tw-card" placeholder="summary_large_image">
+            </div>
+            <div class="edit-group">
+              <label>twitter:title (defaults to og:title)</label>
+              <input type="text" id="edit-tw-title" placeholder="">
+            </div>
+            <div class="edit-group full">
+              <label>twitter:description (defaults to og:description)</label>
+              <textarea id="edit-tw-desc" rows="2" placeholder=""></textarea>
+            </div>
+            <div class="edit-group full">
+              <label>twitter:image (defaults to og:image)</label>
+              <input type="url" id="edit-tw-image" placeholder="">
+            </div>
+            <div class="edit-group full">
+              <label>Page &lt;title&gt;</label>
+              <input type="text" id="edit-page-title" placeholder="Page Title — Brand">
+            </div>
+            <div class="edit-group full">
+              <label>meta description</label>
+              <textarea id="edit-meta-desc" rows="2" placeholder="Page meta description"></textarea>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-outline btn-sm" id="update-preview-btn">Update Previews</button>
+          </div>
+        </div>
+
+        <!-- Detected Tags Table -->
+        <div class="tags-section" id="tags-section" style="display:none;">
+          <h3 class="section-title">Detected Tags</h3>
+          <div style="overflow-x:auto;">
+            <table class="tag-table" id="tag-table">
+              <thead><tr><th>Tag</th><th>Value</th></tr></thead>
+              <tbody id="tag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Preview Tabs -->
+        <h3 class="section-title" style="margin-top:var(--space-xl);">Previews</h3>
+        <div class="preview-tabs" id="preview-tabs">
+          <button class="preview-tab active" data-preview="facebook">Facebook</button>
+          <button class="preview-tab" data-preview="twitter">X / Twitter</button>
+          <button class="preview-tab" data-preview="whatsapp">WhatsApp</button>
+          <button class="preview-tab" data-preview="discord">Discord</button>
+          <button class="preview-tab" data-preview="google">Google SERP</button>
+        </div>
+
+        <!-- Facebook Preview -->
+        <div class="preview-panel active" id="panel-facebook">
+          <div class="fb-card">
+            <div class="fb-img" id="fb-img"><span>No image</span></div>
+            <div class="fb-body">
+              <div class="fb-domain" id="fb-domain">EXAMPLE.COM</div>
+              <div class="fb-title" id="fb-title">Page Title</div>
+              <div class="fb-desc" id="fb-desc">Page description will appear here</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Twitter Preview -->
+        <div class="preview-panel" id="panel-twitter">
+          <div class="tw-card">
+            <div class="tw-img" id="tw-img"><span>No image</span></div>
+            <div class="tw-body">
+              <div class="tw-title" id="tw-title">Page Title</div>
+              <div class="tw-desc" id="tw-desc">Page description</div>
+              <div class="tw-domain" id="tw-domain">🔗 example.com</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Preview -->
+        <div class="preview-panel" id="panel-whatsapp">
+          <div class="wa-card">
+            <div class="wa-img" id="wa-img"><span style="color:#667781;font-size:0.85rem;">No image</span></div>
+            <div class="wa-body">
+              <div class="wa-title" id="wa-title">Page Title</div>
+              <div class="wa-desc" id="wa-desc">Page description</div>
+              <div class="wa-domain" id="wa-domain">example.com</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discord Preview -->
+        <div class="preview-panel" id="panel-discord">
+          <div class="dc-card">
+            <div class="dc-domain" id="dc-domain">example.com</div>
+            <div class="dc-title" id="dc-title">Page Title</div>
+            <div class="dc-desc" id="dc-desc">Page description will appear here</div>
+            <div class="dc-img" id="dc-img"><span style="color:#b5bac1;font-size:0.85rem;">No image</span></div>
+          </div>
+        </div>
+
+        <!-- Google Preview -->
+        <div class="preview-panel" id="panel-google">
+          <div class="serp-card">
+            <div class="serp-url-row">
+              <span class="serp-favicon">🌐</span>
+              <div>
+                <div id="serp-domain" style="font-size:14px;color:#202124;">example.com</div>
+                <div class="serp-domain-text" id="serp-url">https://example.com/page/</div>
+              </div>
+            </div>
+            <div class="serp-title-link" id="serp-title">Page Title — Brand Name</div>
+            <div class="serp-desc-text" id="serp-desc">Page meta description will appear here in search results.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is Open Graph?</h2>
+        <p><strong>Open Graph (OG)</strong> is a protocol created by Facebook that allows web pages to control how they appear when shared on social media platforms. When someone shares a link on Facebook, Twitter, WhatsApp, Discord, LinkedIn, or Slack, these platforms read the Open Graph meta tags to display a rich preview with a title, description, and image.</p>
+
+        <h3>Essential Open Graph Tags</h3>
+        <table class="data-table">
+          <thead><tr><th>Tag</th><th>Purpose</th><th>Recommended</th></tr></thead>
+          <tbody>
+            <tr><td><code>og:title</code></td><td>Title shown in the share card</td><td>Yes (required)</td></tr>
+            <tr><td><code>og:description</code></td><td>Description text below the title</td><td>Yes (required)</td></tr>
+            <tr><td><code>og:image</code></td><td>Preview image URL</td><td>Yes (required)</td></tr>
+            <tr><td><code>og:url</code></td><td>Canonical URL of the page</td><td>Yes</td></tr>
+            <tr><td><code>og:type</code></td><td>Content type (website, article, etc.)</td><td>Yes</td></tr>
+            <tr><td><code>og:site_name</code></td><td>Name of the website</td><td>Recommended</td></tr>
+            <tr><td><code>og:locale</code></td><td>Language locale (e.g., en_US)</td><td>Optional</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Twitter Card Tags</h3>
+        <p>Twitter (X) uses its own tags (<code>twitter:card</code>, <code>twitter:title</code>, etc.) but falls back to Open Graph tags when Twitter-specific tags are absent. The <code>twitter:card</code> tag is required and has no OG equivalent — it controls the card layout (summary, summary_large_image, app, or player).</p>
+
+        <h3>Recommended Image Dimensions</h3>
+        <ul>
+          <li><strong>Facebook:</strong> 1200 × 630 pixels (1.91:1 ratio)</li>
+          <li><strong>Twitter Large Image:</strong> 1200 × 628 pixels</li>
+          <li><strong>Twitter Summary:</strong> 144 × 144 pixels (1:1 ratio)</li>
+          <li><strong>LinkedIn:</strong> 1200 × 627 pixels</li>
+          <li><strong>WhatsApp:</strong> 300 × 200 pixels minimum</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Why doesn't my preview show an image?</button>
+          <div class="faq-answer">
+            <p>Make sure your <code>og:image</code> tag contains an <strong>absolute URL</strong> (starting with https://). The image must be publicly accessible. Recommended size is 1200×630 pixels. Also check that the image URL doesn't have CORS restrictions or redirect loops.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How does this tool fetch page data?</button>
+          <div class="faq-answer">
+            <p>This tool uses the <strong>allorigins.win</strong> CORS proxy to fetch your page's HTML. It then parses the <code>&lt;meta&gt;</code> tags and <code>&lt;title&gt;</code> from the response. No data is stored — everything happens in your browser.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Facebook still shows old preview after I updated my tags?</button>
+          <div class="faq-answer">
+            <p>Facebook caches Open Graph data. Use the <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> to force a re-scrape. Click "Scrape Again" to clear the cache and load your updated tags.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do I need both Open Graph and Twitter Card tags?</button>
+          <div class="faq-answer">
+            <p>Twitter falls back to OG tags if Twitter-specific tags are missing. However, the <code>twitter:card</code> type tag has no OG equivalent, so you should always include at least <code>twitter:card</code>. For best results, include both sets.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I test pages that require login?</button>
+          <div class="faq-answer">
+            <p>No. This tool (and social media crawlers) can only access <strong>publicly available pages</strong>. Pages behind login walls, paywalls, or IP restrictions cannot be fetched. Use the "Edit manually" mode to test hypothetical tag values without fetching.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/ip-lookup/">IP Address Lookup</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/html-formatter/">HTML Formatter</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online SEO tools. Preview Open Graph tags, generate meta tags, sitemaps, and more.</p>
+        <p class="footer-privacy">🔒 All processing happens in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SEO Tools</h4>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/ip-lookup/">IP Lookup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://dev.example.com/">Dev Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       OPEN GRAPH PREVIEW TOOL LOGIC
+       ================================================================ */
+
+    const urlInput = document.getElementById('url-input');
+    const fetchBtn = document.getElementById('fetch-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const tagsSection = document.getElementById('tags-section');
+    const tagTbody = document.getElementById('tag-tbody');
+    const editToggle = document.getElementById('edit-toggle');
+    const editFields = document.getElementById('edit-fields');
+    const updatePreviewBtn = document.getElementById('update-preview-btn');
+
+    // Current tag data
+    let tagData = {
+      'og:title': '', 'og:description': '', 'og:image': '', 'og:url': '',
+      'og:type': '', 'og:site_name': '', 'og:locale': '',
+      'twitter:card': '', 'twitter:title': '', 'twitter:description': '', 'twitter:image': '',
+      'twitter:site': '', 'twitter:creator': '',
+      'title': '', 'description': ''
+    };
+
+    // ── Escape HTML ──
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    // ── Extract domain ──
+    function extractDomain(url) {
+      try { return new URL(url).hostname; } catch { return 'example.com'; }
+    }
+
+    // ── Show status ──
+    function showStatus(msg, type) {
+      statusMsg.textContent = msg;
+      statusMsg.className = 'status-msg ' + type;
+      statusMsg.style.display = '';
+    }
+    function hideStatus() { statusMsg.style.display = 'none'; }
+
+    // ── Fetch OG Tags ──
+    fetchBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) { showStatus('Please enter a URL.', 'error'); return; }
+      if (!url.startsWith('http')) { showStatus('URL must start with http:// or https://', 'error'); return; }
+
+      showStatus('Fetching page...', 'loading');
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = 'Fetching...';
+
+      try {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+        const resp = await fetch(proxyUrl);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const html = await resp.text();
+
+        // Parse HTML
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        // Reset
+        Object.keys(tagData).forEach(k => tagData[k] = '');
+
+        // Extract title
+        const titleEl = doc.querySelector('title');
+        if (titleEl) tagData['title'] = titleEl.textContent.trim();
+
+        // Extract meta tags
+        doc.querySelectorAll('meta').forEach(meta => {
+          const prop = meta.getAttribute('property') || meta.getAttribute('name') || '';
+          const content = meta.getAttribute('content') || '';
+
+          if (prop === 'og:title') tagData['og:title'] = content;
+          else if (prop === 'og:description') tagData['og:description'] = content;
+          else if (prop === 'og:image') tagData['og:image'] = content;
+          else if (prop === 'og:url') tagData['og:url'] = content;
+          else if (prop === 'og:type') tagData['og:type'] = content;
+          else if (prop === 'og:site_name') tagData['og:site_name'] = content;
+          else if (prop === 'og:locale') tagData['og:locale'] = content;
+          else if (prop === 'twitter:card') tagData['twitter:card'] = content;
+          else if (prop === 'twitter:title') tagData['twitter:title'] = content;
+          else if (prop === 'twitter:description') tagData['twitter:description'] = content;
+          else if (prop === 'twitter:image') tagData['twitter:image'] = content;
+          else if (prop === 'twitter:site') tagData['twitter:site'] = content;
+          else if (prop === 'twitter:creator') tagData['twitter:creator'] = content;
+          else if (prop === 'description') tagData['description'] = content;
+        });
+
+        if (!tagData['og:url']) tagData['og:url'] = url;
+
+        showStatus(`Successfully fetched tags from ${extractDomain(url)}`, 'success');
+        populateTagTable();
+        populateEditFields();
+        updatePreviews();
+        trackToolUsage('og_preview', 'fetch');
+      } catch (err) {
+        showStatus(`Failed to fetch: ${err.message}. The URL may be unreachable or block proxied requests.`, 'error');
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = 'Fetch OG Tags';
+      }
+    });
+
+    // Allow Enter key
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') fetchBtn.click();
+    });
+
+    // ── Populate tag table ──
+    function populateTagTable() {
+      tagsSection.style.display = '';
+      const importantTags = [
+        'og:title', 'og:description', 'og:image', 'og:url', 'og:type', 'og:site_name', 'og:locale',
+        'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:site',
+        'title', 'description'
+      ];
+
+      tagTbody.innerHTML = importantTags.map(tag => {
+        const val = tagData[tag];
+        const display = val
+          ? (val.length > 200 ? esc(val.slice(0, 200)) + '...' : esc(val))
+          : '<span class="missing">Not set</span>';
+        return `<tr><td class="tag-name">${esc(tag)}</td><td class="tag-value">${display}</td></tr>`;
+      }).join('');
+    }
+
+    // ── Populate edit fields ──
+    function populateEditFields() {
+      document.getElementById('edit-og-title').value = tagData['og:title'];
+      document.getElementById('edit-og-desc').value = tagData['og:description'];
+      document.getElementById('edit-og-image').value = tagData['og:image'];
+      document.getElementById('edit-og-url').value = tagData['og:url'];
+      document.getElementById('edit-og-sitename').value = tagData['og:site_name'];
+      document.getElementById('edit-tw-card').value = tagData['twitter:card'];
+      document.getElementById('edit-tw-title').value = tagData['twitter:title'];
+      document.getElementById('edit-tw-desc').value = tagData['twitter:description'];
+      document.getElementById('edit-tw-image').value = tagData['twitter:image'];
+      document.getElementById('edit-page-title').value = tagData['title'];
+      document.getElementById('edit-meta-desc').value = tagData['description'];
+    }
+
+    // ── Read from edit fields ──
+    function readEditFields() {
+      tagData['og:title'] = document.getElementById('edit-og-title').value.trim();
+      tagData['og:description'] = document.getElementById('edit-og-desc').value.trim();
+      tagData['og:image'] = document.getElementById('edit-og-image').value.trim();
+      tagData['og:url'] = document.getElementById('edit-og-url').value.trim();
+      tagData['og:site_name'] = document.getElementById('edit-og-sitename').value.trim();
+      tagData['twitter:card'] = document.getElementById('edit-tw-card').value.trim();
+      tagData['twitter:title'] = document.getElementById('edit-tw-title').value.trim();
+      tagData['twitter:description'] = document.getElementById('edit-tw-desc').value.trim();
+      tagData['twitter:image'] = document.getElementById('edit-tw-image').value.trim();
+      tagData['title'] = document.getElementById('edit-page-title').value.trim();
+      tagData['description'] = document.getElementById('edit-meta-desc').value.trim();
+    }
+
+    // ── Edit toggle ──
+    editToggle.addEventListener('change', () => {
+      editFields.classList.toggle('visible', editToggle.checked);
+    });
+
+    // ── Update previews from edit fields ──
+    updatePreviewBtn.addEventListener('click', () => {
+      readEditFields();
+      populateTagTable();
+      updatePreviews();
+      trackToolUsage('og_preview', 'manual_edit');
+    });
+
+    // ── Preview tab switching ──
+    document.getElementById('preview-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.preview-tab');
+      if (!tab) return;
+      document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.preview-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.preview).classList.add('active');
+    });
+
+    // ── Update all previews ──
+    function updatePreviews() {
+      const title = tagData['og:title'] || tagData['title'] || 'Untitled Page';
+      const desc = tagData['og:description'] || tagData['description'] || '';
+      const image = tagData['og:image'] || '';
+      const url = tagData['og:url'] || '';
+      const siteName = tagData['og:site_name'] || '';
+      const domain = url ? extractDomain(url) : 'example.com';
+
+      const twTitle = tagData['twitter:title'] || title;
+      const twDesc = tagData['twitter:description'] || desc;
+      const twImage = tagData['twitter:image'] || image;
+
+      const pageTitle = tagData['title'] || title;
+      const metaDesc = tagData['description'] || desc;
+
+      // Facebook
+      document.getElementById('fb-title').textContent = title;
+      document.getElementById('fb-desc').textContent = desc || 'No description';
+      document.getElementById('fb-domain').textContent = domain.toUpperCase();
+      setImagePreview('fb-img', image);
+
+      // Twitter
+      document.getElementById('tw-title').textContent = twTitle;
+      document.getElementById('tw-desc').textContent = twDesc || 'No description';
+      document.getElementById('tw-domain').textContent = '🔗 ' + domain;
+      setImagePreview('tw-img', twImage);
+
+      // WhatsApp
+      document.getElementById('wa-title').textContent = title;
+      document.getElementById('wa-desc').textContent = desc || '';
+      document.getElementById('wa-domain').textContent = domain;
+      setImagePreview('wa-img', image);
+
+      // Discord
+      document.getElementById('dc-domain').textContent = siteName || domain;
+      document.getElementById('dc-title').textContent = title;
+      document.getElementById('dc-desc').textContent = desc || 'No description';
+      setImagePreview('dc-img', image);
+
+      // Google SERP
+      document.getElementById('serp-domain').textContent = domain;
+      document.getElementById('serp-url').textContent = url || 'https://example.com/';
+      document.getElementById('serp-title').textContent = pageTitle;
+      document.getElementById('serp-desc').textContent = metaDesc || 'No meta description set.';
+    }
+
+    function setImagePreview(elementId, imageUrl) {
+      const el = document.getElementById(elementId);
+      if (imageUrl) {
+        el.innerHTML = `<img src="${esc(imageUrl)}" alt="Preview" onerror="this.parentElement.innerHTML='<span>Image failed to load</span>'">`;
+      } else {
+        el.innerHTML = '<span>No image</span>';
+      }
+    }
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Initial ──
+    trackToolUsage('og_preview', 'load');
+  </script>
+</body>
+</html>

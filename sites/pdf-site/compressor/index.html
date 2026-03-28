@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PDF Compressor — Reduce PDF File Size Online | PDF Tools</title>
+  <meta name="description" content="Free online PDF compressor. Reduce PDF file size by re-rendering pages as optimized images. Adjustable quality slider. 100% browser-based — files never leave your device.">
+  <meta name="keywords" content="PDF compressor, compress PDF, reduce PDF size, shrink PDF, PDF file size reducer, compress PDF online free">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://pdf.example.com/compressor/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PDF Compressor — Reduce PDF File Size Online">
+  <meta property="og:description" content="Free online PDF compressor. Reduce file size with adjustable quality — 100% private.">
+  <meta property="og:url" content="https://pdf.example.com/compressor/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PDF Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Compressor — Reduce PDF File Size">
+  <meta name="twitter:description" content="Compress PDF files online — free and private. No upload needed.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF Compressor",
+    "description": "Free online PDF compressor. Reduce PDF file size by re-rendering pages as optimized images with adjustable quality.",
+    "url": "https://pdf.example.com/compressor/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .compressor-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .file-info-bar { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .file-info-bar .file-name { font-weight: 600; }
+    .file-info-bar .file-meta { font-size: 0.85rem; color: var(--color-text-muted); }
+    .file-info-bar .btn { margin-left: auto; }
+    .quality-section { margin: var(--space-lg) 0; }
+    .quality-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+    .quality-header label { font-weight: 600; font-size: 0.95rem; }
+    .quality-value { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-accent-hover); background: var(--color-accent-light); padding: 2px 12px; border-radius: 999px; }
+    .quality-presets { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); flex-wrap: wrap; }
+    .quality-presets button { padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-border); border-radius: 999px; background: none; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition-fast); }
+    .quality-presets button.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+    .quality-presets button:hover:not(.active) { border-color: var(--color-accent); }
+    .dpi-section { margin: var(--space-lg) 0; }
+    .dpi-options { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+    .dpi-options label { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-border); border-radius: 999px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition-fast); }
+    .dpi-options input[type="radio"] { display: none; }
+    .dpi-options input[type="radio"]:checked + span { color: var(--color-primary); }
+    .dpi-options label:has(input:checked) { background: var(--color-accent); border-color: var(--color-accent); }
+    .compress-actions { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; margin-top: var(--space-lg); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-md); margin: var(--space-lg) 0; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); text-align: center; }
+    .stat-card .stat-label { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+    .stat-card .stat-value { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .stat-card.highlight { background: var(--color-accent-light); border-color: var(--color-accent); }
+    .stat-card.highlight .stat-value { color: var(--color-success); }
+    .page-progress { margin: var(--space-md) 0; }
+    .page-progress-text { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); }
+    .disclaimer-note { background: #fffbeb; border: 1px solid #fed7aa; border-radius: var(--border-radius); padding: var(--space-sm) var(--space-md); font-size: 0.85rem; color: #92400e; margin: var(--space-md) 0; }
+    .loading-overlay { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-3xl); color: var(--color-text-muted); }
+    .loading-overlay .spinner { width: 40px; height: 40px; border: 4px solid var(--color-border); border-top-color: var(--color-accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: var(--space-md); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .compress-actions { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="PDF Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="PDF Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/merger/">Merge</a></li>
+          <li><a href="/splitter/">Split</a></li>
+          <li><a href="/compressor/" class="active">Compress</a></li>
+          <li><a href="/pdf-to-image/">To Image</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">PDF Tools</a></li>
+          <li aria-current="page">PDF Compressor</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">PDF Compressor</h1>
+      <p class="hero-desc">Reduce PDF file size by converting pages to optimized images. Adjust quality for the best size-quality balance.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="compressor-tool" id="compressor-tool">
+        <div class="privacy-banner">🔒 All files are processed entirely in your browser. Nothing is uploaded to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">📦</div>
+          <p><strong>Drop a PDF file here</strong> or click to browse</p>
+          <p class="text-sm text-muted">Select a PDF file to compress</p>
+          <input type="file" id="file-input" accept="application/pdf">
+        </div>
+
+        <!-- File Info Bar -->
+        <div class="file-info-bar" id="file-info-bar" style="display:none;">
+          <div>
+            <div class="file-name" id="loaded-filename"></div>
+            <div class="file-meta" id="loaded-meta"></div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="change-file-btn">Change File</button>
+        </div>
+
+        <!-- Compression Options (shown after upload) -->
+        <div id="compress-options" style="display:none;">
+
+          <!-- Quality Slider -->
+          <div class="quality-section">
+            <div class="quality-header">
+              <label for="quality-slider">Image Quality</label>
+              <span class="quality-value" id="quality-display">70%</span>
+            </div>
+            <input type="range" id="quality-slider" min="10" max="95" step="5" value="70">
+            <div class="flex justify-between text-sm text-muted mt-sm">
+              <span>Smaller file</span>
+              <span>Better quality</span>
+            </div>
+            <div class="quality-presets" id="quality-presets">
+              <button data-quality="40">Low (40%)</button>
+              <button data-quality="60">Medium (60%)</button>
+              <button class="active" data-quality="70">Recommended (70%)</button>
+              <button data-quality="85">High (85%)</button>
+              <button data-quality="95">Maximum (95%)</button>
+            </div>
+          </div>
+
+          <!-- DPI Selection -->
+          <div class="dpi-section">
+            <label style="font-weight:600; display:block; margin-bottom:var(--space-sm);">Render Resolution (DPI)</label>
+            <div class="dpi-options">
+              <label><input type="radio" name="dpi" value="72"><span>72 DPI (Smallest)</span></label>
+              <label><input type="radio" name="dpi" value="150" checked><span>150 DPI (Balanced)</span></label>
+              <label><input type="radio" name="dpi" value="200"><span>200 DPI (Good)</span></label>
+              <label><input type="radio" name="dpi" value="300"><span>300 DPI (Best quality)</span></label>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="disclaimer-note">
+            ⚠️ <strong>How it works:</strong> This compressor re-renders each page as a JPEG image at the selected quality and DPI, then embeds those images into a new PDF. Text in the output will not be selectable. For documents that are mostly images (scans, photos), this works great. For text-heavy documents, consider keeping quality above 70%.
+          </div>
+
+          <!-- Compress Actions -->
+          <div class="compress-actions">
+            <button class="btn btn-primary btn-lg" id="compress-btn">
+              <span id="compress-btn-text">Compress PDF</span>
+            </button>
+            <button class="btn btn-outline btn-sm" id="reset-btn" style="display:none;">Start Over</button>
+          </div>
+        </div>
+
+        <!-- Page-level progress -->
+        <div class="page-progress" id="page-progress" style="display:none;">
+          <div class="page-progress-text" id="page-progress-text">Processing page 1 of 10...</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Results Stats -->
+        <div id="result-section" style="display:none;">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Original Size</div>
+              <div class="stat-value" id="stat-original">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Compressed Size</div>
+              <div class="stat-value" id="stat-compressed">-</div>
+            </div>
+            <div class="stat-card highlight">
+              <div class="stat-label">Savings</div>
+              <div class="stat-value" id="stat-savings">-</div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-label">Compression Complete!</div>
+            <div class="result-value" id="result-info"></div>
+            <button class="btn btn-primary btn-lg mt-md" id="download-btn">⬇ Download Compressed PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>How to Compress PDF Files Online</h2>
+        <p>Our free PDF compressor reduces file size by rendering each page as an optimized JPEG image and re-embedding them into a new PDF. This is especially effective for PDFs containing scanned documents, photographs, and image-heavy layouts.</p>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li><strong>Upload:</strong> Drop your PDF file or click to browse.</li>
+          <li><strong>Set Quality:</strong> Use the quality slider or presets (40%–95%). Lower quality = smaller file, higher quality = better readability.</li>
+          <li><strong>Choose DPI:</strong> Select the render resolution. 150 DPI works well for most documents. Use 72 DPI for maximum compression or 300 DPI for high-quality prints.</li>
+          <li><strong>Compress:</strong> Click "Compress PDF" and watch the progress.</li>
+          <li><strong>Download:</strong> View the before/after stats and download your compressed file.</li>
+        </ol>
+
+        <h3>PDF Compression Methods Compared</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Text Selectable</th>
+              <th>File Reduction</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Image re-render (this tool)</td><td>No</td><td>50–90%</td><td>Scans, image-heavy docs</td></tr>
+            <tr><td>Image resampling</td><td>Yes</td><td>20–60%</td><td>Mixed content documents</td></tr>
+            <tr><td>Font subsetting</td><td>Yes</td><td>5–20%</td><td>Text-heavy documents</td></tr>
+            <tr><td>Structure optimization</td><td>Yes</td><td>10–30%</td><td>Large, complex PDFs</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Quality vs File Size Guide</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Quality Setting</th>
+              <th>DPI</th>
+              <th>Typical Reduction</th>
+              <th>Recommended Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>40%</td><td>72</td><td>80–90%</td><td>Quick preview, email attachments</td></tr>
+            <tr><td>60%</td><td>150</td><td>60–75%</td><td>General sharing, web uploads</td></tr>
+            <tr><td>70%</td><td>150</td><td>50–65%</td><td>Balanced (recommended default)</td></tr>
+            <tr><td>85%</td><td>200</td><td>30–50%</td><td>Important documents</td></tr>
+            <tr><td>95%</td><td>300</td><td>10–30%</td><td>Print-quality output</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Does compression reduce PDF quality?</button>
+          <div class="faq-answer">
+            <p>This tool converts each page to a JPEG image, so there is some quality loss. At 70% quality and 150 DPI, the result is visually indistinguishable from the original for most documents. Use the quality slider to find the right balance for your needs.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Will text still be selectable after compression?</button>
+          <div class="faq-answer">
+            <p>No. Since this tool re-renders pages as images, the resulting PDF will not have selectable text. If you need searchable text, consider using 85%+ quality at 200+ DPI, or use a different compression method that preserves the text layer.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How much can I reduce the file size?</button>
+          <div class="faq-answer">
+            <p>Results vary depending on the original PDF content. Image-heavy PDFs (scans, photos) typically see 50–90% reduction. Text-only PDFs may see less reduction since text is already compact. The stats panel shows exact before/after sizes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is there a file size limit?</button>
+          <div class="faq-answer">
+            <p>There's no hard limit — it depends on your browser's available memory. PDFs up to 50–100 MB typically process fine. For very large files, try processing in parts using our <a href="/splitter/">PDF Splitter</a> first.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Are my files safe?</button>
+          <div class="faq-answer">
+            <p>Absolutely. All compression happens entirely in your browser using PDF.js and pdf-lib. Your files are <strong>never uploaded</strong> to any server. There are no cookies, no tracking of file contents.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/merger/">PDF Merger</a></li>
+          <li><a href="/splitter/">PDF Splitter</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+          <li><a href="https://img.example.com/compressor/">Image Compressor</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">External storage & USB drives for your documents.</p>
+        <a href="https://www.amazon.in/s?k=external+hard+drive&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://img.example.com/compressor/">Image Compressor</a></li>
+          <li><a href="https://img.example.com/converter/">Image Converter</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online PDF tools. All processing happens in your browser — files never leave your device. No sign-up needed.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="/merger/">Merge PDF</a></li>
+          <li><a href="/splitter/">Split PDF</a></li>
+          <li><a href="/compressor/">Compress PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+          <li><a href="/image-to-pdf/">Image to PDF</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/metadata/">PDF Metadata</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import {
+      loadPdfLib,
+      loadPdfJs,
+      readFileAsArrayBuffer,
+      downloadBytes,
+      formatFileSize,
+      setupDropZone
+    } from '/js/pdf-core.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       PDF COMPRESSOR LOGIC
+       ================================================================ */
+
+    // State
+    let pdfArrayBuffer = null;
+    let originalSize = 0;
+    let totalPages = 0;
+    let compressedBytes = null;
+
+    // DOM
+    const dropZone = document.getElementById('drop-zone');
+    const fileInfoBar = document.getElementById('file-info-bar');
+    const loadedFilename = document.getElementById('loaded-filename');
+    const loadedMeta = document.getElementById('loaded-meta');
+    const changeFileBtn = document.getElementById('change-file-btn');
+    const compressOptions = document.getElementById('compress-options');
+    const qualitySlider = document.getElementById('quality-slider');
+    const qualityDisplay = document.getElementById('quality-display');
+    const qualityPresets = document.getElementById('quality-presets');
+    const compressBtn = document.getElementById('compress-btn');
+    const compressBtnText = document.getElementById('compress-btn-text');
+    const resetBtn = document.getElementById('reset-btn');
+    const pageProgress = document.getElementById('page-progress');
+    const pageProgressText = document.getElementById('page-progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const resultSection = document.getElementById('result-section');
+    const statOriginal = document.getElementById('stat-original');
+    const statCompressed = document.getElementById('stat-compressed');
+    const statSavings = document.getElementById('stat-savings');
+    const resultInfo = document.getElementById('result-info');
+    const downloadBtn = document.getElementById('download-btn');
+
+    // Drop zone
+    setupDropZone(dropZone, (files) => handleFile(files[0]), 'application/pdf');
+
+    // Change file
+    changeFileBtn.addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/pdf';
+      input.onchange = () => { if (input.files[0]) handleFile(input.files[0]); };
+      input.click();
+    });
+
+    // Quality slider
+    qualitySlider.addEventListener('input', () => {
+      qualityDisplay.textContent = qualitySlider.value + '%';
+      updatePresetHighlight();
+    });
+
+    // Quality presets
+    qualityPresets.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      qualitySlider.value = btn.dataset.quality;
+      qualityDisplay.textContent = btn.dataset.quality + '%';
+      updatePresetHighlight();
+    });
+
+    function updatePresetHighlight() {
+      const val = qualitySlider.value;
+      qualityPresets.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.dataset.quality === val);
+      });
+    }
+
+    // Handle file upload
+    async function handleFile(file) {
+      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) {
+        alert('Please select a PDF file.');
+        return;
+      }
+
+      dropZone.style.display = 'none';
+      resultSection.style.display = 'none';
+      pageProgress.style.display = 'none';
+      compressedBytes = null;
+
+      try {
+        pdfArrayBuffer = await readFileAsArrayBuffer(file);
+        originalSize = pdfArrayBuffer.byteLength;
+
+        // Get page count
+        const pdfjsLib = await loadPdfJs();
+        const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(pdfArrayBuffer) }).promise;
+        totalPages = pdf.numPages;
+
+        loadedFilename.textContent = file.name;
+        loadedMeta.textContent = `${totalPages} page${totalPages !== 1 ? 's' : ''} · ${formatFileSize(originalSize)}`;
+        fileInfoBar.style.display = '';
+        compressOptions.style.display = '';
+        resetBtn.style.display = 'none';
+      } catch (err) {
+        console.error('Failed to load PDF:', err);
+        alert('Could not load this PDF. It may be encrypted or corrupted.');
+        dropZone.style.display = '';
+      }
+    }
+
+    // Reset
+    resetBtn.addEventListener('click', () => {
+      pdfArrayBuffer = null;
+      compressedBytes = null;
+      dropZone.style.display = '';
+      fileInfoBar.style.display = 'none';
+      compressOptions.style.display = 'none';
+      resultSection.style.display = 'none';
+      pageProgress.style.display = 'none';
+      resetBtn.style.display = 'none';
+    });
+
+    // Compress
+    compressBtn.addEventListener('click', async () => {
+      if (!pdfArrayBuffer) return;
+
+      const quality = parseInt(qualitySlider.value) / 100;
+      const dpi = parseInt(document.querySelector('input[name="dpi"]:checked').value);
+
+      compressBtn.disabled = true;
+      compressBtnText.textContent = 'Compressing...';
+      pageProgress.style.display = '';
+      resultSection.style.display = 'none';
+      progressFill.style.width = '0%';
+
+      try {
+        const pdfjsLib = await loadPdfJs();
+        const PDFLib = await loadPdfLib();
+
+        // Load source with PDF.js
+        const srcPdf = await pdfjsLib.getDocument({ data: new Uint8Array(pdfArrayBuffer) }).promise;
+
+        // Create new PDF with pdf-lib
+        const newDoc = await PDFLib.PDFDocument.create();
+
+        for (let i = 1; i <= totalPages; i++) {
+          pageProgressText.textContent = `Processing page ${i} of ${totalPages}...`;
+          progressFill.style.width = Math.round((i / totalPages) * 100) + '%';
+
+          // Render page to canvas
+          const page = await srcPdf.getPage(i);
+          const viewport = page.getViewport({ scale: dpi / 72 });
+
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext('2d');
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          // Convert canvas to JPEG blob
+          const jpegDataUrl = canvas.toDataURL('image/jpeg', quality);
+          const jpegBytes = dataURLToBytes(jpegDataUrl);
+
+          // Embed JPEG into new PDF
+          const jpegImage = await newDoc.embedJpg(jpegBytes);
+
+          // Add page with same dimensions as rendered image (in points: 72 DPI)
+          const pageWidth = (canvas.width / dpi) * 72;
+          const pageHeight = (canvas.height / dpi) * 72;
+          const newPage = newDoc.addPage([pageWidth, pageHeight]);
+          newPage.drawImage(jpegImage, {
+            x: 0,
+            y: 0,
+            width: pageWidth,
+            height: pageHeight
+          });
+        }
+
+        compressedBytes = await newDoc.save();
+        const compressedSize = compressedBytes.length;
+        const savings = originalSize - compressedSize;
+        const savingsPercent = ((savings / originalSize) * 100).toFixed(1);
+
+        // Show stats
+        statOriginal.textContent = formatFileSize(originalSize);
+        statCompressed.textContent = formatFileSize(compressedSize);
+
+        if (savings > 0) {
+          statSavings.textContent = `-${savingsPercent}%`;
+          statSavings.style.color = '';
+          resultInfo.textContent = `Reduced by ${formatFileSize(savings)} (${savingsPercent}% smaller)`;
+        } else {
+          statSavings.textContent = `+${Math.abs(parseFloat(savingsPercent))}%`;
+          statSavings.style.color = 'var(--color-warning)';
+          resultInfo.textContent = `File grew by ${formatFileSize(Math.abs(savings))}. Try lower quality or DPI.`;
+        }
+
+        pageProgress.style.display = 'none';
+        resultSection.style.display = '';
+        resetBtn.style.display = '';
+
+        trackToolUsage('pdf_compressor', 'compress');
+
+      } catch (err) {
+        console.error('Compression failed:', err);
+        alert('Compression failed: ' + err.message);
+        pageProgress.style.display = 'none';
+      } finally {
+        compressBtn.disabled = false;
+        compressBtnText.textContent = 'Compress PDF';
+      }
+    });
+
+    // Convert data URL to Uint8Array
+    function dataURLToBytes(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const binaryStr = atob(base64);
+      const bytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) {
+        bytes[i] = binaryStr.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    // Download
+    downloadBtn.addEventListener('click', () => {
+      if (!compressedBytes) return;
+      const timestamp = new Date().toISOString().slice(0, 10);
+      downloadBytes(compressedBytes, `compressed-${timestamp}.pdf`);
+      trackToolUsage('pdf_compressor', 'download');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+{
+  "self_domain": "example.com",
+  "site_name": "ToolSite",
+  "description": "Free online utility tools",
+  
+  "backlinks": {
+    "primary_links": [
+      { "name": "EMI Calculator", "url": "https://calc.example.com/emi/" },
+      { "name": "PDF Merger", "url": "https://pdf.example.com/merger/" },
+      { "name": "Image Compressor", "url": "https://img.example.com/compressor/" }
+    ],
+    "related_tools": [
+      { "name": "Discount Calculator", "url": "https://tools.example.com/discount/", "path": "/discount/" },
+      { "name": "Unit Converter", "url": "https://tools.example.com/unit/", "path": "/unit/" },
+      { "name": "Word Counter", "url": "https://tools.example.com/wordcount/", "path": "/wordcount/" },
+      { "name": "Password Generator", "url": "https://tools.example.com/password/", "path": "/password/" },
+      { "name": "QR Code Generator", "url": "https://tools.example.com/qr/", "path": "/qr/" }
+    ],
+    "all_tools": [
+      { "name": "EMI Calculator", "url": "https://calc.example.com/emi/" },
+      { "name": "GST Calculator", "url": "https://calc.example.com/gst/" },
+      { "name": "Budget Planner", "url": "https://calc.example.com/budget/" },
+      { "name": "Discount Calculator", "url": "https://tools.example.com/discount/" },
+      { "name": "Unit Converter", "url": "https://tools.example.com/unit/" },
+      { "name": "Currency Converter", "url": "https://tools.example.com/currency/" },
+      { "name": "Word Counter", "url": "https://tools.example.com/wordcount/" },
+      { "name": "Password Generator", "url": "https://tools.example.com/password/" },
+      { "name": "Percentage Calculator", "url": "https://tools.example.com/percent/" },
+      { "name": "Age Calculator", "url": "https://tools.example.com/age/" },
+      { "name": "QR Code Generator", "url": "https://tools.example.com/qr/" },
+      { "name": "Timer / Stopwatch", "url": "https://tools.example.com/timer/" },
+      { "name": "PDF Merger", "url": "https://pdf.example.com/merger/" },
+      { "name": "PDF Splitter", "url": "https://pdf.example.com/splitter/" },
+      { "name": "PDF Compressor", "url": "https://pdf.example.com/compressor/" },
+      { "name": "PDF to Image", "url": "https://pdf.example.com/pdf-to-image/" },
+      { "name": "Image to PDF", "url": "https://pdf.example.com/image-to-pdf/" },
+      { "name": "Rotate PDF", "url": "https://pdf.example.com/rotate/" },
+      { "name": "PDF Metadata Editor", "url": "https://pdf.example.com/metadata/" },
+      { "name": "Image Compressor", "url": "https://img.example.com/compressor/" },
+      { "name": "Image Converter", "url": "https://img.example.com/converter/" },
+      { "name": "Image Cropper", "url": "https://img.example.com/cropper/" },
+      { "name": "Background Remover", "url": "https://img.example.com/bg-remover/" },
+      { "name": "Color Palette Extractor", "url": "https://img.example.com/color-palette/" },
+      { "name": "Image to Base64", "url": "https://img.example.com/image-base64/" },
+      { "name": "JSON Formatter", "url": "https://dev.example.com/json-formatter/" },
+      { "name": "YAML ↔ JSON", "url": "https://dev.example.com/yaml-json/" },
+      { "name": "HTML Formatter", "url": "https://dev.example.com/html-formatter/" },
+      { "name": "CSS ↔ Tailwind", "url": "https://dev.example.com/css-tailwind/" },
+      { "name": "Regex Tester", "url": "https://dev.example.com/regex/" },
+      { "name": "Base64 Encode/Decode", "url": "https://dev.example.com/base64/" },
+      { "name": "Hash Generator", "url": "https://dev.example.com/hash/" },
+      { "name": "URL Encode/Decode", "url": "https://dev.example.com/url-tools/" },
+      { "name": "Text Diff", "url": "https://dev.example.com/diff/" },
+      { "name": "Cron Expression Builder", "url": "https://dev.example.com/cron/" },
+      { "name": "Unix Timestamp Converter", "url": "https://dev.example.com/unix-timestamp/" },
+      { "name": "Text Case Converter", "url": "https://text.example.com/text-case/" },
+      { "name": "Lorem Ipsum Generator", "url": "https://text.example.com/lorem-ipsum/" },
+      { "name": "Markdown to HTML", "url": "https://text.example.com/markdown-html/" },
+      { "name": "Text Repeater", "url": "https://text.example.com/text-repeater/" },
+      { "name": "Scientific Calculator", "url": "https://math.example.com/scientific-calc/" },
+      { "name": "Matrix Calculator", "url": "https://math.example.com/matrix/" },
+      { "name": "Statistics Calculator", "url": "https://math.example.com/statistics/" },
+      { "name": "Meta Tag Generator", "url": "https://seo.example.com/meta-tag/" },
+      { "name": "robots.txt Generator", "url": "https://seo.example.com/robots-txt/" },
+      { "name": "Sitemap Generator", "url": "https://seo.example.com/sitemap-gen/" },
+      { "name": "OG Preview", "url": "https://seo.example.com/og-preview/" },
+      { "name": "IP Lookup", "url": "https://seo.example.com/ip-lookup/" },
+      { "name": "Color Picker", "url": "https://username.github.io/colorpicker/" }
+    ]
+  },
+
+  "affiliate": {
+    "amazon_tag": "placeholder-20",
+    "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k="
+  },
+
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": {
+        "slot_id": "PLACEHOLDER_TOP",
+        "format": "auto"
+      },
+      "after_tool": {
+        "slot_id": "PLACEHOLDER_AFTER",
+        "format": "auto"
+      },
+      "sidebar": {
+        "slot_id": "PLACEHOLDER_SIDEBAR",
+        "width": 300,
+        "height": 250
+      },
+      "before_footer": {
+        "slot_id": "PLACEHOLDER_FOOTER",
+        "format": "auto"
+      }
+    }
+  },
+
+  "analytics": {
+    "ga4_measurement_id": "G-PLACEHOLDER"
+  },
+
+  "worker": {
+    "creators_api_proxy": "https://api-proxy.example.workers.dev"
+  },
+
+  "main_sites": [
+    { "id": "calc-site", "name": "Calculator Tools", "domain": "calc.example.com" },
+    { "id": "tools-site", "name": "General Utils", "domain": "tools.example.com" },
+    { "id": "compare-site", "name": "Compare & Review", "domain": "compare.example.com" },
+    { "id": "specs-site", "name": "Specs & Glossary", "domain": "specs.example.com" },
+    { "id": "deals-site", "name": "Deals & Offers", "domain": "deals.example.com" },
+    { "id": "price-site", "name": "Price Tracker", "domain": "price.example.com" },
+    { "id": "pdf-site", "name": "PDF Tools", "domain": "pdf.example.com" },
+    { "id": "img-site", "name": "Image Tools", "domain": "img.example.com" },
+    { "id": "dev-site", "name": "Developer Tools", "domain": "dev.example.com" },
+    { "id": "text-site", "name": "Text Tools", "domain": "text.example.com" },
+    { "id": "math-site", "name": "Math Tools", "domain": "math.example.com" },
+    { "id": "seo-site", "name": "SEO Tools", "domain": "seo.example.com" },
+    { "id": "github-tools", "name": "Color Picker", "domain": "username.github.io" }
+  ],
+
+  "categories": {
+    "finance": {
+      "name": "Finance Calculators",
+      "icon": "💰",
+      "tools": ["emi", "gst", "budget"]
+    },
+    "general": {
+      "name": "General Utilities",
+      "icon": "🔧",
+      "tools": ["discount", "unit", "currency", "wordcount", "password", "percent", "age", "qr", "timer"]
+    },
+    "comparison": {
+      "name": "Product Comparison",
+      "icon": "📊",
+      "tools": ["phones-under-20000", "phones-under-15000", "phones-under-30000", "laptops-under-50000", "smartwatches-under-10000", "laptops-students", "smart-tv-guide"]
+    },
+    "pdf": {
+      "name": "PDF Tools",
+      "icon": "📄",
+      "tools": ["merger", "splitter", "compressor", "pdf-to-image", "image-to-pdf", "rotate", "metadata"]
+    },
+    "image": {
+      "name": "Image Tools",
+      "icon": "🖼️",
+      "tools": ["compressor", "converter", "cropper", "bg-remover", "color-palette", "image-base64"]
+    },
+    "developer": {
+      "name": "Developer Tools",
+      "icon": "💻",
+      "tools": ["json-formatter", "yaml-json", "html-formatter", "css-tailwind", "regex", "base64", "hash", "url-tools", "diff", "cron", "unix-timestamp"]
+    },
+    "text": {
+      "name": "Text Tools",
+      "icon": "✏️",
+      "tools": ["text-case", "lorem-ipsum", "markdown-html", "text-repeater"]
+    },
+    "math": {
+      "name": "Math & Science",
+      "icon": "🔢",
+      "tools": ["scientific-calc", "matrix", "statistics"]
+    },
+    "seo": {
+      "name": "SEO Tools",
+      "icon": "🔍",
+      "tools": ["meta-tag", "robots-txt", "sitemap-gen", "og-preview", "ip-lookup"]
+    }
+  }
+}

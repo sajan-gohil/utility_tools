@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Tester — Test Regular Expressions Online with Highlighting | DevTools</title>
+  <meta name="description" content="Free online regex tester with real-time match highlighting, capture groups, replace mode, and a common patterns library. Test JavaScript regular expressions instantly.">
+  <meta name="keywords" content="regex tester, regular expression tester, regex online, regex match, regex replace, regex groups, regex patterns, javascript regex">
+  <meta name="author" content="DevTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dev.example.com/regex/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Regex Tester — Test Regular Expressions Online">
+  <meta property="og:description" content="Test regex patterns with real-time highlighting, capture groups, replace mode, and common patterns library.">
+  <meta property="og:url" content="https://dev.example.com/regex/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regex Tester — Free Online Tool">
+  <meta name="twitter:description" content="Test regex patterns with real-time highlighting, groups, and replace mode.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Regex Tester",
+    "description": "Free online regex tester with real-time match highlighting, capture groups, replace mode, and common patterns library.",
+    "url": "https://dev.example.com/regex/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DevTools" }
+  }
+  </script>
+
+  <style>
+    /* ── Pattern Input ── */
+    .regex-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .regex-delim {
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      color: var(--color-text-muted);
+      user-select: none;
+    }
+    .regex-pattern-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+    .regex-pattern-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      background: var(--color-bg);
+      color: var(--color-text);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+    .regex-pattern-wrap input:focus { border-color: var(--color-info); }
+    .regex-pattern-wrap input.has-error { border-color: var(--color-error); }
+
+    .flags-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .flag-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      background: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+    .flag-btn:hover { border-color: var(--color-info); color: var(--color-info); }
+    .flag-btn.active {
+      background: var(--color-info);
+      color: #fff;
+      border-color: var(--color-info);
+    }
+
+    /* ── Error message ── */
+    .regex-error {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--border-radius);
+      color: var(--color-error);
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      margin-bottom: var(--space-md);
+    }
+    .regex-error.visible { display: block; }
+
+    /* ── Quick insert buttons ── */
+    .quick-insert {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .qi-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      background: var(--color-bg-alt);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+    .qi-btn:hover { border-color: var(--color-info); color: var(--color-info); background: #eff6ff; }
+
+    /* ── Test string area with highlighting ── */
+    .test-string-area {
+      position: relative;
+      margin-bottom: var(--space-md);
+    }
+    .test-string-area label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xs);
+    }
+    .highlight-container {
+      position: relative;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      min-height: 160px;
+    }
+    .highlight-backdrop {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: transparent;
+      overflow: auto;
+      pointer-events: none;
+    }
+    .highlight-backdrop mark {
+      background: #fde68a;
+      color: transparent;
+      border-radius: 2px;
+      padding: 1px 0;
+      box-shadow: 0 0 0 1px #f59e0b;
+    }
+    .highlight-backdrop mark:nth-of-type(even) {
+      background: #a7f3d0;
+      box-shadow: 0 0 0 1px #22c55e;
+    }
+    #test-string {
+      position: relative;
+      width: 100%;
+      min-height: 160px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      border: none;
+      background: transparent;
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+      z-index: 1;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    #test-string:focus ~ .highlight-focus-ring { border-color: var(--color-info); }
+
+    /* ── Stats bar ── */
+    .regex-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+    .regex-stats strong { color: var(--color-text); }
+
+    /* ── Results table ── */
+    .match-table-wrap {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--space-lg);
+    }
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .match-table thead { position: sticky; top: 0; z-index: 2; }
+    .match-table th {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .match-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      vertical-align: top;
+    }
+    .match-table tr:hover td { background: #eff6ff; }
+    .match-table .group-cell { color: #7c3aed; }
+    .no-matches {
+      text-align: center;
+      padding: var(--space-lg);
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Replace section ── */
+    .replace-section {
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      background: var(--color-bg-alt);
+    }
+    .replace-section h3 {
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-heading);
+    }
+    .replace-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .replace-row input {
+      flex: 1;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      background: var(--color-bg);
+      outline: none;
+    }
+    .replace-row input:focus { border-color: var(--color-info); }
+    .replace-output {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      min-height: 80px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* ── Regex Explanation ── */
+    .explanation-box {
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      background: var(--color-bg-alt);
+    }
+    .explanation-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-heading);
+    }
+    .explanation-list {
+      list-style: none;
+      padding: 0;
+    }
+    .explanation-list li {
+      padding: var(--space-xs) 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .explanation-list li:last-child { border-bottom: none; }
+    .expl-token {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #7c3aed;
+      white-space: nowrap;
+      min-width: 60px;
+    }
+    .expl-desc { color: var(--color-text-muted); }
+
+    /* ── Common patterns library ── */
+    .patterns-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      color: var(--color-info);
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .patterns-toggle .arrow { transition: transform var(--transition-fast); }
+    .patterns-toggle.open .arrow { transform: rotate(90deg); }
+    .patterns-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .patterns-grid.open { display: grid; }
+    .pattern-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .pattern-card:hover { border-color: var(--color-info); box-shadow: var(--shadow-sm); }
+    .pattern-card .pattern-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+    .pattern-card .pattern-regex {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #7c3aed;
+      word-break: break-all;
+    }
+
+    /* ── Tabs ── */
+    .rx-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--color-border);
+      margin-bottom: var(--space-lg);
+    }
+    .rx-tab {
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all var(--transition-fast);
+    }
+    .rx-tab:hover { color: var(--color-text); }
+    .rx-tab.active { color: var(--color-info); border-bottom-color: var(--color-info); }
+    .rx-panel { display: none; }
+    .rx-panel.active { display: block; }
+
+    @media (max-width: 768px) {
+      .regex-input-row { flex-direction: column; }
+      .regex-delim { display: none; }
+      .flags-wrap { flex-wrap: wrap; }
+      .match-table { font-size: 0.78rem; }
+      .match-table th, .match-table td { padding: 6px 8px; }
+      .patterns-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="DevTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/json-formatter/">JSON</a>
+        <a href="/regex/" class="active">Regex</a>
+        <a href="/base64/">Base64</a>
+        <a href="/diff/">Diff</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">Regex Tester</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Regex Tester</h1>
+      <p class="hero-desc">Test regular expressions with real-time match highlighting, capture groups, replace mode, and a common patterns library.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <!-- Pattern input -->
+      <div class="regex-input-row">
+        <span class="regex-delim">/</span>
+        <div class="regex-pattern-wrap">
+          <input type="text" id="regex-pattern" placeholder="Enter regex pattern, e.g. (\w+)@(\w+)\.(\w+)" spellcheck="false" autocomplete="off">
+        </div>
+        <span class="regex-delim">/</span>
+        <div class="flags-wrap">
+          <button class="flag-btn active" data-flag="g" title="Global — find all matches">g</button>
+          <button class="flag-btn" data-flag="i" title="Case-insensitive">i</button>
+          <button class="flag-btn" data-flag="m" title="Multiline — ^ and $ match line start/end">m</button>
+          <button class="flag-btn" data-flag="s" title="Dotall — . matches newline">s</button>
+          <button class="flag-btn" data-flag="u" title="Unicode — enable Unicode support">u</button>
+        </div>
+      </div>
+
+      <!-- Error display -->
+      <div class="regex-error" id="regex-error"></div>
+
+      <!-- Quick insert -->
+      <div class="quick-insert" id="quick-insert">
+        <button class="qi-btn" data-insert="\\d" title="Digit [0-9]">\\d</button>
+        <button class="qi-btn" data-insert="\\w" title="Word char [a-zA-Z0-9_]">\\w</button>
+        <button class="qi-btn" data-insert="\\s" title="Whitespace">\\s</button>
+        <button class="qi-btn" data-insert="\\b" title="Word boundary">\\b</button>
+        <button class="qi-btn" data-insert="^" title="Start of string/line">^</button>
+        <button class="qi-btn" data-insert="$" title="End of string/line">$</button>
+        <button class="qi-btn" data-insert=".*" title="Any characters (greedy)">.*</button>
+        <button class="qi-btn" data-insert=".+" title="One or more characters">.+</button>
+        <button class="qi-btn" data-insert="()" title="Capture group">()</button>
+        <button class="qi-btn" data-insert="(?:)" title="Non-capturing group">(?:)</button>
+        <button class="qi-btn" data-insert="(?=)" title="Positive lookahead">(?=)</button>
+        <button class="qi-btn" data-insert="(?!)" title="Negative lookahead">(?!)</button>
+        <button class="qi-btn" data-insert="[^]" title="Negated character class">[^]</button>
+        <button class="qi-btn" data-insert="{n,m}" title="Quantifier range">{n,m}</button>
+      </div>
+
+      <!-- Test string -->
+      <div class="test-string-area">
+        <label for="test-string">Test String</label>
+        <div class="highlight-container" id="highlight-container">
+          <textarea id="test-string" spellcheck="false" placeholder="Enter test string here...
+
+Example:
+john@example.com
+jane.doe@company.org
+Hello World 12345"></textarea>
+          <div class="highlight-backdrop" id="highlight-backdrop"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="regex-stats" id="regex-stats">
+        <span>Matches: <strong id="stat-matches">0</strong></span>
+        <span>Groups per match: <strong id="stat-groups">0</strong></span>
+        <span>Steps: <strong id="stat-steps">—</strong></span>
+        <span>Flags: <strong id="stat-flags">g</strong></span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="rx-tabs">
+        <button class="rx-tab active" data-tab="matches">Match Results</button>
+        <button class="rx-tab" data-tab="replace">Replace</button>
+        <button class="rx-tab" data-tab="explain">Explanation</button>
+        <button class="rx-tab" data-tab="patterns">Common Patterns</button>
+      </div>
+
+      <!-- TAB: Match Results -->
+      <div class="rx-panel active" id="panel-matches">
+        <div class="match-table-wrap">
+          <table class="match-table" id="match-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Match</th>
+                <th>Index</th>
+                <th>Length</th>
+                <th>Groups</th>
+              </tr>
+            </thead>
+            <tbody id="match-body"></tbody>
+          </table>
+        </div>
+        <div class="no-matches" id="no-matches">Enter a regex pattern and test string to see match results.</div>
+      </div>
+
+      <!-- TAB: Replace -->
+      <div class="rx-panel" id="panel-replace">
+        <div class="replace-section">
+          <h3>Replace Mode</h3>
+          <div class="replace-row">
+            <input type="text" id="replace-input" placeholder="Replacement string (e.g. $1@newdomain.$2)" spellcheck="false">
+            <button class="btn btn-primary btn-sm" id="btn-replace">Replace</button>
+            <button class="btn btn-outline btn-sm" id="btn-copy-replaced" title="Copy result">Copy</button>
+          </div>
+          <p style="font-size:0.8rem;color:var(--color-text-muted);margin-bottom:var(--space-sm)">Use <code>$1</code>, <code>$2</code>… for groups, <code>$&</code> for full match, <code>$`</code> for before match, <code>$'</code> for after match.</p>
+          <div class="replace-output" id="replace-output">Replacement result will appear here…</div>
+        </div>
+      </div>
+
+      <!-- TAB: Explanation -->
+      <div class="rx-panel" id="panel-explain">
+        <div class="explanation-box">
+          <h3>Pattern Explanation</h3>
+          <ul class="explanation-list" id="explanation-list">
+            <li style="color:var(--color-text-muted)">Enter a regex pattern to see its explanation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB: Common Patterns -->
+      <div class="rx-panel" id="panel-patterns">
+        <p style="font-size:0.9rem;color:var(--color-text-muted);margin-bottom:var(--space-md)">Click a pattern to load it into the regex tester.</p>
+        <div class="patterns-grid open" id="patterns-grid"></div>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>What Are Regular Expressions?</h2>
+        <p>Regular expressions (regex or regexp) are powerful patterns used to match, search, and manipulate text. They are supported in virtually every programming language, including JavaScript, Python, Java, PHP, and more.</p>
+
+        <h3>How to Use This Regex Tester</h3>
+        <ol>
+          <li>Type your regex pattern in the pattern input field (between the <code>/</code> delimiters)</li>
+          <li>Toggle flags (g, i, m, s, u) using the flag buttons</li>
+          <li>Enter or paste your test string in the text area below</li>
+          <li>Matches are highlighted in real-time as you type</li>
+          <li>View match details, groups, and indices in the Match Results tab</li>
+          <li>Use the Replace tab to test string replacements</li>
+        </ol>
+
+        <h3>Regex Quick Reference</h3>
+        <table class="data-table">
+          <thead><tr><th>Token</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>.</code></td><td>Any character (except newline)</td><td><code>a.c</code> matches "abc", "a1c"</td></tr>
+            <tr><td><code>\d</code></td><td>Digit [0-9]</td><td><code>\d{3}</code> matches "123"</td></tr>
+            <tr><td><code>\w</code></td><td>Word character [a-zA-Z0-9_]</td><td><code>\w+</code> matches "hello"</td></tr>
+            <tr><td><code>\s</code></td><td>Whitespace (space, tab, newline)</td><td><code>\s+</code> matches spaces</td></tr>
+            <tr><td><code>^</code></td><td>Start of string/line</td><td><code>^Hello</code> matches line-start "Hello"</td></tr>
+            <tr><td><code>$</code></td><td>End of string/line</td><td><code>world$</code> matches line-end "world"</td></tr>
+            <tr><td><code>*</code></td><td>Zero or more</td><td><code>ab*c</code> matches "ac", "abc", "abbc"</td></tr>
+            <tr><td><code>+</code></td><td>One or more</td><td><code>ab+c</code> matches "abc", "abbc"</td></tr>
+            <tr><td><code>?</code></td><td>Zero or one</td><td><code>colou?r</code> matches "color", "colour"</td></tr>
+            <tr><td><code>{n,m}</code></td><td>Between n and m times</td><td><code>\d{2,4}</code> matches 2-4 digits</td></tr>
+            <tr><td><code>(…)</code></td><td>Capture group</td><td><code>(\w+)@(\w+)</code></td></tr>
+            <tr><td><code>[…]</code></td><td>Character class</td><td><code>[aeiou]</code> matches vowels</td></tr>
+            <tr><td><code>\b</code></td><td>Word boundary</td><td><code>\bword\b</code> matches whole word</td></tr>
+            <tr><td><code>|</code></td><td>Alternation (OR)</td><td><code>cat|dog</code> matches "cat" or "dog"</td></tr>
+          </tbody>
+        </table>
+
+        <h3>JavaScript Regex Flags</h3>
+        <table class="data-table">
+          <thead><tr><th>Flag</th><th>Name</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>g</code></td><td>Global</td><td>Find all matches, not just the first</td></tr>
+            <tr><td><code>i</code></td><td>Case-insensitive</td><td>Ignore case when matching</td></tr>
+            <tr><td><code>m</code></td><td>Multiline</td><td><code>^</code> and <code>$</code> match start/end of each line</td></tr>
+            <tr><td><code>s</code></td><td>Dotall</td><td><code>.</code> also matches newline characters</td></tr>
+            <tr><td><code>u</code></td><td>Unicode</td><td>Enable full Unicode support</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">What is a regular expression?</button>
+          <div class="faq-answer"><p>A regular expression (regex) is a sequence of characters that defines a search pattern. It can be used for pattern matching, text searching, and text replacement in strings.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer"><p>Yes! All regex processing happens entirely in your browser using JavaScript's built-in RegExp engine. No data is ever sent to any server.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What regex flavor does this tool use?</button>
+          <div class="faq-answer"><p>This tool uses JavaScript's native RegExp engine, which is ECMAScript-compliant. Most standard regex features are supported, including lookaheads, lookbehinds (in modern browsers), Unicode properties, and named capture groups.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What do the $1, $2 symbols mean in replacement?</button>
+          <div class="faq-answer"><p><code>$1</code>, <code>$2</code>, etc. refer to captured groups in the regex pattern. <code>$&</code> refers to the entire match. These are standard JavaScript replacement tokens used in <code>String.prototype.replace()</code>.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I match a literal special character?</button>
+          <div class="faq-answer"><p>Escape it with a backslash. For example, <code>\.</code> matches a literal dot, <code>\(</code> matches a literal parenthesis, and <code>\\</code> matches a literal backslash.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/url-tools/">URL Encoder/Decoder</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://tools.example.com/">General Utilities</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free browser-based developer tools. No sign-up, no data collection.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/html-formatter/">HTML Formatter</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> DevTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is a regular expression?", "acceptedAnswer": { "@type": "Answer", "text": "A regular expression (regex) is a sequence of characters that defines a search pattern. It can be used for pattern matching, text searching, and text replacement." } },
+      { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! All regex processing happens in your browser. No data is ever sent to any server." } },
+      { "@type": "Question", "name": "What regex flavor does this tool use?", "acceptedAnswer": { "@type": "Answer", "text": "This tool uses JavaScript's native RegExp engine (ECMAScript-compliant)." } },
+      { "@type": "Question", "name": "What do $1, $2 symbols mean in replacement?", "acceptedAnswer": { "@type": "Answer", "text": "$1, $2, etc. refer to captured groups. $& refers to the entire match." } },
+      { "@type": "Question", "name": "How do I match a literal special character?", "acceptedAnswer": { "@type": "Answer", "text": "Escape it with a backslash, e.g. \\. for a dot, \\( for a parenthesis." } }
+    ]
+  }
+  </script>
+
+  <!-- Init scripts -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => { q.parentElement.classList.toggle('open'); });
+    });
+  </script>
+
+  <script>
+    // ═══════════════════════════════════════════
+    // REGEX TESTER — Tool Logic
+    // ═══════════════════════════════════════════
+
+    const patternInput = document.getElementById('regex-pattern');
+    const testString = document.getElementById('test-string');
+    const backdrop = document.getElementById('highlight-backdrop');
+    const errorEl = document.getElementById('regex-error');
+    const matchBody = document.getElementById('match-body');
+    const noMatches = document.getElementById('no-matches');
+    const replaceInput = document.getElementById('replace-input');
+    const replaceOutput = document.getElementById('replace-output');
+    const explanationList = document.getElementById('explanation-list');
+    const patternsGrid = document.getElementById('patterns-grid');
+
+    // Stats
+    const statMatches = document.getElementById('stat-matches');
+    const statGroups = document.getElementById('stat-groups');
+    const statSteps = document.getElementById('stat-steps');
+    const statFlags = document.getElementById('stat-flags');
+
+    let activeFlags = new Set(['g']);
+    let debounceTimer = null;
+
+    // ── Flag buttons ──
+    document.querySelectorAll('.flag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const flag = btn.dataset.flag;
+        if (activeFlags.has(flag)) {
+          activeFlags.delete(flag);
+          btn.classList.remove('active');
+        } else {
+          activeFlags.add(flag);
+          btn.classList.add('active');
+        }
+        statFlags.textContent = getFlags();
+        runRegex();
+      });
+    });
+
+    function getFlags() {
+      return [...activeFlags].sort().join('');
+    }
+
+    // ── Quick insert buttons ──
+    document.querySelectorAll('.qi-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const insert = btn.dataset.insert;
+        const input = patternInput;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+        input.value = val.slice(0, start) + insert + val.slice(end);
+
+        // Place cursor
+        let cursorPos = start + insert.length;
+        if (insert === '()' || insert === '(?:)' || insert === '(?=)' || insert === '(?!)' || insert === '[^]') {
+          cursorPos = start + insert.length - 1;
+        } else if (insert === '{n,m}') {
+          cursorPos = start + 1;
+        }
+        input.setSelectionRange(cursorPos, cursorPos);
+        input.focus();
+        runRegex();
+      });
+    });
+
+    // ── Escape HTML ──
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ── Sync scroll ──
+    testString.addEventListener('scroll', () => {
+      backdrop.scrollTop = testString.scrollTop;
+      backdrop.scrollLeft = testString.scrollLeft;
+    });
+
+    // ── Main regex execution ──
+    function runRegex() {
+      const pattern = patternInput.value;
+      const text = testString.value;
+      const flags = getFlags();
+
+      // Clear error
+      errorEl.classList.remove('visible');
+      errorEl.textContent = '';
+      patternInput.classList.remove('has-error');
+
+      // Reset
+      if (!pattern) {
+        backdrop.innerHTML = escapeHtml(text);
+        matchBody.innerHTML = '';
+        noMatches.style.display = 'block';
+        document.getElementById('match-table').style.display = 'none';
+        statMatches.textContent = '0';
+        statGroups.textContent = '0';
+        statSteps.textContent = '—';
+        replaceOutput.textContent = 'Replacement result will appear here…';
+        updateExplanation('');
+        return;
+      }
+
+      let regex;
+      try {
+        regex = new RegExp(pattern, flags);
+      } catch (e) {
+        errorEl.textContent = e.message;
+        errorEl.classList.add('visible');
+        patternInput.classList.add('has-error');
+        backdrop.innerHTML = escapeHtml(text);
+        matchBody.innerHTML = '';
+        noMatches.style.display = 'block';
+        document.getElementById('match-table').style.display = 'none';
+        statMatches.textContent = '0';
+        statGroups.textContent = '0';
+        replaceOutput.textContent = 'Fix regex error to see replacement result.';
+        return;
+      }
+
+      // Find matches
+      const matches = [];
+      let match;
+      const maxMatches = 1000;
+      const startTime = performance.now();
+
+      if (flags.includes('g')) {
+        while ((match = regex.exec(text)) !== null && matches.length < maxMatches) {
+          matches.push({
+            value: match[0],
+            index: match.index,
+            length: match[0].length,
+            groups: match.slice(1)
+          });
+          if (match[0].length === 0) regex.lastIndex++;
+        }
+      } else {
+        match = regex.exec(text);
+        if (match) {
+          matches.push({
+            value: match[0],
+            index: match.index,
+            length: match[0].length,
+            groups: match.slice(1)
+          });
+        }
+      }
+
+      const elapsed = performance.now() - startTime;
+
+      // Update stats
+      statMatches.textContent = matches.length;
+      statGroups.textContent = matches.length > 0 ? matches[0].groups.length : '0';
+      statSteps.textContent = elapsed < 1 ? '<1ms' : Math.round(elapsed) + 'ms';
+
+      // Highlight matches in backdrop
+      if (matches.length > 0 && text) {
+        let highlighted = '';
+        let lastIndex = 0;
+        matches.forEach(m => {
+          highlighted += escapeHtml(text.slice(lastIndex, m.index));
+          highlighted += '<mark>' + escapeHtml(m.value) + '</mark>';
+          lastIndex = m.index + m.length;
+        });
+        highlighted += escapeHtml(text.slice(lastIndex));
+        backdrop.innerHTML = highlighted;
+      } else {
+        backdrop.innerHTML = escapeHtml(text);
+      }
+
+      // Update match table
+      if (matches.length > 0) {
+        noMatches.style.display = 'none';
+        document.getElementById('match-table').style.display = '';
+        matchBody.innerHTML = matches.map((m, i) => {
+          const groupsHtml = m.groups.length > 0
+            ? m.groups.map((g, gi) => `<span class="group-cell">$${gi + 1}: ${escapeHtml(g ?? 'undefined')}</span>`).join('<br>')
+            : '<span style="color:var(--color-text-muted)">—</span>';
+          return `<tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(m.value) || '<span style="color:var(--color-text-muted)">empty</span>'}</td>
+            <td>${m.index}</td>
+            <td>${m.length}</td>
+            <td>${groupsHtml}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        noMatches.style.display = 'block';
+        noMatches.textContent = text ? 'No matches found.' : 'Enter a test string to see match results.';
+        document.getElementById('match-table').style.display = 'none';
+        matchBody.innerHTML = '';
+      }
+
+      // Update replace
+      updateReplace(regex, text);
+
+      // Update explanation
+      updateExplanation(pattern);
+    }
+
+    // ── Replace mode ──
+    function updateReplace(regex, text) {
+      const replacement = replaceInput.value;
+      if (!regex || !text) {
+        replaceOutput.textContent = 'Replacement result will appear here…';
+        return;
+      }
+      try {
+        const result = text.replace(regex, replacement);
+        replaceOutput.textContent = result;
+      } catch (e) {
+        replaceOutput.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    document.getElementById('btn-replace').addEventListener('click', runRegex);
+    document.getElementById('btn-copy-replaced').addEventListener('click', () => {
+      const text = replaceOutput.textContent;
+      if (text && text !== 'Replacement result will appear here…') {
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById('btn-copy-replaced');
+          btn.textContent = '✓ Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        });
+      }
+    });
+
+    // ── Regex Explanation (static token lookup) ──
+    const TOKEN_MAP = [
+      { pattern: /^\^/, label: '^', desc: 'Start of string (or line in multiline mode)' },
+      { pattern: /^\$/, label: '$', desc: 'End of string (or line in multiline mode)' },
+      { pattern: /^\\d/, label: '\\d', desc: 'Digit character [0-9]' },
+      { pattern: /^\\D/, label: '\\D', desc: 'Non-digit character [^0-9]' },
+      { pattern: /^\\w/, label: '\\w', desc: 'Word character [a-zA-Z0-9_]' },
+      { pattern: /^\\W/, label: '\\W', desc: 'Non-word character [^a-zA-Z0-9_]' },
+      { pattern: /^\\s/, label: '\\s', desc: 'Whitespace character (space, tab, newline, etc.)' },
+      { pattern: /^\\S/, label: '\\S', desc: 'Non-whitespace character' },
+      { pattern: /^\\b/, label: '\\b', desc: 'Word boundary' },
+      { pattern: /^\\B/, label: '\\B', desc: 'Non-word boundary' },
+      { pattern: /^\\n/, label: '\\n', desc: 'Newline character' },
+      { pattern: /^\\t/, label: '\\t', desc: 'Tab character' },
+      { pattern: /^\\r/, label: '\\r', desc: 'Carriage return' },
+      { pattern: /^\\\./, label: '\\.', desc: 'Literal dot character' },
+      { pattern: /^\\\\/, label: '\\\\', desc: 'Literal backslash' },
+      { pattern: /^\\\//, label: '\\/', desc: 'Literal forward slash' },
+      { pattern: /^\\[^a-zA-Z]/, label: match => '\\' + match[1], desc: match => `Literal "${match[1]}" character (escaped)` },
+      { pattern: /^\./, label: '.', desc: 'Any character (except newline, unless s flag)' },
+      { pattern: /^\*\?/, label: '*?', desc: 'Zero or more (lazy/non-greedy)' },
+      { pattern: /^\+\?/, label: '+?', desc: 'One or more (lazy/non-greedy)' },
+      { pattern: /^\?\?/, label: '??', desc: 'Zero or one (lazy/non-greedy)' },
+      { pattern: /^\*/, label: '*', desc: 'Zero or more (greedy)' },
+      { pattern: /^\+/, label: '+', desc: 'One or more (greedy)' },
+      { pattern: /^\?/, label: '?', desc: 'Zero or one (optional)' },
+      { pattern: /^\{(\d+),(\d+)\}\??/, label: match => match[0], desc: match => `Between ${match[1]} and ${match[2]} times${match[0].endsWith('?') ? ' (lazy)' : ''}` },
+      { pattern: /^\{(\d+),\}\??/, label: match => match[0], desc: match => `${match[1]} or more times${match[0].endsWith('?') ? ' (lazy)' : ''}` },
+      { pattern: /^\{(\d+)\}/, label: match => match[0], desc: match => `Exactly ${match[1]} times` },
+      { pattern: /^\(\?:/, label: '(?:', desc: 'Non-capturing group start' },
+      { pattern: /^\(\?=/, label: '(?=', desc: 'Positive lookahead' },
+      { pattern: /^\(\?!/, label: '(?!', desc: 'Negative lookahead' },
+      { pattern: /^\(\?<=/, label: '(?<=', desc: 'Positive lookbehind' },
+      { pattern: /^\(\?<!/, label: '(?<!', desc: 'Negative lookbehind' },
+      { pattern: /^\(\?<(\w+)>/, label: match => match[0], desc: match => `Named capture group "${match[1]}"` },
+      { pattern: /^\(/, label: '(', desc: 'Capture group start' },
+      { pattern: /^\)/, label: ')', desc: 'Group end' },
+      { pattern: /^\[(\^?)/, label: match => match[0], desc: match => match[1] ? 'Negated character class start' : 'Character class start' },
+      { pattern: /^\]/, label: ']', desc: 'Character class end' },
+      { pattern: /^\|/, label: '|', desc: 'Alternation (OR)' },
+    ];
+
+    function updateExplanation(pattern) {
+      if (!pattern) {
+        explanationList.innerHTML = '<li style="color:var(--color-text-muted)">Enter a regex pattern to see its explanation.</li>';
+        return;
+      }
+
+      const tokens = [];
+      let remaining = pattern;
+      let safetyCounter = 0;
+
+      while (remaining.length > 0 && safetyCounter < 500) {
+        safetyCounter++;
+        let matched = false;
+        for (const token of TOKEN_MAP) {
+          const m = remaining.match(token.pattern);
+          if (m) {
+            const label = typeof token.label === 'function' ? token.label(m) : token.label;
+            const desc = typeof token.desc === 'function' ? token.desc(m) : token.desc;
+            tokens.push({ label, desc });
+            remaining = remaining.slice(m[0].length);
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          // Literal character
+          tokens.push({ label: remaining[0], desc: `Literal "${remaining[0]}" character` });
+          remaining = remaining.slice(1);
+        }
+      }
+
+      explanationList.innerHTML = tokens.map(t =>
+        `<li><span class="expl-token">${escapeHtml(t.label)}</span><span class="expl-desc">${escapeHtml(t.desc)}</span></li>`
+      ).join('');
+    }
+
+    // ── Common Patterns Library ──
+    const COMMON_PATTERNS = [
+      { name: 'Email Address', regex: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}', sample: 'john@example.com\njane.doe@company.org' },
+      { name: 'URL (http/https)', regex: 'https?:\\/\\/[\\w\\-]+(\\.[\\w\\-]+)+[\\w\\-.,@?^=%&:/~+#]*', sample: 'Visit https://www.example.com/page?q=test and http://api.test.org/data' },
+      { name: 'IPv4 Address', regex: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', sample: 'Server: 192.168.1.1\nGateway: 10.0.0.1\nInvalid: 999.999.999.999' },
+      { name: 'IPv6 Address', regex: '([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}', sample: '2001:0db8:85a3:0000:0000:8a2e:0370:7334' },
+      { name: 'Indian Phone Number', regex: '(?:\\+91[\\-\\s]?)?[6-9]\\d{9}', sample: '+91 9876543210\n+91-8765432109\n7654321098' },
+      { name: 'US Phone Number', regex: '(?:\\+1[\\-\\s]?)?\\(?\\d{3}\\)?[\\-\\s]?\\d{3}[\\-\\s]?\\d{4}', sample: '+1 (555) 123-4567\n555-987-6543\n(800) 555-0199' },
+      { name: 'Aadhaar Number (India)', regex: '\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b', sample: '1234 5678 9012\n1234-5678-9012\n123456789012' },
+      { name: 'PAN Card (India)', regex: '[A-Z]{5}\\d{4}[A-Z]', sample: 'ABCDE1234F\nXYZPQ9876R' },
+      { name: 'Date (DD/MM/YYYY)', regex: '\\b(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/(19|20)\\d{2}\\b', sample: '25/12/2025\n01/01/2000\n31/06/1995' },
+      { name: 'Date (YYYY-MM-DD)', regex: '\\b(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\b', sample: '2025-12-25\n2000-01-01\n1995-06-31' },
+      { name: 'Time (HH:MM:SS)', regex: '\\b([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?\\b', sample: '14:30:00\n23:59:59\n09:15' },
+      { name: 'Hex Color Code', regex: '#([0-9a-fA-F]{3}){1,2}\\b', sample: '#ff5733\n#FFF\n#3b82f6\n#abc' },
+      { name: 'HTML Tag', regex: '<\\/?[a-zA-Z][a-zA-Z0-9]*(?:\\s[^>]*)?\\/?>',  sample: '<div class="box">\n  <p>Hello</p>\n  <img src="test.png" />\n</div>' },
+      { name: 'Credit Card Number', regex: '\\b(?:\\d[ -]*?){13,16}\\b', sample: '4111 1111 1111 1111\n5500-0000-0000-0004\n378282246310005' },
+      { name: 'Strong Password', regex: '(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}', sample: 'P@ssw0rd!\nweak\nStr0ng#Pass' },
+      { name: 'UUID', regex: '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}', sample: '550e8400-e29b-41d4-a716-446655440000' },
+      { name: 'Indian Pincode', regex: '\\b[1-9]\\d{5}\\b', sample: 'Delhi: 110001\nMumbai: 400001\nBangalore: 560001' },
+      { name: 'MAC Address', regex: '([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}', sample: '00:1A:2B:3C:4D:5E\nAB-CD-EF-12-34-56' },
+      { name: 'Whitespace Trimmer', regex: '^\\s+|\\s+$', sample: '   Hello World   ' },
+      { name: 'Duplicate Words', regex: '\\b(\\w+)\\s+\\1\\b', sample: 'the the cat sat on on the mat' },
+    ];
+
+    function renderPatterns() {
+      patternsGrid.innerHTML = COMMON_PATTERNS.map((p, i) =>
+        `<div class="pattern-card" data-idx="${i}">
+          <div class="pattern-name">${escapeHtml(p.name)}</div>
+          <div class="pattern-regex">${escapeHtml(p.regex)}</div>
+        </div>`
+      ).join('');
+
+      patternsGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.pattern-card');
+        if (!card) return;
+        const idx = parseInt(card.dataset.idx);
+        const p = COMMON_PATTERNS[idx];
+        patternInput.value = p.regex;
+        testString.value = p.sample;
+        // Switch to matches tab
+        switchTab('matches');
+        runRegex();
+        // Scroll to top of tool
+        patternInput.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // ── Tab switching ──
+    function switchTab(tabName) {
+      document.querySelectorAll('.rx-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.rx-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`.rx-tab[data-tab="${tabName}"]`)?.classList.add('active');
+      document.getElementById('panel-' + tabName)?.classList.add('active');
+    }
+
+    document.querySelectorAll('.rx-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        switchTab(tab.dataset.tab);
+      });
+    });
+
+    // ── Debounced input ──
+    function debouncedRun() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runRegex, 150);
+    }
+
+    patternInput.addEventListener('input', debouncedRun);
+    testString.addEventListener('input', debouncedRun);
+    replaceInput.addEventListener('input', debouncedRun);
+
+    // ── Initialize ──
+    renderPatterns();
+    runRegex();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

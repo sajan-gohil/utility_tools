@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator & Scanner — Free Online Tool | ToolSite</title>
+  <meta name="description" content="Free QR code generator and scanner. Create QR codes for URLs, text, email, phone, SMS, WiFi, vCard, WhatsApp, and UPI payments. Download as PNG or SVG.">
+  <meta name="keywords" content="QR code generator, QR code maker, QR scanner, WiFi QR code, vCard QR, UPI QR code, WhatsApp QR, free QR code">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/qr/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="QR Code Generator & Scanner — Free Online Tool">
+  <meta property="og:description" content="Create and scan QR codes for URLs, text, WiFi, vCard, WhatsApp, UPI and more. Free, no signup.">
+  <meta property="og:url" content="https://tools.example.com/qr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR Code Generator & Scanner">
+  <meta name="twitter:description" content="Create and scan QR codes for URLs, text, WiFi, vCard, WhatsApp, UPI and more.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- CDN: QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <!-- CDN: jsQR (for scanner) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js" defer></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QR Code Generator & Scanner",
+    "description": "Free QR code generator and scanner. Create QR codes for URLs, text, email, phone, SMS, WiFi, vCard, WhatsApp, and UPI payments.",
+    "url": "https://tools.example.com/qr/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .qr-tool { max-width: 800px; }
+
+    /* Main tabs (Generator / Scanner) */
+    .main-tabs { display: flex; gap: 0; margin-bottom: var(--space-lg); border-bottom: 2px solid var(--color-border); }
+    .main-tab-btn { flex: 1; padding: var(--space-sm) var(--space-md); background: none; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; color: var(--color-text-muted); border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .main-tab-btn.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+    .main-tab-btn:hover { color: var(--color-primary); }
+    .main-tab-panel { display: none; }
+    .main-tab-panel.active { display: block; }
+
+    /* Content type tabs */
+    .content-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+    .content-tab { padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg); font-size: 0.85rem; cursor: pointer; transition: all 0.2s; color: var(--color-text); }
+    .content-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+    .content-tab:hover:not(.active) { border-color: var(--color-primary); color: var(--color-primary); }
+
+    .content-form { display: none; }
+    .content-form.active { display: block; }
+    .content-form .form-group { margin-bottom: var(--space-md); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    /* QR Options */
+    .qr-options { margin-top: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); border: 1px solid var(--color-border); }
+    .qr-options summary { font-weight: 600; cursor: pointer; padding: var(--space-xs) 0; }
+    .qr-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); margin-top: var(--space-md); }
+    .qr-options-grid .form-group label { font-size: 0.85rem; }
+    .color-input-wrap { display: flex; align-items: center; gap: var(--space-sm); }
+    .color-input-wrap input[type="color"] { width: 36px; height: 36px; padding: 2px; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); cursor: pointer; }
+
+    /* QR Preview */
+    .qr-preview-area { margin-top: var(--space-lg); text-align: center; }
+    .qr-preview-box { display: inline-block; padding: var(--space-lg); background: #fff; border: 2px solid var(--color-border); border-radius: var(--border-radius); min-width: 200px; min-height: 200px; position: relative; }
+    .qr-preview-box canvas, .qr-preview-box img { max-width: 100%; }
+    .qr-preview-box .qr-placeholder { color: var(--color-text-muted); font-size: 0.9rem; padding: var(--space-xl) var(--space-lg); }
+
+    .qr-download-btns { margin-top: var(--space-md); display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }
+
+    /* Logo overlay */
+    .logo-upload-area { display: flex; align-items: center; gap: var(--space-sm); }
+    .logo-upload-area .logo-preview { width: 40px; height: 40px; border-radius: var(--border-radius-sm); border: 1px solid var(--color-border); object-fit: contain; display: none; }
+
+    /* Scanner */
+    .scanner-area { text-align: center; }
+    .scanner-video { width: 100%; max-width: 400px; border-radius: var(--border-radius); border: 2px solid var(--color-border); background: #000; display: none; }
+    .scanner-canvas { display: none; }
+    .scanner-result { margin-top: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); border: 1px solid var(--color-border); display: none; word-break: break-all; }
+    .scanner-result .result-label { font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .scanner-result .result-value { font-family: monospace; font-size: 1rem; margin-top: var(--space-xs); }
+    .scanner-result .result-actions { margin-top: var(--space-sm); display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+    .scanner-upload { margin-top: var(--space-md); }
+
+    .qr-encoded-data { margin-top: var(--space-sm); font-size: 0.8rem; color: var(--color-text-muted); word-break: break-all; max-height: 3em; overflow-y: auto; padding: var(--space-xs) var(--space-sm); background: var(--color-bg-alt); border-radius: var(--border-radius-sm); }
+
+    @media (max-width: 600px) {
+      .content-tabs { gap: 4px; }
+      .content-tab { font-size: 0.78rem; padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/password/">Password</a>
+        <a href="/timer/">Timer</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">QR Code Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">QR Code Generator & Scanner</h1>
+      <p class="hero-desc">Create QR codes for URLs, text, email, phone, SMS, WiFi, vCard, WhatsApp, and UPI payments. Scan existing QR codes with your camera. 100% free, no signup.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="qr-tool">
+
+        <!-- Main Tabs: Generator / Scanner -->
+        <div class="main-tabs">
+          <button class="main-tab-btn active" data-main-tab="generator">📲 Generator</button>
+          <button class="main-tab-btn" data-main-tab="scanner">📷 Scanner</button>
+        </div>
+
+        <!-- ======================== -->
+        <!-- GENERATOR TAB -->
+        <!-- ======================== -->
+        <div class="main-tab-panel active" id="panel-generator">
+
+          <!-- Content Type Tabs -->
+          <div class="content-tabs" id="content-tabs">
+            <button class="content-tab active" data-type="url">URL</button>
+            <button class="content-tab" data-type="text">Text</button>
+            <button class="content-tab" data-type="email">Email</button>
+            <button class="content-tab" data-type="phone">Phone</button>
+            <button class="content-tab" data-type="sms">SMS</button>
+            <button class="content-tab" data-type="wifi">WiFi</button>
+            <button class="content-tab" data-type="vcard">vCard</button>
+            <button class="content-tab" data-type="whatsapp">WhatsApp</button>
+            <button class="content-tab" data-type="upi">UPI</button>
+          </div>
+
+          <!-- URL Form -->
+          <div class="content-form active" id="form-url">
+            <div class="form-group">
+              <label for="qr-url">Website URL</label>
+              <input type="url" class="form-control" id="qr-url" placeholder="https://www.example.com" value="https://tools.example.com">
+            </div>
+          </div>
+
+          <!-- Text Form -->
+          <div class="content-form" id="form-text">
+            <div class="form-group">
+              <label for="qr-text">Text Content</label>
+              <textarea class="form-control" id="qr-text" rows="4" placeholder="Enter any text..."></textarea>
+            </div>
+          </div>
+
+          <!-- Email Form -->
+          <div class="content-form" id="form-email">
+            <div class="form-group">
+              <label for="qr-email-to">To (Email Address)</label>
+              <input type="email" class="form-control" id="qr-email-to" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="qr-email-subject">Subject</label>
+              <input type="text" class="form-control" id="qr-email-subject" placeholder="Email subject">
+            </div>
+            <div class="form-group">
+              <label for="qr-email-body">Body</label>
+              <textarea class="form-control" id="qr-email-body" rows="3" placeholder="Email body text..."></textarea>
+            </div>
+          </div>
+
+          <!-- Phone Form -->
+          <div class="content-form" id="form-phone">
+            <div class="form-group">
+              <label for="qr-phone">Phone Number</label>
+              <input type="tel" class="form-control" id="qr-phone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+
+          <!-- SMS Form -->
+          <div class="content-form" id="form-sms">
+            <div class="form-group">
+              <label for="qr-sms-to">Phone Number</label>
+              <input type="tel" class="form-control" id="qr-sms-to" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label for="qr-sms-body">Message</label>
+              <textarea class="form-control" id="qr-sms-body" rows="3" placeholder="SMS message text..."></textarea>
+            </div>
+          </div>
+
+          <!-- WiFi Form -->
+          <div class="content-form" id="form-wifi">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qr-wifi-ssid">Network Name (SSID)</label>
+                <input type="text" class="form-control" id="qr-wifi-ssid" placeholder="MyWiFiNetwork">
+              </div>
+              <div class="form-group">
+                <label for="qr-wifi-enc">Security Type</label>
+                <select class="form-control" id="qr-wifi-enc">
+                  <option value="WPA">WPA/WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (Open)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qr-wifi-pass">Password</label>
+              <input type="text" class="form-control" id="qr-wifi-pass" placeholder="WiFi password">
+            </div>
+            <div class="form-group">
+              <label><input type="checkbox" id="qr-wifi-hidden"> Hidden Network</label>
+            </div>
+          </div>
+
+          <!-- vCard Form -->
+          <div class="content-form" id="form-vcard">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qr-vc-fname">First Name</label>
+                <input type="text" class="form-control" id="qr-vc-fname" placeholder="John">
+              </div>
+              <div class="form-group">
+                <label for="qr-vc-lname">Last Name</label>
+                <input type="text" class="form-control" id="qr-vc-lname" placeholder="Doe">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qr-vc-phone">Phone</label>
+                <input type="tel" class="form-control" id="qr-vc-phone" placeholder="+91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label for="qr-vc-email">Email</label>
+                <input type="email" class="form-control" id="qr-vc-email" placeholder="john@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qr-vc-org">Organization</label>
+              <input type="text" class="form-control" id="qr-vc-org" placeholder="Company Name">
+            </div>
+            <div class="form-group">
+              <label for="qr-vc-title">Job Title</label>
+              <input type="text" class="form-control" id="qr-vc-title" placeholder="Software Engineer">
+            </div>
+            <div class="form-group">
+              <label for="qr-vc-url">Website</label>
+              <input type="url" class="form-control" id="qr-vc-url" placeholder="https://example.com">
+            </div>
+          </div>
+
+          <!-- WhatsApp Form -->
+          <div class="content-form" id="form-whatsapp">
+            <div class="form-group">
+              <label for="qr-wa-phone">WhatsApp Number (with country code)</label>
+              <input type="tel" class="form-control" id="qr-wa-phone" placeholder="919876543210">
+            </div>
+            <div class="form-group">
+              <label for="qr-wa-msg">Pre-filled Message (optional)</label>
+              <textarea class="form-control" id="qr-wa-msg" rows="3" placeholder="Hi! I'd like to..."></textarea>
+            </div>
+          </div>
+
+          <!-- UPI Form -->
+          <div class="content-form" id="form-upi">
+            <div class="form-group">
+              <label for="qr-upi-id">UPI ID</label>
+              <input type="text" class="form-control" id="qr-upi-id" placeholder="name@upi">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qr-upi-name">Payee Name</label>
+                <input type="text" class="form-control" id="qr-upi-name" placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="qr-upi-amount">Amount (₹, optional)</label>
+                <input type="number" class="form-control" id="qr-upi-amount" placeholder="100" min="0" step="0.01">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qr-upi-note">Note (optional)</label>
+              <input type="text" class="form-control" id="qr-upi-note" placeholder="Payment for...">
+            </div>
+          </div>
+
+          <!-- QR Options -->
+          <details class="qr-options">
+            <summary>⚙️ QR Code Options</summary>
+            <div class="qr-options-grid">
+              <div class="form-group">
+                <label for="qr-size">Size (px)</label>
+                <select class="form-control" id="qr-size">
+                  <option value="150">150 × 150</option>
+                  <option value="200">200 × 200</option>
+                  <option value="256" selected>256 × 256</option>
+                  <option value="300">300 × 300</option>
+                  <option value="400">400 × 400</option>
+                  <option value="512">512 × 512</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="qr-ecl">Error Correction</label>
+                <select class="form-control" id="qr-ecl">
+                  <option value="L">Low (7%)</option>
+                  <option value="M" selected>Medium (15%)</option>
+                  <option value="Q">Quartile (25%)</option>
+                  <option value="H">High (30%)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Foreground Color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="qr-fg-color" value="#000000">
+                  <span id="qr-fg-hex">#000000</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Background Color</label>
+                <div class="color-input-wrap">
+                  <input type="color" id="qr-bg-color" value="#ffffff">
+                  <span id="qr-bg-hex">#ffffff</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Logo Overlay (optional)</label>
+                <div class="logo-upload-area">
+                  <input type="file" id="qr-logo-file" accept="image/*">
+                  <img class="logo-preview" id="qr-logo-preview" alt="Logo preview">
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Generate Button -->
+          <div class="text-center mt-lg">
+            <button class="btn btn-primary btn-lg" id="qr-generate-btn">📲 Generate QR Code</button>
+          </div>
+
+          <!-- QR Preview -->
+          <div class="qr-preview-area" id="qr-preview-area">
+            <div class="qr-preview-box" id="qr-preview-box">
+              <div class="qr-placeholder">Your QR code will appear here</div>
+            </div>
+            <div class="qr-encoded-data" id="qr-encoded-data" style="display:none;"></div>
+            <div class="qr-download-btns" id="qr-download-btns" style="display:none;">
+              <button class="btn btn-primary btn-sm" id="dl-png">Download PNG</button>
+              <button class="btn btn-outline btn-sm" id="dl-svg">Download SVG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================== -->
+        <!-- SCANNER TAB -->
+        <!-- ======================== -->
+        <div class="main-tab-panel" id="panel-scanner">
+          <div class="scanner-area">
+            <p class="text-muted mb-md">Scan a QR code using your device camera, or upload an image containing a QR code.</p>
+            <div>
+              <button class="btn btn-primary" id="scanner-start-btn">📷 Start Camera</button>
+              <button class="btn btn-outline" id="scanner-stop-btn" style="display:none;">⏹ Stop Camera</button>
+            </div>
+            <video class="scanner-video" id="scanner-video" playsinline></video>
+            <canvas class="scanner-canvas" id="scanner-canvas"></canvas>
+
+            <div class="scanner-upload">
+              <p class="text-muted text-sm">Or upload a QR code image:</p>
+              <input type="file" id="scanner-file-input" accept="image/*">
+            </div>
+
+            <div class="scanner-result" id="scanner-result">
+              <div class="result-label">Decoded Content</div>
+              <div class="result-value" id="scanner-result-value"></div>
+              <div class="result-actions">
+                <button class="btn btn-primary btn-sm" id="scanner-copy-btn">Copy</button>
+                <a class="btn btn-outline btn-sm" id="scanner-open-btn" href="#" target="_blank" rel="noopener" style="display:none;">Open Link</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>What is a QR Code?</h2>
+        <p>A <strong>QR (Quick Response) code</strong> is a two-dimensional barcode that can store various types of data — URLs, text, contact information, WiFi credentials, payment details, and more. QR codes can be scanned using any smartphone camera or a dedicated QR scanner app.</p>
+
+        <h2>Types of QR Code Content</h2>
+        <table class="styled-table">
+          <thead>
+            <tr><th>Type</th><th>Format</th><th>Use Case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>URL</td><td>https://example.com</td><td>Website links, product pages</td></tr>
+            <tr><td>Text</td><td>Plain text string</td><td>Messages, notes, serial numbers</td></tr>
+            <tr><td>Email</td><td>mailto:name@example.com</td><td>Quick email compose</td></tr>
+            <tr><td>Phone</td><td>tel:+919876543210</td><td>One-tap dial</td></tr>
+            <tr><td>SMS</td><td>smsto:+91...:message</td><td>Pre-filled SMS</td></tr>
+            <tr><td>WiFi</td><td>WIFI:S:name;T:WPA;P:pass;;</td><td>Share WiFi without typing password</td></tr>
+            <tr><td>vCard</td><td>BEGIN:VCARD...END:VCARD</td><td>Share contact details</td></tr>
+            <tr><td>WhatsApp</td><td>https://wa.me/91...</td><td>Start WhatsApp chat</td></tr>
+            <tr><td>UPI</td><td>upi://pay?pa=id@upi...</td><td>Accept payments in India</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Error Correction Levels</h2>
+        <p>QR codes include built-in error correction, which means they can still be read even if partially damaged:</p>
+        <ul>
+          <li><strong>Low (L):</strong> 7% recovery — smallest QR code, best for clean prints</li>
+          <li><strong>Medium (M):</strong> 15% recovery — good balance for most uses</li>
+          <li><strong>Quartile (Q):</strong> 25% recovery — good for outdoor/rough conditions</li>
+          <li><strong>High (H):</strong> 30% recovery — best when adding a logo overlay</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Can I add a logo to my QR code?</button>
+          <div class="faq-answer"><p>Yes! Upload a logo in the QR Code Options section. Use "High" error correction to ensure the QR code remains scannable with a logo overlay. Keep the logo small (within 20% of the QR code area).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Are the generated QR codes free to use commercially?</button>
+          <div class="faq-answer"><p>Yes. QR codes generated by this tool are completely free for personal and commercial use. There are no watermarks, no limits, and no attribution required.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How do I make a WiFi QR code?</button>
+          <div class="faq-answer"><p>Select the "WiFi" tab, enter your network name (SSID), choose the security type (usually WPA/WPA2), and enter the password. Generate the QR code and print it — guests can scan it to connect automatically.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is a UPI QR code?</button>
+          <div class="faq-answer"><p>A UPI (Unified Payments Interface) QR code encodes your UPI ID and optional payment amount. When scanned with any UPI app (GPay, PhonePe, Paytm), it auto-fills the payment details for quick transaction.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does the QR scanner require camera access?</button>
+          <div class="faq-answer"><p>Yes, the camera-based scanner needs camera permission. Alternatively, you can upload an image containing a QR code to decode it without camera access. All processing happens locally in your browser.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/password/">Password Generator</a></li>
+          <li><a href="/wordcount/">Word Counter</a></li>
+          <li><a href="/unit/">Unit Converter</a></li>
+          <li><a href="https://dev.example.com/url-tools/">URL Tools</a></li>
+          <li><a href="https://dev.example.com/base64/">Base64 Encoder</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I add a logo to my QR code?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes! Upload a logo in the QR Code Options section. Use High error correction to ensure scannability." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the generated QR codes free to use commercially?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. QR codes generated by this tool are completely free for personal and commercial use." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I make a WiFi QR code?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Select the WiFi tab, enter SSID, security type, and password. Generate and print the QR code for guests." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a UPI QR code?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A UPI QR code encodes your UPI ID and optional payment amount for quick transactions via GPay, PhonePe, Paytm." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the QR scanner require camera access?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Camera-based scanning needs permission. Alternatively, upload an image containing a QR code." }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => { q.parentElement.classList.toggle('open'); });
+    });
+
+    // ============================
+    // MAIN TABS (Generator / Scanner)
+    // ============================
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.main-tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.mainTab).classList.add('active');
+        // Stop scanner when switching tabs
+        if (btn.dataset.mainTab === 'generator') stopScanner();
+      });
+    });
+
+    // ============================
+    // CONTENT TYPE TABS
+    // ============================
+    document.querySelectorAll('.content-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.content-form').forEach(f => f.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('form-' + tab.dataset.type).classList.add('active');
+      });
+    });
+
+    // ============================
+    // COLOR INPUTS
+    // ============================
+    document.getElementById('qr-fg-color').addEventListener('input', e => {
+      document.getElementById('qr-fg-hex').textContent = e.target.value;
+    });
+    document.getElementById('qr-bg-color').addEventListener('input', e => {
+      document.getElementById('qr-bg-hex').textContent = e.target.value;
+    });
+
+    // ============================
+    // LOGO PREVIEW
+    // ============================
+    let logoDataUrl = null;
+    document.getElementById('qr-logo-file').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) { logoDataUrl = null; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        logoDataUrl = reader.result;
+        const preview = document.getElementById('qr-logo-preview');
+        preview.src = logoDataUrl;
+        preview.style.display = 'inline-block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ============================
+    // BUILD QR DATA STRING
+    // ============================
+    function getActiveType() {
+      return document.querySelector('.content-tab.active')?.dataset.type || 'url';
+    }
+
+    function buildQRData() {
+      const type = getActiveType();
+      switch (type) {
+        case 'url':
+          return document.getElementById('qr-url').value.trim();
+        case 'text':
+          return document.getElementById('qr-text').value;
+        case 'email': {
+          const to = document.getElementById('qr-email-to').value.trim();
+          const subject = document.getElementById('qr-email-subject').value.trim();
+          const body = document.getElementById('qr-email-body').value.trim();
+          let mailto = `mailto:${to}`;
+          const params = [];
+          if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+          if (body) params.push(`body=${encodeURIComponent(body)}`);
+          if (params.length) mailto += '?' + params.join('&');
+          return mailto;
+        }
+        case 'phone':
+          return `tel:${document.getElementById('qr-phone').value.trim()}`;
+        case 'sms': {
+          const to = document.getElementById('qr-sms-to').value.trim();
+          const body = document.getElementById('qr-sms-body').value.trim();
+          return body ? `smsto:${to}:${body}` : `smsto:${to}`;
+        }
+        case 'wifi': {
+          const ssid = document.getElementById('qr-wifi-ssid').value.trim();
+          const enc = document.getElementById('qr-wifi-enc').value;
+          const pass = document.getElementById('qr-wifi-pass').value;
+          const hidden = document.getElementById('qr-wifi-hidden').checked;
+          let str = `WIFI:S:${escapeWifi(ssid)};T:${enc};`;
+          if (enc !== 'nopass') str += `P:${escapeWifi(pass)};`;
+          if (hidden) str += 'H:true;';
+          str += ';';
+          return str;
+        }
+        case 'vcard': {
+          const fn = document.getElementById('qr-vc-fname').value.trim();
+          const ln = document.getElementById('qr-vc-lname').value.trim();
+          const ph = document.getElementById('qr-vc-phone').value.trim();
+          const em = document.getElementById('qr-vc-email').value.trim();
+          const org = document.getElementById('qr-vc-org').value.trim();
+          const title = document.getElementById('qr-vc-title').value.trim();
+          const url = document.getElementById('qr-vc-url').value.trim();
+          let vc = 'BEGIN:VCARD\nVERSION:3.0\n';
+          vc += `N:${ln};${fn};;;\n`;
+          vc += `FN:${fn} ${ln}\n`;
+          if (ph) vc += `TEL:${ph}\n`;
+          if (em) vc += `EMAIL:${em}\n`;
+          if (org) vc += `ORG:${org}\n`;
+          if (title) vc += `TITLE:${title}\n`;
+          if (url) vc += `URL:${url}\n`;
+          vc += 'END:VCARD';
+          return vc;
+        }
+        case 'whatsapp': {
+          const phone = document.getElementById('qr-wa-phone').value.trim().replace(/[^0-9]/g, '');
+          const msg = document.getElementById('qr-wa-msg').value.trim();
+          let url = `https://wa.me/${phone}`;
+          if (msg) url += `?text=${encodeURIComponent(msg)}`;
+          return url;
+        }
+        case 'upi': {
+          const pa = document.getElementById('qr-upi-id').value.trim();
+          const pn = document.getElementById('qr-upi-name').value.trim();
+          const am = document.getElementById('qr-upi-amount').value.trim();
+          const tn = document.getElementById('qr-upi-note').value.trim();
+          let url = `upi://pay?pa=${encodeURIComponent(pa)}`;
+          if (pn) url += `&pn=${encodeURIComponent(pn)}`;
+          if (am) url += `&am=${am}`;
+          if (tn) url += `&tn=${encodeURIComponent(tn)}`;
+          url += '&cu=INR';
+          return url;
+        }
+        default: return '';
+      }
+    }
+
+    function escapeWifi(str) {
+      return str.replace(/[\\;,:""]/g, c => '\\' + c);
+    }
+
+    // ============================
+    // GENERATE QR CODE
+    // ============================
+    let currentQRCanvas = null;
+
+    function generateQR() {
+      const data = buildQRData();
+      if (!data) {
+        alert('Please fill in the required fields.');
+        return;
+      }
+
+      const size = parseInt(document.getElementById('qr-size').value);
+      const ecl = document.getElementById('qr-ecl').value;
+      const fgColor = document.getElementById('qr-fg-color').value;
+      const bgColor = document.getElementById('qr-bg-color').value;
+
+      const eclMap = { L: QRCode.CorrectLevel.L, M: QRCode.CorrectLevel.M, Q: QRCode.CorrectLevel.Q, H: QRCode.CorrectLevel.H };
+
+      const previewBox = document.getElementById('qr-preview-box');
+      previewBox.innerHTML = '';
+
+      // QRCode.js generates into a div
+      const tempDiv = document.createElement('div');
+      try {
+        new QRCode(tempDiv, {
+          text: data,
+          width: size,
+          height: size,
+          colorDark: fgColor,
+          colorLight: bgColor,
+          correctLevel: eclMap[ecl] || QRCode.CorrectLevel.M
+        });
+      } catch (err) {
+        previewBox.innerHTML = '<div class="qr-placeholder" style="color: var(--color-error);">Error: Data too long for QR code at this error correction level. Try reducing content or lowering error correction.</div>';
+        return;
+      }
+
+      // QRCode.js creates an img or canvas inside tempDiv
+      setTimeout(() => {
+        const img = tempDiv.querySelector('img');
+        const canvas = tempDiv.querySelector('canvas');
+        const srcCanvas = canvas || null;
+
+        // Create final canvas for possible logo overlay
+        const finalCanvas = document.createElement('canvas');
+        finalCanvas.width = size;
+        finalCanvas.height = size;
+        const ctx = finalCanvas.getContext('2d');
+
+        const drawSource = () => {
+          if (img && img.src) {
+            const tempImg = new Image();
+            tempImg.onload = () => {
+              ctx.drawImage(tempImg, 0, 0, size, size);
+              addLogoAndFinish(ctx, finalCanvas, size);
+            };
+            tempImg.src = img.src;
+          } else if (srcCanvas) {
+            ctx.drawImage(srcCanvas, 0, 0, size, size);
+            addLogoAndFinish(ctx, finalCanvas, size);
+          }
+        };
+
+        // Wait for image to load
+        if (img && !img.complete) {
+          img.onload = drawSource;
+        } else {
+          drawSource();
+        }
+      }, 100);
+
+      // Show encoded data
+      const dataDisplay = document.getElementById('qr-encoded-data');
+      dataDisplay.textContent = 'Encoded: ' + data;
+      dataDisplay.style.display = 'block';
+    }
+
+    function addLogoAndFinish(ctx, canvas, size) {
+      if (logoDataUrl) {
+        const logoImg = new Image();
+        logoImg.onload = () => {
+          const logoSize = size * 0.2;
+          const x = (size - logoSize) / 2;
+          const y = (size - logoSize) / 2;
+          // White background for logo area
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x - 4, y - 4, logoSize + 8, logoSize + 8);
+          ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+          finishQR(canvas);
+        };
+        logoImg.src = logoDataUrl;
+      } else {
+        finishQR(canvas);
+      }
+    }
+
+    function finishQR(canvas) {
+      currentQRCanvas = canvas;
+      const previewBox = document.getElementById('qr-preview-box');
+      previewBox.innerHTML = '';
+      previewBox.appendChild(canvas);
+      document.getElementById('qr-download-btns').style.display = 'flex';
+    }
+
+    // ============================
+    // DOWNLOAD
+    // ============================
+    document.getElementById('dl-png').addEventListener('click', () => {
+      if (!currentQRCanvas) return;
+      const link = document.createElement('a');
+      link.download = 'qrcode.png';
+      link.href = currentQRCanvas.toDataURL('image/png');
+      link.click();
+    });
+
+    document.getElementById('dl-svg').addEventListener('click', () => {
+      if (!currentQRCanvas) return;
+      const size = currentQRCanvas.width;
+      const ctx = currentQRCanvas.getContext('2d');
+      const imageData = ctx.getImageData(0, 0, size, size);
+      const pixels = imageData.data;
+
+      // Simple SVG: convert canvas to pixel-based SVG
+      let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">`;
+      svg += `<image href="${currentQRCanvas.toDataURL('image/png')}" width="${size}" height="${size}"/>`;
+      svg += '</svg>';
+
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const link = document.createElement('a');
+      link.download = 'qrcode.svg';
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    // Generate button
+    document.getElementById('qr-generate-btn').addEventListener('click', generateQR);
+
+    // Auto-generate on load with default URL
+    window.addEventListener('load', () => {
+      setTimeout(generateQR, 200);
+    });
+
+    // ============================
+    // QR SCANNER
+    // ============================
+    let scannerStream = null;
+    let scannerAnimId = null;
+
+    const video = document.getElementById('scanner-video');
+    const canvasEl = document.getElementById('scanner-canvas');
+    const canvasCtx = canvasEl.getContext('2d', { willReadFrequently: true });
+    const startBtn = document.getElementById('scanner-start-btn');
+    const stopBtn = document.getElementById('scanner-stop-btn');
+    const resultDiv = document.getElementById('scanner-result');
+    const resultValue = document.getElementById('scanner-result-value');
+
+    function startScanner() {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+        .then(stream => {
+          scannerStream = stream;
+          video.srcObject = stream;
+          video.style.display = 'block';
+          video.play();
+          startBtn.style.display = 'none';
+          stopBtn.style.display = 'inline-flex';
+          scanFrame();
+        })
+        .catch(err => {
+          alert('Camera access denied or unavailable. You can upload an image instead.');
+        });
+    }
+
+    function stopScanner() {
+      if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+      }
+      if (scannerAnimId) cancelAnimationFrame(scannerAnimId);
+      video.style.display = 'none';
+      startBtn.style.display = 'inline-flex';
+      stopBtn.style.display = 'none';
+    }
+
+    function scanFrame() {
+      if (!scannerStream) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvasEl.width = video.videoWidth;
+        canvasEl.height = video.videoHeight;
+        canvasCtx.drawImage(video, 0, 0, canvasEl.width, canvasEl.height);
+        const imageData = canvasCtx.getImageData(0, 0, canvasEl.width, canvasEl.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
+        if (code) {
+          showScanResult(code.data);
+          stopScanner();
+          return;
+        }
+      }
+      scannerAnimId = requestAnimationFrame(scanFrame);
+    }
+
+    function showScanResult(data) {
+      resultValue.textContent = data;
+      resultDiv.style.display = 'block';
+
+      const openBtn = document.getElementById('scanner-open-btn');
+      try {
+        new URL(data);
+        openBtn.href = data;
+        openBtn.style.display = 'inline-flex';
+      } catch {
+        openBtn.style.display = 'none';
+      }
+    }
+
+    startBtn.addEventListener('click', startScanner);
+    stopBtn.addEventListener('click', stopScanner);
+
+    document.getElementById('scanner-copy-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText(resultValue.textContent).then(() => {
+        const btn = document.getElementById('scanner-copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+
+    // File upload scanner
+    document.getElementById('scanner-file-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        canvasEl.width = img.width;
+        canvasEl.height = img.height;
+        canvasCtx.drawImage(img, 0, 0);
+        const imageData = canvasCtx.getImageData(0, 0, img.width, img.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'attemptBoth' });
+        if (code) {
+          showScanResult(code.data);
+        } else {
+          alert('No QR code found in this image. Try a clearer image.');
+        }
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

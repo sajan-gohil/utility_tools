@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Meta Tag Generator — SEO Meta Tags, Open Graph &amp; Twitter Cards | SEO Tools</title>
+  <meta name="description" content="Free meta tag generator. Create SEO-optimized meta tags, Open Graph tags, Twitter Cards, and Schema.org markup with live SERP preview.">
+  <meta name="keywords" content="meta tag generator, SEO meta tags, Open Graph generator, Twitter Card generator, SERP preview, Schema.org, canonical URL, robots meta">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://seo.example.com/meta-tag/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Meta Tag Generator — SEO Meta Tags, Open Graph & Twitter Cards">
+  <meta property="og:description" content="Generate SEO-optimized meta tags with live SERP and social media previews — free and instant.">
+  <meta property="og:url" content="https://seo.example.com/meta-tag/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEO Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meta Tag Generator — SEO Meta Tags, Open Graph & Twitter Cards">
+  <meta name="twitter:description" content="Generate SEO meta tags with live SERP and social previews — free online tool.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Meta Tag Generator",
+    "description": "Generate SEO-optimized meta tags, Open Graph tags, Twitter Cards, and Schema.org markup with live preview.",
+    "url": "https://seo.example.com/meta-tag/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Meta Tag Generator - Tool-specific styles */
+    .meta-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    .tab-bar { display: flex; gap: var(--space-xs); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .tab-btn { padding: var(--space-sm) var(--space-lg); border: none; background: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color var(--transition-fast), border-color var(--transition-fast); white-space: nowrap; }
+    .tab-btn:hover { color: var(--color-text); }
+    .tab-btn.active { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .form-grid .full-width { grid-column: 1 / -1; }
+    .form-group { margin-bottom: var(--space-md); }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-xs); color: var(--color-text); }
+    .form-group .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); }
+    .char-count { font-size: 0.8rem; font-weight: 400; }
+    .char-count.warn { color: var(--color-warning); }
+    .char-count.over { color: var(--color-error); font-weight: 600; }
+    .char-count.good { color: var(--color-success); }
+    .form-control { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.9rem; background: var(--color-bg-alt); color: var(--color-text); transition: border-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .form-control:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    textarea.form-control { resize: vertical; min-height: 60px; }
+    select.form-control { cursor: pointer; }
+
+    .section-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-primary); margin: var(--space-lg) 0 var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border); }
+
+    /* Schema selector */
+    .schema-options { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
+    .schema-chip { padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border); border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: all var(--transition-fast); background: var(--color-bg); }
+    .schema-chip:hover { border-color: var(--color-accent); }
+    .schema-chip.active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+
+    /* Validation warnings */
+    .validation-list { list-style: none; padding: 0; margin-top: var(--space-md); }
+    .validation-item { display: flex; align-items: flex-start; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--border-radius-sm); margin-bottom: var(--space-xs); font-size: 0.85rem; }
+    .validation-item.error { background: #fef2f2; color: var(--color-error); }
+    .validation-item.warning { background: #fffbeb; color: #92400e; }
+    .validation-item.success { background: #f0fdf4; color: var(--color-success); }
+    .validation-icon { flex-shrink: 0; font-size: 1rem; }
+
+    /* SERP Preview */
+    .serp-preview { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); margin-top: var(--space-lg); }
+    .serp-preview h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-md); color: var(--color-text-muted); }
+    .serp-mock { font-family: Arial, sans-serif; max-width: 600px; }
+    .serp-url { font-size: 14px; color: #202124; line-height: 1.3; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .serp-url .favicon { width: 26px; height: 26px; border-radius: 50%; background: #f1f3f4; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .serp-url-text { font-size: 12px; color: #4d5156; }
+    .serp-title { font-size: 20px; color: #1a0dab; line-height: 1.3; margin: 4px 0; cursor: pointer; text-decoration: none; display: block; }
+    .serp-title:hover { text-decoration: underline; }
+    .serp-desc { font-size: 14px; color: #4d5156; line-height: 1.58; }
+
+    /* Social Preview */
+    .social-preview { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); margin-top: var(--space-md); }
+    .social-preview h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-md); color: var(--color-text-muted); }
+    .social-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .social-tab { padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border); border-radius: 20px; font-size: 0.8rem; cursor: pointer; background: var(--color-bg); transition: all var(--transition-fast); }
+    .social-tab:hover { border-color: var(--color-accent); }
+    .social-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+    /* Facebook mock */
+    .fb-preview { background: #fff; border: 1px solid #dadde1; border-radius: 4px; max-width: 500px; overflow: hidden; }
+    .fb-img { width: 100%; height: 160px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; color: #65676b; font-size: 0.9rem; }
+    .fb-content { padding: 10px 12px; }
+    .fb-domain { font-size: 12px; color: #65676b; text-transform: uppercase; }
+    .fb-title { font-size: 16px; font-weight: 600; color: #1c1e21; line-height: 1.3; margin: 3px 0; }
+    .fb-desc { font-size: 14px; color: #65676b; line-height: 1.4; }
+
+    /* Twitter mock */
+    .tw-preview { background: #fff; border: 1px solid #e1e8ed; border-radius: 14px; max-width: 500px; overflow: hidden; }
+    .tw-img { width: 100%; height: 160px; background: #e4e6eb; display: flex; align-items: center; justify-content: center; color: #536471; font-size: 0.9rem; }
+    .tw-content { padding: 10px 12px; }
+    .tw-title { font-size: 15px; font-weight: 700; color: #0f1419; line-height: 1.3; }
+    .tw-desc { font-size: 15px; color: #536471; line-height: 1.3; margin-top: 2px; }
+    .tw-domain { font-size: 15px; color: #536471; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+
+    /* Output code */
+    .output-section { margin-top: var(--space-xl); }
+    .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+    .output-header h3 { font-family: var(--font-heading); font-size: 1rem; }
+    .code-output { font-family: var(--font-mono); font-size: 0.8rem; background: var(--color-primary); color: #e2e8f0; border-radius: var(--border-radius); padding: var(--space-lg); overflow-x: auto; line-height: 1.7; white-space: pre-wrap; word-break: break-all; max-height: 500px; overflow-y: auto; }
+    .code-output .tag { color: #7dd3fc; }
+    .code-output .attr { color: #fbbf24; }
+    .code-output .val { color: #86efac; }
+
+    .action-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .tab-bar { overflow-x: auto; }
+      .social-tabs { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="SEO Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="SEO Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/meta-tag/" class="active">Meta Tags</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/sitemap-gen/">Sitemap</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">SEO Tools</a></li>
+          <li aria-current="page">Meta Tag Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Meta Tag Generator</h1>
+      <p class="hero-desc">Generate SEO-optimized meta tags, Open Graph tags, Twitter Cards, and Schema.org markup with live SERP preview.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="meta-tool" id="meta-tool">
+
+        <!-- Tab Bar -->
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" role="tab" data-tab="basic" aria-selected="true">Basic SEO</button>
+          <button class="tab-btn" role="tab" data-tab="opengraph" aria-selected="false">Open Graph</button>
+          <button class="tab-btn" role="tab" data-tab="twitter" aria-selected="false">Twitter Card</button>
+          <button class="tab-btn" role="tab" data-tab="schema" aria-selected="false">Schema.org</button>
+        </div>
+
+        <!-- TAB 1: Basic SEO -->
+        <div class="tab-panel active" id="tab-basic" role="tabpanel">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <div class="label-row">
+                <label for="page-title">Page Title</label>
+                <span class="char-count good" id="title-count">0 / 60</span>
+              </div>
+              <input type="text" class="form-control" id="page-title" placeholder="My Awesome Page — Brand Name" maxlength="200">
+            </div>
+
+            <div class="form-group full-width">
+              <div class="label-row">
+                <label for="meta-desc">Meta Description</label>
+                <span class="char-count good" id="desc-count">0 / 150</span>
+              </div>
+              <textarea class="form-control" id="meta-desc" placeholder="A concise description of your page content in 150-160 characters..." rows="3" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="meta-keywords">Keywords (comma-separated)</label>
+              <input type="text" class="form-control" id="meta-keywords" placeholder="seo tools, meta tags, open graph">
+            </div>
+
+            <div class="form-group">
+              <label for="meta-author">Author</label>
+              <input type="text" class="form-control" id="meta-author" placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="meta-language">Language</label>
+              <select class="form-control" id="meta-language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="pt">Portuguese</option>
+                <option value="zh">Chinese</option>
+                <option value="ja">Japanese</option>
+                <option value="ko">Korean</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="canonical-url">Canonical URL</label>
+              <input type="url" class="form-control" id="canonical-url" placeholder="https://example.com/page/">
+            </div>
+
+            <div class="form-group">
+              <label for="robots-meta">Robots</label>
+              <select class="form-control" id="robots-meta">
+                <option value="index, follow">index, follow (default)</option>
+                <option value="noindex, follow">noindex, follow</option>
+                <option value="index, nofollow">index, nofollow</option>
+                <option value="noindex, nofollow">noindex, nofollow</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Open Graph -->
+        <div class="tab-panel" id="tab-opengraph" role="tabpanel">
+          <p class="text-sm text-muted" style="margin-bottom:var(--space-md);">Open Graph tags control how your page appears when shared on Facebook, LinkedIn, Discord, and more.</p>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="og-title">og:title <span class="text-muted text-sm">(defaults to Page Title)</span></label>
+              <input type="text" class="form-control" id="og-title" placeholder="Leave blank to use Page Title">
+            </div>
+            <div class="form-group full-width">
+              <label for="og-desc">og:description <span class="text-muted text-sm">(defaults to Meta Description)</span></label>
+              <textarea class="form-control" id="og-desc" placeholder="Leave blank to use Meta Description" rows="2"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="og-image">og:image (URL)</label>
+              <input type="url" class="form-control" id="og-image" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="form-group">
+              <label for="og-type">og:type</label>
+              <select class="form-control" id="og-type">
+                <option value="website">website</option>
+                <option value="article">article</option>
+                <option value="product">product</option>
+                <option value="profile">profile</option>
+                <option value="video.other">video</option>
+                <option value="music.song">music</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="og-url">og:url <span class="text-muted text-sm">(defaults to Canonical)</span></label>
+              <input type="url" class="form-control" id="og-url" placeholder="https://example.com/page/">
+            </div>
+            <div class="form-group">
+              <label for="og-site-name">og:site_name</label>
+              <input type="text" class="form-control" id="og-site-name" placeholder="My Website">
+            </div>
+            <div class="form-group">
+              <label for="og-locale">og:locale</label>
+              <input type="text" class="form-control" id="og-locale" placeholder="en_US">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Twitter Card -->
+        <div class="tab-panel" id="tab-twitter" role="tabpanel">
+          <p class="text-sm text-muted" style="margin-bottom:var(--space-md);">Twitter Card tags control how your page appears when shared on X (Twitter).</p>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="tw-card">Card Type</label>
+              <select class="form-control" id="tw-card">
+                <option value="summary_large_image">Summary Large Image</option>
+                <option value="summary">Summary</option>
+                <option value="app">App</option>
+                <option value="player">Player</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tw-site">@site (Website handle)</label>
+              <input type="text" class="form-control" id="tw-site" placeholder="@yourbrand">
+            </div>
+            <div class="form-group">
+              <label for="tw-creator">@creator (Author handle)</label>
+              <input type="text" class="form-control" id="tw-creator" placeholder="@author">
+            </div>
+            <div class="form-group full-width">
+              <label for="tw-title">twitter:title <span class="text-muted text-sm">(defaults to Page Title)</span></label>
+              <input type="text" class="form-control" id="tw-title" placeholder="Leave blank to use Page Title">
+            </div>
+            <div class="form-group full-width">
+              <label for="tw-desc">twitter:description <span class="text-muted text-sm">(defaults to Meta Description)</span></label>
+              <textarea class="form-control" id="tw-desc" placeholder="Leave blank to use Meta Description" rows="2"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="tw-image">twitter:image <span class="text-muted text-sm">(defaults to og:image)</span></label>
+              <input type="url" class="form-control" id="tw-image" placeholder="https://example.com/twitter-image.jpg">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Schema.org -->
+        <div class="tab-panel" id="tab-schema" role="tabpanel">
+          <p class="text-sm text-muted" style="margin-bottom:var(--space-md);">Select a Schema.org type to generate structured data (JSON-LD) for your page.</p>
+          <div class="schema-options" id="schema-options">
+            <button class="schema-chip active" data-schema="WebPage">WebPage</button>
+            <button class="schema-chip" data-schema="Article">Article</button>
+            <button class="schema-chip" data-schema="Product">Product</button>
+            <button class="schema-chip" data-schema="LocalBusiness">LocalBusiness</button>
+          </div>
+
+          <!-- WebPage schema fields -->
+          <div class="schema-fields" id="schema-WebPage" style="margin-top:var(--space-lg);">
+            <p class="text-sm text-muted">WebPage schema uses your basic SEO fields (title, description, URL).</p>
+          </div>
+
+          <!-- Article schema fields -->
+          <div class="schema-fields" id="schema-Article" style="display:none;margin-top:var(--space-lg);">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="article-author">Article Author</label>
+                <input type="text" class="form-control" id="article-author" placeholder="Author Name">
+              </div>
+              <div class="form-group">
+                <label for="article-published">Date Published</label>
+                <input type="date" class="form-control" id="article-published">
+              </div>
+              <div class="form-group">
+                <label for="article-modified">Date Modified</label>
+                <input type="date" class="form-control" id="article-modified">
+              </div>
+              <div class="form-group">
+                <label for="article-publisher">Publisher Name</label>
+                <input type="text" class="form-control" id="article-publisher" placeholder="Publisher Org">
+              </div>
+            </div>
+          </div>
+
+          <!-- Product schema fields -->
+          <div class="schema-fields" id="schema-Product" style="display:none;margin-top:var(--space-lg);">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="product-name">Product Name</label>
+                <input type="text" class="form-control" id="product-name" placeholder="iPhone 15 Pro">
+              </div>
+              <div class="form-group">
+                <label for="product-price">Price</label>
+                <input type="number" class="form-control" id="product-price" placeholder="134900" step="0.01">
+              </div>
+              <div class="form-group">
+                <label for="product-currency">Currency</label>
+                <input type="text" class="form-control" id="product-currency" placeholder="INR" value="INR">
+              </div>
+              <div class="form-group">
+                <label for="product-availability">Availability</label>
+                <select class="form-control" id="product-availability">
+                  <option value="InStock">In Stock</option>
+                  <option value="OutOfStock">Out of Stock</option>
+                  <option value="PreOrder">Pre-Order</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="product-brand">Brand</label>
+                <input type="text" class="form-control" id="product-brand" placeholder="Apple">
+              </div>
+              <div class="form-group">
+                <label for="product-rating">Rating (0-5)</label>
+                <input type="number" class="form-control" id="product-rating" placeholder="4.5" min="0" max="5" step="0.1">
+              </div>
+            </div>
+          </div>
+
+          <!-- LocalBusiness schema fields -->
+          <div class="schema-fields" id="schema-LocalBusiness" style="display:none;margin-top:var(--space-lg);">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="biz-name">Business Name</label>
+                <input type="text" class="form-control" id="biz-name" placeholder="My Shop">
+              </div>
+              <div class="form-group">
+                <label for="biz-phone">Phone</label>
+                <input type="tel" class="form-control" id="biz-phone" placeholder="+91-9876543210">
+              </div>
+              <div class="form-group full-width">
+                <label for="biz-address">Address</label>
+                <input type="text" class="form-control" id="biz-address" placeholder="123 Main Street, City, State, Country">
+              </div>
+              <div class="form-group">
+                <label for="biz-lat">Latitude</label>
+                <input type="number" class="form-control" id="biz-lat" placeholder="28.6139" step="any">
+              </div>
+              <div class="form-group">
+                <label for="biz-lng">Longitude</label>
+                <input type="number" class="form-control" id="biz-lng" placeholder="77.2090" step="any">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Validation Warnings -->
+      <div id="validation-panel" style="margin-top:var(--space-lg);">
+        <h3 class="section-title">Validation</h3>
+        <ul class="validation-list" id="validation-list"></ul>
+      </div>
+
+      <!-- SERP Preview -->
+      <div class="serp-preview" id="serp-preview">
+        <h4>🔍 Google SERP Preview</h4>
+        <div class="serp-mock">
+          <div class="serp-url">
+            <span class="favicon">🌐</span>
+            <div>
+              <div id="serp-domain" style="font-size:14px;color:#202124;">example.com</div>
+              <div class="serp-url-text" id="serp-url-display">https://example.com/page/</div>
+            </div>
+          </div>
+          <a class="serp-title" id="serp-title">Your Page Title Will Appear Here</a>
+          <div class="serp-desc" id="serp-desc">Your meta description will appear here. Make it compelling and within 150-160 characters for best results.</div>
+        </div>
+      </div>
+
+      <!-- Social Preview -->
+      <div class="social-preview" id="social-preview">
+        <h4>📱 Social Media Preview</h4>
+        <div class="social-tabs" id="social-tabs">
+          <button class="social-tab active" data-preview="facebook">Facebook</button>
+          <button class="social-tab" data-preview="twitter">X / Twitter</button>
+        </div>
+
+        <!-- Facebook Preview -->
+        <div class="social-panel" id="preview-facebook">
+          <div class="fb-preview">
+            <div class="fb-img" id="fb-img">No image set</div>
+            <div class="fb-content">
+              <div class="fb-domain" id="fb-domain">example.com</div>
+              <div class="fb-title" id="fb-title">Your Page Title</div>
+              <div class="fb-desc" id="fb-desc">Your description will appear here</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Twitter Preview -->
+        <div class="social-panel" id="preview-twitter" style="display:none;">
+          <div class="tw-preview">
+            <div class="tw-img" id="tw-img">No image set</div>
+            <div class="tw-content">
+              <div class="tw-title" id="tw-title">Your Page Title</div>
+              <div class="tw-desc" id="tw-desc">Your description</div>
+              <div class="tw-domain" id="tw-domain">🔗 example.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Output -->
+      <div class="output-section" id="output-section">
+        <div class="output-header">
+          <h3>Generated Meta Tags</h3>
+        </div>
+        <div class="code-output" id="code-output"></div>
+        <div class="action-bar">
+          <button class="btn btn-primary" id="copy-all-btn">Copy All</button>
+          <button class="btn btn-outline btn-sm" id="download-btn">Download as .html</button>
+          <button class="btn btn-outline btn-sm" id="reset-btn">Reset All</button>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What Are Meta Tags?</h2>
+        <p><strong>Meta tags</strong> are HTML elements that provide structured metadata about a web page. They live in the <code>&lt;head&gt;</code> section and are invisible to visitors but critical for search engines, social media platforms, and browsers.</p>
+
+        <h3>Why Meta Tags Matter for SEO</h3>
+        <ul>
+          <li><strong>Title Tag:</strong> The most important on-page SEO element. It appears as the clickable headline in search results. Keep it under 60 characters.</li>
+          <li><strong>Meta Description:</strong> A brief summary shown below the title in search results. Keep it under 150-160 characters. While not a direct ranking factor, it affects click-through rate (CTR).</li>
+          <li><strong>Canonical URL:</strong> Tells search engines the preferred version of a page, preventing duplicate content issues.</li>
+          <li><strong>Robots Meta:</strong> Controls whether search engines index the page and follow its links.</li>
+        </ul>
+
+        <h3>Open Graph & Twitter Cards</h3>
+        <p><strong>Open Graph (OG) tags</strong> control how your page appears when shared on Facebook, LinkedIn, Discord, WhatsApp, and other platforms. <strong>Twitter Cards</strong> do the same for X (Twitter). Setting these correctly can significantly improve social media engagement.</p>
+
+        <h3>Schema.org Structured Data</h3>
+        <p><strong>Schema.org JSON-LD</strong> helps search engines understand your page content better. It can trigger rich results (rich snippets) in Google, including star ratings, product prices, FAQ accordions, and more.</p>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">How long should my title tag be?</button>
+          <div class="faq-answer">
+            <p>Google typically displays the first <strong>50-60 characters</strong> of a title tag. Aim for under 60 characters to avoid truncation. Put your primary keyword near the beginning of the title.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What's the ideal meta description length?</button>
+          <div class="faq-answer">
+            <p>Google usually shows <strong>150-160 characters</strong> of a meta description. Keep it concise, include your target keyword, and write a compelling call-to-action to improve click-through rate.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do I need both Open Graph and Twitter Card tags?</button>
+          <div class="faq-answer">
+            <p>Twitter falls back to Open Graph tags if Twitter Card tags are not present. However, for maximum control, it's best to include both. Twitter-specific tags (like <code>twitter:card</code> type) have no OG equivalent.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is JSON-LD and do I need it?</button>
+          <div class="faq-answer">
+            <p><strong>JSON-LD (JavaScript Object Notation for Linked Data)</strong> is Google's preferred format for structured data. It helps search engines understand your content and can enable rich results like star ratings, FAQ dropdowns, and product cards in search results.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Will this tool improve my SEO rankings?</button>
+          <div class="faq-answer">
+            <p>Proper meta tags won't guarantee rankings, but they are a <strong>fundamental SEO requirement</strong>. Good title tags improve relevance signals, meta descriptions improve CTR, canonical URLs prevent duplicate content penalties, and structured data can earn rich snippets.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview Tool</a></li>
+          <li><a href="/ip-lookup/">IP Address Lookup</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/html-formatter/">HTML Formatter</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online SEO tools. Generate meta tags, sitemaps, and more to improve your website's search engine optimization.</p>
+        <p class="footer-privacy">🔒 All processing happens in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SEO Tools</h4>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/ip-lookup/">IP Lookup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://dev.example.com/">Dev Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       META TAG GENERATOR LOGIC
+       ================================================================ */
+
+    // ── DOM References ──
+    const pageTitle = document.getElementById('page-title');
+    const metaDesc = document.getElementById('meta-desc');
+    const metaKeywords = document.getElementById('meta-keywords');
+    const metaAuthor = document.getElementById('meta-author');
+    const metaLanguage = document.getElementById('meta-language');
+    const canonicalUrl = document.getElementById('canonical-url');
+    const robotsMeta = document.getElementById('robots-meta');
+
+    const ogTitle = document.getElementById('og-title');
+    const ogDesc = document.getElementById('og-desc');
+    const ogImage = document.getElementById('og-image');
+    const ogType = document.getElementById('og-type');
+    const ogUrl = document.getElementById('og-url');
+    const ogSiteName = document.getElementById('og-site-name');
+    const ogLocale = document.getElementById('og-locale');
+
+    const twCard = document.getElementById('tw-card');
+    const twSite = document.getElementById('tw-site');
+    const twCreator = document.getElementById('tw-creator');
+    const twTitle = document.getElementById('tw-title');
+    const twDesc = document.getElementById('tw-desc');
+    const twImage = document.getElementById('tw-image');
+
+    const titleCount = document.getElementById('title-count');
+    const descCount = document.getElementById('desc-count');
+    const codeOutput = document.getElementById('code-output');
+    const validationList = document.getElementById('validation-list');
+
+    // SERP Preview
+    const serpTitle = document.getElementById('serp-title');
+    const serpDesc = document.getElementById('serp-desc');
+    const serpDomain = document.getElementById('serp-domain');
+    const serpUrlDisplay = document.getElementById('serp-url-display');
+
+    // Social previews
+    const fbTitle = document.getElementById('fb-title');
+    const fbDesc = document.getElementById('fb-desc');
+    const fbDomain = document.getElementById('fb-domain');
+    const fbImg = document.getElementById('fb-img');
+    const twTitlePreview = document.getElementById('tw-title');
+    const twDescPreview = document.getElementById('tw-desc');
+    const twDomainPreview = document.getElementById('tw-domain');
+    const twImgPreview = document.getElementById('tw-img');
+
+    // ── Tab Switching ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Social preview tabs ──
+    document.querySelectorAll('.social-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.social-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.social-panel').forEach(p => p.style.display = 'none');
+        btn.classList.add('active');
+        document.getElementById('preview-' + btn.dataset.preview).style.display = '';
+      });
+    });
+
+    // ── Schema type switching ──
+    document.querySelectorAll('.schema-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.schema-chip').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.schema-fields').forEach(f => f.style.display = 'none');
+        chip.classList.add('active');
+        const target = document.getElementById('schema-' + chip.dataset.schema);
+        if (target) target.style.display = '';
+        generate();
+      });
+    });
+
+    // ── Character counters ──
+    function updateCharCount(input, countEl, limit) {
+      const len = input.value.length;
+      countEl.textContent = `${len} / ${limit}`;
+      countEl.className = 'char-count ' + (len === 0 ? 'good' : len <= limit ? 'good' : len <= limit + 10 ? 'warn' : 'over');
+    }
+
+    pageTitle.addEventListener('input', () => { updateCharCount(pageTitle, titleCount, 60); generate(); });
+    metaDesc.addEventListener('input', () => { updateCharCount(metaDesc, descCount, 150); generate(); });
+
+    // ── Listen to all inputs ──
+    const allInputs = document.querySelectorAll('.form-control');
+    allInputs.forEach(input => {
+      input.addEventListener('input', debounce(generate, 200));
+      input.addEventListener('change', generate);
+    });
+
+    function debounce(fn, ms) {
+      let timer;
+      return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+    }
+
+    // ── Escape HTML ──
+    function esc(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escAttr(str) {
+      return str.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ── Extract domain from URL ──
+    function extractDomain(url) {
+      try { return new URL(url).hostname; } catch { return 'example.com'; }
+    }
+
+    // ── Generate all output ──
+    function generate() {
+      const title = pageTitle.value.trim();
+      const desc = metaDesc.value.trim();
+      const keywords = metaKeywords.value.trim();
+      const author = metaAuthor.value.trim();
+      const lang = metaLanguage.value;
+      const canonical = canonicalUrl.value.trim();
+      const robots = robotsMeta.value;
+
+      const oTitle = ogTitle.value.trim() || title;
+      const oDesc = ogDesc.value.trim() || desc;
+      const oImage = ogImage.value.trim();
+      const oType = ogType.value;
+      const oUrl = ogUrl.value.trim() || canonical;
+      const oSiteName = ogSiteName.value.trim();
+      const oLocale = ogLocale.value.trim();
+
+      const tCard = twCard.value;
+      const tSite = twSite.value.trim();
+      const tCreator = twCreator.value.trim();
+      const tTitle = twTitle.value.trim() || title;
+      const tDesc = twDesc.value.trim() || desc;
+      const tImage = twImage.value.trim() || oImage;
+
+      const domain = canonical ? extractDomain(canonical) : 'example.com';
+
+      // ── Build meta tags code ──
+      let lines = [];
+      lines.push('<!-- Basic SEO Meta Tags -->');
+      if (title) lines.push(`<title>${esc(title)}</title>`);
+      if (desc) lines.push(`<meta name="description" content="${escAttr(desc)}">`);
+      if (keywords) lines.push(`<meta name="keywords" content="${escAttr(keywords)}">`);
+      if (author) lines.push(`<meta name="author" content="${escAttr(author)}">`);
+      lines.push(`<meta name="robots" content="${robots}">`);
+      if (canonical) lines.push(`<link rel="canonical" href="${escAttr(canonical)}">`);
+      if (lang) lines.push(`<meta http-equiv="content-language" content="${lang}">`);
+
+      lines.push('');
+      lines.push('<!-- Open Graph -->');
+      if (oTitle) lines.push(`<meta property="og:title" content="${escAttr(oTitle)}">`);
+      if (oDesc) lines.push(`<meta property="og:description" content="${escAttr(oDesc)}">`);
+      if (oUrl) lines.push(`<meta property="og:url" content="${escAttr(oUrl)}">`);
+      lines.push(`<meta property="og:type" content="${oType}">`);
+      if (oImage) lines.push(`<meta property="og:image" content="${escAttr(oImage)}">`);
+      if (oSiteName) lines.push(`<meta property="og:site_name" content="${escAttr(oSiteName)}">`);
+      if (oLocale) lines.push(`<meta property="og:locale" content="${escAttr(oLocale)}">`);
+
+      lines.push('');
+      lines.push('<!-- Twitter Card -->');
+      lines.push(`<meta name="twitter:card" content="${tCard}">`);
+      if (tTitle) lines.push(`<meta name="twitter:title" content="${escAttr(tTitle)}">`);
+      if (tDesc) lines.push(`<meta name="twitter:description" content="${escAttr(tDesc)}">`);
+      if (tImage) lines.push(`<meta name="twitter:image" content="${escAttr(tImage)}">`);
+      if (tSite) lines.push(`<meta name="twitter:site" content="${escAttr(tSite)}">`);
+      if (tCreator) lines.push(`<meta name="twitter:creator" content="${escAttr(tCreator)}">`);
+
+      // Schema.org
+      const activeSchema = document.querySelector('.schema-chip.active')?.dataset.schema || 'WebPage';
+      const schemaObj = buildSchema(activeSchema, { title, desc, canonical, oImage, author });
+      if (schemaObj) {
+        lines.push('');
+        lines.push('<!-- Schema.org JSON-LD -->');
+        lines.push(`<script type="application/ld+json">`);
+        lines.push(JSON.stringify(schemaObj, null, 2));
+        lines.push(`<\/script>`);
+      }
+
+      // Syntax highlight the output
+      codeOutput.innerHTML = lines.map(line => {
+        if (line.startsWith('<!--')) return `<span class="tag">${esc(line)}</span>`;
+        if (line.startsWith('<meta') || line.startsWith('<link') || line.startsWith('<title>')) {
+          return line
+            .replace(/&lt;(\/?[\w:-]+)/g, '&lt;<span class="tag">$1</span>')
+            .replace(/([\w:-]+)=(&quot;|")/g, '<span class="attr">$1</span>=<span class="val">&quot;')
+            .replace(/(&quot;|")>/g, '&quot;</span>&gt;')
+            .replace(/(&quot;|")\s/g, '&quot;</span> ');
+        }
+        return esc(line);
+      }).join('\n');
+
+      // ── SERP Preview ──
+      serpTitle.textContent = title || 'Your Page Title Will Appear Here';
+      serpDesc.textContent = desc || 'Your meta description will appear here.';
+      serpDomain.textContent = domain;
+      serpUrlDisplay.textContent = canonical || 'https://example.com/page/';
+
+      // ── Facebook Preview ──
+      document.getElementById('fb-title').textContent = oTitle || 'Your Page Title';
+      document.getElementById('fb-desc').textContent = oDesc || 'Your description will appear here';
+      document.getElementById('fb-domain').textContent = domain.toUpperCase();
+      const fbImgEl = document.getElementById('fb-img');
+      if (oImage) {
+        fbImgEl.innerHTML = `<img src="${esc(oImage)}" alt="OG Image" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='Image failed to load'">`;
+      } else {
+        fbImgEl.textContent = 'No image set';
+      }
+
+      // ── Twitter Preview ──
+      document.getElementById('tw-title').textContent = tTitle || 'Your Page Title';
+      document.getElementById('tw-desc').textContent = tDesc || 'Your description';
+      document.getElementById('tw-domain').textContent = '🔗 ' + domain;
+      const twImgEl = document.getElementById('tw-img');
+      if (tImage) {
+        twImgEl.innerHTML = `<img src="${esc(tImage)}" alt="Twitter Image" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='Image failed to load'">`;
+      } else {
+        twImgEl.textContent = 'No image set';
+      }
+
+      // ── Validation ──
+      validate(title, desc, canonical, oImage, oTitle, tCard);
+    }
+
+    // ── Build Schema.org JSON-LD ──
+    function buildSchema(type, data) {
+      const base = { '@context': 'https://schema.org' };
+
+      if (type === 'WebPage') {
+        return { ...base, '@type': 'WebPage', name: data.title || '', description: data.desc || '', url: data.canonical || '' };
+      }
+
+      if (type === 'Article') {
+        const obj = {
+          ...base, '@type': 'Article',
+          headline: data.title || '',
+          description: data.desc || '',
+          url: data.canonical || ''
+        };
+        const artAuthor = document.getElementById('article-author').value.trim();
+        const artPublished = document.getElementById('article-published').value;
+        const artModified = document.getElementById('article-modified').value;
+        const artPublisher = document.getElementById('article-publisher').value.trim();
+        if (data.oImage) obj.image = data.oImage;
+        if (artAuthor) obj.author = { '@type': 'Person', name: artAuthor };
+        if (artPublished) obj.datePublished = artPublished;
+        if (artModified) obj.dateModified = artModified;
+        if (artPublisher) obj.publisher = { '@type': 'Organization', name: artPublisher };
+        return obj;
+      }
+
+      if (type === 'Product') {
+        const obj = { ...base, '@type': 'Product' };
+        const pName = document.getElementById('product-name').value.trim();
+        const pPrice = document.getElementById('product-price').value;
+        const pCurrency = document.getElementById('product-currency').value.trim();
+        const pAvail = document.getElementById('product-availability').value;
+        const pBrand = document.getElementById('product-brand').value.trim();
+        const pRating = document.getElementById('product-rating').value;
+        if (pName) obj.name = pName;
+        if (data.desc) obj.description = data.desc;
+        if (data.oImage) obj.image = data.oImage;
+        if (pBrand) obj.brand = { '@type': 'Brand', name: pBrand };
+        if (pPrice) {
+          obj.offers = {
+            '@type': 'Offer',
+            price: parseFloat(pPrice),
+            priceCurrency: pCurrency || 'USD',
+            availability: `https://schema.org/${pAvail}`
+          };
+        }
+        if (pRating) {
+          obj.aggregateRating = { '@type': 'AggregateRating', ratingValue: parseFloat(pRating), bestRating: 5 };
+        }
+        return obj;
+      }
+
+      if (type === 'LocalBusiness') {
+        const obj = { ...base, '@type': 'LocalBusiness' };
+        const bName = document.getElementById('biz-name').value.trim();
+        const bPhone = document.getElementById('biz-phone').value.trim();
+        const bAddress = document.getElementById('biz-address').value.trim();
+        const bLat = document.getElementById('biz-lat').value;
+        const bLng = document.getElementById('biz-lng').value;
+        if (bName) obj.name = bName;
+        if (data.desc) obj.description = data.desc;
+        if (data.canonical) obj.url = data.canonical;
+        if (bPhone) obj.telephone = bPhone;
+        if (bAddress) obj.address = { '@type': 'PostalAddress', streetAddress: bAddress };
+        if (bLat && bLng) obj.geo = { '@type': 'GeoCoordinates', latitude: parseFloat(bLat), longitude: parseFloat(bLng) };
+        if (data.oImage) obj.image = data.oImage;
+        return obj;
+      }
+
+      return null;
+    }
+
+    // ── Validation ──
+    function validate(title, desc, canonical, ogImage, ogTitle, twCardType) {
+      const items = [];
+
+      if (!title) {
+        items.push({ type: 'error', text: 'Page Title is missing — this is critical for SEO.' });
+      } else if (title.length > 60) {
+        items.push({ type: 'warning', text: `Title is ${title.length} characters — may be truncated in search results (recommended: ≤60).` });
+      } else {
+        items.push({ type: 'success', text: `Title length is good (${title.length} characters).` });
+      }
+
+      if (!desc) {
+        items.push({ type: 'warning', text: 'Meta Description is missing — this can lower click-through rates.' });
+      } else if (desc.length > 160) {
+        items.push({ type: 'warning', text: `Description is ${desc.length} characters — may be truncated (recommended: ≤160).` });
+      } else if (desc.length < 70) {
+        items.push({ type: 'warning', text: `Description is short (${desc.length} chars) — aim for 120-160 characters.` });
+      } else {
+        items.push({ type: 'success', text: `Description length is good (${desc.length} characters).` });
+      }
+
+      if (!canonical) {
+        items.push({ type: 'warning', text: 'Canonical URL is not set — recommended to prevent duplicate content.' });
+      } else {
+        try {
+          new URL(canonical);
+          items.push({ type: 'success', text: 'Canonical URL is valid.' });
+        } catch {
+          items.push({ type: 'error', text: 'Canonical URL is not a valid URL.' });
+        }
+      }
+
+      if (!ogImage) {
+        items.push({ type: 'warning', text: 'og:image is missing — social shares will lack a preview image.' });
+      } else {
+        items.push({ type: 'success', text: 'og:image is set.' });
+      }
+
+      if (!ogTitle && !title) {
+        items.push({ type: 'warning', text: 'No Open Graph title available — social shares will use the page title.' });
+      }
+
+      const icons = { error: '❌', warning: '⚠️', success: '✅' };
+      validationList.innerHTML = items.map(i =>
+        `<li class="validation-item ${i.type}"><span class="validation-icon">${icons[i.type]}</span>${esc(i.text)}</li>`
+      ).join('');
+    }
+
+    // ── Copy All ──
+    document.getElementById('copy-all-btn').addEventListener('click', () => {
+      const text = codeOutput.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-all-btn');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = 'Copy All'; }, 2000);
+      });
+      trackToolUsage('meta_tag_generator', 'copy');
+    });
+
+    // ── Download as HTML ──
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const text = codeOutput.textContent;
+      const blob = new Blob([text], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'meta-tags.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      trackToolUsage('meta_tag_generator', 'download');
+    });
+
+    // ── Reset All ──
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      allInputs.forEach(input => {
+        if (input.tagName === 'SELECT') {
+          input.selectedIndex = 0;
+        } else {
+          input.value = '';
+        }
+      });
+      updateCharCount(pageTitle, titleCount, 60);
+      updateCharCount(metaDesc, descCount, 150);
+      generate();
+    });
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Initial generation ──
+    generate();
+    trackToolUsage('meta_tag_generator', 'load');
+  </script>
+</body>
+</html>

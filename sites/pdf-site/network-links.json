@@ -1,0 +1,42 @@
+{
+  "self_domain": "pdf.example.com",
+  "site_name": "PDF Tools",
+  "site_id": "pdf-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Image Tools", "url": "https://img.example.com/" },
+      { "name": "Word Counter", "url": "https://tools.example.com/wordcount/" },
+      { "name": "Markdown to HTML", "url": "https://text.example.com/markdown-html/" }
+    ],
+    "related_tools": [
+      { "name": "PDF Merger", "url": "/merger/", "path": "/merger/" },
+      { "name": "PDF Splitter", "url": "/splitter/", "path": "/splitter/" },
+      { "name": "PDF Compressor", "url": "/compressor/", "path": "/compressor/" },
+      { "name": "PDF to Image", "url": "/pdf-to-image/", "path": "/pdf-to-image/" },
+      { "name": "Image to PDF", "url": "/image-to-pdf/", "path": "/image-to-pdf/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "PDF Merger", "path": "/merger/", "description": "Merge multiple PDF files into one" },
+    { "name": "PDF Splitter", "path": "/splitter/", "description": "Split PDF into individual pages" },
+    { "name": "PDF Compressor", "path": "/compressor/", "description": "Reduce PDF file size" },
+    { "name": "PDF to Image", "path": "/pdf-to-image/", "description": "Convert PDF pages to PNG/JPG images" },
+    { "name": "Image to PDF", "path": "/image-to-pdf/", "description": "Convert images to PDF document" },
+    { "name": "Rotate PDF", "path": "/rotate/", "description": "Rotate PDF pages 90°, 180°, 270°" },
+    { "name": "PDF Metadata Editor", "path": "/metadata/", "description": "View and edit PDF metadata" }
+  ]
+}

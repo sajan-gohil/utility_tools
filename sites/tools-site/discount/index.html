@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator — Calculate Savings Instantly | ToolSite</title>
+  <meta name="description" content="Free online discount calculator. Calculate discount amount, find discount percentage, or compute bulk discounts. See final price and savings instantly.">
+  <meta name="keywords" content="discount calculator, percentage off calculator, sale price calculator, bulk discount, savings calculator, price after discount">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/discount/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Discount Calculator — Calculate Savings Instantly">
+  <meta property="og:description" content="Free online discount calculator. Calculate discount amount, percentage, or bulk discounts instantly.">
+  <meta property="og:url" content="https://tools.example.com/discount/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discount Calculator — Calculate Savings Instantly">
+  <meta name="twitter:description" content="Free online discount calculator. Calculate discount amount, percentage, or bulk discounts instantly.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Discount Calculator",
+    "description": "Free online discount calculator. Calculate discount amount, find discount percentage, or compute bulk discounts.",
+    "url": "https://tools.example.com/discount/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .discount-tool { max-width: 700px; }
+    .input-row { display: flex; gap: var(--space-md); align-items: flex-end; flex-wrap: wrap; }
+    .input-row .form-group { flex: 1; min-width: 140px; }
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+    .result-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); text-align: center; }
+    .result-card .value { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .result-card .label { font-size: 0.85rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
+    .result-card.highlight { background: var(--color-accent-light); border-color: var(--color-accent); }
+    .result-card.highlight .value { color: var(--color-accent-hover); }
+
+    .bulk-table-wrap { margin-top: var(--space-lg); overflow-x: auto; }
+    .bulk-row { display: flex; gap: var(--space-md); align-items: flex-end; flex-wrap: wrap; margin-bottom: var(--space-sm); }
+    .bulk-row .form-group { flex: 1; min-width: 100px; }
+    .bulk-items { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .bulk-item { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: var(--space-sm); align-items: center; padding: var(--space-sm); background: var(--color-bg-alt); border-radius: var(--border-radius-sm); font-size: 0.9rem; }
+    .bulk-item .item-total { font-weight: 700; }
+    .remove-item { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 1.2rem; padding: 4px 8px; border-radius: var(--border-radius-sm); }
+    .remove-item:hover { background: #fee2e2; }
+    .bulk-summary { margin-top: var(--space-md); padding: var(--space-md); background: var(--color-accent-light); border-radius: var(--border-radius); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); }
+    .bulk-summary .stat { text-align: center; }
+    .bulk-summary .stat .value { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); }
+    .bulk-summary .stat .label { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    .sale-events { margin-top: var(--space-lg); }
+    .sale-events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-md); }
+    .sale-event { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .sale-event h4 { margin: 0 0 var(--space-xs); font-size: 1rem; }
+    .sale-event .timing { font-size: 0.85rem; color: var(--color-text-muted); }
+    .sale-event .typical { font-size: 0.85rem; color: var(--color-success); font-weight: 600; margin-top: var(--space-xs); }
+
+    @media (max-width: 600px) {
+      .bulk-item { grid-template-columns: 1fr 1fr; gap: var(--space-xs); font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/percent/">Percentage</a>
+        <a href="/age/">Age</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Discount Calculator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Discount Calculator</h1>
+      <p class="hero-desc">Calculate discount amount, find discount percentage, or compute bulk discounts instantly.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="discount-tool">
+
+        <!-- Tabs -->
+        <div class="tab-group">
+          <button class="tab-btn active" data-tab="discount-amount">Discount Amount</button>
+          <button class="tab-btn" data-tab="discount-percent">Discount %</button>
+          <button class="tab-btn" data-tab="bulk-discount">Bulk Discount</button>
+        </div>
+
+        <!-- TAB 1: Discount Amount -->
+        <div class="tab-panel active" id="tab-discount-amount">
+          <div class="input-row">
+            <div class="form-group">
+              <label for="da-price">Original Price (₹)</label>
+              <input type="number" class="form-control" id="da-price" placeholder="e.g. 1999" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="da-percent">Discount (%)</label>
+              <input type="number" class="form-control" id="da-percent" placeholder="e.g. 20" min="0" max="100" step="0.01">
+            </div>
+          </div>
+          <div class="result-grid" id="da-results" style="display:none;">
+            <div class="result-card highlight">
+              <div class="value" id="da-final">—</div>
+              <div class="label">Final Price</div>
+            </div>
+            <div class="result-card">
+              <div class="value" id="da-saved">—</div>
+              <div class="label">You Save</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Discount Percentage -->
+        <div class="tab-panel" id="tab-discount-percent">
+          <div class="input-row">
+            <div class="form-group">
+              <label for="dp-original">Original Price (₹)</label>
+              <input type="number" class="form-control" id="dp-original" placeholder="e.g. 2499" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="dp-sale">Sale Price (₹)</label>
+              <input type="number" class="form-control" id="dp-sale" placeholder="e.g. 1799" min="0" step="0.01">
+            </div>
+          </div>
+          <div class="result-grid" id="dp-results" style="display:none;">
+            <div class="result-card highlight">
+              <div class="value" id="dp-percent">—</div>
+              <div class="label">Discount %</div>
+            </div>
+            <div class="result-card">
+              <div class="value" id="dp-saved">—</div>
+              <div class="label">Amount Saved</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Bulk Discount -->
+        <div class="tab-panel" id="tab-bulk-discount">
+          <p class="text-muted text-sm mb-md">Add items with their individual discount to calculate total savings.</p>
+          <div id="bulk-items-list" class="bulk-items"></div>
+          <div class="bulk-row mt-md">
+            <div class="form-group">
+              <label for="bulk-name">Item Name</label>
+              <input type="text" class="form-control" id="bulk-name" placeholder="e.g. Headphones">
+            </div>
+            <div class="form-group">
+              <label for="bulk-price">Price (₹)</label>
+              <input type="number" class="form-control" id="bulk-price" placeholder="999" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="bulk-disc">Discount (%)</label>
+              <input type="number" class="form-control" id="bulk-disc" placeholder="10" min="0" max="100" step="0.01">
+            </div>
+            <div class="form-group" style="flex:0 0 auto;">
+              <label>&nbsp;</label>
+              <button class="btn btn-primary btn-sm" id="bulk-add-btn">+ Add</button>
+            </div>
+          </div>
+          <div class="bulk-summary" id="bulk-summary" style="display:none;">
+            <div class="stat"><div class="value" id="bulk-total-original">₹0</div><div class="label">Total Original</div></div>
+            <div class="stat"><div class="value" id="bulk-total-discount">₹0</div><div class="label">Total Discount</div></div>
+            <div class="stat"><div class="value" id="bulk-total-final">₹0</div><div class="label">Final Total</div></div>
+            <div class="stat"><div class="value" id="bulk-avg-discount">0%</div><div class="label">Avg. Discount</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How to Calculate Discounts</h2>
+        <p>A discount is a reduction in the original price of a product. To calculate the <strong>discounted price</strong>, multiply the original price by the discount percentage, then subtract that amount from the original price.</p>
+        <p><strong>Formula:</strong> Final Price = Original Price − (Original Price × Discount% ÷ 100)</p>
+        <p>For example, if a smartphone costs ₹19,999 and has a 20% discount, you save ₹3,999.80 and pay ₹15,999.20.</p>
+
+        <h2>Types of Discounts</h2>
+        <ul>
+          <li><strong>Flat Discount:</strong> A fixed percentage off the original price (e.g., "20% off").</li>
+          <li><strong>Buy-One-Get-One (BOGO):</strong> Get an extra item free or at a reduced price.</li>
+          <li><strong>Coupon Discount:</strong> A fixed amount off (e.g., "₹200 off on orders above ₹999").</li>
+          <li><strong>Bulk/Volume Discount:</strong> Higher discount for buying more items.</li>
+          <li><strong>Seasonal/Sale Discount:</strong> Special offers during festivals and sale events.</li>
+        </ul>
+
+        <div class="sale-events">
+          <h2>Popular Sale Events in India</h2>
+          <div class="sale-events-grid">
+            <div class="sale-event">
+              <h4>🛒 Amazon Great Indian Festival</h4>
+              <div class="timing">October (Navratri period)</div>
+              <div class="typical">Typical discounts: 40–80% off</div>
+            </div>
+            <div class="sale-event">
+              <h4>🛍️ Flipkart Big Billion Days</h4>
+              <div class="timing">October (Navratri/Dussehra)</div>
+              <div class="typical">Typical discounts: 50–80% off</div>
+            </div>
+            <div class="sale-event">
+              <h4>🎉 Amazon Prime Day</h4>
+              <div class="timing">July (48 hours)</div>
+              <div class="typical">Typical discounts: 30–60% off</div>
+            </div>
+            <div class="sale-event">
+              <h4>🎆 Republic Day / Independence Day Sales</h4>
+              <div class="timing">January 26 / August 15</div>
+              <div class="typical">Typical discounts: 20–50% off</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How do I calculate discount percentage?</button>
+          <div class="faq-answer"><p>Discount % = ((Original Price − Sale Price) ÷ Original Price) × 100. Use the "Discount %" tab above for instant calculation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is the final price after a 30% discount on ₹1,000?</button>
+          <div class="faq-answer"><p>The discount amount is ₹300 (1000 × 30 ÷ 100). The final price is ₹1,000 − ₹300 = ₹700.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I calculate multiple discounts at once?</button>
+          <div class="faq-answer"><p>Yes! Use the "Bulk Discount" tab to add multiple items with different discounts and see total savings at a glance.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer"><p>Absolutely. All calculations happen in your browser. No data is sent to any server.</p></div>
+        </div>
+      </section>
+
+      <!-- AFFILIATE -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <h3>🔥 Trending Deals</h3>
+        <p class="text-muted text-sm">Check out today's best deals on popular products.</p>
+        <div class="affiliate-grid" id="deals-grid">
+          <!-- Populated by affiliate-widget.js or manually -->
+        </div>
+        <div class="text-center mt-lg">
+          <a href="https://deals.example.com" class="btn btn-amazon btn-lg">Browse All Deals →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/currency/">Currency Converter</a></li>
+          <li><a href="https://calc.example.com/gst/">GST Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://calc.example.com/budget/">Budget Planner</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20,000</a></li>
+          <li><a href="https://compare.example.com/laptops-under-50000/">Laptops Under ₹50,000</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="/age/">Age Calculator</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate discount percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Discount % = ((Original Price − Sale Price) ÷ Original Price) × 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the final price after a 30% discount on ₹1,000?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The discount amount is ₹300. The final price is ₹700."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I calculate multiple discounts at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Use the Bulk Discount tab to add multiple items with different discounts and see total savings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All calculations happen in your browser. No data is sent to any server."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── Tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+
+    // ── Format currency ──
+    function fmt(n) {
+      return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // ============================
+    // TAB 1: Discount Amount
+    // ============================
+    const daPrice = document.getElementById('da-price');
+    const daPercent = document.getElementById('da-percent');
+    const daResults = document.getElementById('da-results');
+
+    function calcDiscountAmount() {
+      const price = parseFloat(daPrice.value);
+      const pct = parseFloat(daPercent.value);
+      if (isNaN(price) || isNaN(pct) || price < 0 || pct < 0) {
+        daResults.style.display = 'none';
+        return;
+      }
+      const saved = price * pct / 100;
+      const final_price = price - saved;
+      document.getElementById('da-final').textContent = fmt(final_price);
+      document.getElementById('da-saved').textContent = fmt(saved);
+      daResults.style.display = 'grid';
+    }
+
+    daPrice.addEventListener('input', calcDiscountAmount);
+    daPercent.addEventListener('input', calcDiscountAmount);
+
+    // ============================
+    // TAB 2: Discount Percentage
+    // ============================
+    const dpOriginal = document.getElementById('dp-original');
+    const dpSale = document.getElementById('dp-sale');
+    const dpResults = document.getElementById('dp-results');
+
+    function calcDiscountPercent() {
+      const orig = parseFloat(dpOriginal.value);
+      const sale = parseFloat(dpSale.value);
+      if (isNaN(orig) || isNaN(sale) || orig <= 0 || sale < 0 || sale > orig) {
+        dpResults.style.display = 'none';
+        return;
+      }
+      const saved = orig - sale;
+      const pct = (saved / orig) * 100;
+      document.getElementById('dp-percent').textContent = pct.toFixed(2) + '%';
+      document.getElementById('dp-saved').textContent = fmt(saved);
+      dpResults.style.display = 'grid';
+    }
+
+    dpOriginal.addEventListener('input', calcDiscountPercent);
+    dpSale.addEventListener('input', calcDiscountPercent);
+
+    // ============================
+    // TAB 3: Bulk Discount
+    // ============================
+    let bulkItems = [];
+
+    function renderBulkItems() {
+      const list = document.getElementById('bulk-items-list');
+      const summary = document.getElementById('bulk-summary');
+
+      if (bulkItems.length === 0) {
+        list.innerHTML = '<p class="text-muted text-sm">No items added yet. Add items above.</p>';
+        summary.style.display = 'none';
+        return;
+      }
+
+      list.innerHTML = bulkItems.map((item, i) => {
+        const disc = item.price * item.discount / 100;
+        const final_p = item.price - disc;
+        return `<div class="bulk-item">
+          <span>${item.name}</span>
+          <span>${fmt(item.price)}</span>
+          <span style="color:var(--color-success)">−${item.discount}%</span>
+          <span class="item-total">${fmt(final_p)}</span>
+          <button class="remove-item" data-idx="${i}" title="Remove">✕</button>
+        </div>`;
+      }).join('');
+
+      // Attach remove handlers
+      list.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bulkItems.splice(parseInt(btn.dataset.idx), 1);
+          renderBulkItems();
+        });
+      });
+
+      // Summary
+      let totalOrig = 0, totalDisc = 0;
+      bulkItems.forEach(item => {
+        totalOrig += item.price;
+        totalDisc += item.price * item.discount / 100;
+      });
+      const totalFinal = totalOrig - totalDisc;
+      const avgDisc = totalOrig > 0 ? (totalDisc / totalOrig) * 100 : 0;
+
+      document.getElementById('bulk-total-original').textContent = fmt(totalOrig);
+      document.getElementById('bulk-total-discount').textContent = fmt(totalDisc);
+      document.getElementById('bulk-total-final').textContent = fmt(totalFinal);
+      document.getElementById('bulk-avg-discount').textContent = avgDisc.toFixed(1) + '%';
+      summary.style.display = 'flex';
+    }
+
+    document.getElementById('bulk-add-btn').addEventListener('click', () => {
+      const name = document.getElementById('bulk-name').value.trim() || 'Item ' + (bulkItems.length + 1);
+      const price = parseFloat(document.getElementById('bulk-price').value);
+      const disc = parseFloat(document.getElementById('bulk-disc').value);
+      if (isNaN(price) || price <= 0 || isNaN(disc) || disc < 0 || disc > 100) return;
+
+      bulkItems.push({ name, price, discount: disc });
+      document.getElementById('bulk-name').value = '';
+      document.getElementById('bulk-price').value = '';
+      document.getElementById('bulk-disc').value = '';
+      renderBulkItems();
+    });
+
+    // Allow Enter key to add bulk item
+    ['bulk-name', 'bulk-price', 'bulk-disc'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('bulk-add-btn').click();
+      });
+    });
+
+    renderBulkItems();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

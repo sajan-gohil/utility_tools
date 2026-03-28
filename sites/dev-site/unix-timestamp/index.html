@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Unix Timestamp Converter — Epoch to Date & Back | Developer Tools</title>
+  <meta name="description" content="Free online Unix timestamp converter. Convert Unix epoch timestamps to human-readable dates and vice versa. Live clock, multi-timezone output, and timestamp calculator.">
+  <meta name="keywords" content="unix timestamp, epoch converter, timestamp to date, date to timestamp, unix time, epoch time, timestamp calculator, utc converter">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://dev.example.com/unix-timestamp/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Unix Timestamp Converter — Epoch to Date & Back">
+  <meta property="og:description" content="Convert Unix timestamps to dates and dates to timestamps. Live clock with multi-timezone support.">
+  <meta property="og:url" content="https://dev.example.com/unix-timestamp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unix Timestamp Converter">
+  <meta name="twitter:description" content="Free epoch/Unix timestamp converter with live clock and multi-timezone support.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Unix Timestamp Converter",
+    "description": "Convert Unix epoch timestamps to human-readable dates and vice versa. Live clock, multi-timezone output, and timestamp calculator.",
+    "url": "https://dev.example.com/unix-timestamp/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Unix Timestamp Tool-specific styles */
+    .ts-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    /* Live clock display */
+    .live-clock { background: linear-gradient(135deg, var(--color-primary), #1e293b); border-radius: var(--border-radius-lg); padding: var(--space-xl); margin-bottom: var(--space-xl); text-align: center; color: #fff; }
+    .live-clock .clock-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.7; margin-bottom: var(--space-sm); }
+    .live-clock .clock-ts { font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700; letter-spacing: 2px; margin-bottom: var(--space-xs); }
+    .live-clock .clock-ms { font-family: var(--font-mono); font-size: 1.2rem; opacity: 0.6; margin-bottom: var(--space-md); }
+    .live-clock .clock-date { font-size: 0.95rem; opacity: 0.85; }
+    .live-clock .copy-ts { display: inline-block; margin-top: var(--space-sm); padding: var(--space-xs) var(--space-md); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; color: #fff; font-size: 0.8rem; cursor: pointer; transition: background var(--transition-fast); }
+    .live-clock .copy-ts:hover { background: rgba(255,255,255,0.25); }
+
+    /* Tab group */
+    .ts-tabs { display: flex; gap: 2px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; margin-bottom: var(--space-xl); }
+    .ts-tab { flex: 1; padding: var(--space-sm) var(--space-md); border: none; background: none; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; transition: all var(--transition-fast); text-align: center; }
+    .ts-tab:hover { color: var(--color-text); }
+    .ts-tab.active { background: var(--color-accent); color: var(--color-primary); }
+    .ts-panel { display: none; }
+    .ts-panel.active { display: block; }
+
+    /* Converter panels shared */
+    .converter-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-md); align-items: end; margin-bottom: var(--space-lg); }
+    .converter-row .form-group { min-width: 0; }
+    .converter-row label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .converter-row input, .converter-row select { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.95rem; background: var(--color-bg-alt); color: var(--color-text); }
+    .converter-row input:focus, .converter-row select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .converter-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--color-accent); padding-bottom: 4px; }
+
+    /* Input group */
+    .input-group { margin-bottom: var(--space-lg); }
+    .input-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .input-group input, .input-group select { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.95rem; background: var(--color-bg-alt); color: var(--color-text); }
+    .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-md); }
+
+    /* Result box */
+    .ts-result { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .ts-result h4 { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-md); }
+    .result-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border); }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { font-size: 0.85rem; color: var(--color-text-muted); min-width: 120px; }
+    .result-value { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500; }
+    .result-value.relative { color: var(--color-accent); font-weight: 700; }
+    .copy-btn-sm { padding: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); color: var(--color-text-muted); font-size: 0.75rem; cursor: pointer; transition: all var(--transition-fast); margin-left: var(--space-sm); }
+    .copy-btn-sm:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    /* Multi-timezone results */
+    .tz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
+    .tz-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .tz-card .tz-name { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .tz-card .tz-time { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; }
+    .tz-card .tz-date { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    /* Calculator panel */
+    .calc-row { display: grid; grid-template-columns: 1fr auto 100px auto 1fr; gap: var(--space-sm); align-items: end; margin-bottom: var(--space-lg); }
+    .calc-row .form-group { min-width: 0; }
+    .calc-row label { display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: var(--space-xs); color: var(--color-text-muted); }
+    .calc-row input, .calc-row select { width: 100%; padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.9rem; background: var(--color-bg-alt); color: var(--color-text); }
+    .calc-op { display: flex; align-items: center; justify-content: center; gap: 4px; padding-bottom: 4px; }
+    .calc-op button { padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); color: var(--color-text); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all var(--transition-fast); }
+    .calc-op button:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .calc-op button.active { background: var(--color-accent); color: var(--color-primary); border-color: var(--color-accent); }
+
+    @media (max-width: 768px) {
+      .live-clock .clock-ts { font-size: 1.6rem; }
+      .converter-row { grid-template-columns: 1fr; }
+      .converter-arrow { transform: rotate(90deg); }
+      .input-row { grid-template-columns: 1fr; }
+      .calc-row { grid-template-columns: 1fr; }
+      .calc-op { justify-content: flex-start; }
+      .tz-grid { grid-template-columns: 1fr; }
+      .result-row { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Developer Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Developer Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/json-formatter/">JSON</a></li>
+          <li><a href="/regex/">Regex</a></li>
+          <li><a href="/cron/">Cron</a></li>
+          <li><a href="/unix-timestamp/" class="active">Timestamp</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">Unix Timestamp Converter</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Unix Timestamp Converter</h1>
+      <p class="hero-desc">Convert Unix epoch timestamps to human-readable dates and vice versa. Live clock, multi-timezone output, and timestamp arithmetic.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="ts-tool" id="ts-tool">
+
+        <!-- Live Clock -->
+        <div class="live-clock" id="live-clock">
+          <div class="clock-label">Current Unix Timestamp</div>
+          <div class="clock-ts" id="clock-ts">—</div>
+          <div class="clock-ms" id="clock-ms">milliseconds: —</div>
+          <div class="clock-date" id="clock-date">—</div>
+          <button class="copy-ts" id="copy-ts-btn" title="Copy current timestamp">📋 Copy Timestamp</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="ts-tabs">
+          <button class="ts-tab active" data-panel="ts-to-date">Timestamp → Date</button>
+          <button class="ts-tab" data-panel="date-to-ts">Date → Timestamp</button>
+          <button class="ts-tab" data-panel="ts-calc">Calculator</button>
+        </div>
+
+        <!-- Panel 1: Timestamp → Date -->
+        <div class="ts-panel active" id="ts-to-date">
+          <div class="input-group">
+            <label for="ts-input">Unix Timestamp (seconds or milliseconds)</label>
+            <div style="display: flex; gap: var(--space-sm);">
+              <input type="text" id="ts-input" placeholder="e.g. 1709251200 or 1709251200000" autocomplete="off">
+              <button class="btn btn-primary" id="ts-now-btn" style="white-space: nowrap;">Now</button>
+              <button class="btn btn-outline" id="ts-convert-btn">Convert</button>
+            </div>
+          </div>
+
+          <div class="ts-result" id="ts-result" style="display:none;">
+            <h4>Converted Date</h4>
+            <div class="result-row">
+              <span class="result-label">Local Time</span>
+              <span class="result-value" id="res-local">—</span>
+              <button class="copy-btn-sm" data-copy="res-local">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">UTC / GMT</span>
+              <span class="result-value" id="res-utc">—</span>
+              <button class="copy-btn-sm" data-copy="res-utc">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">ISO 8601</span>
+              <span class="result-value" id="res-iso">—</span>
+              <button class="copy-btn-sm" data-copy="res-iso">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Relative</span>
+              <span class="result-value relative" id="res-relative">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Day of Week</span>
+              <span class="result-value" id="res-dow">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Day of Year</span>
+              <span class="result-value" id="res-doy">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Week Number</span>
+              <span class="result-value" id="res-week">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Is Leap Year?</span>
+              <span class="result-value" id="res-leap">—</span>
+            </div>
+          </div>
+
+          <!-- Multi-timezone display -->
+          <div id="tz-results" style="display:none;">
+            <h4 style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-md);">Across Timezones</h4>
+            <div class="tz-grid" id="tz-grid"></div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Date → Timestamp -->
+        <div class="ts-panel" id="date-to-ts">
+          <div class="input-row">
+            <div class="input-group">
+              <label for="d2t-date">Date</label>
+              <input type="date" id="d2t-date">
+            </div>
+            <div class="input-group">
+              <label for="d2t-time">Time</label>
+              <input type="time" id="d2t-time" step="1" value="00:00:00">
+            </div>
+          </div>
+          <div class="input-group" style="margin-bottom: var(--space-md);">
+            <label for="d2t-tz">Timezone</label>
+            <select id="d2t-tz">
+              <option value="local" selected>Local Timezone</option>
+              <option value="UTC">UTC</option>
+              <option value="America/New_York">US Eastern (EST/EDT)</option>
+              <option value="America/Chicago">US Central (CST/CDT)</option>
+              <option value="America/Denver">US Mountain (MST/MDT)</option>
+              <option value="America/Los_Angeles">US Pacific (PST/PDT)</option>
+              <option value="Europe/London">London (GMT/BST)</option>
+              <option value="Europe/Paris">Paris (CET/CEST)</option>
+              <option value="Europe/Berlin">Berlin (CET/CEST)</option>
+              <option value="Asia/Kolkata">India (IST)</option>
+              <option value="Asia/Shanghai">China (CST)</option>
+              <option value="Asia/Tokyo">Japan (JST)</option>
+              <option value="Asia/Dubai">Dubai (GST)</option>
+              <option value="Asia/Singapore">Singapore (SGT)</option>
+              <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="d2t-convert-btn">Convert to Timestamp</button>
+          <button class="btn btn-outline" id="d2t-now-btn" style="margin-left: var(--space-sm);">Use Current Time</button>
+
+          <div class="ts-result" id="d2t-result" style="display:none; margin-top: var(--space-lg);">
+            <h4>Timestamp Result</h4>
+            <div class="result-row">
+              <span class="result-label">Seconds</span>
+              <span class="result-value" id="d2t-seconds">—</span>
+              <button class="copy-btn-sm" data-copy="d2t-seconds">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Milliseconds</span>
+              <span class="result-value" id="d2t-millis">—</span>
+              <button class="copy-btn-sm" data-copy="d2t-millis">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">ISO 8601</span>
+              <span class="result-value" id="d2t-iso">—</span>
+              <button class="copy-btn-sm" data-copy="d2t-iso">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Timestamp Calculator -->
+        <div class="ts-panel" id="ts-calc">
+          <div class="input-group">
+            <label for="calc-ts">Starting Timestamp (seconds)</label>
+            <div style="display: flex; gap: var(--space-sm);">
+              <input type="text" id="calc-ts" placeholder="e.g. 1709251200" autocomplete="off">
+              <button class="btn btn-outline btn-sm" id="calc-now-btn">Now</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-md); align-items: end; margin-bottom: var(--space-lg);">
+            <div class="input-group">
+              <label>Operation</label>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn btn-sm calc-op-btn active" data-op="add">+ Add</button>
+                <button class="btn btn-sm calc-op-btn" data-op="sub">− Subtract</button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="calc-amount">Amount</label>
+              <input type="number" id="calc-amount" value="1" min="1" max="999999">
+            </div>
+            <div class="input-group">
+              <label for="calc-unit">Unit</label>
+              <select id="calc-unit">
+                <option value="60">Minutes</option>
+                <option value="3600" selected>Hours</option>
+                <option value="86400">Days</option>
+                <option value="604800">Weeks</option>
+                <option value="2592000">Months (~30d)</option>
+                <option value="31536000">Years (~365d)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="calc-btn">Calculate</button>
+
+          <div class="ts-result" id="calc-result" style="display:none; margin-top: var(--space-lg);">
+            <h4>Calculator Result</h4>
+            <div class="result-row">
+              <span class="result-label">Original</span>
+              <span class="result-value" id="calc-orig">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Operation</span>
+              <span class="result-value" id="calc-operation">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Result Timestamp</span>
+              <span class="result-value" id="calc-res-ts">—</span>
+              <button class="copy-btn-sm" data-copy="calc-res-ts">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Result Date</span>
+              <span class="result-value" id="calc-res-date">—</span>
+              <button class="copy-btn-sm" data-copy="calc-res-date">Copy</button>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Difference</span>
+              <span class="result-value" id="calc-diff">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is a Unix Timestamp?</h2>
+        <p>A <strong>Unix timestamp</strong> (also called <strong>epoch time</strong> or <strong>POSIX time</strong>) is the number of seconds that have elapsed since <strong>January 1, 1970 00:00:00 UTC</strong> (the "Unix Epoch"). It is a widely used time format in programming, databases, and APIs because it is timezone-independent and easy to calculate with.</p>
+
+        <h3>Common Timestamp Formats</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Format</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unix (seconds)</strong></td><td>Seconds since epoch (10 digits)</td><td><code>1709251200</code></td></tr>
+            <tr><td><strong>Unix (milliseconds)</strong></td><td>Milliseconds since epoch (13 digits)</td><td><code>1709251200000</code></td></tr>
+            <tr><td><strong>ISO 8601</strong></td><td>International standard format</td><td><code>2024-03-01T00:00:00Z</code></td></tr>
+            <tr><td><strong>RFC 2822</strong></td><td>Email/HTTP header format</td><td><code>Fri, 01 Mar 2024 00:00:00 +0000</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Key Dates in Unix Time</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Timestamp</th><th>Date</th><th>Significance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>0</code></td><td>Jan 1, 1970</td><td>Unix Epoch (the beginning)</td></tr>
+            <tr><td><code>1000000000</code></td><td>Sep 9, 2001</td><td>1 billion seconds</td></tr>
+            <tr><td><code>1234567890</code></td><td>Feb 13, 2009</td><td>Memorable timestamp</td></tr>
+            <tr><td><code>2000000000</code></td><td>May 18, 2033</td><td>2 billion seconds</td></tr>
+            <tr><td><code>2147483647</code></td><td>Jan 19, 2038</td><td>Y2K38 problem (32-bit overflow)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Why Use Unix Timestamps?</h3>
+        <ul>
+          <li><strong>Timezone-independent:</strong> A timestamp represents the same moment everywhere — no timezone confusion.</li>
+          <li><strong>Easy arithmetic:</strong> Adding 86400 always gives you +1 day, regardless of DST or locale.</li>
+          <li><strong>Compact storage:</strong> A single integer vs. a long date string.</li>
+          <li><strong>Universal support:</strong> Every major programming language has built-in Unix timestamp functions.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the Y2K38 problem?</button>
+          <div class="faq-answer">
+            <p>Systems that store Unix timestamps as a <strong>signed 32-bit integer</strong> will overflow on <strong>January 19, 2038 at 03:14:07 UTC</strong> (timestamp 2,147,483,647). After this, the value wraps to a negative number, causing dates to jump back to December 1901. Most modern systems now use 64-bit integers, which won't overflow for billions of years.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How do I detect if a timestamp is in seconds or milliseconds?</button>
+          <div class="faq-answer">
+            <p>Count the digits: <strong>10 digits</strong> = seconds (range covers ~1970 to ~2286), <strong>13 digits</strong> = milliseconds. This tool auto-detects the format.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can timestamps be negative?</button>
+          <div class="faq-answer">
+            <p>Yes. <strong>Negative timestamps</strong> represent dates <strong>before</strong> January 1, 1970. For example, <code>-86400</code> is December 31, 1969. This tool supports negative timestamps.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do timestamps account for leap seconds?</button>
+          <div class="faq-answer">
+            <p>No. Unix time deliberately ignores leap seconds. Each day is treated as exactly 86,400 seconds. This means Unix time can drift by a second or two from astronomical time (UTC), but this is handled by the OS through periodic adjustments.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data sent to a server?</button>
+          <div class="faq-answer">
+            <p>No. All conversions happen <strong>entirely in your browser</strong>. No data is transmitted.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/cron/">Cron Expression Builder</a></li>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on developer books and accessories.</p>
+        <a href="https://www.amazon.in/s?k=programming+books&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online developer tools. All processing happens in your browser — no data is sent to any server.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/cron/">Cron Builder</a></li>
+          <li><a href="/unix-timestamp/">Unix Timestamp</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       UNIX TIMESTAMP CONVERTER
+       Pure JS — no external libraries
+       ================================================================ */
+
+    const TIMEZONES = [
+      { name: 'UTC', tz: 'UTC' },
+      { name: 'US Eastern', tz: 'America/New_York' },
+      { name: 'US Pacific', tz: 'America/Los_Angeles' },
+      { name: 'London', tz: 'Europe/London' },
+      { name: 'Berlin', tz: 'Europe/Berlin' },
+      { name: 'India (IST)', tz: 'Asia/Kolkata' },
+      { name: 'China (CST)', tz: 'Asia/Shanghai' },
+      { name: 'Japan (JST)', tz: 'Asia/Tokyo' },
+      { name: 'Sydney', tz: 'Australia/Sydney' }
+    ];
+
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    // ── Elements ──
+    const clockTs = document.getElementById('clock-ts');
+    const clockMs = document.getElementById('clock-ms');
+    const clockDate = document.getElementById('clock-date');
+    const copyTsBtn = document.getElementById('copy-ts-btn');
+
+    const tsInput = document.getElementById('ts-input');
+    const tsNowBtn = document.getElementById('ts-now-btn');
+    const tsConvertBtn = document.getElementById('ts-convert-btn');
+    const tsResult = document.getElementById('ts-result');
+    const tzResults = document.getElementById('tz-results');
+    const tzGrid = document.getElementById('tz-grid');
+
+    const d2tDate = document.getElementById('d2t-date');
+    const d2tTime = document.getElementById('d2t-time');
+    const d2tTz = document.getElementById('d2t-tz');
+    const d2tConvertBtn = document.getElementById('d2t-convert-btn');
+    const d2tNowBtn = document.getElementById('d2t-now-btn');
+    const d2tResult = document.getElementById('d2t-result');
+
+    const calcTs = document.getElementById('calc-ts');
+    const calcNowBtn = document.getElementById('calc-now-btn');
+    const calcAmount = document.getElementById('calc-amount');
+    const calcUnit = document.getElementById('calc-unit');
+    const calcBtn = document.getElementById('calc-btn');
+    const calcResult = document.getElementById('calc-result');
+
+    let calcOp = 'add';
+
+    // ════════════════════════════════════════
+    // LIVE CLOCK
+    // ════════════════════════════════════════
+    function updateClock() {
+      const now = new Date();
+      const ts = Math.floor(now.getTime() / 1000);
+      const ms = now.getTime();
+      clockTs.textContent = ts.toLocaleString('en-US');
+      clockMs.textContent = `milliseconds: ${ms}`;
+      clockDate.textContent = now.toLocaleString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZoneName: 'short'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    copyTsBtn.addEventListener('click', () => {
+      const ts = Math.floor(Date.now() / 1000);
+      navigator.clipboard.writeText(String(ts)).then(() => {
+        copyTsBtn.textContent = '✓ Copied!';
+        setTimeout(() => { copyTsBtn.textContent = '📋 Copy Timestamp'; }, 1500);
+      });
+      trackToolUsage('unix_timestamp', 'copy_live');
+    });
+
+    // ════════════════════════════════════════
+    // TAB SWITCHING
+    // ════════════════════════════════════════
+    document.querySelectorAll('.ts-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ts-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.ts-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ════════════════════════════════════════
+    // PANEL 1: TIMESTAMP → DATE
+    // ════════════════════════════════════════
+
+    tsNowBtn.addEventListener('click', () => {
+      tsInput.value = Math.floor(Date.now() / 1000);
+      convertTsToDate();
+    });
+
+    tsConvertBtn.addEventListener('click', convertTsToDate);
+    tsInput.addEventListener('keydown', e => { if (e.key === 'Enter') convertTsToDate(); });
+
+    function convertTsToDate() {
+      const raw = tsInput.value.trim();
+      if (!raw) { tsResult.style.display = 'none'; tzResults.style.display = 'none'; return; }
+
+      const num = Number(raw);
+      if (isNaN(num)) { alert('Please enter a valid numeric timestamp.'); return; }
+
+      // Auto-detect seconds vs milliseconds
+      let ms;
+      if (Math.abs(num) > 1e12) {
+        ms = num; // Already milliseconds
+      } else {
+        ms = num * 1000; // Convert seconds to ms
+      }
+
+      const date = new Date(ms);
+      if (isNaN(date.getTime())) { alert('Invalid timestamp value.'); return; }
+
+      // Populate result
+      document.getElementById('res-local').textContent = date.toLocaleString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZoneName: 'short'
+      });
+      document.getElementById('res-utc').textContent = date.toUTCString();
+      document.getElementById('res-iso').textContent = date.toISOString();
+      document.getElementById('res-relative').textContent = getRelativeTime(date);
+      document.getElementById('res-dow').textContent = DAY_NAMES[date.getDay()];
+      document.getElementById('res-doy').textContent = getDayOfYear(date);
+      document.getElementById('res-week').textContent = getWeekNumber(date);
+      document.getElementById('res-leap').textContent = isLeapYear(date.getFullYear()) ? 'Yes ✓' : 'No';
+
+      tsResult.style.display = '';
+
+      // Timezone grid
+      renderTimezones(date);
+      tzResults.style.display = '';
+
+      trackToolUsage('unix_timestamp', 'ts_to_date');
+    }
+
+    function renderTimezones(date) {
+      tzGrid.innerHTML = TIMEZONES.map(tz => {
+        const str = date.toLocaleString('en-US', {
+          timeZone: tz.tz,
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
+        const dateStr = date.toLocaleDateString('en-US', {
+          timeZone: tz.tz,
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+        });
+        return `<div class="tz-card"><div class="tz-name">${tz.name}</div><div class="tz-time">${str}</div><div class="tz-date">${dateStr}</div></div>`;
+      }).join('');
+    }
+
+    // ════════════════════════════════════════
+    // PANEL 2: DATE → TIMESTAMP
+    // ════════════════════════════════════════
+
+    // Set default date to today
+    const today = new Date();
+    d2tDate.value = today.toISOString().split('T')[0];
+
+    d2tNowBtn.addEventListener('click', () => {
+      const now = new Date();
+      d2tDate.value = now.toISOString().split('T')[0];
+      d2tTime.value = now.toTimeString().split(' ')[0];
+      convertDateToTs();
+    });
+
+    d2tConvertBtn.addEventListener('click', convertDateToTs);
+
+    function convertDateToTs() {
+      const dateVal = d2tDate.value;
+      const timeVal = d2tTime.value || '00:00:00';
+      if (!dateVal) { alert('Please select a date.'); return; }
+
+      let date;
+      const tzVal = d2tTz.value;
+
+      if (tzVal === 'local') {
+        date = new Date(`${dateVal}T${timeVal}`);
+      } else if (tzVal === 'UTC') {
+        date = new Date(`${dateVal}T${timeVal}Z`);
+      } else {
+        // Create date in specific timezone by iterating
+        // We use a trick: create the date and adjust
+        const localDate = new Date(`${dateVal}T${timeVal}Z`);
+        // Get the offset for target timezone
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: tzVal,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        });
+        // Use an iterative approach to find the correct UTC time
+        // Start with an estimate
+        const tzStr = new Date().toLocaleString('en-US', { timeZone: tzVal, timeZoneName: 'longOffset' });
+        const offsetMatch = tzStr.match(/GMT([+-]\d{2}):?(\d{2})?/);
+        let offsetMin = 0;
+        if (offsetMatch) {
+          offsetMin = parseInt(offsetMatch[1]) * 60 + (parseInt(offsetMatch[2] || '0') * (offsetMatch[1].startsWith('-') ? -1 : 1));
+        }
+        date = new Date(localDate.getTime() - offsetMin * 60000);
+      }
+
+      if (isNaN(date.getTime())) { alert('Invalid date/time combination.'); return; }
+
+      const ts = Math.floor(date.getTime() / 1000);
+      const tsMs = date.getTime();
+
+      document.getElementById('d2t-seconds').textContent = ts;
+      document.getElementById('d2t-millis').textContent = tsMs;
+      document.getElementById('d2t-iso').textContent = date.toISOString();
+
+      d2tResult.style.display = '';
+      trackToolUsage('unix_timestamp', 'date_to_ts');
+    }
+
+    // ════════════════════════════════════════
+    // PANEL 3: CALCULATOR
+    // ════════════════════════════════════════
+
+    document.querySelectorAll('.calc-op-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.calc-op-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        calcOp = btn.dataset.op;
+      });
+    });
+
+    calcNowBtn.addEventListener('click', () => {
+      calcTs.value = Math.floor(Date.now() / 1000);
+    });
+
+    calcBtn.addEventListener('click', doCalc);
+    calcTs.addEventListener('keydown', e => { if (e.key === 'Enter') doCalc(); });
+
+    function doCalc() {
+      const ts = parseInt(calcTs.value);
+      if (isNaN(ts)) { alert('Enter a valid timestamp.'); return; }
+
+      const amount = parseInt(calcAmount.value);
+      const unitSec = parseInt(calcUnit.value);
+      if (isNaN(amount) || amount < 1) { alert('Enter a valid amount.'); return; }
+
+      const deltaSec = amount * unitSec;
+      const resultTs = calcOp === 'add' ? ts + deltaSec : ts - deltaSec;
+
+      const origDate = new Date(ts * 1000);
+      const resultDate = new Date(resultTs * 1000);
+
+      const unitName = calcUnit.options[calcUnit.selectedIndex].text;
+
+      document.getElementById('calc-orig').textContent = `${ts} → ${origDate.toUTCString()}`;
+      document.getElementById('calc-operation').textContent = `${calcOp === 'add' ? '+' : '−'} ${amount} ${unitName}`;
+      document.getElementById('calc-res-ts').textContent = resultTs;
+      document.getElementById('calc-res-date').textContent = resultDate.toLocaleString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      document.getElementById('calc-diff').textContent = formatDuration(Math.abs(deltaSec));
+
+      calcResult.style.display = '';
+      trackToolUsage('unix_timestamp', 'calc_' + calcOp);
+    }
+
+    function formatDuration(seconds) {
+      const d = Math.floor(seconds / 86400);
+      const h = Math.floor((seconds % 86400) / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+
+      const parts = [];
+      if (d) parts.push(`${d} day${d !== 1 ? 's' : ''}`);
+      if (h) parts.push(`${h} hour${h !== 1 ? 's' : ''}`);
+      if (m) parts.push(`${m} minute${m !== 1 ? 's' : ''}`);
+      if (s) parts.push(`${s} second${s !== 1 ? 's' : ''}`);
+      return parts.join(', ') || '0 seconds';
+    }
+
+    // ════════════════════════════════════════
+    // UTILITY FUNCTIONS
+    // ════════════════════════════════════════
+
+    function getRelativeTime(date) {
+      const now = Date.now();
+      const diffMs = date.getTime() - now;
+      const absDiff = Math.abs(diffMs);
+      const isPast = diffMs < 0;
+
+      const sec = Math.floor(absDiff / 1000);
+      const min = Math.floor(sec / 60);
+      const hr = Math.floor(min / 60);
+      const day = Math.floor(hr / 24);
+      const month = Math.floor(day / 30);
+      const year = Math.floor(day / 365);
+
+      let str;
+      if (sec < 60) str = `${sec} second${sec !== 1 ? 's' : ''}`;
+      else if (min < 60) str = `${min} minute${min !== 1 ? 's' : ''}`;
+      else if (hr < 24) str = `${hr} hour${hr !== 1 ? 's' : ''}`;
+      else if (day < 30) str = `${day} day${day !== 1 ? 's' : ''}`;
+      else if (month < 12) str = `${month} month${month !== 1 ? 's' : ''}`;
+      else str = `${year} year${year !== 1 ? 's' : ''}`;
+
+      return isPast ? `${str} ago` : `in ${str}`;
+    }
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      return Math.floor(diff / 86400000);
+    }
+
+    function getWeekNumber(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    // ── Copy buttons ──
+    document.querySelectorAll('.copy-btn-sm').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.copy;
+        const el = document.getElementById(targetId);
+        if (el) {
+          navigator.clipboard.writeText(el.textContent).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '✓';
+            setTimeout(() => { btn.textContent = orig; }, 1200);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

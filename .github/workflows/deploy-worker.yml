@@ -1,0 +1,32 @@
+# ──────────────────────────────────────────────────────────────
+# deploy-worker.yml
+# Deploy the Cloudflare Worker (Amazon Creators API proxy)
+# Triggers on changes to workers/ directory
+# ──────────────────────────────────────────────────────────────
+
+name: Deploy Cloudflare Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/**'
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/cf-creators-proxy
+          command: deploy

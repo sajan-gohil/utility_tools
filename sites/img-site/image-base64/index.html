@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image to Base64 Converter — Encode & Decode Images | Image Tools</title>
+  <meta name="description" content="Free online Image to Base64 converter. Encode images to Base64 data URIs for CSS/HTML embedding, or decode Base64 strings back to downloadable images. No upload needed.">
+  <meta name="keywords" content="image to base64, base64 to image, data URI, encode image, decode base64, CSS background image, inline image, base64 converter">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://img.example.com/image-base64/">
+
+  <meta property="og:title" content="Image to Base64 Converter — Encode & Decode Images">
+  <meta property="og:description" content="Encode images to Base64 data URIs or decode Base64 strings back to images. Free browser-based tool.">
+  <meta property="og:url" content="https://img.example.com/image-base64/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image to Base64 Converter">
+  <meta name="twitter:description" content="Encode images to Base64 or decode Base64 to images — free online tool.">
+
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image to Base64 Converter",
+    "description": "Encode images to Base64 data URIs or decode Base64 strings back to downloadable images.",
+    "url": "https://img.example.com/image-base64/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .b64-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    .mode-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .mode-tab { padding: var(--space-sm) var(--space-lg); font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; border: none; background: none; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all var(--transition-fast); }
+    .mode-tab:hover { color: var(--color-text); }
+    .mode-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+
+    /* Encode panel */
+    .encode-preview { display: flex; gap: var(--space-lg); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .encode-preview img { max-width: 250px; max-height: 200px; object-fit: contain; border-radius: var(--border-radius); border: 1px solid var(--color-border); }
+    .encode-info { display: flex; flex-direction: column; gap: var(--space-sm); justify-content: center; }
+    .encode-info .stat-row { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+    .encode-info .stat { font-size: 0.9rem; }
+    .encode-info .stat strong { color: var(--color-accent); }
+
+    .output-section { margin-top: var(--space-lg); }
+    .output-section label { display: block; font-weight: 600; margin-bottom: var(--space-xs); font-size: 0.9rem; }
+    .output-textarea { width: 100%; min-height: 120px; font-family: var(--font-mono); font-size: 0.8rem; padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg-alt); color: var(--color-text); resize: vertical; word-break: break-all; }
+
+    .format-toggle { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .format-btn { padding: var(--space-xs) var(--space-md); font-size: 0.85rem; font-weight: 500; border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); cursor: pointer; transition: all var(--transition-fast); }
+    .format-btn:hover { border-color: var(--color-accent); }
+    .format-btn.active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+
+    .copy-row { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); flex-wrap: wrap; }
+
+    /* Decode panel */
+    .decode-textarea { width: 100%; min-height: 160px; font-family: var(--font-mono); font-size: 0.8rem; padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg-alt); color: var(--color-text); resize: vertical; word-break: break-all; }
+    .decode-result { margin-top: var(--space-lg); text-align: center; }
+    .decode-result img { max-width: 100%; max-height: 400px; object-fit: contain; border-radius: var(--border-radius); border: 1px solid var(--color-border); }
+    .decode-info { margin-top: var(--space-sm); font-size: 0.9rem; color: var(--color-text-muted); }
+
+    .size-comparison { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); margin-top: var(--space-md); }
+    .size-comparison h4 { margin-top: 0; margin-bottom: var(--space-sm); font-size: 0.95rem; }
+    .size-bar { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs); }
+    .size-bar-label { min-width: 80px; font-size: 0.85rem; font-weight: 500; }
+    .size-bar-track { flex: 1; height: 20px; background: var(--color-border); border-radius: 4px; overflow: hidden; }
+    .size-bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease; display: flex; align-items: center; padding-left: 8px; font-size: 0.75rem; color: #fff; font-weight: 600; }
+    .size-bar-fill.original { background: var(--color-accent); }
+    .size-bar-fill.encoded { background: var(--gradient-accent); }
+
+    .privacy-note { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-sm) var(--space-md); font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-lg); }
+    .privacy-note strong { color: var(--color-success); }
+
+    @media (max-width: 480px) {
+      .encode-preview { flex-direction: column; }
+      .encode-preview img { max-width: 100%; }
+      .format-toggle { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Image Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Image Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/compressor/">Compress</a></li>
+          <li><a href="/converter/">Convert</a></li>
+          <li><a href="/cropper/">Crop</a></li>
+          <li><a href="/bg-remover/">BG Remove</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Image to Base64</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Image to Base64 Converter</h1>
+      <p class="hero-desc">Encode images to Base64 data URIs for inline embedding, or decode Base64 strings back to images. Everything runs locally in your browser.</p>
+    </div>
+  </section>
+
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="privacy-note">🔒 <strong>Privacy First</strong> — All processing happens in your browser. No images are uploaded to any server.</div>
+
+      <div class="b64-tool">
+
+        <!-- Mode Tabs -->
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="encode">📤 Image → Base64</button>
+          <button class="mode-tab" data-mode="decode">📥 Base64 → Image</button>
+        </div>
+
+        <!-- ENCODE MODE -->
+        <div class="mode-panel active" id="panel-encode">
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-zone-icon">📤</div>
+            <p><strong>Drop an image here</strong> or <span style="color:var(--color-accent-hover);text-decoration:underline;cursor:pointer" id="browseBtn">browse files</span></p>
+            <p style="font-size:0.85rem;margin-top:var(--space-xs)">PNG, JPG, WebP, GIF, SVG, BMP, ICO</p>
+            <input type="file" id="fileInput" accept="image/*,.svg" hidden>
+          </div>
+
+          <div id="encodeResult" style="display:none;">
+            <div class="encode-preview">
+              <img id="previewImage" alt="Uploaded image preview">
+              <div class="encode-info">
+                <div class="stat"><strong>File:</strong> <span id="fileName"></span></div>
+                <div class="stat"><strong>Type:</strong> <span id="fileType"></span></div>
+                <div class="stat"><strong>Dimensions:</strong> <span id="fileDims"></span></div>
+                <div class="stat-row">
+                  <div class="stat"><strong>Original:</strong> <span id="origSize"></span></div>
+                  <div class="stat"><strong>Base64:</strong> <span id="b64Size"></span></div>
+                </div>
+                <button class="btn btn-outline btn-sm" id="newFileBtn">📎 New File</button>
+              </div>
+            </div>
+
+            <!-- Size Comparison -->
+            <div class="size-comparison" id="sizeComparison">
+              <h4>Size Comparison</h4>
+              <div class="size-bar">
+                <span class="size-bar-label">Original</span>
+                <div class="size-bar-track"><div class="size-bar-fill original" id="origBar"></div></div>
+              </div>
+              <div class="size-bar">
+                <span class="size-bar-label">Base64</span>
+                <div class="size-bar-track"><div class="size-bar-fill encoded" id="b64Bar"></div></div>
+              </div>
+              <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:var(--space-xs);" id="sizeNote"></p>
+            </div>
+
+            <!-- Format Toggle -->
+            <div class="output-section">
+              <label>Output Format</label>
+              <div class="format-toggle">
+                <button class="format-btn active" data-format="raw">Raw Base64</button>
+                <button class="format-btn" data-format="datauri">Data URI</button>
+                <button class="format-btn" data-format="css">CSS Background</button>
+                <button class="format-btn" data-format="html">HTML &lt;img&gt;</button>
+              </div>
+              <textarea class="output-textarea" id="outputText" readonly></textarea>
+              <div class="copy-row">
+                <button class="btn btn-primary btn-sm" id="copyBtn">📋 Copy to Clipboard</button>
+                <button class="btn btn-outline btn-sm" id="downloadTxtBtn">💾 Download as .txt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DECODE MODE -->
+        <div class="mode-panel" id="panel-decode">
+          <label style="font-weight:600;display:block;margin-bottom:var(--space-xs);">Paste Base64 String</label>
+          <p style="font-size:0.85rem;color:var(--color-text-muted);margin-bottom:var(--space-sm);">Supports raw Base64 or data URI format (e.g. <code>data:image/png;base64,...</code>)</p>
+          <textarea class="decode-textarea" id="decodeInput" placeholder="Paste your Base64 encoded image string here..."></textarea>
+          <div style="margin-top:var(--space-sm);display:flex;gap:var(--space-sm);">
+            <button class="btn btn-primary" id="decodeBtn">🖼️ Decode to Image</button>
+            <button class="btn btn-outline" id="clearDecodeBtn">Clear</button>
+          </div>
+
+          <div class="decode-result" id="decodeResult" style="display:none;">
+            <img id="decodedImage" alt="Decoded image">
+            <div class="decode-info" id="decodeInfo"></div>
+            <div style="margin-top:var(--space-md);">
+              <button class="btn btn-primary btn-sm" id="downloadDecodedBtn">💾 Download Image</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>About Image to Base64 Encoding</h2>
+        <p>Base64 encoding converts binary image data into an ASCII text string. This allows you to embed images directly in HTML, CSS, or JavaScript code without making separate HTTP requests.</p>
+
+        <h3>When to Use Base64 Images</h3>
+        <ul>
+          <li><strong>Small icons & graphics</strong> — Embed tiny images (under 10 KB) to reduce HTTP requests.</li>
+          <li><strong>Email templates</strong> — Inline images in HTML emails to avoid attachment issues.</li>
+          <li><strong>CSS sprites alternative</strong> — Embed background images directly in stylesheets.</li>
+          <li><strong>Data transfer</strong> — Include image data in JSON APIs or config files.</li>
+        </ul>
+
+        <h3>Size Considerations</h3>
+        <p>Base64 encoding increases file size by approximately 33%. For images larger than ~10 KB, it's generally better to use regular file references. This tool shows you a size comparison so you can make an informed decision.</p>
+
+        <h3>Supported Formats</h3>
+        <p>This tool works with all common image formats: PNG, JPEG, WebP, GIF, SVG, BMP, and ICO. The MIME type is automatically detected and included in data URIs.</p>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What is Base64 encoding?</button>
+          <div class="faq-answer"><p>Base64 is a binary-to-text encoding scheme that converts binary data to a string of ASCII characters. Each Base64 digit represents 6 bits of data, so 3 bytes of binary data become 4 Base64 characters. This is why Base64 encoded data is about 33% larger than the original.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What is a data URI?</button>
+          <div class="faq-answer"><p>A data URI (data:image/png;base64,...) is a scheme that lets you include data inline in web pages as if they were external resources. The format includes the MIME type and the Base64-encoded data, allowing browsers to render the image directly from the URI.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Should I use Base64 for large images?</button>
+          <div class="faq-answer"><p>Generally no. Base64 increases size by ~33%, and large inline strings can slow down HTML parsing. It's recommended for small images (under 10 KB). For larger images, use standard file references and let browsers cache them normally.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Is my image data safe?</button>
+          <div class="faq-answer"><p>Absolutely. All encoding and decoding happens entirely in your browser using the FileReader API and Canvas. No data is sent to any server.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I decode any Base64 string?</button>
+          <div class="faq-answer"><p>You can decode any valid Base64 string that represents image data. Paste the raw Base64 or a data URI. If the string is valid, the tool will display the image and let you download it.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/compressor/">Image Compressor</a></li>
+          <li><a href="/converter/">Image Format Converter</a></li>
+          <li><a href="/color-palette/">Color Palette Generator</a></li>
+          <li><a href="https://dev.example.com/base64/">Base64 Encode/Decode</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="container ad-container" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online image tools. Process images in your browser — nothing uploaded.</p></div>
+      <div class="footer-col"><h4>Image Tools</h4><ul>
+        <li><a href="/compressor/">Compress</a></li><li><a href="/converter/">Convert</a></li>
+        <li><a href="/cropper/">Crop</a></li><li><a href="/bg-remover/">BG Remove</a></li>
+        <li><a href="/color-palette/">Colors</a></li><li><a href="/image-base64/">Base64</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network">
+        <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+        <li><a href="https://tools.example.com/">General Tools</a></li>
+        <li><a href="https://dev.example.com/">Dev Tools</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+
+    // === State ===
+    let currentFile = null;
+    let rawBase64 = '';
+    let mimeType = '';
+    let activeFormat = 'raw';
+
+    // === DOM ===
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const browseBtn = document.getElementById('browseBtn');
+    const previewImage = document.getElementById('previewImage');
+    const encodeResult = document.getElementById('encodeResult');
+    const outputText = document.getElementById('outputText');
+    const newFileBtn = document.getElementById('newFileBtn');
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const modePanels = document.querySelectorAll('.mode-panel');
+    const formatBtns = document.querySelectorAll('.format-btn');
+
+    // === Helpers ===
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+
+    function getMimeFromDataUri(uri) {
+      const match = uri.match(/^data:(image\/[^;]+);base64,/);
+      return match ? match[1] : 'image/png';
+    }
+
+    function getExtFromMime(mime) {
+      const map = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/bmp': 'bmp', 'image/x-icon': 'ico' };
+      return map[mime] || 'png';
+    }
+
+    // === Mode tabs ===
+    modeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        modeTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        modePanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tab.dataset.mode)?.classList.add('active');
+      });
+    });
+
+    // === ENCODE ===
+    browseBtn.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => { if (e.target === dropZone || e.target.closest('.drop-zone')) fileInput.click(); });
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) encodeImage(file);
+    });
+    fileInput.addEventListener('change', () => { if (fileInput.files[0]) encodeImage(fileInput.files[0]); fileInput.value = ''; });
+
+    newFileBtn.addEventListener('click', () => {
+      currentFile = null;
+      rawBase64 = '';
+      encodeResult.style.display = 'none';
+      dropZone.style.display = '';
+    });
+
+    function encodeImage(file) {
+      currentFile = file;
+      mimeType = file.type || 'image/png';
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUri = reader.result;
+        rawBase64 = dataUri.split(',')[1];
+        const b64ByteSize = rawBase64.length;
+
+        // Show preview
+        previewImage.src = dataUri;
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileType').textContent = mimeType;
+
+        // Get dimensions
+        const img = new Image();
+        img.onload = () => {
+          document.getElementById('fileDims').textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px';
+        };
+        img.src = dataUri;
+
+        document.getElementById('origSize').textContent = formatBytes(file.size);
+        document.getElementById('b64Size').textContent = formatBytes(b64ByteSize);
+
+        // Size comparison bars
+        const maxSize = Math.max(file.size, b64ByteSize);
+        document.getElementById('origBar').style.width = (file.size / maxSize * 100) + '%';
+        document.getElementById('origBar').textContent = formatBytes(file.size);
+        document.getElementById('b64Bar').style.width = (b64ByteSize / maxSize * 100) + '%';
+        document.getElementById('b64Bar').textContent = formatBytes(b64ByteSize);
+        const increase = ((b64ByteSize - file.size) / file.size * 100).toFixed(0);
+        document.getElementById('sizeNote').textContent = `Base64 is ~${increase}% larger than the original file`;
+
+        dropZone.style.display = 'none';
+        encodeResult.style.display = '';
+        updateOutput();
+        trackToolUsage('image_base64', 'encode');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Format toggle
+    formatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        formatBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFormat = btn.dataset.format;
+        updateOutput();
+      });
+    });
+
+    function updateOutput() {
+      const dataUri = `data:${mimeType};base64,${rawBase64}`;
+      switch (activeFormat) {
+        case 'raw':
+          outputText.value = rawBase64;
+          break;
+        case 'datauri':
+          outputText.value = dataUri;
+          break;
+        case 'css':
+          outputText.value = `background-image: url('${dataUri}');`;
+          break;
+        case 'html':
+          outputText.value = `<img src="${dataUri}" alt="" />`;
+          break;
+      }
+    }
+
+    // Copy & Download
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      copyToClipboard(outputText.value);
+      const btn = document.getElementById('copyBtn');
+      const old = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      const blob = new Blob([outputText.value], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (currentFile?.name?.replace(/\.[^.]+$/, '') || 'image') + '_base64.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // === DECODE ===
+    const decodeInput = document.getElementById('decodeInput');
+    const decodeResult = document.getElementById('decodeResult');
+    const decodedImage = document.getElementById('decodedImage');
+    const decodeInfo = document.getElementById('decodeInfo');
+    let decodedDataUri = '';
+
+    document.getElementById('decodeBtn').addEventListener('click', () => {
+      let input = decodeInput.value.trim();
+      if (!input) return;
+
+      // Detect if already data URI or raw base64
+      if (input.startsWith('data:')) {
+        decodedDataUri = input;
+      } else {
+        // Try to detect MIME from magic bytes
+        let detectedMime = 'image/png';
+        if (input.startsWith('/9j/')) detectedMime = 'image/jpeg';
+        else if (input.startsWith('iVBOR')) detectedMime = 'image/png';
+        else if (input.startsWith('R0lGOD')) detectedMime = 'image/gif';
+        else if (input.startsWith('UklGR')) detectedMime = 'image/webp';
+        else if (input.startsWith('PHN2Zy')) detectedMime = 'image/svg+xml';
+        decodedDataUri = `data:${detectedMime};base64,${input}`;
+      }
+
+      // Test if valid
+      const testImg = new Image();
+      testImg.onload = () => {
+        decodedImage.src = decodedDataUri;
+        const b64Part = decodedDataUri.split(',')[1] || '';
+        const byteSize = Math.round(b64Part.length * 3 / 4);
+        const mime = getMimeFromDataUri(decodedDataUri);
+        decodeInfo.innerHTML = `<strong>Format:</strong> ${mime} &nbsp;|&nbsp; <strong>Dimensions:</strong> ${testImg.naturalWidth} × ${testImg.naturalHeight} px &nbsp;|&nbsp; <strong>Size:</strong> ~${formatBytes(byteSize)}`;
+        decodeResult.style.display = '';
+        trackToolUsage('image_base64', 'decode');
+      };
+      testImg.onerror = () => {
+        decodeResult.style.display = 'none';
+        alert('Invalid Base64 image string. Please check and try again.');
+      };
+      testImg.src = decodedDataUri;
+    });
+
+    document.getElementById('clearDecodeBtn').addEventListener('click', () => {
+      decodeInput.value = '';
+      decodeResult.style.display = 'none';
+    });
+
+    document.getElementById('downloadDecodedBtn').addEventListener('click', () => {
+      const mime = getMimeFromDataUri(decodedDataUri);
+      const ext = getExtFromMime(mime);
+      const a = document.createElement('a');
+      a.href = decodedDataUri;
+      a.download = `decoded-image.${ext}`;
+      a.click();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !expanded);
+        btn.nextElementSibling?.classList.toggle('open');
+      });
+    });
+
+    // Nav toggle
+    document.querySelector('.nav-toggle')?.addEventListener('click', function() {
+      const nav = document.getElementById('main-nav');
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      nav?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

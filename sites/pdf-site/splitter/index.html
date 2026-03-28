@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PDF Splitter — Extract &amp; Split PDF Pages | PDF Tools</title>
+  <meta name="description" content="Free online PDF splitter. Extract page ranges, split every N pages, extract all pages, or delete specific pages. 100% browser-based — files never leave your device.">
+  <meta name="keywords" content="PDF splitter, split PDF, extract PDF pages, separate PDF pages, PDF page extractor, split PDF online free">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://pdf.example.com/splitter/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PDF Splitter — Extract & Split PDF Pages">
+  <meta property="og:description" content="Free online PDF splitter. Split, extract, or delete pages from any PDF — 100% private.">
+  <meta property="og:url" content="https://pdf.example.com/splitter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PDF Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Splitter — Extract & Split PDF Pages">
+  <meta name="twitter:description" content="Split PDF files online — free and private. No upload needed.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF Splitter",
+    "description": "Free online PDF splitter. Extract page ranges, split every N pages, or extract all pages individually.",
+    "url": "https://pdf.example.com/splitter/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .splitter-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .file-info-bar { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+    .file-info-bar .file-name { font-weight: 600; }
+    .file-info-bar .file-meta { font-size: 0.85rem; color: var(--color-text-muted); }
+    .file-info-bar .btn { margin-left: auto; }
+    .page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-md); margin: var(--space-lg) 0; }
+    .page-thumb { position: relative; border: 2px solid var(--color-border); border-radius: var(--border-radius); overflow: hidden; cursor: pointer; transition: all var(--transition-fast); aspect-ratio: 3/4; background: var(--color-bg-alt); }
+    .page-thumb:hover { border-color: var(--color-accent); }
+    .page-thumb.selected { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .page-thumb canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .page-thumb .page-num { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,23,42,0.8); color: #fff; text-align: center; font-size: 0.75rem; font-weight: 600; padding: 2px 0; }
+    .page-thumb .page-check { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-accent); color: var(--color-primary); display: none; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .page-thumb.selected .page-check { display: flex; }
+    .split-options { margin: var(--space-lg) 0; }
+    .split-option-group { display: none; margin-top: var(--space-md); }
+    .split-option-group.active { display: block; }
+    .page-select-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
+    .range-input-row { display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-sm); }
+    .range-input-row input { width: 80px; }
+    .split-actions { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; margin-top: var(--space-lg); }
+    .loading-overlay { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-3xl); color: var(--color-text-muted); }
+    .loading-overlay .spinner { width: 40px; height: 40px; border: 4px solid var(--color-border); border-top-color: var(--color-accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: var(--space-md); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 480px) {
+      .page-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--space-sm); }
+      .split-actions { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="PDF Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="PDF Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/merger/">Merge</a></li>
+          <li><a href="/splitter/" class="active">Split</a></li>
+          <li><a href="/compressor/">Compress</a></li>
+          <li><a href="/pdf-to-image/">To Image</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">PDF Tools</a></li>
+          <li aria-current="page">PDF Splitter</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">PDF Splitter</h1>
+      <p class="hero-desc">Split a PDF into individual pages or extract custom page ranges. Click pages to select them. 100% private.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="splitter-tool" id="splitter-tool">
+        <div class="privacy-banner">🔒 All files are processed entirely in your browser. Nothing is uploaded to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">✂️</div>
+          <p><strong>Drop a PDF file here</strong> or click to browse</p>
+          <p class="text-sm text-muted">Select a single PDF file to split</p>
+          <input type="file" id="file-input" accept="application/pdf">
+        </div>
+
+        <!-- File Info Bar (after upload) -->
+        <div class="file-info-bar" id="file-info-bar" style="display:none;">
+          <div>
+            <div class="file-name" id="loaded-filename"></div>
+            <div class="file-meta" id="loaded-meta"></div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="change-file-btn">Change File</button>
+        </div>
+
+        <!-- Loading overlay for thumbnail generation -->
+        <div class="loading-overlay" id="loading-overlay" style="display:none;">
+          <div class="spinner"></div>
+          <p>Generating page thumbnails...</p>
+        </div>
+
+        <!-- Split Mode Tabs -->
+        <div id="split-ui" style="display:none;">
+          <div class="tab-group">
+            <button class="tab-btn active" data-tab="extract-range">Extract Range</button>
+            <button class="tab-btn" data-tab="split-every">Split Every N</button>
+            <button class="tab-btn" data-tab="extract-all">Extract All</button>
+            <button class="tab-btn" data-tab="delete-pages">Delete Pages</button>
+          </div>
+
+          <!-- Tab: Extract Range -->
+          <div class="split-option-group active" id="tab-extract-range">
+            <p class="text-sm text-muted mb-md">Click pages below to select them, or enter a page range:</p>
+            <div class="range-input-row">
+              <label class="text-sm">Pages:</label>
+              <input type="text" class="form-control" id="range-input" placeholder="e.g. 1-3, 5, 8-10" style="width: 220px;">
+              <button class="btn btn-outline btn-sm" id="apply-range-btn">Apply</button>
+            </div>
+            <div class="page-select-actions">
+              <button class="btn btn-outline btn-sm" id="select-all-btn">Select All</button>
+              <button class="btn btn-outline btn-sm" id="deselect-all-btn">Deselect All</button>
+              <button class="btn btn-outline btn-sm" id="invert-btn">Invert Selection</button>
+            </div>
+            <div class="page-grid" id="page-grid-extract"></div>
+            <div class="split-actions">
+              <button class="btn btn-primary btn-lg" id="extract-btn" disabled>Extract Selected Pages</button>
+              <span class="text-sm text-muted" id="extract-count">0 pages selected</span>
+            </div>
+          </div>
+
+          <!-- Tab: Split Every N Pages -->
+          <div class="split-option-group" id="tab-split-every">
+            <p class="text-sm text-muted mb-md">Split the PDF into chunks of N pages each:</p>
+            <div class="range-input-row">
+              <label class="text-sm">Split every</label>
+              <input type="number" class="form-control" id="split-n-input" value="1" min="1" style="width: 80px;">
+              <label class="text-sm">page(s)</label>
+            </div>
+            <div class="split-actions">
+              <button class="btn btn-primary btn-lg" id="split-every-btn">Split PDF</button>
+              <span class="text-sm text-muted" id="split-every-info"></span>
+            </div>
+          </div>
+
+          <!-- Tab: Extract All -->
+          <div class="split-option-group" id="tab-extract-all">
+            <p class="text-sm text-muted mb-md">Extract every page as an individual PDF file. All files will be downloaded as a ZIP.</p>
+            <div class="split-actions">
+              <button class="btn btn-primary btn-lg" id="extract-all-btn">Extract All Pages</button>
+              <span class="text-sm text-muted" id="extract-all-info"></span>
+            </div>
+          </div>
+
+          <!-- Tab: Delete Pages -->
+          <div class="split-option-group" id="tab-delete-pages">
+            <p class="text-sm text-muted mb-md">Click pages to mark them for deletion. The resulting PDF will exclude those pages.</p>
+            <div class="page-select-actions">
+              <button class="btn btn-outline btn-sm" id="del-select-all-btn">Select All</button>
+              <button class="btn btn-outline btn-sm" id="del-deselect-all-btn">Deselect All</button>
+              <button class="btn btn-outline btn-sm" id="del-invert-btn">Invert Selection</button>
+            </div>
+            <div class="page-grid" id="page-grid-delete"></div>
+            <div class="split-actions">
+              <button class="btn btn-primary btn-lg" id="delete-btn" disabled>Delete Selected Pages</button>
+              <span class="text-sm text-muted" id="delete-count">0 pages to delete</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progress-bar" style="display:none;">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-box" id="result-box" style="display:none;">
+          <div class="result-label" id="result-label">Done!</div>
+          <div class="result-value" id="result-info"></div>
+          <button class="btn btn-primary btn-lg mt-md" id="download-btn">⬇ Download</button>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>How to Split PDF Files Online</h2>
+        <p>Our free PDF splitter lets you break PDF documents into smaller files with precision. Select individual pages, extract ranges, split into equal chunks, or remove unwanted pages. Everything runs <strong>100% in your browser</strong> — your files are never uploaded.</p>
+
+        <h3>Split Modes</h3>
+        <ul>
+          <li><strong>Extract Range:</strong> Select specific pages by clicking thumbnails or entering page numbers (e.g., "1-3, 5, 8-10"). Creates a single PDF with only the selected pages.</li>
+          <li><strong>Split Every N Pages:</strong> Divide the PDF into equal chunks. For example, splitting every 2 pages turns a 10-page PDF into five 2-page files.</li>
+          <li><strong>Extract All Pages:</strong> Creates an individual PDF for every page and bundles them into a ZIP download.</li>
+          <li><strong>Delete Pages:</strong> Mark pages for removal. The resulting PDF contains everything except the deleted pages.</li>
+        </ul>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li>Extract only the pages you need from a long report</li>
+          <li>Remove blank or unwanted pages from scanned documents</li>
+          <li>Split a book PDF into individual chapters</li>
+          <li>Separate invoices that were combined into one file</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Is splitting PDFs free?</button>
+          <div class="faq-answer">
+            <p>Yes, completely free with no limits. There's no sign-up, no watermarks, and no file size restrictions beyond your browser's memory.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Are my files uploaded to a server?</button>
+          <div class="faq-answer">
+            <p>No. All processing happens locally in your browser. Your files never leave your device. We use the pdf-lib JavaScript library for all operations.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How does the page range input work?</button>
+          <div class="faq-answer">
+            <p>You can enter comma-separated page numbers and ranges. For example: <code>1-3, 5, 8-10</code> will extract pages 1, 2, 3, 5, 8, 9, and 10. You can also click thumbnails to select pages visually.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Does splitting affect PDF quality?</button>
+          <div class="faq-answer">
+            <p>No. Pages are copied directly from the source PDF without any re-rendering or compression. Quality is 100% preserved.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What happens when I split into multiple files?</button>
+          <div class="faq-answer">
+            <p>When the result is multiple files (Split Every N, Extract All), they are automatically bundled into a ZIP file for easy download.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/merger/">PDF Merger</a></li>
+          <li><a href="/compressor/">PDF Compressor</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/metadata/">PDF Metadata Editor</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Browse printers & scanners for your document needs.</p>
+        <a href="https://www.amazon.in/s?k=printers+scanners&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/wordcount/">Word Counter</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online PDF tools. All processing happens in your browser — files never leave your device. No sign-up needed.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="/merger/">Merge PDF</a></li>
+          <li><a href="/splitter/">Split PDF</a></li>
+          <li><a href="/compressor/">Compress PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+          <li><a href="/image-to-pdf/">Image to PDF</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/metadata/">PDF Metadata</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import {
+      loadPdfLib,
+      loadPdfJs,
+      loadFflate,
+      readFileAsArrayBuffer,
+      downloadBytes,
+      downloadBlob,
+      formatFileSize,
+      renderPdfPageToCanvas,
+      setupDropZone
+    } from '/js/pdf-core.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       PDF SPLITTER LOGIC
+       ================================================================ */
+
+    // State
+    let pdfArrayBuffer = null;
+    let pdfJsDoc = null;
+    let totalPages = 0;
+    let selectedPages = new Set(); // 1-based page numbers
+    let currentTab = 'extract-range';
+
+    // DOM
+    const dropZone = document.getElementById('drop-zone');
+    const fileInfoBar = document.getElementById('file-info-bar');
+    const loadedFilename = document.getElementById('loaded-filename');
+    const loadedMeta = document.getElementById('loaded-meta');
+    const changeFileBtn = document.getElementById('change-file-btn');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const splitUI = document.getElementById('split-ui');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const resultBox = document.getElementById('result-box');
+    const resultLabel = document.getElementById('result-label');
+    const resultInfo = document.getElementById('result-info');
+    const downloadBtn = document.getElementById('download-btn');
+
+    const pageGridExtract = document.getElementById('page-grid-extract');
+    const pageGridDelete = document.getElementById('page-grid-delete');
+    const rangeInput = document.getElementById('range-input');
+    const splitNInput = document.getElementById('split-n-input');
+    const extractBtn = document.getElementById('extract-btn');
+    const extractCount = document.getElementById('extract-count');
+    const deleteBtn = document.getElementById('delete-btn');
+    const deleteCount = document.getElementById('delete-count');
+    const splitEveryInfo = document.getElementById('split-every-info');
+    const extractAllInfo = document.getElementById('extract-all-info');
+
+    let resultData = null; // { bytes, filename } or { blob, filename }
+
+    // Drop zone setup
+    setupDropZone(dropZone, (files) => handleFile(files[0]), 'application/pdf');
+
+    // Change file
+    changeFileBtn.addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/pdf';
+      input.onchange = () => { if (input.files[0]) handleFile(input.files[0]); };
+      input.click();
+    });
+
+    // Handle file upload
+    async function handleFile(file) {
+      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) {
+        alert('Please select a PDF file.');
+        return;
+      }
+
+      dropZone.style.display = 'none';
+      loadingOverlay.style.display = '';
+      splitUI.style.display = 'none';
+      fileInfoBar.style.display = 'none';
+      resultBox.style.display = 'none';
+      resultData = null;
+
+      try {
+        pdfArrayBuffer = await readFileAsArrayBuffer(file);
+
+        // Load PDF.js for thumbnails
+        const pdfjsLib = await loadPdfJs();
+        pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(pdfArrayBuffer) }).promise;
+        totalPages = pdfJsDoc.numPages;
+
+        // Show file info
+        loadedFilename.textContent = file.name;
+        loadedMeta.textContent = `${totalPages} page${totalPages !== 1 ? 's' : ''} · ${formatFileSize(file.size)}`;
+        fileInfoBar.style.display = '';
+
+        // Update split-every info
+        splitNInput.max = totalPages;
+        updateSplitEveryInfo();
+        extractAllInfo.textContent = `Will create ${totalPages} individual PDF files (ZIP download)`;
+
+        selectedPages.clear();
+
+        // Generate thumbnails for both grids
+        await generatePageGrids();
+
+        loadingOverlay.style.display = 'none';
+        splitUI.style.display = '';
+      } catch (err) {
+        console.error('Failed to load PDF:', err);
+        alert('Could not load this PDF. It may be encrypted or corrupted.');
+        loadingOverlay.style.display = 'none';
+        dropZone.style.display = '';
+      }
+    }
+
+    // Generate page thumbnail grids
+    async function generatePageGrids() {
+      pageGridExtract.innerHTML = '';
+      pageGridDelete.innerHTML = '';
+
+      for (let i = 1; i <= totalPages; i++) {
+        const thumbExtract = createThumbElement(i, 'extract');
+        const thumbDelete = createThumbElement(i, 'delete');
+        pageGridExtract.appendChild(thumbExtract);
+        pageGridDelete.appendChild(thumbDelete);
+
+        // Render thumbnail
+        const canvas = thumbExtract.querySelector('canvas');
+        try {
+          await renderPdfPageToCanvas(pdfJsDoc, i, canvas, 0.3);
+          // Clone canvas to delete grid
+          const canvasDelete = thumbDelete.querySelector('canvas');
+          const ctx = canvasDelete.getContext('2d');
+          canvasDelete.width = canvas.width;
+          canvasDelete.height = canvas.height;
+          ctx.drawImage(canvas, 0, 0);
+        } catch (e) {
+          // Fallback for failed thumbnails
+        }
+      }
+    }
+
+    function createThumbElement(pageNum, mode) {
+      const div = document.createElement('div');
+      div.className = 'page-thumb';
+      div.dataset.page = pageNum;
+      div.innerHTML = `
+        <canvas></canvas>
+        <div class="page-num">Page ${pageNum}</div>
+        <div class="page-check">✓</div>
+      `;
+      div.addEventListener('click', () => togglePage(pageNum, mode));
+      return div;
+    }
+
+    function togglePage(pageNum, mode) {
+      if (selectedPages.has(pageNum)) {
+        selectedPages.delete(pageNum);
+      } else {
+        selectedPages.add(pageNum);
+      }
+      updatePageSelection(mode === 'delete' ? 'delete' : 'extract');
+    }
+
+    function updatePageSelection(mode) {
+      const grid = mode === 'delete' ? pageGridDelete : pageGridExtract;
+      grid.querySelectorAll('.page-thumb').forEach(thumb => {
+        const page = parseInt(thumb.dataset.page);
+        thumb.classList.toggle('selected', selectedPages.has(page));
+      });
+
+      if (mode === 'delete') {
+        deleteBtn.disabled = selectedPages.size === 0;
+        deleteCount.textContent = `${selectedPages.size} page${selectedPages.size !== 1 ? 's' : ''} to delete`;
+      } else {
+        extractBtn.disabled = selectedPages.size === 0;
+        extractCount.textContent = `${selectedPages.size} page${selectedPages.size !== 1 ? 's' : ''} selected`;
+      }
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+
+        document.querySelectorAll('.split-option-group').forEach(g => g.classList.remove('active'));
+        document.getElementById('tab-' + currentTab).classList.add('active');
+
+        // Reset selection when switching tabs
+        selectedPages.clear();
+        updatePageSelection(currentTab === 'delete-pages' ? 'delete' : 'extract');
+      });
+    });
+
+    // Select/Deselect/Invert for Extract
+    document.getElementById('select-all-btn').addEventListener('click', () => {
+      for (let i = 1; i <= totalPages; i++) selectedPages.add(i);
+      updatePageSelection('extract');
+    });
+    document.getElementById('deselect-all-btn').addEventListener('click', () => {
+      selectedPages.clear();
+      updatePageSelection('extract');
+    });
+    document.getElementById('invert-btn').addEventListener('click', () => {
+      const newSet = new Set();
+      for (let i = 1; i <= totalPages; i++) { if (!selectedPages.has(i)) newSet.add(i); }
+      selectedPages = newSet;
+      updatePageSelection('extract');
+    });
+
+    // Select/Deselect/Invert for Delete
+    document.getElementById('del-select-all-btn').addEventListener('click', () => {
+      for (let i = 1; i <= totalPages; i++) selectedPages.add(i);
+      updatePageSelection('delete');
+    });
+    document.getElementById('del-deselect-all-btn').addEventListener('click', () => {
+      selectedPages.clear();
+      updatePageSelection('delete');
+    });
+    document.getElementById('del-invert-btn').addEventListener('click', () => {
+      const newSet = new Set();
+      for (let i = 1; i <= totalPages; i++) { if (!selectedPages.has(i)) newSet.add(i); }
+      selectedPages = newSet;
+      updatePageSelection('delete');
+    });
+
+    // Apply range input
+    document.getElementById('apply-range-btn').addEventListener('click', () => {
+      const parsed = parseRange(rangeInput.value, totalPages);
+      if (parsed.length === 0) {
+        alert('Invalid range. Use format like: 1-3, 5, 8-10');
+        return;
+      }
+      selectedPages = new Set(parsed);
+      updatePageSelection('extract');
+    });
+
+    function parseRange(str, max) {
+      const pages = new Set();
+      const parts = str.split(',').map(s => s.trim()).filter(Boolean);
+      for (const part of parts) {
+        if (part.includes('-')) {
+          const [a, b] = part.split('-').map(Number);
+          if (isNaN(a) || isNaN(b)) continue;
+          const start = Math.max(1, Math.min(a, b));
+          const end = Math.min(max, Math.max(a, b));
+          for (let i = start; i <= end; i++) pages.add(i);
+        } else {
+          const n = parseInt(part);
+          if (!isNaN(n) && n >= 1 && n <= max) pages.add(n);
+        }
+      }
+      return Array.from(pages).sort((a, b) => a - b);
+    }
+
+    // Split every N info
+    splitNInput.addEventListener('input', updateSplitEveryInfo);
+    function updateSplitEveryInfo() {
+      const n = parseInt(splitNInput.value) || 1;
+      const chunks = Math.ceil(totalPages / n);
+      splitEveryInfo.textContent = `Will create ${chunks} file${chunks !== 1 ? 's' : ''} (ZIP download)`;
+    }
+
+    // ==================== SPLIT OPERATIONS ====================
+
+    // Extract selected pages
+    extractBtn.addEventListener('click', async () => {
+      if (selectedPages.size === 0) return;
+      const pages = Array.from(selectedPages).sort((a, b) => a - b);
+      await extractPages(pages, `extracted-pages.pdf`);
+      trackToolUsage('pdf_splitter', 'extract_range');
+    });
+
+    // Split every N pages
+    document.getElementById('split-every-btn').addEventListener('click', async () => {
+      const n = parseInt(splitNInput.value) || 1;
+      await splitEveryN(n);
+      trackToolUsage('pdf_splitter', 'split_every_n');
+    });
+
+    // Extract all pages
+    document.getElementById('extract-all-btn').addEventListener('click', async () => {
+      await splitEveryN(1);
+      trackToolUsage('pdf_splitter', 'extract_all');
+    });
+
+    // Delete selected pages
+    deleteBtn.addEventListener('click', async () => {
+      if (selectedPages.size === 0) return;
+      const keepPages = [];
+      for (let i = 1; i <= totalPages; i++) {
+        if (!selectedPages.has(i)) keepPages.push(i);
+      }
+      if (keepPages.length === 0) {
+        alert('Cannot delete all pages.');
+        return;
+      }
+      await extractPages(keepPages, `trimmed.pdf`);
+      trackToolUsage('pdf_splitter', 'delete_pages');
+    });
+
+    // Extract specific pages into a single PDF
+    async function extractPages(pageNums, filename) {
+      showProgress();
+      try {
+        const PDFLib = await loadPdfLib();
+        const srcDoc = await PDFLib.PDFDocument.load(pdfArrayBuffer, { ignoreEncryption: true });
+        const newDoc = await PDFLib.PDFDocument.create();
+
+        // pdf-lib uses 0-based indices
+        const indices = pageNums.map(p => p - 1);
+        const pages = await newDoc.copyPages(srcDoc, indices);
+        pages.forEach(p => newDoc.addPage(p));
+
+        const bytes = await newDoc.save();
+        resultData = { bytes, filename };
+
+        showResult(`${pageNums.length} page${pageNums.length !== 1 ? 's' : ''} · ${formatFileSize(bytes.length)}`, filename);
+      } catch (err) {
+        console.error('Split failed:', err);
+        alert('Operation failed: ' + err.message);
+      }
+      hideProgress();
+    }
+
+    // Split into chunks of N pages, download as ZIP if multiple
+    async function splitEveryN(n) {
+      showProgress();
+      try {
+        const PDFLib = await loadPdfLib();
+        const srcDoc = await PDFLib.PDFDocument.load(pdfArrayBuffer, { ignoreEncryption: true });
+        const chunks = [];
+
+        for (let start = 0; start < totalPages; start += n) {
+          const end = Math.min(start + n, totalPages);
+          const indices = [];
+          for (let i = start; i < end; i++) indices.push(i);
+
+          const newDoc = await PDFLib.PDFDocument.create();
+          const pages = await newDoc.copyPages(srcDoc, indices);
+          pages.forEach(p => newDoc.addPage(p));
+          const bytes = await newDoc.save();
+          chunks.push({ name: `pages-${start + 1}-to-${end}.pdf`, bytes });
+
+          progressFill.style.width = Math.round(((start + n) / totalPages) * 100) + '%';
+        }
+
+        if (chunks.length === 1) {
+          // Single file — direct download
+          resultData = { bytes: chunks[0].bytes, filename: chunks[0].name };
+          showResult(`${totalPages} page${totalPages !== 1 ? 's' : ''} · ${formatFileSize(chunks[0].bytes.length)}`, chunks[0].name);
+        } else {
+          // Multiple files — ZIP
+          const fflate = await loadFflate();
+          const zipData = {};
+          chunks.forEach(c => { zipData[c.name] = c.bytes; });
+
+          const zipped = fflate.zipSync(zipData);
+          const blob = new Blob([zipped], { type: 'application/zip' });
+          resultData = { blob, filename: 'split-pages.zip' };
+
+          const totalSize = chunks.reduce((s, c) => s + c.bytes.length, 0);
+          showResult(`${chunks.length} files · ${formatFileSize(totalSize)} total`, 'split-pages.zip');
+        }
+      } catch (err) {
+        console.error('Split failed:', err);
+        alert('Operation failed: ' + err.message);
+      }
+      hideProgress();
+    }
+
+    // Download
+    downloadBtn.addEventListener('click', () => {
+      if (!resultData) return;
+      if (resultData.blob) {
+        downloadBlob(resultData.blob, resultData.filename);
+      } else if (resultData.bytes) {
+        downloadBytes(resultData.bytes, resultData.filename);
+      }
+      trackToolUsage('pdf_splitter', 'download');
+    });
+
+    // UI helpers
+    function showProgress() {
+      progressBar.style.display = '';
+      progressFill.style.width = '0%';
+      resultBox.style.display = 'none';
+    }
+
+    function hideProgress() {
+      progressBar.style.display = 'none';
+    }
+
+    function showResult(info, filename) {
+      resultBox.style.display = '';
+      resultLabel.textContent = 'Ready!';
+      resultInfo.textContent = info;
+      downloadBtn.textContent = `⬇ Download ${filename}`;
+    }
+  </script>
+</body>
+</html>

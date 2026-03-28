@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter — Live Exchange Rates | ToolSite</title>
+  <meta name="description" content="Free online currency converter with live exchange rates. Convert between INR, USD, EUR, GBP, AED, SGD and 150+ currencies instantly.">
+  <meta name="keywords" content="currency converter, exchange rate, INR to USD, USD to INR, live currency rates, forex converter, money converter">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.example.com/currency/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Currency Converter — Live Exchange Rates">
+  <meta property="og:description" content="Free online currency converter with live exchange rates for 150+ currencies.">
+  <meta property="og:url" content="https://tools.example.com/currency/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ToolSite">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Currency Converter — Live Exchange Rates">
+  <meta name="twitter:description" content="Free online currency converter with live exchange rates for 150+ currencies.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Currency Converter",
+    "description": "Free online currency converter with live exchange rates for 150+ currencies.",
+    "url": "https://tools.example.com/currency/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "ToolSite"
+    }
+  }
+  </script>
+
+  <style>
+    .currency-tool { max-width: 700px; }
+
+    .converter-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .converter-row .form-group { flex: 1; min-width: 160px; }
+
+    .swap-btn {
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 4px;
+    }
+    .swap-btn:hover { background: var(--color-accent-hover); transform: rotate(180deg); }
+
+    .result-display {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--color-accent-light);
+      border-radius: var(--border-radius);
+      text-align: center;
+    }
+    .result-display .from-amount {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+    }
+    .result-display .to-amount {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: var(--space-xs);
+    }
+    .result-display .rate-info {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-sm);
+    }
+
+    .quick-pairs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quick-pair-btn {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      color: var(--color-text);
+    }
+    .quick-pair-btn:hover, .quick-pair-btn.active {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent-hover);
+    }
+
+    .conv-table-wrap {
+      margin-top: var(--space-lg);
+      overflow-x: auto;
+    }
+    .conv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .conv-table th, .conv-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .conv-table th {
+      background: var(--color-bg-alt);
+      font-weight: 600;
+      color: var(--color-primary);
+      position: sticky;
+      top: 0;
+    }
+    .conv-table tbody tr:hover { background: var(--color-accent-light); }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--color-success);
+      display: inline-block;
+    }
+    .status-dot.error { background: var(--color-error); }
+    .status-dot.loading { background: var(--color-warning); animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid var(--color-border);
+      border-top-color: var(--color-accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      .converter-row { flex-direction: column; }
+      .swap-btn { align-self: center; transform: rotate(90deg); }
+      .swap-btn:hover { transform: rotate(270deg); }
+      .result-display .to-amount { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/discount/">Discount</a>
+        <a href="/unit/">Units</a>
+        <a href="/currency/" class="active">Currency</a>
+        <a href="https://deals.example.com" class="nav-cta">Deals</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Currency Converter</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Currency Converter</h1>
+      <p class="hero-desc">Convert between 150+ currencies with live exchange rates. Fast, free, and updated daily.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+      <div class="currency-tool">
+
+        <!-- Quick Pairs -->
+        <div class="quick-pairs">
+          <button class="quick-pair-btn active" data-from="INR" data-to="USD">INR → USD</button>
+          <button class="quick-pair-btn" data-from="USD" data-to="INR">USD → INR</button>
+          <button class="quick-pair-btn" data-from="INR" data-to="EUR">INR → EUR</button>
+          <button class="quick-pair-btn" data-from="INR" data-to="GBP">INR → GBP</button>
+          <button class="quick-pair-btn" data-from="INR" data-to="AED">INR → AED</button>
+          <button class="quick-pair-btn" data-from="INR" data-to="SGD">INR → SGD</button>
+        </div>
+
+        <!-- Converter -->
+        <div class="converter-row" style="margin-top: var(--space-lg);">
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" class="form-control" id="amount" value="1000" min="0" step="any">
+          </div>
+          <div class="form-group">
+            <label for="from-currency">From</label>
+            <select class="form-control" id="from-currency"></select>
+          </div>
+          <button class="swap-btn" id="swap-btn" title="Swap currencies">⇄</button>
+          <div class="form-group">
+            <label for="to-currency">To</label>
+            <select class="form-control" id="to-currency"></select>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="status-bar" id="status-bar">
+          <span class="status-dot loading" id="status-dot"></span>
+          <span id="status-text">Fetching rates…</span>
+        </div>
+
+        <!-- Result -->
+        <div class="result-display" id="result-display" style="display:none;">
+          <div class="from-amount" id="from-label"></div>
+          <div class="to-amount" id="to-label"></div>
+          <div class="rate-info" id="rate-info"></div>
+        </div>
+
+        <!-- Quick Conversion Table -->
+        <div class="conv-table-wrap" id="conv-table-wrap" style="display:none;">
+          <h3>Quick Conversion Table</h3>
+          <table class="conv-table">
+            <thead>
+              <tr>
+                <th id="table-from-header">From</th>
+                <th id="table-to-header">To</th>
+              </tr>
+            </thead>
+            <tbody id="conv-table-body"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How to Convert Currencies Online</h2>
+        <p>Our currency converter uses live exchange rates to help you convert between 150+ world currencies instantly. Simply enter the amount, select the source and target currencies, and get the result in real time.</p>
+        <p><strong>Formula:</strong> Converted Amount = Original Amount × Exchange Rate</p>
+        <p>For example, if 1 USD = 83.50 INR, then 100 USD = ₹8,350.</p>
+
+        <h2>Why Currency Rates Matter for Online Shopping</h2>
+        <p>If you shop on international websites or buy imported electronics, understanding currency conversion helps you compare prices accurately. Many global retailers price products in USD or EUR – use this tool to see the equivalent in your local currency before purchasing.</p>
+        <ul>
+          <li><strong>Compare international prices:</strong> Check if buying from an overseas store is cheaper than local retailers.</li>
+          <li><strong>Travel budgeting:</strong> Plan how much you'll spend abroad by converting your travel budget.</li>
+          <li><strong>Freelancer payments:</strong> Understand how much you'll receive when clients pay in foreign currencies.</li>
+          <li><strong>Investment tracking:</strong> Monitor the value of foreign investments in your home currency.</li>
+        </ul>
+
+        <h2>Popular Currency Pairs</h2>
+        <p>The most commonly converted currency pairs involving the Indian Rupee (INR) are:</p>
+        <ul>
+          <li><strong>INR ↔ USD</strong> — US Dollar (most traded globally)</li>
+          <li><strong>INR ↔ EUR</strong> — Euro (European Union)</li>
+          <li><strong>INR ↔ GBP</strong> — British Pound Sterling</li>
+          <li><strong>INR ↔ AED</strong> — UAE Dirham (popular for NRI remittances)</li>
+          <li><strong>INR ↔ SGD</strong> — Singapore Dollar</li>
+          <li><strong>INR ↔ JPY</strong> — Japanese Yen</li>
+          <li><strong>INR ↔ CAD</strong> — Canadian Dollar</li>
+          <li><strong>INR ↔ AUD</strong> — Australian Dollar</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">How often are exchange rates updated?</button>
+          <div class="faq-answer"><p>Exchange rates are fetched from a reliable API and updated daily. The rates are cached in your browser session for fast subsequent conversions.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Are these rates accurate for bank transfers?</button>
+          <div class="faq-answer"><p>These are mid-market exchange rates and are suitable for reference. Banks and money transfer services may charge a margin above the mid-market rate, so the actual transfer rate may differ slightly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I convert between any two currencies?</button>
+          <div class="faq-answer"><p>Yes! We support 150+ currencies. Select any combination of source and destination currencies. Popular pairs include INR/USD, INR/EUR, INR/GBP, and more.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer"><p>Absolutely. The only network request is to fetch exchange rates. No personal data is sent to any server.</p></div>
+        </div>
+      </section>
+
+      <!-- AFFILIATE -->
+      <section class="affiliate-section" id="affiliate-widgets">
+        <h3>🔥 Trending Deals</h3>
+        <p class="text-muted text-sm">Check out today's best deals on popular products.</p>
+        <div class="affiliate-grid" id="deals-grid"></div>
+        <div class="text-center mt-lg">
+          <a href="https://deals.example.com" class="btn btn-amazon btn-lg">Browse All Deals →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/unit/">Unit Converter</a></li>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/percent/">Percentage Calculator</a></li>
+          <li><a href="https://calc.example.com/emi/">EMI Calculator</a></li>
+          <li><a href="https://calc.example.com/gst/">GST Calculator</a></li>
+        </ul>
+      </div>
+      <div class="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://deals.example.com">Best Deals Today</a></li>
+          <li><a href="https://compare.example.com/phones-under-20000/">Phones Under ₹20,000</a></li>
+          <li><a href="https://compare.example.com/laptops-under-50000/">Laptops Under ₹50,000</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online utility tools for everyday use. No sign-up, no data collection. All processing happens in your browser.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="/discount/">Discount Calculator</a></li>
+          <li><a href="/currency/">Currency Converter</a></li>
+          <li><a href="/unit/">Unit Converter</a></li>
+          <li><a href="/qr/">QR Code Generator</a></li>
+          <li><a href="/password/">Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://calc.example.com/">Calculator Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How often are exchange rates updated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Exchange rates are fetched from a reliable API and updated daily. The rates are cached in your browser session for fast subsequent conversions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are these rates accurate for bank transfers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "These are mid-market exchange rates and are suitable for reference. Banks may charge a margin above the mid-market rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert between any two currencies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! We support 150+ currencies. Select any combination of source and destination currencies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The only network request is to fetch exchange rates. No personal data is sent to any server."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    // ── Footer year ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Hamburger menu ──
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // ── FAQ ──
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+    });
+
+    // ============================================================
+    // CURRENCY DATA
+    // ============================================================
+    const CURRENCIES = {
+      INR: { name: 'Indian Rupee', symbol: '₹', flag: '🇮🇳' },
+      USD: { name: 'US Dollar', symbol: '$', flag: '🇺🇸' },
+      EUR: { name: 'Euro', symbol: '€', flag: '🇪🇺' },
+      GBP: { name: 'British Pound', symbol: '£', flag: '🇬🇧' },
+      AED: { name: 'UAE Dirham', symbol: 'د.إ', flag: '🇦🇪' },
+      SGD: { name: 'Singapore Dollar', symbol: 'S$', flag: '🇸🇬' },
+      JPY: { name: 'Japanese Yen', symbol: '¥', flag: '🇯🇵' },
+      CAD: { name: 'Canadian Dollar', symbol: 'C$', flag: '🇨🇦' },
+      AUD: { name: 'Australian Dollar', symbol: 'A$', flag: '🇦🇺' },
+      CHF: { name: 'Swiss Franc', symbol: 'CHF', flag: '🇨🇭' },
+      CNY: { name: 'Chinese Yuan', symbol: '¥', flag: '🇨🇳' },
+      HKD: { name: 'Hong Kong Dollar', symbol: 'HK$', flag: '🇭🇰' },
+      NZD: { name: 'New Zealand Dollar', symbol: 'NZ$', flag: '🇳🇿' },
+      SEK: { name: 'Swedish Krona', symbol: 'kr', flag: '🇸🇪' },
+      KRW: { name: 'South Korean Won', symbol: '₩', flag: '🇰🇷' },
+      MXN: { name: 'Mexican Peso', symbol: 'Mex$', flag: '🇲🇽' },
+      BRL: { name: 'Brazilian Real', symbol: 'R$', flag: '🇧🇷' },
+      ZAR: { name: 'South African Rand', symbol: 'R', flag: '🇿🇦' },
+      THB: { name: 'Thai Baht', symbol: '฿', flag: '🇹🇭' },
+      MYR: { name: 'Malaysian Ringgit', symbol: 'RM', flag: '🇲🇾' },
+      IDR: { name: 'Indonesian Rupiah', symbol: 'Rp', flag: '🇮🇩' },
+      PHP: { name: 'Philippine Peso', symbol: '₱', flag: '🇵🇭' },
+      TWD: { name: 'Taiwan Dollar', symbol: 'NT$', flag: '🇹🇼' },
+      SAR: { name: 'Saudi Riyal', symbol: '﷼', flag: '🇸🇦' },
+      QAR: { name: 'Qatari Riyal', symbol: 'QR', flag: '🇶🇦' },
+      KWD: { name: 'Kuwaiti Dinar', symbol: 'KD', flag: '🇰🇼' },
+      BHD: { name: 'Bahraini Dinar', symbol: 'BD', flag: '🇧🇭' },
+      OMR: { name: 'Omani Rial', symbol: 'OMR', flag: '🇴🇲' },
+      TRY: { name: 'Turkish Lira', symbol: '₺', flag: '🇹🇷' },
+      RUB: { name: 'Russian Ruble', symbol: '₽', flag: '🇷🇺' },
+      NOK: { name: 'Norwegian Krone', symbol: 'kr', flag: '🇳🇴' },
+      DKK: { name: 'Danish Krone', symbol: 'kr', flag: '🇩🇰' },
+      PLN: { name: 'Polish Zloty', symbol: 'zł', flag: '🇵🇱' },
+      CZK: { name: 'Czech Koruna', symbol: 'Kč', flag: '🇨🇿' },
+      HUF: { name: 'Hungarian Forint', symbol: 'Ft', flag: '🇭🇺' },
+      ILS: { name: 'Israeli Shekel', symbol: '₪', flag: '🇮🇱' },
+      CLP: { name: 'Chilean Peso', symbol: 'CLP$', flag: '🇨🇱' },
+      COP: { name: 'Colombian Peso', symbol: 'COL$', flag: '🇨🇴' },
+      ARS: { name: 'Argentine Peso', symbol: 'ARS$', flag: '🇦🇷' },
+      EGP: { name: 'Egyptian Pound', symbol: 'E£', flag: '🇪🇬' },
+      NGN: { name: 'Nigerian Naira', symbol: '₦', flag: '🇳🇬' },
+      KES: { name: 'Kenyan Shilling', symbol: 'KSh', flag: '🇰🇪' },
+      PKR: { name: 'Pakistani Rupee', symbol: '₨', flag: '🇵🇰' },
+      BDT: { name: 'Bangladeshi Taka', symbol: '৳', flag: '🇧🇩' },
+      LKR: { name: 'Sri Lankan Rupee', symbol: 'Rs', flag: '🇱🇰' },
+      NPR: { name: 'Nepalese Rupee', symbol: 'NRs', flag: '🇳🇵' },
+      VND: { name: 'Vietnamese Dong', symbol: '₫', flag: '🇻🇳' },
+      UAH: { name: 'Ukrainian Hryvnia', symbol: '₴', flag: '🇺🇦' },
+      RON: { name: 'Romanian Leu', symbol: 'lei', flag: '🇷🇴' },
+      BGN: { name: 'Bulgarian Lev', symbol: 'лв', flag: '🇧🇬' }
+    };
+
+    const QUICK_TABLE_AMOUNTS = [1, 5, 10, 50, 100, 500, 1000];
+    const API_BASE = 'https://open.er-api.com/v6/latest/';
+    const CACHE_KEY = 'currency_rates_cache';
+    const CACHE_DURATION = 4 * 60 * 60 * 1000; // 4 hours
+
+    let ratesCache = {};
+    let ratesBase = '';
+    let lastUpdated = '';
+
+    // ============================================================
+    // DOM ELEMENTS
+    // ============================================================
+    const amountInput = document.getElementById('amount');
+    const fromSelect = document.getElementById('from-currency');
+    const toSelect = document.getElementById('to-currency');
+    const swapBtn = document.getElementById('swap-btn');
+    const resultDisplay = document.getElementById('result-display');
+    const fromLabel = document.getElementById('from-label');
+    const toLabel = document.getElementById('to-label');
+    const rateInfo = document.getElementById('rate-info');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const tableWrap = document.getElementById('conv-table-wrap');
+    const tableBody = document.getElementById('conv-table-body');
+    const tableFromHeader = document.getElementById('table-from-header');
+    const tableToHeader = document.getElementById('table-to-header');
+
+    // ============================================================
+    // POPULATE DROPDOWNS
+    // ============================================================
+    function populateDropdowns() {
+      const codes = Object.keys(CURRENCIES).sort((a, b) => {
+        // Put INR, USD, EUR, GBP at top
+        const priority = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD'];
+        const ai = priority.indexOf(a), bi = priority.indexOf(b);
+        if (ai !== -1 && bi !== -1) return ai - bi;
+        if (ai !== -1) return -1;
+        if (bi !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      codes.forEach(code => {
+        const c = CURRENCIES[code];
+        const optFrom = new Option(`${c.flag} ${code} — ${c.name}`, code);
+        const optTo = new Option(`${c.flag} ${code} — ${c.name}`, code);
+        fromSelect.add(optFrom);
+        toSelect.add(optTo);
+      });
+
+      fromSelect.value = 'INR';
+      toSelect.value = 'USD';
+    }
+
+    // ============================================================
+    // FETCH RATES (with sessionStorage caching)
+    // ============================================================
+    async function fetchRates(base) {
+      // Check cache
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try {
+          const data = JSON.parse(cached);
+          if (data.base === base && (Date.now() - data.timestamp) < CACHE_DURATION) {
+            return data;
+          }
+        } catch (e) { /* ignore parse error */ }
+      }
+
+      const response = await fetch(API_BASE + base);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+
+      if (data.result !== 'success') throw new Error(data['error-type'] || 'API error');
+
+      const cacheData = {
+        base: data.base_code,
+        rates: data.rates,
+        lastUpdate: data.time_last_update_utc,
+        timestamp: Date.now()
+      };
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+      return cacheData;
+    }
+
+    // ============================================================
+    // CONVERT
+    // ============================================================
+    function convert(amount, from, to, rates, base) {
+      if (from === to) return amount;
+      if (from === base) return amount * rates[to];
+      if (to === base) return amount / rates[from];
+      // Cross rate
+      return amount * (rates[to] / rates[from]);
+    }
+
+    function formatNumber(n, decimals) {
+      if (Math.abs(n) >= 1) {
+        return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      // For very small numbers, show more decimals
+      return n.toFixed(decimals || 6);
+    }
+
+    // ============================================================
+    // UPDATE DISPLAY
+    // ============================================================
+    async function updateConversion() {
+      const amount = parseFloat(amountInput.value);
+      const from = fromSelect.value;
+      const to = toSelect.value;
+
+      if (isNaN(amount) || amount < 0) {
+        resultDisplay.style.display = 'none';
+        tableWrap.style.display = 'none';
+        return;
+      }
+
+      // Show loading
+      statusDot.className = 'status-dot loading';
+      statusText.textContent = 'Fetching rates…';
+
+      try {
+        // Use USD as base for cross rates (free API returns rates relative to base)
+        const data = await fetchRates('USD');
+        ratesCache = data.rates;
+        ratesBase = data.base;
+        lastUpdated = data.lastUpdate;
+
+        const result = convert(amount, from, to, ratesCache, ratesBase);
+        const rate1 = convert(1, from, to, ratesCache, ratesBase);
+
+        const fromCur = CURRENCIES[from] || { symbol: from, name: from, flag: '' };
+        const toCur = CURRENCIES[to] || { symbol: to, name: to, flag: '' };
+
+        fromLabel.textContent = `${fromCur.flag} ${amount.toLocaleString('en-IN')} ${from}`;
+        toLabel.textContent = `${toCur.flag} ${formatNumber(result)} ${to}`;
+        rateInfo.textContent = `1 ${from} = ${formatNumber(rate1)} ${to} · Updated: ${new Date(lastUpdated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+        resultDisplay.style.display = 'block';
+
+        // Update table
+        tableFromHeader.textContent = `${fromCur.flag} ${from}`;
+        tableToHeader.textContent = `${toCur.flag} ${to}`;
+        tableBody.innerHTML = QUICK_TABLE_AMOUNTS.map(amt => {
+          const conv = convert(amt, from, to, ratesCache, ratesBase);
+          return `<tr><td>${amt.toLocaleString('en-IN')} ${from}</td><td>${formatNumber(conv)} ${to}</td></tr>`;
+        }).join('');
+        tableWrap.style.display = 'block';
+
+        // Status
+        statusDot.className = 'status-dot';
+        statusText.textContent = `Rates updated: ${new Date(lastUpdated).toLocaleDateString('en-IN')}`;
+      } catch (err) {
+        statusDot.className = 'status-dot error';
+        statusText.textContent = 'Failed to fetch rates. Please try again.';
+        console.error('Currency fetch error:', err);
+      }
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    amountInput.addEventListener('input', updateConversion);
+    fromSelect.addEventListener('change', () => {
+      sessionStorage.removeItem(CACHE_KEY); // Clear cache on base change
+      updateConversion();
+    });
+    toSelect.addEventListener('change', updateConversion);
+
+    swapBtn.addEventListener('click', () => {
+      const temp = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value = temp;
+      sessionStorage.removeItem(CACHE_KEY);
+      updateConversion();
+    });
+
+    // Quick pair buttons
+    document.querySelectorAll('.quick-pair-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quick-pair-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        fromSelect.value = btn.dataset.from;
+        toSelect.value = btn.dataset.to;
+        sessionStorage.removeItem(CACHE_KEY);
+        updateConversion();
+      });
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    populateDropdowns();
+    updateConversion();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

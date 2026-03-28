@@ -1,0 +1,38 @@
+{
+  "self_domain": "math.example.com",
+  "site_name": "Math & Science Tools",
+  "site_id": "math-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Statistics Calculator", "url": "/statistics/" },
+      { "name": "Percentage Calculator", "url": "https://tools.example.com/percent/" },
+      { "name": "Unit Converter", "url": "https://tools.example.com/unit/" }
+    ],
+    "related_tools": [
+      { "name": "Scientific Calculator", "url": "/scientific-calc/", "path": "/scientific-calc/" },
+      { "name": "Matrix Calculator", "url": "/matrix/", "path": "/matrix/" },
+      { "name": "Statistics Calculator", "url": "/statistics/", "path": "/statistics/" },
+      { "name": "Percentage Calculator", "url": "https://tools.example.com/percent/", "path": "/percent/" },
+      { "name": "Unit Converter", "url": "https://tools.example.com/unit/", "path": "/unit/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Scientific Calculator", "path": "/scientific-calc/", "description": "Advanced scientific calculator with functions" },
+    { "name": "Matrix Calculator", "path": "/matrix/", "description": "Matrix operations: add, multiply, transpose, determinant" },
+    { "name": "Statistics Calculator", "path": "/statistics/", "description": "Mean, median, mode, standard deviation, percentiles" }
+  ]
+}

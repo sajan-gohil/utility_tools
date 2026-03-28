@@ -1,0 +1,39 @@
+{
+  "self_domain": "text.example.com",
+  "site_name": "Text Tools",
+  "site_id": "text-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Word Counter", "url": "https://tools.example.com/wordcount/" },
+      { "name": "Markdown to HTML", "url": "/markdown-html/" },
+      { "name": "JSON Formatter", "url": "https://dev.example.com/json-formatter/" }
+    ],
+    "related_tools": [
+      { "name": "Text Case Converter", "url": "/text-case/", "path": "/text-case/" },
+      { "name": "Lorem Ipsum Generator", "url": "/lorem-ipsum/", "path": "/lorem-ipsum/" },
+      { "name": "Markdown to HTML", "url": "/markdown-html/", "path": "/markdown-html/" },
+      { "name": "Text Repeater", "url": "/text-repeater/", "path": "/text-repeater/" },
+      { "name": "Word Counter", "url": "https://tools.example.com/wordcount/", "path": "/wordcount/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Text Case Converter", "path": "/text-case/", "description": "Convert text to UPPER, lower, Title, Sentence case" },
+    { "name": "Lorem Ipsum Generator", "path": "/lorem-ipsum/", "description": "Generate placeholder text" },
+    { "name": "Markdown to HTML", "path": "/markdown-html/", "description": "Convert Markdown to HTML with live preview" },
+    { "name": "Text Repeater", "path": "/text-repeater/", "description": "Repeat text N times with separator" }
+  ]
+}

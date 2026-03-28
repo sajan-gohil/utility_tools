@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PDF Metadata Editor — View &amp; Edit PDF Title, Author, Keywords Online Free</title>
+  <meta name="description" content="View and edit PDF metadata online for free. Change title, author, subject, and keywords. View file info like page count, PDF version, and encryption status.">
+  <meta name="keywords" content="PDF metadata editor, edit PDF properties, PDF title editor, PDF author editor, PDF keywords, view PDF info, PDF metadata viewer, free PDF metadata tool">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://pdf.example.com/metadata/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PDF Metadata Editor — View & Edit PDF Properties Free">
+  <meta property="og:description" content="View and edit PDF title, author, subject, keywords online. Free & private, browser-based.">
+  <meta property="og:url" content="https://pdf.example.com/metadata/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PDF Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Metadata Editor — Free Online Tool">
+  <meta name="twitter:description" content="View and edit PDF metadata — title, author, subject, keywords.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF Metadata Editor",
+    "description": "View and edit PDF metadata — title, author, subject, keywords. Free online tool.",
+    "url": "https://pdf.example.com/metadata/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .metadata-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .file-info-bar { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; padding: var(--space-md); background: var(--color-bg-alt); border-radius: var(--border-radius); margin-bottom: var(--space-lg); border: 1px solid var(--color-border); }
+    .file-info-bar .file-info-item { font-size: 0.9rem; }
+    .file-info-bar .file-info-item strong { color: var(--color-primary); }
+    .metadata-section { margin-bottom: var(--space-xl); }
+    .metadata-section h3 { font-size: 1.1rem; margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 2px solid var(--color-border); }
+    .metadata-form { display: grid; gap: var(--space-md); }
+    .meta-field { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-md); align-items: start; }
+    .meta-field label { font-weight: 600; font-size: 0.9rem; color: var(--color-text); padding-top: var(--space-sm); }
+    .meta-field .form-control { width: 100%; }
+    .meta-field .readonly-value { padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-size: 0.9rem; color: var(--color-text-muted); font-family: var(--font-mono); word-break: break-all; min-height: 38px; display: flex; align-items: center; }
+    .meta-field textarea.form-control { min-height: 60px; resize: vertical; }
+    .doc-info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-md); }
+    .doc-info-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); }
+    .doc-info-card .info-label { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: var(--space-xs); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .doc-info-card .info-value { font-size: 1rem; font-weight: 600; color: var(--color-primary); word-break: break-all; }
+    .doc-info-card .info-value.mono { font-family: var(--font-mono); font-size: 0.85rem; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-top: var(--space-lg); }
+    .change-indicator { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: 0.85rem; color: var(--color-warning); font-weight: 500; }
+    .change-indicator.saved { color: var(--color-success); }
+    .encryption-badge { display: inline-flex; align-items: center; gap: var(--space-xs); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .encryption-badge.encrypted { background: #fef2f2; color: var(--color-error); border: 1px solid var(--color-error); }
+    .encryption-badge.not-encrypted { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    @media (max-width: 768px) {
+      .meta-field { grid-template-columns: 1fr; }
+      .doc-info-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .doc-info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="PDF Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="PDF Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/merger/">Merge</a></li>
+          <li><a href="/splitter/">Split</a></li>
+          <li><a href="/compressor/">Compress</a></li>
+          <li><a href="/rotate/">Rotate</a></li>
+          <li><a href="/metadata/" class="active">Metadata</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">PDF Tools</a></li>
+          <li aria-current="page">PDF Metadata Editor</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">PDF Metadata Editor</h1>
+      <p class="hero-desc">View and edit PDF properties — title, author, subject, keywords. See file info, page count, and PDF version.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="metadata-tool" id="metadata-tool">
+        <!-- Privacy Banner -->
+        <div class="privacy-banner">🔒 Your files are processed entirely in your browser. Nothing is uploaded to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">🏷️</div>
+          <p><strong>Drop your PDF here</strong> or click to browse</p>
+          <p class="text-sm text-muted">Single PDF file</p>
+          <input type="file" accept=".pdf,application/pdf" id="file-input">
+        </div>
+
+        <!-- File Info Bar (hidden until loaded) -->
+        <div class="file-info-bar hidden" id="file-info-bar">
+          <div class="file-info-item"><strong id="file-name">—</strong></div>
+          <div class="file-info-item">Size: <strong id="file-size">0 KB</strong></div>
+          <button class="btn btn-outline btn-sm" id="reset-btn">✕ Remove</button>
+        </div>
+
+        <!-- Document Info Section (hidden until loaded) -->
+        <div class="metadata-section hidden" id="doc-info-section">
+          <h3>📊 Document Information</h3>
+          <div class="doc-info-grid">
+            <div class="doc-info-card">
+              <div class="info-label">Pages</div>
+              <div class="info-value" id="info-pages">—</div>
+            </div>
+            <div class="doc-info-card">
+              <div class="info-label">PDF Version</div>
+              <div class="info-value mono" id="info-version">—</div>
+            </div>
+            <div class="doc-info-card">
+              <div class="info-label">File Size</div>
+              <div class="info-value" id="info-size">—</div>
+            </div>
+            <div class="doc-info-card">
+              <div class="info-label">Encryption</div>
+              <div class="info-value" id="info-encryption">—</div>
+            </div>
+            <div class="doc-info-card">
+              <div class="info-label">Created</div>
+              <div class="info-value mono" id="info-created">—</div>
+            </div>
+            <div class="doc-info-card">
+              <div class="info-label">Modified</div>
+              <div class="info-value mono" id="info-modified">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Metadata Section (hidden until loaded) -->
+        <div class="metadata-section hidden" id="edit-section">
+          <h3>✏️ Editable Metadata</h3>
+          <div class="metadata-form">
+            <div class="meta-field">
+              <label for="meta-title">Title</label>
+              <input type="text" class="form-control" id="meta-title" placeholder="Enter document title">
+            </div>
+            <div class="meta-field">
+              <label for="meta-author">Author</label>
+              <input type="text" class="form-control" id="meta-author" placeholder="Enter author name">
+            </div>
+            <div class="meta-field">
+              <label for="meta-subject">Subject</label>
+              <input type="text" class="form-control" id="meta-subject" placeholder="Enter document subject">
+            </div>
+            <div class="meta-field">
+              <label for="meta-keywords">Keywords</label>
+              <textarea class="form-control" id="meta-keywords" placeholder="Enter keywords (comma-separated)"></textarea>
+            </div>
+            <div class="meta-field">
+              <label for="meta-creator">Creator</label>
+              <input type="text" class="form-control" id="meta-creator" placeholder="Enter creator application">
+            </div>
+          </div>
+        </div>
+
+        <!-- Read-Only Metadata Section (hidden until loaded) -->
+        <div class="metadata-section hidden" id="readonly-section">
+          <h3>🔒 Read-Only Properties</h3>
+          <div class="metadata-form">
+            <div class="meta-field">
+              <label>Producer</label>
+              <div class="readonly-value" id="meta-producer">—</div>
+            </div>
+            <div class="meta-field">
+              <label>Creation Date</label>
+              <div class="readonly-value" id="meta-creation-date">—</div>
+            </div>
+            <div class="meta-field">
+              <label>Modification Date</label>
+              <div class="readonly-value" id="meta-mod-date">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar (hidden until loaded) -->
+        <div class="action-bar hidden" id="action-bar">
+          <button class="btn btn-primary btn-lg" id="save-btn">Save Metadata &amp; Download</button>
+          <span class="change-indicator hidden" id="change-indicator">⚠ Unsaved changes</span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar hidden" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="text-sm text-muted text-center hidden" id="progress-text">Saving...</p>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content -->
+      <section class="seo-content">
+        <h2>What is PDF Metadata?</h2>
+        <p>PDF metadata (also called <strong>document properties</strong>) is information embedded inside a PDF file that describes the document. This includes the title, author, subject, keywords, creation date, and the software used to create it.</p>
+
+        <h3>Why Edit PDF Metadata?</h3>
+        <ul>
+          <li><strong>SEO & Discoverability</strong> — Search engines can read PDF metadata. A descriptive title and keywords help your PDF rank better in Google search results.</li>
+          <li><strong>Organization</strong> — Proper titles and subjects make PDFs easier to find and organize in document management systems.</li>
+          <li><strong>Professionalism</strong> — Remove auto-generated creator info like "Microsoft Word" or add your organization's name as the author.</li>
+          <li><strong>Privacy</strong> — Check what personal information (author name, creation date) is embedded and modify it before sharing.</li>
+        </ul>
+
+        <h3>What Metadata Can Be Edited?</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Field</th><th>Editable</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Title</td><td>✅ Yes</td><td>The document's title (shown in browser tabs, search results)</td></tr>
+            <tr><td>Author</td><td>✅ Yes</td><td>The person or organization who created the document</td></tr>
+            <tr><td>Subject</td><td>✅ Yes</td><td>A brief description of the document's topic</td></tr>
+            <tr><td>Keywords</td><td>✅ Yes</td><td>Comma-separated search keywords</td></tr>
+            <tr><td>Creator</td><td>✅ Yes</td><td>The application that created the original document</td></tr>
+            <tr><td>Producer</td><td>❌ Read-only</td><td>The PDF library/software that generated the PDF</td></tr>
+            <tr><td>Creation Date</td><td>❌ Read-only</td><td>When the PDF was originally created</td></tr>
+            <tr><td>Modification Date</td><td>❌ Read-only</td><td>Auto-updated when the file is saved</td></tr>
+          </tbody>
+        </table>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+          <li>Upload your PDF by dragging and dropping or clicking the upload area.</li>
+          <li>View the current metadata and document information.</li>
+          <li>Edit the title, author, subject, keywords, and creator fields.</li>
+          <li>Click <strong>"Save Metadata & Download"</strong> to download the modified PDF.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Does editing metadata change the PDF content?</button>
+          <div class="faq-answer"><p>No. Metadata is separate from the document content. Editing the title or author does not affect the text, images, or layout of your PDF in any way.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I remove metadata completely?</button>
+          <div class="faq-answer"><p>You can clear the editable fields (title, author, subject, keywords, creator) by leaving them empty and saving. The producer and dates are auto-managed by the PDF library.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Will this work with encrypted PDFs?</button>
+          <div class="faq-answer"><p>This tool can read basic metadata from encrypted PDFs, but saving may fail if the PDF has strict edit restrictions. Unprotected and owner-password-protected PDFs work best.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my PDF uploaded to a server?</button>
+          <div class="faq-answer"><p>No. Everything runs in your browser using pdf-lib. Your file never leaves your device.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can Google read PDF metadata?</button>
+          <div class="faq-answer"><p>Yes. Google indexes PDF files and reads their metadata. A well-set title and keywords can improve your PDF's ranking in search results, especially for document queries.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/merger/">PDF Merger</a></li>
+          <li><a href="/splitter/">PDF Splitter</a></li>
+          <li><a href="/compressor/">PDF Compressor</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://seo.example.com/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online PDF tools. All processing in your browser — files never leave your device.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="/merger/">Merge PDF</a></li>
+          <li><a href="/splitter/">Split PDF</a></li>
+          <li><a href="/compressor/">Compress PDF</a></li>
+          <li><a href="/pdf-to-image/">PDF to Image</a></li>
+          <li><a href="/image-to-pdf/">Image to PDF</a></li>
+          <li><a href="/rotate/">Rotate PDF</a></li>
+          <li><a href="/metadata/">PDF Metadata</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> PDF Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Nav toggle + footer year -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    import {
+      loadPdfLib, readFileAsArrayBuffer,
+      downloadBytes, formatFileSize, setupDropZone
+    } from '/js/pdf-core.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       PDF METADATA EDITOR LOGIC
+       ================================================================ */
+
+    // DOM refs
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileInfoBar = document.getElementById('file-info-bar');
+    const fileNameEl = document.getElementById('file-name');
+    const fileSizeEl = document.getElementById('file-size');
+    const resetBtn = document.getElementById('reset-btn');
+    const docInfoSection = document.getElementById('doc-info-section');
+    const editSection = document.getElementById('edit-section');
+    const readonlySection = document.getElementById('readonly-section');
+    const actionBar = document.getElementById('action-bar');
+    const saveBtn = document.getElementById('save-btn');
+    const changeIndicator = document.getElementById('change-indicator');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+
+    // Info cards
+    const infoPages = document.getElementById('info-pages');
+    const infoVersion = document.getElementById('info-version');
+    const infoSize = document.getElementById('info-size');
+    const infoEncryption = document.getElementById('info-encryption');
+    const infoCreated = document.getElementById('info-created');
+    const infoModified = document.getElementById('info-modified');
+
+    // Editable fields
+    const metaTitle = document.getElementById('meta-title');
+    const metaAuthor = document.getElementById('meta-author');
+    const metaSubject = document.getElementById('meta-subject');
+    const metaKeywords = document.getElementById('meta-keywords');
+    const metaCreator = document.getElementById('meta-creator');
+
+    // Read-only fields
+    const metaProducer = document.getElementById('meta-producer');
+    const metaCreationDate = document.getElementById('meta-creation-date');
+    const metaModDate = document.getElementById('meta-mod-date');
+
+    // State
+    let pdfBytesOriginal = null;
+    let originalMetadata = {};
+
+    // Setup drop zone
+    setupDropZone(dropZone, handleFiles, 'application/pdf');
+
+    async function handleFiles(files) {
+      const file = files[0];
+      if (!file || file.type !== 'application/pdf') {
+        alert('Please select a valid PDF file.');
+        return;
+      }
+
+      try {
+        dropZone.classList.add('hidden');
+        fileInfoBar.classList.remove('hidden');
+        fileNameEl.textContent = file.name;
+        fileSizeEl.textContent = formatFileSize(file.size);
+
+        // Load pdf-lib
+        const PDFLib = await loadPdfLib();
+        pdfBytesOriginal = await readFileAsArrayBuffer(file);
+
+        const pdfDoc = await PDFLib.PDFDocument.load(pdfBytesOriginal, { ignoreEncryption: true });
+
+        // Extract metadata
+        const title = pdfDoc.getTitle() || '';
+        const author = pdfDoc.getAuthor() || '';
+        const subject = pdfDoc.getSubject() || '';
+        const keywords = (pdfDoc.getKeywords() || '');
+        const creator = pdfDoc.getCreator() || '';
+        const producer = pdfDoc.getProducer() || '';
+        const creationDate = pdfDoc.getCreationDate();
+        const modDate = pdfDoc.getModificationDate();
+        const pageCount = pdfDoc.getPageCount();
+
+        // Store original values
+        originalMetadata = { title, author, subject, keywords, creator };
+
+        // Fill editable fields
+        metaTitle.value = title;
+        metaAuthor.value = author;
+        metaSubject.value = subject;
+        metaKeywords.value = keywords;
+        metaCreator.value = creator;
+
+        // Fill read-only fields
+        metaProducer.textContent = producer || '(not set)';
+        metaCreationDate.textContent = creationDate ? formatDate(creationDate) : '(not set)';
+        metaModDate.textContent = modDate ? formatDate(modDate) : '(not set)';
+
+        // Fill document info
+        infoPages.textContent = pageCount;
+        infoSize.textContent = formatFileSize(file.size);
+        infoCreated.textContent = creationDate ? formatDate(creationDate) : '—';
+        infoModified.textContent = modDate ? formatDate(modDate) : '—';
+
+        // PDF version — extract from header
+        const headerBytes = new Uint8Array(pdfBytesOriginal.slice(0, 20));
+        const headerStr = String.fromCharCode(...headerBytes);
+        const versionMatch = headerStr.match(/%PDF-(\d\.\d)/);
+        infoVersion.textContent = versionMatch ? versionMatch[1] : 'Unknown';
+
+        // Encryption check
+        const isEncrypted = checkEncryption(pdfBytesOriginal);
+        if (isEncrypted) {
+          infoEncryption.innerHTML = '<span class="encryption-badge encrypted">🔒 Encrypted</span>';
+        } else {
+          infoEncryption.innerHTML = '<span class="encryption-badge not-encrypted">🔓 Not encrypted</span>';
+        }
+
+        // Show sections
+        docInfoSection.classList.remove('hidden');
+        editSection.classList.remove('hidden');
+        readonlySection.classList.remove('hidden');
+        actionBar.classList.remove('hidden');
+        changeIndicator.classList.add('hidden');
+
+        trackToolUsage('pdf_metadata', 'file_loaded');
+      } catch (err) {
+        console.error('Error loading PDF:', err);
+        alert('Failed to load PDF metadata. The file may be corrupted.');
+        resetTool();
+      }
+    }
+
+    // Check for encryption (simple heuristic)
+    function checkEncryption(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const str = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, Math.min(bytes.length, 4096)));
+      return str.includes('/Encrypt');
+    }
+
+    // Format date
+    function formatDate(date) {
+      if (!date) return '—';
+      try {
+        return new Intl.DateTimeFormat('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          timeZoneName: 'short'
+        }).format(date);
+      } catch {
+        return date.toString();
+      }
+    }
+
+    // Track changes
+    const editableFields = [metaTitle, metaAuthor, metaSubject, metaKeywords, metaCreator];
+    editableFields.forEach(field => {
+      field.addEventListener('input', () => {
+        const hasChanges =
+          metaTitle.value !== originalMetadata.title ||
+          metaAuthor.value !== originalMetadata.author ||
+          metaSubject.value !== originalMetadata.subject ||
+          metaKeywords.value !== originalMetadata.keywords ||
+          metaCreator.value !== originalMetadata.creator;
+
+        changeIndicator.classList.toggle('hidden', !hasChanges);
+        changeIndicator.className = 'change-indicator' + (hasChanges ? '' : ' hidden');
+        changeIndicator.textContent = '⚠ Unsaved changes';
+      });
+    });
+
+    // Save metadata
+    saveBtn.addEventListener('click', async () => {
+      if (!pdfBytesOriginal) return;
+
+      saveBtn.disabled = true;
+      progressBar.classList.remove('hidden');
+      progressText.classList.remove('hidden');
+      progressFill.style.width = '20%';
+      progressText.textContent = 'Loading PDF...';
+
+      try {
+        const PDFLib = await loadPdfLib();
+        const pdfDoc = await PDFLib.PDFDocument.load(pdfBytesOriginal, {
+          ignoreEncryption: true,
+          updateMetadata: false
+        });
+
+        progressFill.style.width = '40%';
+        progressText.textContent = 'Updating metadata...';
+
+        // Set editable fields
+        if (metaTitle.value) pdfDoc.setTitle(metaTitle.value);
+        else pdfDoc.setTitle('');
+
+        if (metaAuthor.value) pdfDoc.setAuthor(metaAuthor.value);
+        else pdfDoc.setAuthor('');
+
+        if (metaSubject.value) pdfDoc.setSubject(metaSubject.value);
+        else pdfDoc.setSubject('');
+
+        if (metaKeywords.value) pdfDoc.setKeywords(metaKeywords.value.split(',').map(k => k.trim()));
+        else pdfDoc.setKeywords([]);
+
+        if (metaCreator.value) pdfDoc.setCreator(metaCreator.value);
+        else pdfDoc.setCreator('');
+
+        progressFill.style.width = '70%';
+        progressText.textContent = 'Saving PDF...';
+
+        const savedBytes = await pdfDoc.save();
+        downloadBytes(savedBytes, 'metadata-edited.pdf');
+
+        progressFill.style.width = '100%';
+        progressText.textContent = 'Done! PDF saved with updated metadata.';
+
+        // Update indicator
+        changeIndicator.classList.remove('hidden');
+        changeIndicator.className = 'change-indicator saved';
+        changeIndicator.textContent = '✓ Saved successfully';
+
+        // Update original metadata to reflect saved state
+        originalMetadata = {
+          title: metaTitle.value,
+          author: metaAuthor.value,
+          subject: metaSubject.value,
+          keywords: metaKeywords.value,
+          creator: metaCreator.value
+        };
+
+        trackToolUsage('pdf_metadata', 'save_complete');
+      } catch (err) {
+        console.error('Error saving PDF:', err);
+        progressText.textContent = 'Error saving PDF. The file may be encrypted or corrupted.';
+        progressFill.style.width = '0%';
+      }
+
+      saveBtn.disabled = false;
+    });
+
+    // Reset
+    resetBtn.addEventListener('click', resetTool);
+
+    function resetTool() {
+      pdfBytesOriginal = null;
+      originalMetadata = {};
+
+      dropZone.classList.remove('hidden');
+      fileInfoBar.classList.add('hidden');
+      docInfoSection.classList.add('hidden');
+      editSection.classList.add('hidden');
+      readonlySection.classList.add('hidden');
+      actionBar.classList.add('hidden');
+      progressBar.classList.add('hidden');
+      progressText.classList.add('hidden');
+      changeIndicator.classList.add('hidden');
+      progressFill.style.width = '0%';
+      fileInput.value = '';
+
+      // Clear fields
+      metaTitle.value = '';
+      metaAuthor.value = '';
+      metaSubject.value = '';
+      metaKeywords.value = '';
+      metaCreator.value = '';
+    }
+  </script>
+</body>
+</html>

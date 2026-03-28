@@ -1,0 +1,9 @@
+# robots.txt for dev-site
+User-agent: *
+Allow: /
+
+# Block shared assets from indexing
+Disallow: /_shared/js/
+Disallow: /_shared/styles/
+
+Sitemap: https://dev.example.com/sitemap.xml

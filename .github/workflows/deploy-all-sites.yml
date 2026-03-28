@@ -1,0 +1,222 @@
+# ──────────────────────────────────────────────────────────────
+# deploy-all-sites.yml
+# Path-filtered deployments for each site.
+# Triggers on push to main when site-specific or shared files change.
+# ──────────────────────────────────────────────────────────────
+
+name: Deploy Sites (Path-Filtered)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sites/**'
+      - '_shared/**'
+
+jobs:
+  # ── Detect which sites changed ──
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      calc-site: ${{ steps.filter.outputs.calc-site }}
+      tools-site: ${{ steps.filter.outputs.tools-site }}
+      compare-site: ${{ steps.filter.outputs.compare-site }}
+      specs-site: ${{ steps.filter.outputs.specs-site }}
+      deals-site: ${{ steps.filter.outputs.deals-site }}
+      price-site: ${{ steps.filter.outputs.price-site }}
+      pdf-site: ${{ steps.filter.outputs.pdf-site }}
+      img-site: ${{ steps.filter.outputs.img-site }}
+      dev-site: ${{ steps.filter.outputs.dev-site }}
+      text-site: ${{ steps.filter.outputs.text-site }}
+      math-site: ${{ steps.filter.outputs.math-site }}
+      seo-site: ${{ steps.filter.outputs.seo-site }}
+      github-tools: ${{ steps.filter.outputs.github-tools }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            calc-site:
+              - 'sites/calc-site/**'
+              - '_shared/**'
+            tools-site:
+              - 'sites/tools-site/**'
+              - '_shared/**'
+            compare-site:
+              - 'sites/compare-site/**'
+              - '_shared/**'
+            specs-site:
+              - 'sites/specs-site/**'
+              - '_shared/**'
+            deals-site:
+              - 'sites/deals-site/**'
+              - '_shared/**'
+            price-site:
+              - 'sites/price-site/**'
+              - '_shared/**'
+            pdf-site:
+              - 'sites/pdf-site/**'
+              - '_shared/**'
+            img-site:
+              - 'sites/img-site/**'
+              - '_shared/**'
+            dev-site:
+              - 'sites/dev-site/**'
+              - '_shared/**'
+            text-site:
+              - 'sites/text-site/**'
+              - '_shared/**'
+            math-site:
+              - 'sites/math-site/**'
+              - '_shared/**'
+            seo-site:
+              - 'sites/seo-site/**'
+              - '_shared/**'
+            github-tools:
+              - 'sites/github-tools/**'
+              - '_shared/**'
+
+  # ── Deploy each changed site ──
+  deploy-calc:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.calc-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: calc-site
+      project_name: calc-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-tools:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.tools-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: tools-site
+      project_name: general-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-compare:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.compare-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: compare-site
+      project_name: compare-reviews
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-specs:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.specs-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: specs-site
+      project_name: tech-specs
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-deals:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.deals-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: deals-site
+      project_name: deals-offers
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-price:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.price-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: price-site
+      project_name: price-tracker
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-pdf:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.pdf-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: pdf-site
+      project_name: pdf-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-img:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.img-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: img-site
+      project_name: image-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-dev:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.dev-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: dev-site
+      project_name: dev-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-text:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.text-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: text-site
+      project_name: text-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-math:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.math-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: math-site
+      project_name: math-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-seo:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.seo-site == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: seo-site
+      project_name: seo-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-github-tools:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.github-tools == 'true'
+    uses: ./.github/workflows/deploy-site.yml
+    with:
+      site_name: github-tools
+      project_name: github-tools
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

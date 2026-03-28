@@ -1,0 +1,46 @@
+{
+  "self_domain": "dev.example.com",
+  "site_name": "Developer Tools",
+  "site_id": "dev-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "JSON Formatter", "url": "/json-formatter/" },
+      { "name": "Regex Tester", "url": "/regex/" },
+      { "name": "Text Case Converter", "url": "https://text.example.com/text-case/" }
+    ],
+    "related_tools": [
+      { "name": "JSON Formatter", "url": "/json-formatter/", "path": "/json-formatter/" },
+      { "name": "YAML ↔ JSON", "url": "/yaml-json/", "path": "/yaml-json/" },
+      { "name": "HTML Formatter", "url": "/html-formatter/", "path": "/html-formatter/" },
+      { "name": "Regex Tester", "url": "/regex/", "path": "/regex/" },
+      { "name": "Base64 Encode/Decode", "url": "/base64/", "path": "/base64/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "JSON Formatter", "path": "/json-formatter/", "description": "Format, validate, and minify JSON" },
+    { "name": "YAML ↔ JSON Converter", "path": "/yaml-json/", "description": "Convert between YAML and JSON" },
+    { "name": "HTML Formatter", "path": "/html-formatter/", "description": "Beautify and minify HTML" },
+    { "name": "CSS ↔ Tailwind Converter", "path": "/css-tailwind/", "description": "Convert CSS to Tailwind classes" },
+    { "name": "Regex Tester", "path": "/regex/", "description": "Test and debug regular expressions" },
+    { "name": "Base64 Encode/Decode", "path": "/base64/", "description": "Encode and decode Base64 strings" },
+    { "name": "Hash Generator", "path": "/hash/", "description": "Generate MD5, SHA-1, SHA-256 hashes" },
+    { "name": "URL Encode/Decode", "path": "/url-tools/", "description": "Encode and decode URLs" },
+    { "name": "Text Diff Checker", "path": "/diff/", "description": "Compare two texts side by side" },
+    { "name": "Cron Expression Builder", "path": "/cron/", "description": "Build and explain cron expressions" },
+    { "name": "Unix Timestamp Converter", "path": "/unix-timestamp/", "description": "Convert Unix timestamps to dates" }
+  ]
+}

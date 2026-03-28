@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Image Tools Online — Compress, Convert, Crop, Remove Background</title>
+  <meta name="description" content="Free online image tools: compress, convert, crop, remove background, extract colors, Base64 encode. All processing in your browser.">
+  <link rel="canonical" href="https://img.example.com/">
+  <meta property="og:title" content="Free Image Tools Online">
+  <meta property="og:description" content="Compress, convert, crop images and more — free & private.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="ToolSite" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a><a href="/compressor/">Compress</a><a href="/converter/">Convert</a><a href="/cropper/">Crop</a><a href="/bg-remover/">BG Remove</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero"><div class="container"><h1>Free Image Tools</h1><p>Compress, convert, crop, and edit images — entirely in your browser. No uploads required.</p></div></section>
+  <div class="ad-container" id="ad-top-banner"></div>
+  <main class="container main-grid">
+    <div class="tool-area">
+      <div class="tool-hub-grid">
+        <a href="/compressor/" class="tool-hub-card"><div class="tool-hub-icon">📦</div><h2>Image Compressor</h2><p>Compress images without losing visible quality. Supports PNG, JPG, WebP.</p></a>
+        <a href="/converter/" class="tool-hub-card"><div class="tool-hub-icon">🔄</div><h2>Image Converter</h2><p>Convert between PNG, JPG, WebP, AVIF, and GIF formats.</p></a>
+        <a href="/cropper/" class="tool-hub-card"><div class="tool-hub-icon">✂️</div><h2>Image Cropper</h2><p>Crop, resize, and rotate images with aspect ratio presets.</p></a>
+        <a href="/bg-remover/" class="tool-hub-card"><div class="tool-hub-icon">🎨</div><h2>Background Remover</h2><p>Remove image backgrounds automatically using AI.</p></a>
+        <a href="/color-palette/" class="tool-hub-card"><div class="tool-hub-icon">🎨</div><h2>Color Palette Extractor</h2><p>Extract dominant colors from any image with HEX/RGB values.</p></a>
+        <a href="/image-base64/" class="tool-hub-card"><div class="tool-hub-icon">🔤</div><h2>Image to Base64</h2><p>Convert images to Base64 data URIs and back.</p></a>
+      </div>
+      <section class="seo-content">
+        <h2>Browser-Based Image Processing</h2>
+        <p>All image tools process files entirely in your browser using Canvas API and Web Workers. Your images are never uploaded to any server.</p>
+      </section>
+    </div>
+    <aside class="sidebar">
+      <div class="ad-container" id="ad-sidebar"></div>
+      <div class="sidebar-panel" id="related-tools"><h3>Related</h3><ul>
+        <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+        <li><a href="https://username.github.io/colorpicker/">Color Picker</a></li>
+        <li><a href="https://dev.example.com/base64/">Base64 Tools</a></li>
+      </ul></div>
+    </aside>
+  </main>
+  <div class="ad-container" id="ad-before-footer"></div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online image tools. Process images in your browser — nothing uploaded.</p></div>
+      <div class="footer-col"><h4>Image Tools</h4><ul><li><a href="/compressor/">Compress</a></li><li><a href="/converter/">Convert</a></li><li><a href="/cropper/">Crop</a></li><li><a href="/bg-remover/">BG Remove</a></li><li><a href="/color-palette/">Colors</a></li><li><a href="/image-base64/">Base64</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li><li><a href="https://dev.example.com/">Dev Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+  <script>document.getElementById('footer-year').textContent=new Date().getFullYear();document.getElementById('hamburger')?.addEventListener('click',()=>{document.getElementById('main-nav')?.classList.toggle('open');document.getElementById('hamburger')?.classList.toggle('active');});</script>
+  <script type="module">import{initSEO}from'/_shared/js/seo-utils.js';import{initAds}from'/_shared/js/ads.js';import{initAnalytics}from'/_shared/js/analytics.js';initSEO();initAds();initAnalytics();</script>
+  <style>.tool-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}.tool-hub-card{display:block;background:var(--white,#fff);border:1px solid var(--border,#e2e8f0);border-radius:var(--radius-lg,12px);padding:2rem 1.5rem;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.tool-hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg,0 10px 25px rgba(0,0,0,.1))}.tool-hub-icon{font-size:2.5rem;margin-bottom:.75rem}.tool-hub-card h2{font-family:var(--font-heading,'Sora',sans-serif);font-size:1.25rem;margin-bottom:.5rem;color:var(--navy,#0f172a)}.tool-hub-card p{font-size:.95rem;color:var(--text-muted,#64748b);line-height:1.5}</style>
+</body>
+</html>

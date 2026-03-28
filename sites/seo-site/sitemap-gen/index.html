@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sitemap XML Generator — Create XML Sitemaps Online | SEO Tools</title>
+  <meta name="description" content="Free sitemap XML generator. Create XML sitemaps with last modified dates, change frequencies, and priorities. Bulk import URLs and download as sitemap.xml.">
+  <meta name="keywords" content="sitemap generator, XML sitemap, sitemap.xml, sitemap creator, SEO sitemap, sitemap index, HTML sitemap, URL list">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://seo.example.com/sitemap-gen/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sitemap XML Generator — Create XML Sitemaps Online">
+  <meta property="og:description" content="Generate XML sitemaps with change frequencies, priorities, and last modified dates — free and instant.">
+  <meta property="og:url" content="https://seo.example.com/sitemap-gen/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEO Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitemap XML Generator — Create XML Sitemaps Online">
+  <meta name="twitter:description" content="Create XML sitemaps for better search engine indexing — free online tool.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sitemap XML Generator",
+    "description": "Create XML sitemaps with URLs, last modified dates, change frequencies, and priorities for better search engine indexing.",
+    "url": "https://seo.example.com/sitemap-gen/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .sitemap-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+
+    .tab-bar { display: flex; gap: var(--space-xs); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .tab-btn { padding: var(--space-sm) var(--space-lg); border: none; background: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color var(--transition-fast), border-color var(--transition-fast); white-space: nowrap; }
+    .tab-btn:hover { color: var(--color-text); }
+    .tab-btn.active { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .form-control { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-body); font-size: 0.9rem; background: var(--color-bg-alt); color: var(--color-text); transition: border-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .form-control:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    select.form-control { cursor: pointer; background: var(--color-bg); }
+    textarea.form-control { resize: vertical; font-family: var(--font-mono); font-size: 0.85rem; }
+
+    .form-group { margin-bottom: var(--space-md); }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-xs); }
+
+    .section-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--color-primary); margin: var(--space-lg) 0 var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-border); }
+
+    /* Base URL bar */
+    .base-url-bar { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); align-items: center; flex-wrap: wrap; }
+    .base-url-bar label { font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+    .base-url-bar input { flex: 1; min-width: 250px; }
+
+    /* URL Table */
+    .url-table-wrap { overflow-x: auto; margin: var(--space-md) 0; }
+    .url-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .url-table th { background: var(--color-primary); color: var(--color-text-inverse); padding: var(--space-sm) var(--space-md); text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+    .url-table td { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+    .url-table tr:hover { background: var(--color-bg-alt); }
+    .url-table .row-num { color: var(--color-text-muted); font-weight: 600; width: 40px; text-align: center; }
+    .url-table input, .url-table select { padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); font-size: 0.85rem; font-family: var(--font-body); background: var(--color-bg); }
+    .url-table input:focus, .url-table select:focus { outline: none; border-color: var(--color-accent); }
+    .url-table .path-input { width: 100%; min-width: 200px; font-family: var(--font-mono); font-size: 0.8rem; }
+    .url-table .date-input { width: 140px; }
+    .url-table .freq-select { width: 110px; }
+    .url-table .priority-select { width: 70px; }
+    .url-table .row-actions { white-space: nowrap; }
+    .url-table .row-btn { background: none; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); padding: 2px 6px; cursor: pointer; color: var(--color-text-muted); font-size: 0.8rem; transition: all var(--transition-fast); margin-left: 2px; }
+    .url-table .row-btn:hover { background: #fef2f2; border-color: var(--color-error); color: var(--color-error); }
+    .url-table .row-btn.move:hover { background: var(--color-accent-light); border-color: var(--color-accent); color: var(--color-accent-hover); }
+
+    .table-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-sm); }
+    .add-btn { background: none; border: 1px dashed var(--color-border); border-radius: var(--border-radius); padding: var(--space-sm) var(--space-md); cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem; transition: all var(--transition-fast); font-family: var(--font-body); }
+    .add-btn:hover { border-color: var(--color-accent); color: var(--color-accent-hover); background: var(--color-accent-light); }
+
+    /* Stats bar */
+    .stats-bar { display: flex; gap: var(--space-lg); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin: var(--space-md) 0; flex-wrap: wrap; }
+    .stat-item { font-size: 0.85rem; }
+    .stat-item strong { color: var(--color-primary); }
+    .stat-warn { color: var(--color-error); font-weight: 600; }
+
+    /* Bulk import */
+    .bulk-section { margin-top: var(--space-lg); }
+
+    /* Output */
+    .output-section { margin-top: var(--space-xl); }
+    .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-sm); }
+    .output-header h3 { font-family: var(--font-heading); font-size: 1rem; }
+    .output-tabs { display: flex; gap: var(--space-sm); }
+    .output-tab { padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border); border-radius: 20px; font-size: 0.8rem; cursor: pointer; background: var(--color-bg); transition: all var(--transition-fast); font-family: var(--font-body); }
+    .output-tab:hover { border-color: var(--color-accent); }
+    .output-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+    .code-output { font-family: var(--font-mono); font-size: 0.8rem; background: var(--color-primary); color: #e2e8f0; border-radius: var(--border-radius); padding: var(--space-lg); overflow-x: auto; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 500px; overflow-y: auto; }
+    .code-output .tag { color: #7dd3fc; }
+    .code-output .attr { color: #fbbf24; }
+    .code-output .val { color: #86efac; }
+
+    .action-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .base-url-bar { flex-direction: column; align-items: stretch; }
+      .url-table { font-size: 0.8rem; }
+      .stats-bar { gap: var(--space-md); }
+      .tab-bar { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="SEO Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="SEO Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/meta-tag/">Meta Tags</a></li>
+          <li><a href="/sitemap-gen/" class="active">Sitemap</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">SEO Tools</a></li>
+          <li aria-current="page">Sitemap Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Sitemap XML Generator</h1>
+      <p class="hero-desc">Create XML sitemaps with URLs, last modified dates, change frequencies, and priorities for better search engine indexing.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="sitemap-tool" id="sitemap-tool">
+
+        <!-- Base URL -->
+        <div class="base-url-bar">
+          <label for="base-url">Base URL:</label>
+          <input type="url" class="form-control" id="base-url" placeholder="https://example.com" value="">
+        </div>
+
+        <!-- URL Table -->
+        <div class="url-table-wrap">
+          <table class="url-table" id="url-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Path / URL</th>
+                <th>Last Modified</th>
+                <th>Change Freq</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="url-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-actions">
+          <button class="add-btn" id="add-row-btn">+ Add Row</button>
+          <button class="add-btn" id="add-5-rows-btn">+ Add 5 Rows</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-item">URLs: <strong id="stat-count">0</strong></div>
+          <div class="stat-item" id="stat-warn" style="display:none;"><span class="stat-warn">⚠️ Max 50,000 URLs per sitemap</span></div>
+        </div>
+
+        <!-- Bulk Import -->
+        <div class="bulk-section">
+          <h3 class="section-title">Bulk Import URLs</h3>
+          <p class="text-sm text-muted" style="margin-bottom:var(--space-sm);">Paste URLs one per line. They'll be added to the table above.</p>
+          <textarea class="form-control" id="bulk-input" rows="5" placeholder="https://example.com/page1/&#10;https://example.com/page2/&#10;/page3/&#10;/page4/"></textarea>
+          <div style="margin-top:var(--space-sm);">
+            <button class="btn btn-outline btn-sm" id="bulk-import-btn">Import URLs</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="output-section" id="output-section">
+        <div class="output-header">
+          <h3>Generated Output</h3>
+          <div class="output-tabs" id="output-tabs">
+            <button class="output-tab active" data-output="xml">XML Sitemap</button>
+            <button class="output-tab" data-output="index">Sitemap Index</button>
+            <button class="output-tab" data-output="html">HTML Sitemap</button>
+          </div>
+        </div>
+        <div class="code-output" id="code-output"></div>
+        <div class="action-bar">
+          <button class="btn btn-primary" id="copy-btn">Copy</button>
+          <button class="btn btn-outline btn-sm" id="download-btn">Download</button>
+          <button class="btn btn-outline btn-sm" id="validate-btn">Validate XML</button>
+          <button class="btn btn-outline btn-sm" id="reset-btn">Reset</button>
+        </div>
+        <div id="validate-result" style="margin-top:var(--space-sm);font-size:0.85rem;"></div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is an XML Sitemap?</h2>
+        <p>An <strong>XML sitemap</strong> is a file that lists all the pages on your website that you want search engines to crawl and index. It helps search engines like Google, Bing, and Yahoo discover your content faster and more efficiently.</p>
+
+        <h3>Why You Need a Sitemap</h3>
+        <ul>
+          <li><strong>Faster indexing:</strong> New pages and updates are discovered more quickly by search engine crawlers.</li>
+          <li><strong>Better crawl efficiency:</strong> Large sites with complex navigation benefit from a clear URL map.</li>
+          <li><strong>Priority signals:</strong> The <code>priority</code> tag hints which pages are most important.</li>
+          <li><strong>Last modified dates:</strong> Helps crawlers know which pages have fresh content.</li>
+        </ul>
+
+        <h3>Sitemap Best Practices</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Rule</th><th>Recommendation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Maximum URLs per sitemap</td><td>50,000</td></tr>
+            <tr><td>Maximum file size</td><td>50 MB (uncompressed)</td></tr>
+            <tr><td>Use sitemap index for large sites</td><td>Split into multiple sitemaps + one index file</td></tr>
+            <tr><td>Include canonical URLs only</td><td>Don't include duplicates, redirected, or noindex pages</td></tr>
+            <tr><td>Submit to Search Console</td><td>Add sitemap URL in Google Search Console & Bing Webmaster Tools</td></tr>
+            <tr><td>Reference in robots.txt</td><td>Add <code>Sitemap: https://example.com/sitemap.xml</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Sitemap Index Files</h3>
+        <p>If your site has more than 50,000 URLs, you need a <strong>sitemap index file</strong> that points to multiple sitemap files. This tool can also generate a sitemap index template for you.</p>
+
+        <h3>HTML Sitemaps</h3>
+        <p>An <strong>HTML sitemap</strong> is a user-facing page listing all important links on your site. While XML sitemaps are for search engines, HTML sitemaps improve user navigation and internal linking — both of which benefit SEO.</p>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">How do I submit my sitemap to Google?</button>
+          <div class="faq-answer">
+            <p>Go to <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, select your property, navigate to Sitemaps in the left menu, and enter your sitemap URL (e.g., <code>https://example.com/sitemap.xml</code>). Also add it to your <code>robots.txt</code> file.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is the maximum number of URLs in a sitemap?</button>
+          <div class="faq-answer">
+            <p>Each XML sitemap can contain up to <strong>50,000 URLs</strong> and must be no larger than <strong>50 MB uncompressed</strong>. For larger sites, use a sitemap index file that references multiple sitemaps.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What does changefreq mean?</button>
+          <div class="faq-answer">
+            <p><code>changefreq</code> tells search engines how often a page's content changes. Options: always, hourly, daily, weekly, monthly, yearly, never. Note: <strong>Google ignores</strong> this field — it uses its own crawl scheduling. It may still be useful for other search engines.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What priority value should I use?</button>
+          <div class="faq-answer">
+            <p>Priority ranges from 0.0 to 1.0 (default: 0.5). Use <strong>1.0</strong> for your homepage, <strong>0.8</strong> for key pages, <strong>0.5</strong> for regular content, and <strong>0.3</strong> or lower for archive pages. Priority is relative within your own site — it doesn't affect ranking vs other sites.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Should I include all pages in my sitemap?</button>
+          <div class="faq-answer">
+            <p>Include only pages you want indexed — <strong>canonical, indexable pages</strong>. Exclude: login/admin pages, duplicate content, pages with <code>noindex</code>, redirect targets, and test pages. Quality over quantity.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/og-preview/">OG Preview Tool</a></li>
+          <li><a href="/ip-lookup/">IP Address Lookup</a></li>
+        </ul>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/html-formatter/">HTML Formatter</a></li>
+          <li><a href="https://dev.example.com/json-formatter/">JSON Formatter</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online SEO tools. Generate sitemaps, meta tags, and more to improve your website's search engine optimization.</p>
+        <p class="footer-privacy">🔒 All processing happens in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SEO Tools</h4>
+        <ul>
+          <li><a href="/meta-tag/">Meta Tag Generator</a></li>
+          <li><a href="/robots-txt/">robots.txt Generator</a></li>
+          <li><a href="/sitemap-gen/">Sitemap Generator</a></li>
+          <li><a href="/og-preview/">OG Preview</a></li>
+          <li><a href="/ip-lookup/">IP Lookup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://dev.example.com/">Dev Tools</a></li>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       SITEMAP XML GENERATOR LOGIC
+       ================================================================ */
+
+    const baseUrlInput = document.getElementById('base-url');
+    const urlTbody = document.getElementById('url-tbody');
+    const codeOutput = document.getElementById('code-output');
+    const statCount = document.getElementById('stat-count');
+    const statWarn = document.getElementById('stat-warn');
+    const validateResult = document.getElementById('validate-result');
+
+    let rowIdCounter = 0;
+    let activeOutput = 'xml';
+
+    const changeFreqs = ['', 'always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
+    const priorities = ['', '0.0', '0.1', '0.2', '0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '1.0'];
+
+    // ── Escape XML ──
+    function escXml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ── Add URL row ──
+    function addRow(path = '', lastmod = '', freq = '', priority = '') {
+      const id = ++rowIdCounter;
+      const tr = document.createElement('tr');
+      tr.dataset.id = id;
+
+      const freqOpts = changeFreqs.map(f => `<option value="${f}" ${f === freq ? 'selected' : ''}>${f || '—'}</option>`).join('');
+      const prioOpts = priorities.map(p => `<option value="${p}" ${p === priority ? 'selected' : ''}>${p || '—'}</option>`).join('');
+
+      tr.innerHTML = `
+        <td class="row-num">${id}</td>
+        <td><input type="text" class="path-input" placeholder="/page/" value="${escHtml(path)}"></td>
+        <td><input type="date" class="date-input" value="${lastmod}"></td>
+        <td><select class="freq-select">${freqOpts}</select></td>
+        <td><select class="priority-select">${prioOpts}</select></td>
+        <td class="row-actions">
+          <button class="row-btn move" title="Move up">↑</button>
+          <button class="row-btn move" title="Move down">↓</button>
+          <button class="row-btn del" title="Remove">✕</button>
+        </td>
+      `;
+
+      // Events
+      tr.querySelector('.path-input').addEventListener('input', debounce(generate, 200));
+      tr.querySelector('.date-input').addEventListener('change', generate);
+      tr.querySelector('.freq-select').addEventListener('change', generate);
+      tr.querySelector('.priority-select').addEventListener('change', generate);
+
+      tr.querySelector('.del').addEventListener('click', () => { tr.remove(); renumber(); generate(); });
+
+      const [moveUp, moveDown] = tr.querySelectorAll('.move');
+      moveUp.addEventListener('click', () => {
+        const prev = tr.previousElementSibling;
+        if (prev) { urlTbody.insertBefore(tr, prev); renumber(); generate(); }
+      });
+      moveDown.addEventListener('click', () => {
+        const next = tr.nextElementSibling;
+        if (next) { urlTbody.insertBefore(next, tr); renumber(); generate(); }
+      });
+
+      urlTbody.appendChild(tr);
+      updateStats();
+      return tr;
+    }
+
+    function renumber() {
+      urlTbody.querySelectorAll('tr').forEach((tr, i) => {
+        tr.querySelector('.row-num').textContent = i + 1;
+      });
+      updateStats();
+    }
+
+    function updateStats() {
+      const count = urlTbody.querySelectorAll('tr').length;
+      statCount.textContent = count;
+      statWarn.style.display = count > 50000 ? '' : 'none';
+    }
+
+    function debounce(fn, ms) {
+      let timer;
+      return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+    }
+
+    // ── Collect URL data ──
+    function collectUrls() {
+      const base = baseUrlInput.value.trim().replace(/\/$/, '');
+      const rows = [];
+      urlTbody.querySelectorAll('tr').forEach(tr => {
+        let path = tr.querySelector('.path-input').value.trim();
+        if (!path) return;
+
+        // Resolve full URL
+        let fullUrl;
+        if (path.startsWith('http://') || path.startsWith('https://')) {
+          fullUrl = path;
+        } else {
+          if (!path.startsWith('/')) path = '/' + path;
+          fullUrl = base + path;
+        }
+
+        rows.push({
+          url: fullUrl,
+          lastmod: tr.querySelector('.date-input').value,
+          freq: tr.querySelector('.freq-select').value,
+          priority: tr.querySelector('.priority-select').value
+        });
+      });
+      return { base, rows };
+    }
+
+    // ── Generate XML Sitemap ──
+    function generateXml(data) {
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+      xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+
+      data.rows.forEach(row => {
+        xml += '  <url>\n';
+        xml += `    <loc>${escXml(row.url)}</loc>\n`;
+        if (row.lastmod) xml += `    <lastmod>${row.lastmod}</lastmod>\n`;
+        if (row.freq) xml += `    <changefreq>${row.freq}</changefreq>\n`;
+        if (row.priority) xml += `    <priority>${row.priority}</priority>\n`;
+        xml += '  </url>\n';
+      });
+
+      xml += '</urlset>';
+      return xml;
+    }
+
+    // ── Generate Sitemap Index ──
+    function generateIndex(data) {
+      const base = data.base || 'https://example.com';
+      const today = new Date().toISOString().split('T')[0];
+      let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+      xml += '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+      xml += '  <sitemap>\n';
+      xml += `    <loc>${escXml(base)}/sitemap.xml</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
+      xml += '  </sitemap>\n';
+      xml += '  <!-- Add more sitemap entries as needed -->\n';
+      xml += '  <!--\n';
+      xml += '  <sitemap>\n';
+      xml += `    <loc>${escXml(base)}/sitemap-blog.xml</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
+      xml += '  </sitemap>\n';
+      xml += '  -->\n';
+      xml += '</sitemapindex>';
+      return xml;
+    }
+
+    // ── Generate HTML Sitemap ──
+    function generateHtml(data) {
+      let html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n';
+      html += '  <meta charset="UTF-8">\n';
+      html += '  <title>Sitemap</title>\n';
+      html += '  <style>body{font-family:sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem;}a{color:#1a0dab;}li{margin:0.3rem 0;}</style>\n';
+      html += '</head>\n<body>\n';
+      html += '  <h1>Sitemap</h1>\n';
+      html += '  <ul>\n';
+      data.rows.forEach(row => {
+        html += `    <li><a href="${escHtml(row.url)}">${escHtml(row.url)}</a></li>\n`;
+      });
+      html += '  </ul>\n';
+      html += '</body>\n</html>';
+      return html;
+    }
+
+    // ── Main generate ──
+    function generate() {
+      const data = collectUrls();
+
+      let output;
+      let filename;
+      if (activeOutput === 'xml') {
+        output = generateXml(data);
+        filename = 'sitemap.xml';
+      } else if (activeOutput === 'index') {
+        output = generateIndex(data);
+        filename = 'sitemap-index.xml';
+      } else {
+        output = generateHtml(data);
+        filename = 'sitemap.html';
+      }
+
+      // Syntax highlight for XML
+      if (activeOutput === 'xml' || activeOutput === 'index') {
+        codeOutput.innerHTML = output
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/&lt;(\/?[\w:-]+)/g, '&lt;<span class="tag">$1</span>')
+          .replace(/(xmlns)(=)/g, '<span class="attr">$1</span>$2')
+          .replace(/(&gt;)([^&<]+)(&lt;)/g, '$1<span class="val">$2</span>$3');
+      } else {
+        codeOutput.textContent = output;
+      }
+
+      // Store for download
+      codeOutput.dataset.raw = output;
+      codeOutput.dataset.filename = filename;
+
+      updateStats();
+      validateResult.innerHTML = '';
+    }
+
+    // ── Output tab switching ──
+    document.getElementById('output-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.output-tab');
+      if (!tab) return;
+      document.querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeOutput = tab.dataset.output;
+      generate();
+    });
+
+    // ── Add rows ──
+    document.getElementById('add-row-btn').addEventListener('click', () => { addRow(); generate(); });
+    document.getElementById('add-5-rows-btn').addEventListener('click', () => { for (let i = 0; i < 5; i++) addRow(); generate(); });
+
+    // ── Base URL change ──
+    baseUrlInput.addEventListener('input', debounce(generate, 200));
+
+    // ── Bulk import ──
+    document.getElementById('bulk-import-btn').addEventListener('click', () => {
+      const text = document.getElementById('bulk-input').value.trim();
+      if (!text) return;
+      const urls = text.split('\n').map(l => l.trim()).filter(Boolean);
+      urls.forEach(u => addRow(u));
+      document.getElementById('bulk-input').value = '';
+      generate();
+      trackToolUsage('sitemap_generator', 'bulk_import');
+    });
+
+    // ── Copy ──
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const text = codeOutput.dataset.raw || codeOutput.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+      trackToolUsage('sitemap_generator', 'copy');
+    });
+
+    // ── Download ──
+    document.getElementById('download-btn').addEventListener('click', () => {
+      const text = codeOutput.dataset.raw || codeOutput.textContent;
+      const filename = codeOutput.dataset.filename || 'sitemap.xml';
+      const type = filename.endsWith('.html') ? 'text/html' : 'application/xml';
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      trackToolUsage('sitemap_generator', 'download');
+    });
+
+    // ── Validate ──
+    document.getElementById('validate-btn').addEventListener('click', () => {
+      const data = collectUrls();
+      const errors = [];
+
+      if (data.rows.length === 0) {
+        errors.push('⚠️ No URLs defined.');
+      }
+      if (data.rows.length > 50000) {
+        errors.push('❌ Exceeds 50,000 URL limit per sitemap.');
+      }
+      data.rows.forEach((row, i) => {
+        if (!row.url.startsWith('http')) {
+          errors.push(`⚠️ Row ${i + 1}: URL does not start with http:// or https://`);
+        }
+      });
+      if (!data.base) {
+        errors.push('⚠️ Base URL is not set.');
+      }
+
+      if (errors.length === 0) {
+        validateResult.innerHTML = '<span style="color:var(--color-success);font-weight:600;">✅ Sitemap is valid! No issues found.</span>';
+      } else {
+        validateResult.innerHTML = errors.map(e => `<div style="color:var(--color-error);margin-bottom:4px;">${escHtml(e)}</div>`).join('');
+      }
+      trackToolUsage('sitemap_generator', 'validate');
+    });
+
+    // ── Reset ──
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      urlTbody.innerHTML = '';
+      rowIdCounter = 0;
+      baseUrlInput.value = '';
+      addRow('/');
+      generate();
+    });
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Initialize ──
+    addRow('/', '', 'daily', '1.0');
+    addRow('/about/', '', 'monthly', '0.8');
+    addRow('/blog/', '', 'weekly', '0.8');
+    generate();
+    trackToolUsage('sitemap_generator', 'load');
+  </script>
+</body>
+</html>

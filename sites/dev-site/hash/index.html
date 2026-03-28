@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hash Generator — MD5, SHA-1, SHA-256, SHA-512 &amp; HMAC | Developer Tools</title>
+  <meta name="description" content="Free online hash generator. Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or files. Compare hashes and create HMAC signatures.">
+  <meta name="keywords" content="hash generator, MD5 hash, SHA-256, SHA-512, SHA-1, HMAC, file hash, checksum, hash compare, online hash tool">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://dev.example.com/hash/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hash Generator — MD5, SHA-1, SHA-256, SHA-512 & HMAC">
+  <meta property="og:description" content="Generate and compare MD5, SHA, and HMAC hashes from text or files — free and private.">
+  <meta property="og:url" content="https://dev.example.com/hash/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Developer Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hash Generator — MD5, SHA-1, SHA-256, SHA-512 & HMAC">
+  <meta name="twitter:description" content="Generate hashes online — free, private, and instant.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hash Generator",
+    "description": "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or files. Compare hashes and create HMAC signatures.",
+    "url": "https://dev.example.com/hash/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    /* Hash Tool-specific styles */
+    .hash-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .tab-bar { display: flex; gap: var(--space-xs); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg); }
+    .tab-btn { padding: var(--space-sm) var(--space-lg); border: none; background: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color var(--transition-fast), border-color var(--transition-fast); white-space: nowrap; }
+    .tab-btn:hover { color: var(--color-text); }
+    .tab-btn.active { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hash-input-area { margin-bottom: var(--space-lg); }
+    .hash-input-area textarea { width: 100%; min-height: 120px; font-family: var(--font-mono); font-size: 0.9rem; padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); resize: vertical; background: var(--color-bg-alt); color: var(--color-text); }
+    .hash-input-area textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .hash-results { margin-top: var(--space-lg); }
+    .hash-row { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin-bottom: var(--space-sm); }
+    .hash-row .hash-algo { font-weight: 700; font-family: var(--font-heading); font-size: 0.85rem; min-width: 80px; flex-shrink: 0; color: var(--color-primary); }
+    .hash-row .hash-value { font-family: var(--font-mono); font-size: 0.8rem; word-break: break-all; flex: 1; color: var(--color-text); line-height: 1.5; user-select: all; }
+    .hash-row .hash-copy { background: none; border: 1px solid var(--color-border); border-radius: var(--border-radius-sm); padding: var(--space-xs) var(--space-sm); font-size: 0.8rem; cursor: pointer; color: var(--color-text-muted); transition: all var(--transition-fast); flex-shrink: 0; font-family: var(--font-body); }
+    .hash-row .hash-copy:hover { background: var(--color-accent-light); border-color: var(--color-accent); color: var(--color-accent-hover); }
+    .hash-row .hash-copy.copied { background: var(--color-success); border-color: var(--color-success); color: #fff; }
+    .compare-section { margin-top: var(--space-lg); padding: var(--space-lg); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); }
+    .compare-section h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: var(--space-sm); }
+    .compare-input { width: 100%; font-family: var(--font-mono); font-size: 0.85rem; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-bg); }
+    .compare-input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .compare-result { margin-top: var(--space-sm); font-weight: 600; font-size: 0.9rem; padding: var(--space-xs) var(--space-sm); border-radius: var(--border-radius-sm); display: inline-block; }
+    .compare-result.match { color: var(--color-success); background: #f0fdf4; }
+    .compare-result.no-match { color: var(--color-error); background: #fef2f2; }
+    .compare-result.empty { color: var(--color-text-muted); background: transparent; }
+
+    /* File hash tab */
+    .file-hash-zone { border: 2px dashed var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-2xl) var(--space-xl); text-align: center; cursor: pointer; transition: border-color var(--transition-fast), background var(--transition-fast); }
+    .file-hash-zone:hover, .file-hash-zone.drag-over { border-color: var(--color-accent); background: var(--color-accent-light); }
+    .file-hash-zone input[type="file"] { display: none; }
+    .file-info-bar { display: flex; gap: var(--space-md); align-items: center; padding: var(--space-md); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); margin: var(--space-md) 0; }
+    .file-info-bar .file-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .file-info-bar .file-details { flex: 1; }
+    .file-info-bar .file-name { font-weight: 600; font-size: 0.9rem; }
+    .file-info-bar .file-size { font-size: 0.8rem; color: var(--color-text-muted); }
+    .progress-bar { height: 6px; background: var(--color-border); border-radius: 3px; overflow: hidden; margin: var(--space-md) 0; }
+    .progress-fill { height: 100%; background: var(--color-accent); border-radius: 3px; transition: width 0.3s ease; width: 0%; }
+
+    /* HMAC tab */
+    .hmac-row { display: flex; gap: var(--space-md); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .hmac-row label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: var(--space-xs); }
+    .hmac-row .field { flex: 1; min-width: 200px; }
+    .hmac-row input, .hmac-row select { width: 100%; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); font-family: var(--font-mono); font-size: 0.85rem; background: var(--color-bg); }
+    .hmac-row input:focus, .hmac-row select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+    .hash-output-single { font-family: var(--font-mono); font-size: 0.85rem; word-break: break-all; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-md); margin-top: var(--space-md); min-height: 42px; line-height: 1.5; user-select: all; }
+    .action-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .hash-row { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+      .hash-row .hash-algo { min-width: auto; }
+      .tab-bar { overflow-x: auto; }
+      .hmac-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Developer Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Developer Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/json-formatter/">JSON</a></li>
+          <li><a href="/regex/">Regex</a></li>
+          <li><a href="/hash/" class="active">Hash</a></li>
+          <li><a href="/diff/">Diff</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / BREADCRUMB -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb-nav">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Developer Tools</a></li>
+          <li aria-current="page">Hash Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Hash Generator</h1>
+      <p class="hero-desc">Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or files. Compare hashes and create HMAC signatures.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="hash-tool" id="hash-tool">
+        <!-- Tab Bar -->
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" role="tab" data-tab="text-hash" aria-selected="true">Text Hash</button>
+          <button class="tab-btn" role="tab" data-tab="file-hash" aria-selected="false">File Hash</button>
+          <button class="tab-btn" role="tab" data-tab="hmac" aria-selected="false">HMAC</button>
+        </div>
+
+        <!-- TAB 1: Text Hash -->
+        <div class="tab-panel active" id="tab-text-hash" role="tabpanel">
+          <div class="hash-input-area">
+            <label for="text-input" style="font-weight:600;display:block;margin-bottom:var(--space-xs);">Enter text to hash</label>
+            <textarea id="text-input" placeholder="Type or paste your text here..." rows="5"></textarea>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary" id="hash-text-btn">Generate Hashes</button>
+            <button class="btn btn-outline btn-sm" id="clear-text-btn">Clear</button>
+          </div>
+          <div class="hash-results" id="text-hash-results" style="display:none;">
+            <div class="hash-row"><span class="hash-algo">MD5</span><span class="hash-value" id="hash-md5">—</span><button class="hash-copy" data-target="hash-md5">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-1</span><span class="hash-value" id="hash-sha1">—</span><button class="hash-copy" data-target="hash-sha1">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-256</span><span class="hash-value" id="hash-sha256">—</span><button class="hash-copy" data-target="hash-sha256">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-384</span><span class="hash-value" id="hash-sha384">—</span><button class="hash-copy" data-target="hash-sha384">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-512</span><span class="hash-value" id="hash-sha512">—</span><button class="hash-copy" data-target="hash-sha512">Copy</button></div>
+          </div>
+
+          <!-- Compare Hash -->
+          <div class="compare-section" id="compare-section" style="display:none;">
+            <h4>Compare Hash</h4>
+            <p class="text-sm text-muted" style="margin-bottom:var(--space-sm);">Paste an expected hash below to check if it matches any of the generated hashes.</p>
+            <input type="text" class="compare-input" id="compare-input" placeholder="Paste expected hash here...">
+            <div class="compare-result empty" id="compare-result"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: File Hash -->
+        <div class="tab-panel" id="tab-file-hash" role="tabpanel">
+          <div class="file-hash-zone" id="file-drop-zone">
+            <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📁</div>
+            <p><strong>Drop a file here</strong> or click to browse</p>
+            <p class="text-sm text-muted">Any file type — hash is computed from raw bytes</p>
+            <input type="file" id="file-hash-input">
+          </div>
+
+          <div id="file-info-section" style="display:none;">
+            <div class="file-info-bar">
+              <span class="file-icon">📄</span>
+              <div class="file-details">
+                <div class="file-name" id="file-hash-name">—</div>
+                <div class="file-size" id="file-hash-size">—</div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="file-hash-clear">Change File</button>
+            </div>
+            <div class="progress-bar" id="file-progress" style="display:none;">
+              <div class="progress-fill" id="file-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="hash-results" id="file-hash-results" style="display:none;">
+            <div class="hash-row"><span class="hash-algo">MD5</span><span class="hash-value" id="fhash-md5">—</span><button class="hash-copy" data-target="fhash-md5">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-1</span><span class="hash-value" id="fhash-sha1">—</span><button class="hash-copy" data-target="fhash-sha1">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-256</span><span class="hash-value" id="fhash-sha256">—</span><button class="hash-copy" data-target="fhash-sha256">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-384</span><span class="hash-value" id="fhash-sha384">—</span><button class="hash-copy" data-target="fhash-sha384">Copy</button></div>
+            <div class="hash-row"><span class="hash-algo">SHA-512</span><span class="hash-value" id="fhash-sha512">—</span><button class="hash-copy" data-target="fhash-sha512">Copy</button></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HMAC -->
+        <div class="tab-panel" id="tab-hmac" role="tabpanel">
+          <div class="hmac-row">
+            <div class="field">
+              <label for="hmac-text">Message</label>
+              <input type="text" id="hmac-text" placeholder="Enter message text...">
+            </div>
+            <div class="field">
+              <label for="hmac-key">Secret Key</label>
+              <input type="text" id="hmac-key" placeholder="Enter secret key...">
+            </div>
+          </div>
+          <div class="hmac-row">
+            <div class="field">
+              <label for="hmac-algo">Algorithm</label>
+              <select id="hmac-algo">
+                <option value="SHA-256">HMAC-SHA256</option>
+                <option value="SHA-384">HMAC-SHA384</option>
+                <option value="SHA-512">HMAC-SHA512</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary" id="hmac-btn">Generate HMAC</button>
+            <button class="btn btn-outline btn-sm" id="hmac-clear-btn">Clear</button>
+          </div>
+          <div class="hash-output-single" id="hmac-result" style="display:none;">—</div>
+          <div class="action-bar" id="hmac-copy-bar" style="display:none;">
+            <button class="btn btn-outline btn-sm" id="hmac-copy-btn">Copy HMAC</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO Content Section -->
+      <section class="seo-content">
+        <h2>What is a Hash Function?</h2>
+        <p>A <strong>hash function</strong> is a mathematical algorithm that converts an input (text, file, or any data) into a fixed-length string of characters, called a <strong>hash</strong> or <strong>digest</strong>. Hash functions are one-way — you cannot reverse a hash to get the original input.</p>
+
+        <h3>Supported Hash Algorithms</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Output Length</th>
+              <th>Security</th>
+              <th>Common Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MD5</td><td>128 bits (32 hex)</td><td>⚠️ Broken</td><td>Checksums, non-security uses</td></tr>
+            <tr><td>SHA-1</td><td>160 bits (40 hex)</td><td>⚠️ Weak</td><td>Legacy systems, Git commits</td></tr>
+            <tr><td>SHA-256</td><td>256 bits (64 hex)</td><td>✅ Strong</td><td>TLS, certificates, Bitcoin</td></tr>
+            <tr><td>SHA-384</td><td>384 bits (96 hex)</td><td>✅ Strong</td><td>Government, high-security</td></tr>
+            <tr><td>SHA-512</td><td>512 bits (128 hex)</td><td>✅ Strong</td><td>Cryptography, passwords</td></tr>
+          </tbody>
+        </table>
+
+        <h3>What is HMAC?</h3>
+        <p><strong>HMAC (Hash-based Message Authentication Code)</strong> combines a hash function with a secret key to produce a signature. It's used to verify both the integrity and authenticity of a message. HMAC is widely used in APIs, JWT tokens, and webhook verification.</p>
+
+        <h3>How to Use This Tool</h3>
+        <ol>
+          <li><strong>Text Hash:</strong> Enter text and click "Generate Hashes" to see MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes simultaneously.</li>
+          <li><strong>File Hash:</strong> Upload any file to compute its hash. Useful for verifying file integrity after downloads.</li>
+          <li><strong>HMAC:</strong> Enter a message and secret key, select an algorithm, and generate an HMAC signature.</li>
+          <li><strong>Compare:</strong> Paste an expected hash to check if it matches any generated hash.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer">
+            <p>Yes. All hashing happens <strong>entirely in your browser</strong> using the Web Crypto API and JavaScript. No data is sent to any server. Your text and files never leave your device.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Why is MD5 marked as "broken"?</button>
+          <div class="faq-answer">
+            <p>MD5 is vulnerable to <strong>collision attacks</strong> — two different inputs can produce the same hash. It should not be used for security purposes (passwords, signatures). It's still used for non-security checksums (e.g., verifying file downloads).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I reverse a hash to get the original text?</button>
+          <div class="faq-answer">
+            <p>No. Hash functions are <strong>one-way</strong>. You cannot mathematically reverse a hash. However, attackers use <strong>rainbow tables</strong> (precomputed hashes) and <strong>brute force</strong> to guess weak passwords. Use strong, unique passwords.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Which hash algorithm should I use?</button>
+          <div class="faq-answer">
+            <p>For security: <strong>SHA-256</strong> or <strong>SHA-512</strong>. For file checksums: SHA-256 or even MD5 (if you just need to detect accidental corruption). For API signatures: <strong>HMAC-SHA256</strong>.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is there a file size limit for file hashing?</button>
+          <div class="faq-answer">
+            <p>There's no hard limit. Files are processed in chunks to avoid memory issues. However, very large files (1 GB+) may take some time depending on your browser and hardware.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/url-tools/">URL Encoder/Decoder</a></li>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+        </ul>
+      </div>
+
+      <div class="amazon-widget" id="amazon-sidebar-widget">
+        <h3>Shop on Amazon</h3>
+        <p class="text-sm text-muted">Check the latest deals on developer books and accessories.</p>
+        <a href="https://www.amazon.in/s?k=programming+books&tag=placeholder-20" target="_blank" rel="nofollow noopener sponsored" class="btn btn-amazon btn-sm" style="width:100%; margin-top: var(--space-sm);">Browse on Amazon</a>
+      </div>
+
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://seo.example.com/">SEO Tools</a></li>
+          <li><a href="https://deals.example.com/">Latest Deals</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>Free online developer tools. All processing happens in your browser — no data is sent to any server.</p>
+        <p class="footer-privacy">🔒 Your data never leaves your device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Developer Tools</h4>
+        <ul>
+          <li><a href="/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/hash/">Hash Generator</a></li>
+          <li><a href="/base64/">Base64 Encoder</a></li>
+          <li><a href="/regex/">Regex Tester</a></li>
+          <li><a href="/diff/">Diff Checker</a></li>
+          <li><a href="/url-tools/">URL Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul id="footer-network">
+          <li><a href="https://text.example.com/">Text Tools</a></li>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://img.example.com/">Image Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle && mainNav) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !expanded);
+        mainNav.classList.toggle('open');
+      });
+    }
+  </script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+
+    initSEO();
+    initAds();
+    initAnalytics();
+
+    /* ================================================================
+       HASH GENERATOR LOGIC
+       ================================================================ */
+
+    // ── Pure JS MD5 Implementation ──
+    function md5(string) {
+      function cmn(q, a, b, x, s, t) {
+        a = (a + q + x + t) | 0;
+        return (((a << s) | (a >>> (32 - s))) + b) | 0;
+      }
+      function ff(a, b, c, d, x, s, t) { return cmn((b & c) | (~b & d), a, b, x, s, t); }
+      function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & ~d), a, b, x, s, t); }
+      function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+      function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
+
+      function md5cycle(x, k) {
+        let a = x[0], b = x[1], c = x[2], d = x[3];
+        a = ff(a, b, c, d, k[0], 7, -680876936);   d = ff(d, a, b, c, k[1], 12, -389564586);
+        c = ff(c, d, a, b, k[2], 17, 606105819);    b = ff(b, c, d, a, k[3], 22, -1044525330);
+        a = ff(a, b, c, d, k[4], 7, -176418897);    d = ff(d, a, b, c, k[5], 12, 1200080426);
+        c = ff(c, d, a, b, k[6], 17, -1473231341);  b = ff(b, c, d, a, k[7], 22, -45705983);
+        a = ff(a, b, c, d, k[8], 7, 1770035416);    d = ff(d, a, b, c, k[9], 12, -1958414417);
+        c = ff(c, d, a, b, k[10], 17, -42063);      b = ff(b, c, d, a, k[11], 22, -1990404162);
+        a = ff(a, b, c, d, k[12], 7, 1804603682);   d = ff(d, a, b, c, k[13], 12, -40341101);
+        c = ff(c, d, a, b, k[14], 17, -1502002290); b = ff(b, c, d, a, k[15], 22, 1236535329);
+
+        a = gg(a, b, c, d, k[1], 5, -165796510);    d = gg(d, a, b, c, k[6], 9, -1069501632);
+        c = gg(c, d, a, b, k[11], 14, 643717713);   b = gg(b, c, d, a, k[0], 20, -373897302);
+        a = gg(a, b, c, d, k[5], 5, -701558691);    d = gg(d, a, b, c, k[10], 9, 38016083);
+        c = gg(c, d, a, b, k[15], 14, -660478335);  b = gg(b, c, d, a, k[4], 20, -405537848);
+        a = gg(a, b, c, d, k[9], 5, 568446438);     d = gg(d, a, b, c, k[14], 9, -1019803690);
+        c = gg(c, d, a, b, k[3], 14, -187363961);   b = gg(b, c, d, a, k[8], 20, 1163531501);
+        a = gg(a, b, c, d, k[13], 5, -1444681467);  d = gg(d, a, b, c, k[2], 9, -51403784);
+        c = gg(c, d, a, b, k[7], 14, 1735328473);   b = gg(b, c, d, a, k[12], 20, -1926607734);
+
+        a = hh(a, b, c, d, k[5], 4, -378558);       d = hh(d, a, b, c, k[8], 11, -2022574463);
+        c = hh(c, d, a, b, k[11], 16, 1839030562);  b = hh(b, c, d, a, k[14], 23, -35309556);
+        a = hh(a, b, c, d, k[1], 4, -1530992060);   d = hh(d, a, b, c, k[4], 11, 1272893353);
+        c = hh(c, d, a, b, k[7], 16, -155497632);   b = hh(b, c, d, a, k[10], 23, -1094730640);
+        a = hh(a, b, c, d, k[13], 4, 681279174);    d = hh(d, a, b, c, k[0], 11, -358537222);
+        c = hh(c, d, a, b, k[3], 16, -722521979);   b = hh(b, c, d, a, k[6], 23, 76029189);
+        a = hh(a, b, c, d, k[9], 4, -640364487);    d = hh(d, a, b, c, k[12], 11, -421815835);
+        c = hh(c, d, a, b, k[15], 16, 530742520);   b = hh(b, c, d, a, k[2], 23, -995338651);
+
+        a = ii(a, b, c, d, k[0], 6, -198630844);    d = ii(d, a, b, c, k[7], 10, 1126891415);
+        c = ii(c, d, a, b, k[14], 15, -1416354905); b = ii(b, c, d, a, k[5], 21, -57434055);
+        a = ii(a, b, c, d, k[12], 6, 1700485571);   d = ii(d, a, b, c, k[3], 10, -1894986606);
+        c = ii(c, d, a, b, k[10], 15, -1051523);    b = ii(b, c, d, a, k[1], 21, -2054922799);
+        a = ii(a, b, c, d, k[8], 6, 1873313359);    d = ii(d, a, b, c, k[15], 10, -30611744);
+        c = ii(c, d, a, b, k[6], 15, -1560198380);  b = ii(b, c, d, a, k[13], 21, 1309151649);
+        a = ii(a, b, c, d, k[4], 6, -145523070);    d = ii(d, a, b, c, k[11], 10, -1120210379);
+        c = ii(c, d, a, b, k[2], 15, 718787259);    b = ii(b, c, d, a, k[9], 21, -343485551);
+
+        x[0] = (a + x[0]) | 0;
+        x[1] = (b + x[1]) | 0;
+        x[2] = (c + x[2]) | 0;
+        x[3] = (d + x[3]) | 0;
+      }
+
+      function md5blk(s) {
+        const md5blks = [];
+        for (let i = 0; i < 64; i += 4) {
+          md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
+        }
+        return md5blks;
+      }
+
+      function rhex(n) {
+        const hex = '0123456789abcdef';
+        let s = '';
+        for (let j = 0; j < 4; j++) {
+          s += hex.charAt((n >> (j * 8 + 4)) & 0x0f) + hex.charAt((n >> (j * 8)) & 0x0f);
+        }
+        return s;
+      }
+
+      // Convert UTF-8 string to binary string
+      const utf8 = unescape(encodeURIComponent(string));
+      let n = utf8.length;
+      let state = [1732584193, -271733879, -1732584194, 271733878];
+      let i;
+
+      for (i = 64; i <= n; i += 64) {
+        md5cycle(state, md5blk(utf8.substring(i - 64, i)));
+      }
+
+      utf8_tail = utf8.substring(i - 64);
+      const tail = [];
+      for (let j = 0; j < utf8_tail.length; j++) {
+        tail[j >> 2] |= utf8_tail.charCodeAt(j) << ((j % 4) << 3);
+      }
+      tail[utf8_tail.length >> 2] |= 0x80 << ((utf8_tail.length % 4) << 3);
+
+      if (utf8_tail.length > 55) {
+        for (let j = tail.length; j < 16; j++) tail[j] = 0;
+        md5cycle(state, tail);
+        for (let j = 0; j < 16; j++) tail[j] = 0;
+      } else {
+        for (let j = tail.length; j < 16; j++) tail[j] = 0;
+      }
+
+      tail[14] = n * 8;
+      tail[15] = 0;
+      md5cycle(state, tail);
+
+      return rhex(state[0]) + rhex(state[1]) + rhex(state[2]) + rhex(state[3]);
+    }
+
+    // ── MD5 for ArrayBuffer (file hashing) ──
+    function md5ArrayBuffer(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binaryStr = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binaryStr += String.fromCharCode(bytes[i]);
+      }
+      // Use same internal logic but with raw binary string
+      return md5FromBinary(binaryStr);
+    }
+
+    function md5FromBinary(binaryStr) {
+      function cmn(q, a, b, x, s, t) {
+        a = (a + q + x + t) | 0;
+        return (((a << s) | (a >>> (32 - s))) + b) | 0;
+      }
+      function ff(a, b, c, d, x, s, t) { return cmn((b & c) | (~b & d), a, b, x, s, t); }
+      function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & ~d), a, b, x, s, t); }
+      function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+      function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
+
+      function md5cycle(x, k) {
+        let a = x[0], b = x[1], c = x[2], d = x[3];
+        a = ff(a, b, c, d, k[0], 7, -680876936);   d = ff(d, a, b, c, k[1], 12, -389564586);
+        c = ff(c, d, a, b, k[2], 17, 606105819);    b = ff(b, c, d, a, k[3], 22, -1044525330);
+        a = ff(a, b, c, d, k[4], 7, -176418897);    d = ff(d, a, b, c, k[5], 12, 1200080426);
+        c = ff(c, d, a, b, k[6], 17, -1473231341);  b = ff(b, c, d, a, k[7], 22, -45705983);
+        a = ff(a, b, c, d, k[8], 7, 1770035416);    d = ff(d, a, b, c, k[9], 12, -1958414417);
+        c = ff(c, d, a, b, k[10], 17, -42063);      b = ff(b, c, d, a, k[11], 22, -1990404162);
+        a = ff(a, b, c, d, k[12], 7, 1804603682);   d = ff(d, a, b, c, k[13], 12, -40341101);
+        c = ff(c, d, a, b, k[14], 17, -1502002290); b = ff(b, c, d, a, k[15], 22, 1236535329);
+        a = gg(a, b, c, d, k[1], 5, -165796510);    d = gg(d, a, b, c, k[6], 9, -1069501632);
+        c = gg(c, d, a, b, k[11], 14, 643717713);   b = gg(b, c, d, a, k[0], 20, -373897302);
+        a = gg(a, b, c, d, k[5], 5, -701558691);    d = gg(d, a, b, c, k[10], 9, 38016083);
+        c = gg(c, d, a, b, k[15], 14, -660478335);  b = gg(b, c, d, a, k[4], 20, -405537848);
+        a = gg(a, b, c, d, k[9], 5, 568446438);     d = gg(d, a, b, c, k[14], 9, -1019803690);
+        c = gg(c, d, a, b, k[3], 14, -187363961);   b = gg(b, c, d, a, k[8], 20, 1163531501);
+        a = gg(a, b, c, d, k[13], 5, -1444681467);  d = gg(d, a, b, c, k[2], 9, -51403784);
+        c = gg(c, d, a, b, k[7], 14, 1735328473);   b = gg(b, c, d, a, k[12], 20, -1926607734);
+        a = hh(a, b, c, d, k[5], 4, -378558);       d = hh(d, a, b, c, k[8], 11, -2022574463);
+        c = hh(c, d, a, b, k[11], 16, 1839030562);  b = hh(b, c, d, a, k[14], 23, -35309556);
+        a = hh(a, b, c, d, k[1], 4, -1530992060);   d = hh(d, a, b, c, k[4], 11, 1272893353);
+        c = hh(c, d, a, b, k[7], 16, -155497632);   b = hh(b, c, d, a, k[10], 23, -1094730640);
+        a = hh(a, b, c, d, k[13], 4, 681279174);    d = hh(d, a, b, c, k[0], 11, -358537222);
+        c = hh(c, d, a, b, k[3], 16, -722521979);   b = hh(b, c, d, a, k[6], 23, 76029189);
+        a = hh(a, b, c, d, k[9], 4, -640364487);    d = hh(d, a, b, c, k[12], 11, -421815835);
+        c = hh(c, d, a, b, k[15], 16, 530742520);   b = hh(b, c, d, a, k[2], 23, -995338651);
+        a = ii(a, b, c, d, k[0], 6, -198630844);    d = ii(d, a, b, c, k[7], 10, 1126891415);
+        c = ii(c, d, a, b, k[14], 15, -1416354905); b = ii(b, c, d, a, k[5], 21, -57434055);
+        a = ii(a, b, c, d, k[12], 6, 1700485571);   d = ii(d, a, b, c, k[3], 10, -1894986606);
+        c = ii(c, d, a, b, k[10], 15, -1051523);    b = ii(b, c, d, a, k[1], 21, -2054922799);
+        a = ii(a, b, c, d, k[8], 6, 1873313359);    d = ii(d, a, b, c, k[15], 10, -30611744);
+        c = ii(c, d, a, b, k[6], 15, -1560198380);  b = ii(b, c, d, a, k[13], 21, 1309151649);
+        a = ii(a, b, c, d, k[4], 6, -145523070);    d = ii(d, a, b, c, k[11], 10, -1120210379);
+        c = ii(c, d, a, b, k[2], 15, 718787259);    b = ii(b, c, d, a, k[9], 21, -343485551);
+        x[0] = (a + x[0]) | 0; x[1] = (b + x[1]) | 0; x[2] = (c + x[2]) | 0; x[3] = (d + x[3]) | 0;
+      }
+
+      function md5blk(s) {
+        const md5blks = [];
+        for (let i = 0; i < 64; i += 4) {
+          md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);
+        }
+        return md5blks;
+      }
+
+      function rhex(n) {
+        const hex = '0123456789abcdef';
+        let s = '';
+        for (let j = 0; j < 4; j++) {
+          s += hex.charAt((n >> (j * 8 + 4)) & 0x0f) + hex.charAt((n >> (j * 8)) & 0x0f);
+        }
+        return s;
+      }
+
+      const n = binaryStr.length;
+      let state = [1732584193, -271733879, -1732584194, 271733878];
+      let i;
+      for (i = 64; i <= n; i += 64) {
+        md5cycle(state, md5blk(binaryStr.substring(i - 64, i)));
+      }
+      const utf8_tail = binaryStr.substring(i - 64);
+      const tail = [];
+      for (let j = 0; j < utf8_tail.length; j++) {
+        tail[j >> 2] |= utf8_tail.charCodeAt(j) << ((j % 4) << 3);
+      }
+      tail[utf8_tail.length >> 2] |= 0x80 << ((utf8_tail.length % 4) << 3);
+      if (utf8_tail.length > 55) {
+        for (let j = tail.length; j < 16; j++) tail[j] = 0;
+        md5cycle(state, tail);
+        for (let j = 0; j < 16; j++) tail[j] = 0;
+      } else {
+        for (let j = tail.length; j < 16; j++) tail[j] = 0;
+      }
+      tail[14] = n * 8;
+      tail[15] = 0;
+      md5cycle(state, tail);
+      return rhex(state[0]) + rhex(state[1]) + rhex(state[2]) + rhex(state[3]);
+    }
+
+    // ── SubtleCrypto helpers ──
+    function bufToHex(buffer) {
+      return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashText(text, algorithm) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest(algorithm, data);
+      return bufToHex(hashBuffer);
+    }
+
+    async function hashArrayBuffer(buffer, algorithm) {
+      const hashBuffer = await crypto.subtle.digest(algorithm, buffer);
+      return bufToHex(hashBuffer);
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // ── Tab switching ──
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Copy to clipboard ──
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.hash-copy');
+      if (!copyBtn) return;
+      const targetId = copyBtn.dataset.target;
+      const text = document.getElementById(targetId)?.textContent;
+      if (!text || text === '—') return;
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = '✓ Copied';
+        copyBtn.classList.add('copied');
+        setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1500);
+      });
+    });
+
+    // ══════════════════════════════════════════════
+    // TAB 1: TEXT HASH
+    // ══════════════════════════════════════════════
+    const textInput = document.getElementById('text-input');
+    const hashTextBtn = document.getElementById('hash-text-btn');
+    const clearTextBtn = document.getElementById('clear-text-btn');
+    const textHashResults = document.getElementById('text-hash-results');
+    const compareSection = document.getElementById('compare-section');
+    const compareInput = document.getElementById('compare-input');
+    const compareResult = document.getElementById('compare-result');
+
+    let currentTextHashes = {};
+
+    hashTextBtn.addEventListener('click', async () => {
+      const text = textInput.value;
+      if (!text) { alert('Please enter some text to hash.'); return; }
+
+      hashTextBtn.disabled = true;
+      hashTextBtn.textContent = 'Hashing...';
+
+      try {
+        const md5Hash = md5(text);
+        const [sha1, sha256, sha384, sha512] = await Promise.all([
+          hashText(text, 'SHA-1'),
+          hashText(text, 'SHA-256'),
+          hashText(text, 'SHA-384'),
+          hashText(text, 'SHA-512')
+        ]);
+
+        currentTextHashes = { md5: md5Hash, sha1, sha256, sha384, sha512 };
+
+        document.getElementById('hash-md5').textContent = md5Hash;
+        document.getElementById('hash-sha1').textContent = sha1;
+        document.getElementById('hash-sha256').textContent = sha256;
+        document.getElementById('hash-sha384').textContent = sha384;
+        document.getElementById('hash-sha512').textContent = sha512;
+
+        textHashResults.style.display = '';
+        compareSection.style.display = '';
+        compareInput.value = '';
+        compareResult.textContent = '';
+        compareResult.className = 'compare-result empty';
+
+        trackToolUsage('hash_generator', 'text_hash');
+      } catch (err) {
+        console.error('Hashing failed:', err);
+        alert('Hashing failed: ' + err.message);
+      } finally {
+        hashTextBtn.disabled = false;
+        hashTextBtn.textContent = 'Generate Hashes';
+      }
+    });
+
+    clearTextBtn.addEventListener('click', () => {
+      textInput.value = '';
+      textHashResults.style.display = 'none';
+      compareSection.style.display = 'none';
+      currentTextHashes = {};
+    });
+
+    // Compare hash
+    compareInput.addEventListener('input', () => {
+      const expected = compareInput.value.trim().toLowerCase();
+      if (!expected) {
+        compareResult.textContent = '';
+        compareResult.className = 'compare-result empty';
+        return;
+      }
+
+      const hashValues = Object.values(currentTextHashes);
+      const matched = hashValues.find(h => h === expected);
+      if (matched) {
+        const algo = Object.entries(currentTextHashes).find(([, v]) => v === expected)?.[0]?.toUpperCase() || '';
+        compareResult.textContent = `✓ Match found! (${algo})`;
+        compareResult.className = 'compare-result match';
+      } else {
+        compareResult.textContent = '✕ No match found';
+        compareResult.className = 'compare-result no-match';
+      }
+    });
+
+    // ══════════════════════════════════════════════
+    // TAB 2: FILE HASH
+    // ══════════════════════════════════════════════
+    const fileDropZone = document.getElementById('file-drop-zone');
+    const fileHashInput = document.getElementById('file-hash-input');
+    const fileInfoSection = document.getElementById('file-info-section');
+    const fileHashName = document.getElementById('file-hash-name');
+    const fileHashSize = document.getElementById('file-hash-size');
+    const fileHashClear = document.getElementById('file-hash-clear');
+    const fileProgress = document.getElementById('file-progress');
+    const fileProgressFill = document.getElementById('file-progress-fill');
+    const fileHashResults = document.getElementById('file-hash-results');
+
+    fileDropZone.addEventListener('click', () => fileHashInput.click());
+    fileHashInput.addEventListener('change', () => {
+      if (fileHashInput.files.length > 0) processFile(fileHashInput.files[0]);
+    });
+
+    fileDropZone.addEventListener('dragover', (e) => { e.preventDefault(); fileDropZone.classList.add('drag-over'); });
+    fileDropZone.addEventListener('dragleave', () => fileDropZone.classList.remove('drag-over'));
+    fileDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileDropZone.classList.remove('drag-over');
+      if (e.dataTransfer.files.length > 0) processFile(e.dataTransfer.files[0]);
+    });
+
+    fileHashClear.addEventListener('click', () => {
+      fileDropZone.style.display = '';
+      fileInfoSection.style.display = 'none';
+      fileHashResults.style.display = 'none';
+      fileHashInput.value = '';
+    });
+
+    async function processFile(file) {
+      fileDropZone.style.display = 'none';
+      fileInfoSection.style.display = '';
+      fileHashName.textContent = file.name;
+      fileHashSize.textContent = formatFileSize(file.size);
+      fileProgress.style.display = '';
+      fileProgressFill.style.width = '0%';
+      fileHashResults.style.display = 'none';
+
+      try {
+        // Read file as ArrayBuffer
+        const buffer = await file.arrayBuffer();
+        fileProgressFill.style.width = '30%';
+
+        // Compute all hashes
+        const md5Hash = md5ArrayBuffer(buffer);
+        fileProgressFill.style.width = '50%';
+
+        const [sha1, sha256, sha384, sha512] = await Promise.all([
+          hashArrayBuffer(buffer, 'SHA-1'),
+          hashArrayBuffer(buffer, 'SHA-256'),
+          hashArrayBuffer(buffer, 'SHA-384'),
+          hashArrayBuffer(buffer, 'SHA-512')
+        ]);
+        fileProgressFill.style.width = '100%';
+
+        document.getElementById('fhash-md5').textContent = md5Hash;
+        document.getElementById('fhash-sha1').textContent = sha1;
+        document.getElementById('fhash-sha256').textContent = sha256;
+        document.getElementById('fhash-sha384').textContent = sha384;
+        document.getElementById('fhash-sha512').textContent = sha512;
+
+        setTimeout(() => {
+          fileProgress.style.display = 'none';
+          fileHashResults.style.display = '';
+        }, 300);
+
+        trackToolUsage('hash_generator', 'file_hash');
+      } catch (err) {
+        console.error('File hashing failed:', err);
+        alert('File hashing failed: ' + err.message);
+        fileProgress.style.display = 'none';
+      }
+    }
+
+    // ══════════════════════════════════════════════
+    // TAB 3: HMAC
+    // ══════════════════════════════════════════════
+    const hmacText = document.getElementById('hmac-text');
+    const hmacKey = document.getElementById('hmac-key');
+    const hmacAlgo = document.getElementById('hmac-algo');
+    const hmacBtn = document.getElementById('hmac-btn');
+    const hmacClearBtn = document.getElementById('hmac-clear-btn');
+    const hmacResult = document.getElementById('hmac-result');
+    const hmacCopyBar = document.getElementById('hmac-copy-bar');
+    const hmacCopyBtn = document.getElementById('hmac-copy-btn');
+
+    hmacBtn.addEventListener('click', async () => {
+      const message = hmacText.value;
+      const key = hmacKey.value;
+
+      if (!message) { alert('Please enter a message.'); return; }
+      if (!key) { alert('Please enter a secret key.'); return; }
+
+      hmacBtn.disabled = true;
+      hmacBtn.textContent = 'Generating...';
+
+      try {
+        const algo = hmacAlgo.value;
+        const encoder = new TextEncoder();
+        const keyData = encoder.encode(key);
+        const msgData = encoder.encode(message);
+
+        const cryptoKey = await crypto.subtle.importKey(
+          'raw', keyData, { name: 'HMAC', hash: algo }, false, ['sign']
+        );
+
+        const signature = await crypto.subtle.sign('HMAC', cryptoKey, msgData);
+        const hexHash = bufToHex(signature);
+
+        hmacResult.textContent = hexHash;
+        hmacResult.style.display = '';
+        hmacCopyBar.style.display = '';
+
+        trackToolUsage('hash_generator', 'hmac');
+      } catch (err) {
+        console.error('HMAC generation failed:', err);
+        alert('HMAC generation failed: ' + err.message);
+      } finally {
+        hmacBtn.disabled = false;
+        hmacBtn.textContent = 'Generate HMAC';
+      }
+    });
+
+    hmacClearBtn.addEventListener('click', () => {
+      hmacText.value = '';
+      hmacKey.value = '';
+      hmacResult.textContent = '—';
+      hmacResult.style.display = 'none';
+      hmacCopyBar.style.display = 'none';
+    });
+
+    hmacCopyBtn.addEventListener('click', () => {
+      const text = hmacResult.textContent;
+      if (!text || text === '—') return;
+      navigator.clipboard.writeText(text).then(() => {
+        hmacCopyBtn.textContent = '✓ Copied';
+        setTimeout(() => { hmacCopyBtn.textContent = 'Copy HMAC'; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

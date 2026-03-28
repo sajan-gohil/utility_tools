@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorem Ipsum Generator — Paragraphs, Sentences & Words | TextTools</title>
+  <meta name="description" content="Free online Lorem Ipsum generator. Generate placeholder text by paragraphs, sentences, or words. Standard, Cicero Latin, custom, and HTML modes.">
+  <meta name="keywords" content="lorem ipsum generator, placeholder text, dummy text, filler text, lorem ipsum paragraphs, lorem ipsum sentences, html lorem ipsum">
+  <meta name="author" content="TextTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://text.example.com/lorem-ipsum/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lorem Ipsum Generator — Placeholder Text Tool">
+  <meta property="og:description" content="Generate Lorem Ipsum placeholder text by paragraphs, sentences, or words. Free online tool with multiple modes.">
+  <meta property="og:url" content="https://text.example.com/lorem-ipsum/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorem Ipsum Generator">
+  <meta name="twitter:description" content="Generate placeholder text instantly. Free, browser-based, no sign-up.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Lorem Ipsum Generator",
+    "description": "Generate Lorem Ipsum placeholder text by paragraphs, sentences, or words with multiple modes.",
+    "url": "https://text.example.com/lorem-ipsum/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "TextTools" }
+  }
+  </script>
+
+  <style>
+    /* ── Tabs ── */
+    .lorem-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--color-border);
+      margin-bottom: var(--space-lg);
+    }
+    .lorem-tab {
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .lorem-tab:hover { color: var(--color-text); }
+    .lorem-tab.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+    .lorem-panel { display: none; }
+    .lorem-panel.active { display: block; }
+
+    /* ── Controls ── */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+    }
+    .control-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .control-group select,
+    .control-group input[type="number"] {
+      padding: 8px 12px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      font-size: 0.95rem;
+      outline: none;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      min-width: 120px;
+    }
+    .control-group select:focus,
+    .control-group input[type="number"]:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .options-row label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+    .options-row label input { cursor: pointer; }
+
+    .gen-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ── Output ── */
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .output-header .label { font-weight: 600; }
+    .output-header .actions { display: flex; gap: var(--space-xs); }
+    .output-stats {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    .output-stats strong { color: var(--color-text); }
+
+    .output-text {
+      width: 100%;
+      min-height: 250px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.8;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      background: var(--color-bg);
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+    }
+    .output-text:focus {
+      border-color: var(--color-accent);
+    }
+
+    /* ── Custom textarea ── */
+    .custom-words-input {
+      width: 100%;
+      min-height: 80px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      background: var(--color-bg);
+      color: var(--color-text);
+      resize: vertical;
+      outline: none;
+      margin-bottom: var(--space-md);
+    }
+    .custom-words-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    /* ── HTML preview ── */
+    .html-preview {
+      padding: var(--space-md);
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      background: var(--color-bg);
+      min-height: 200px;
+      line-height: 1.8;
+    }
+    .html-preview p { margin-bottom: var(--space-md); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--color-primary); color: var(--color-text-inverse);
+      padding: 10px 20px; border-radius: var(--border-radius);
+      font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(12px); transition: all 0.3s ease;
+      pointer-events: none; z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .controls-row { flex-direction: column; align-items: stretch; }
+      .gen-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="TextTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/text-case/">Case</a>
+        <a href="/lorem-ipsum/">Lorem</a>
+        <a href="/markdown-html/">MD→HTML</a>
+        <a href="/text-repeater/">Repeater</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Lorem Ipsum Generator</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Lorem Ipsum Generator</h1>
+      <p class="hero-desc">Generate placeholder text by paragraphs, sentences, or words. Multiple modes including Standard, Cicero Latin, Custom, and HTML.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="privacy-banner">🔒 Everything runs in your browser. No data is sent or stored.</div>
+
+      <!-- Tabs -->
+      <div class="lorem-tabs">
+        <button class="lorem-tab active" data-tab="standard">Standard</button>
+        <button class="lorem-tab" data-tab="cicero">Cicero Latin</button>
+        <button class="lorem-tab" data-tab="custom">Custom Words</button>
+        <button class="lorem-tab" data-tab="html">HTML Lorem</button>
+      </div>
+
+      <!-- Standard Tab -->
+      <div class="lorem-panel active" id="panel-standard">
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="std-type">Generate</label>
+            <select id="std-type">
+              <option value="paragraphs">Paragraphs</option>
+              <option value="sentences">Sentences</option>
+              <option value="words">Words</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="std-count">Count</label>
+            <input type="number" id="std-count" min="1" max="100" value="5">
+          </div>
+        </div>
+        <div class="options-row">
+          <label><input type="checkbox" id="std-start-lorem" checked> Start with "Lorem ipsum dolor sit amet..."</label>
+        </div>
+        <div class="gen-row">
+          <button class="btn btn-primary" id="btn-gen-std">Generate</button>
+          <button class="btn btn-outline" id="btn-regen-std">🔄 Regenerate</button>
+        </div>
+      </div>
+
+      <!-- Cicero Tab -->
+      <div class="lorem-panel" id="panel-cicero">
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="cic-type">Generate</label>
+            <select id="cic-type">
+              <option value="paragraphs">Paragraphs</option>
+              <option value="sentences">Sentences</option>
+              <option value="words">Words</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="cic-count">Count</label>
+            <input type="number" id="cic-count" min="1" max="100" value="3">
+          </div>
+        </div>
+        <p class="text-sm text-muted mb-md">Uses the original Cicero passage from "de Finibus Bonorum et Malorum" (45 BC).</p>
+        <div class="gen-row">
+          <button class="btn btn-primary" id="btn-gen-cic">Generate</button>
+        </div>
+      </div>
+
+      <!-- Custom Tab -->
+      <div class="lorem-panel" id="panel-custom">
+        <div class="form-group">
+          <label>Custom word list (one word per line or comma-separated):</label>
+          <textarea class="custom-words-input" id="custom-words" placeholder="apple, banana, cherry, date, elderberry, fig, grape, honeydew, kiwi, lemon, mango, nectarine, orange, papaya, quince"></textarea>
+        </div>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="cust-type">Generate</label>
+            <select id="cust-type">
+              <option value="paragraphs">Paragraphs</option>
+              <option value="sentences">Sentences</option>
+              <option value="words">Words</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="cust-count">Count</label>
+            <input type="number" id="cust-count" min="1" max="100" value="3">
+          </div>
+        </div>
+        <div class="gen-row">
+          <button class="btn btn-primary" id="btn-gen-cust">Generate</button>
+        </div>
+      </div>
+
+      <!-- HTML Tab -->
+      <div class="lorem-panel" id="panel-html">
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="html-paras">Paragraphs</label>
+            <input type="number" id="html-paras" min="1" max="50" value="4">
+          </div>
+          <div class="control-group">
+            <label for="html-tag">Wrap tag</label>
+            <select id="html-tag">
+              <option value="p">&lt;p&gt;</option>
+              <option value="div">&lt;div&gt;</option>
+              <option value="li">&lt;li&gt;</option>
+            </select>
+          </div>
+        </div>
+        <div class="options-row">
+          <label><input type="checkbox" id="html-start-lorem" checked> Start with "Lorem ipsum..."</label>
+          <label><input type="checkbox" id="html-add-headings"> Add &lt;h2&gt; headings</label>
+        </div>
+        <div class="gen-row">
+          <button class="btn btn-primary" id="btn-gen-html">Generate HTML</button>
+        </div>
+        <div style="margin-bottom:var(--space-md);">
+          <strong class="text-sm">Preview:</strong>
+          <div class="html-preview" id="html-preview"></div>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="output-header">
+        <span class="label">Output</span>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" id="btn-copy">📋 Copy</button>
+          <button class="btn btn-outline btn-sm" id="btn-download">⬇ Download</button>
+        </div>
+      </div>
+      <div class="output-stats">
+        <strong id="out-words">0</strong> words · <strong id="out-chars">0</strong> characters · <strong id="out-paras">0</strong> paragraphs
+      </div>
+      <textarea class="output-text" id="output" readonly placeholder="Generated text will appear here..."></textarea>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>What is Lorem Ipsum?</h2>
+        <p>Lorem Ipsum is placeholder text used since the 1500s in the printing and typesetting industry. It originates from a passage by Cicero written in 45 BC, from "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil).</p>
+        <p>Designers and developers use Lorem Ipsum to fill layouts with representative text before actual content is ready. It helps focus on visual design without being distracted by readable content.</p>
+
+        <h3>Why Use a Lorem Ipsum Generator?</h3>
+        <ul>
+          <li><strong>Web Design:</strong> Fill page layouts, cards, and sections with realistic-looking text.</li>
+          <li><strong>App Development:</strong> Test text rendering, wrapping, and overflow behavior.</li>
+          <li><strong>Print Design:</strong> Mock up brochures, posters, and magazines before final copy.</li>
+          <li><strong>Presentations:</strong> Add placeholder content to slide templates.</li>
+        </ul>
+
+        <h3>Modes Explained</h3>
+        <table class="data-table">
+          <thead><tr><th>Mode</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Standard</td><td>Classic Lorem Ipsum text from the standard word pool.</td></tr>
+            <tr><td>Cicero Latin</td><td>Uses the original Latin passage from Cicero's "de Finibus Bonorum et Malorum".</td></tr>
+            <tr><td>Custom Words</td><td>Generate placeholder text using your own word list.</td></tr>
+            <tr><td>HTML Lorem</td><td>Generates Lorem Ipsum wrapped in HTML tags (&lt;p&gt;, &lt;div&gt;, &lt;li&gt;) with optional headings.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Choose a mode (Standard, Cicero, Custom, or HTML).</li>
+          <li>Select the type (paragraphs, sentences, or words) and count.</li>
+          <li>Click "Generate" to create your placeholder text.</li>
+          <li>Copy the result or download it as a text file.</li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">Where does Lorem Ipsum come from?</button>
+          <div class="faq-answer"><p>Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. Richard McClintock, a Latin professor, discovered the source in 1982.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is Lorem Ipsum real Latin?</button>
+          <div class="faq-answer"><p>It's based on real Latin text, but the standard Lorem Ipsum passage has been altered — words were added, removed, and scrambled to make it nonsensical. The Cicero mode in this tool uses the original Latin passage.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I use custom words instead of Latin?</button>
+          <div class="faq-answer"><p>Yes! Switch to the "Custom Words" tab and enter your own word list. The generator will randomly arrange your words into paragraphs and sentences with proper capitalization.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How is the HTML mode useful?</button>
+          <div class="faq-answer"><p>HTML mode wraps generated text in HTML tags like &lt;p&gt;, &lt;div&gt;, or &lt;li&gt;. This is ideal for web developers who need to paste Lorem Ipsum directly into HTML templates.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is there a limit to how much text I can generate?</button>
+          <div class="faq-answer"><p>You can generate up to 100 paragraphs, sentences, or words per click. Since everything runs in your browser, there's no server limit.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/text-case/">Text Case Converter</a></li>
+          <li><a href="/markdown-html/">Markdown to HTML</a></li>
+          <li><a href="/text-repeater/">Text Repeater</a></li>
+          <li><a href="https://tools.example.com/wordcount/">Word Counter</a></li>
+          <li><a href="https://dev.example.com/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://seo-example.com/">SEO Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online text tools for writers, developers, and content creators. No sign-up, no data collection.</p><p class="footer-privacy">🔒 Your data never leaves your device.</p></div>
+      <div class="footer-col"><h4>Text Tools</h4><ul><li><a href="/text-case/">Case Converter</a></li><li><a href="/lorem-ipsum/">Lorem Ipsum</a></li><li><a href="/markdown-html/">MD → HTML</a></li><li><a href="/text-repeater/">Text Repeater</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://dev.example.com/">Dev Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://img.example.com/">Image Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> TextTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Where does Lorem Ipsum come from?", "acceptedAnswer": {"@type": "Answer", "text": "Lorem Ipsum comes from 'de Finibus Bonorum et Malorum' by Cicero, written in 45 BC."}},
+      {"@type": "Question", "name": "Is Lorem Ipsum real Latin?", "acceptedAnswer": {"@type": "Answer", "text": "It's based on real Latin but has been altered to be nonsensical. The Cicero mode uses the original passage."}},
+      {"@type": "Question", "name": "Can I use custom words instead of Latin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, switch to the Custom Words tab and enter your own word list."}},
+      {"@type": "Question", "name": "How is the HTML mode useful?", "acceptedAnswer": {"@type": "Answer", "text": "HTML mode wraps text in HTML tags, ideal for web developers who need Lorem Ipsum in templates."}},
+      {"@type": "Question", "name": "Is there a limit to how much text I can generate?", "acceptedAnswer": {"@type": "Answer", "text": "You can generate up to 100 units per click. Everything runs in your browser."}}
+    ]
+  }
+  </script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Tool JS -->
+  <script>
+  (function() {
+    'use strict';
+
+    // ── Lorem Ipsum word pools ──
+    const STANDARD_WORDS = [
+      'lorem','ipsum','dolor','sit','amet','consectetur','adipiscing','elit','sed','do',
+      'eiusmod','tempor','incididunt','ut','labore','et','dolore','magna','aliqua','enim',
+      'ad','minim','veniam','quis','nostrud','exercitation','ullamco','laboris','nisi',
+      'aliquip','ex','ea','commodo','consequat','duis','aute','irure','in','reprehenderit',
+      'voluptate','velit','esse','cillum','fugiat','nulla','pariatur','excepteur','sint',
+      'occaecat','cupidatat','non','proident','sunt','culpa','qui','officia','deserunt',
+      'mollit','anim','id','est','laborum','ac','accumsan','aliquet','ante','arcu','at',
+      'auctor','augue','bibendum','blandit','condimentum','congue','cras','curabitur',
+      'cursus','dapibus','diam','dictum','dignissim','donec','dui','efficitur','egestas',
+      'elementum','euismod','facilisi','facilisis','fames','faucibus','felis','fermentum',
+      'feugiat','finibus','gravida','habitant','habitasse','hac','hendrerit','iaculis',
+      'imperdiet','integer','interdum','justo','lacinia','lacus','laoreet','lectus','leo',
+      'libero','ligula','lobortis','luctus','maecenas','massa','mattis','mauris','maximus',
+      'metus','mi','morbi','nam','nec','neque','nibh','nullam','nunc','odio','orci',
+      'ornare','pellentesque','pharetra','placerat','platea','porta','porttitor','posuere',
+      'praesent','pretium','primis','proin','pulvinar','purus','quam','quisque','rhoncus',
+      'risus','rutrum','sagittis','sapien','scelerisque','semper','senectus','sociosqu',
+      'sodales','sollicitudin','suscipit','suspendisse','tellus','tincidunt','tortor',
+      'tristique','turpis','ultrices','ultricies','urna','varius','vehicula','vel',
+      'vestibulum','vitae','vivamus','viverra','volutpat','vulputate'
+    ];
+
+    const LOREM_START = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+
+    const CICERO_PARAGRAPHS = [
+      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+      'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
+      'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.',
+      'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?',
+      'Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?',
+      'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.',
+      'Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.',
+      'Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.',
+      'Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.',
+      'Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.'
+    ];
+
+    const HEADING_WORDS = ['Introduction','Overview','Summary','Details','Background','Analysis','Discussion','Conclusion','Features','Benefits'];
+
+    // ── Elements ──
+    const outputEl = document.getElementById('output');
+    const outWords = document.getElementById('out-words');
+    const outChars = document.getElementById('out-chars');
+    const outParas = document.getElementById('out-paras');
+    const htmlPreview = document.getElementById('html-preview');
+    const toast = document.getElementById('toast');
+
+    // ── Utility ──
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function capitalize(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+    function generateSentence(wordPool) {
+      const len = rand(8, 18);
+      const words = [];
+      for (let i = 0; i < len; i++) words.push(pick(wordPool));
+      words[0] = capitalize(words[0]);
+      return words.join(' ') + '.';
+    }
+
+    function generateParagraph(wordPool) {
+      const sentenceCount = rand(4, 8);
+      const sentences = [];
+      for (let i = 0; i < sentenceCount; i++) sentences.push(generateSentence(wordPool));
+      return sentences.join(' ');
+    }
+
+    function generateWords(wordPool, count) {
+      const words = [];
+      for (let i = 0; i < count; i++) words.push(pick(wordPool));
+      return words.join(' ');
+    }
+
+    function generateText(wordPool, type, count, startWithLorem) {
+      let result = '';
+      if (type === 'paragraphs') {
+        const paras = [];
+        for (let i = 0; i < count; i++) {
+          if (i === 0 && startWithLorem) {
+            paras.push(LOREM_START + ' ' + generateParagraph(wordPool));
+          } else {
+            paras.push(generateParagraph(wordPool));
+          }
+        }
+        result = paras.join('\n\n');
+      } else if (type === 'sentences') {
+        const sentences = [];
+        for (let i = 0; i < count; i++) {
+          if (i === 0 && startWithLorem) {
+            sentences.push(LOREM_START);
+          } else {
+            sentences.push(generateSentence(wordPool));
+          }
+        }
+        result = sentences.join(' ');
+      } else {
+        if (startWithLorem) {
+          const loremWords = LOREM_START.replace('.', '').split(' ');
+          const needed = Math.max(0, count - loremWords.length);
+          result = loremWords.slice(0, count).join(' ');
+          if (needed > 0) result += ' ' + generateWords(wordPool, needed);
+        } else {
+          result = generateWords(wordPool, count);
+        }
+      }
+      return result;
+    }
+
+    function updateStats(text) {
+      outChars.textContent = text.length;
+      outWords.textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+      outParas.textContent = text.trim() ? text.trim().split(/\n\n+/).length : 0;
+    }
+
+    function setOutput(text) {
+      outputEl.value = text;
+      updateStats(text);
+    }
+
+    // ── Tab switching ──
+    document.querySelectorAll('.lorem-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.lorem-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.lorem-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Standard generate ──
+    function genStandard() {
+      const type = document.getElementById('std-type').value;
+      const count = Math.min(100, Math.max(1, parseInt(document.getElementById('std-count').value) || 5));
+      const startLorem = document.getElementById('std-start-lorem').checked;
+      setOutput(generateText(STANDARD_WORDS, type, count, startLorem));
+    }
+    document.getElementById('btn-gen-std').addEventListener('click', genStandard);
+    document.getElementById('btn-regen-std').addEventListener('click', genStandard);
+
+    // ── Cicero generate ──
+    document.getElementById('btn-gen-cic').addEventListener('click', () => {
+      const type = document.getElementById('cic-type').value;
+      const count = Math.min(100, Math.max(1, parseInt(document.getElementById('cic-count').value) || 3));
+
+      if (type === 'paragraphs') {
+        const paras = [];
+        for (let i = 0; i < count; i++) paras.push(CICERO_PARAGRAPHS[i % CICERO_PARAGRAPHS.length]);
+        setOutput(paras.join('\n\n'));
+      } else if (type === 'sentences') {
+        const allSentences = CICERO_PARAGRAPHS.join(' ').split(/(?<=[.?!])\s+/);
+        const sentences = [];
+        for (let i = 0; i < count; i++) sentences.push(allSentences[i % allSentences.length]);
+        setOutput(sentences.join(' '));
+      } else {
+        const allWords = CICERO_PARAGRAPHS.join(' ').replace(/[.,?!]/g, '').split(/\s+/);
+        setOutput(allWords.slice(0, Math.min(count, allWords.length)).join(' '));
+      }
+    });
+
+    // ── Custom generate ──
+    document.getElementById('btn-gen-cust').addEventListener('click', () => {
+      const raw = document.getElementById('custom-words').value.trim();
+      if (!raw) { showToast('Enter some custom words first'); return; }
+      const words = raw.split(/[\n,]+/).map(w => w.trim().toLowerCase()).filter(w => w);
+      if (words.length < 3) { showToast('Enter at least 3 words'); return; }
+      const type = document.getElementById('cust-type').value;
+      const count = Math.min(100, Math.max(1, parseInt(document.getElementById('cust-count').value) || 3));
+      setOutput(generateText(words, type, count, false));
+    });
+
+    // ── HTML generate ──
+    document.getElementById('btn-gen-html').addEventListener('click', () => {
+      const paraCount = Math.min(50, Math.max(1, parseInt(document.getElementById('html-paras').value) || 4));
+      const tag = document.getElementById('html-tag').value;
+      const startLorem = document.getElementById('html-start-lorem').checked;
+      const addHeadings = document.getElementById('html-add-headings').checked;
+
+      const lines = [];
+      let previewHtml = '';
+      if (tag === 'li') lines.push('<ul>');
+
+      for (let i = 0; i < paraCount; i++) {
+        if (addHeadings && i % 3 === 0) {
+          const heading = pick(HEADING_WORDS) + ' ' + pick(HEADING_WORDS);
+          lines.push(`<h2>${heading}</h2>`);
+          previewHtml += `<h2 style="font-size:1.2rem;margin:1rem 0 0.5rem;font-family:var(--font-heading)">${heading}</h2>`;
+        }
+        let para;
+        if (i === 0 && startLorem) {
+          para = LOREM_START + ' ' + generateParagraph(STANDARD_WORDS);
+        } else {
+          para = generateParagraph(STANDARD_WORDS);
+        }
+        lines.push(`<${tag}>${para}</${tag}>`);
+        previewHtml += `<p>${para}</p>`;
+      }
+      if (tag === 'li') lines.push('</ul>');
+
+      const html = lines.join('\n');
+      setOutput(html);
+      htmlPreview.innerHTML = previewHtml;
+    });
+
+    // ── Copy / Download ──
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to copy'); return; }
+      navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => showToast('Copy failed'));
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to download'); return; }
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'lorem-ipsum.txt'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // ── Init ──
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+
+    // Auto-generate on load
+    genStandard();
+  })();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "self_domain": "seo.example.com",
+  "site_name": "SEO Tools",
+  "site_id": "seo-site",
+
+  "backlinks": {
+    "primary_links": [
+      { "name": "Meta Tag Generator", "url": "/meta-tag/" },
+      { "name": "OG Preview", "url": "/og-preview/" },
+      { "name": "JSON Formatter", "url": "https://dev.example.com/json-formatter/" }
+    ],
+    "related_tools": [
+      { "name": "Meta Tag Generator", "url": "/meta-tag/", "path": "/meta-tag/" },
+      { "name": "robots.txt Generator", "url": "/robots-txt/", "path": "/robots-txt/" },
+      { "name": "Sitemap Generator", "url": "/sitemap-gen/", "path": "/sitemap-gen/" },
+      { "name": "OG Preview", "url": "/og-preview/", "path": "/og-preview/" },
+      { "name": "IP Lookup", "url": "/ip-lookup/", "path": "/ip-lookup/" }
+    ]
+  },
+
+  "affiliate": { "amazon_tag": "placeholder-20", "amazon_search_base": "https://www.amazon.in/s?tag=placeholder-20&k=" },
+  "ads": {
+    "adsense_client": "ca-pub-PLACEHOLDER",
+    "slots": {
+      "top_banner": { "slot_id": "PLACEHOLDER_TOP", "format": "auto" },
+      "after_tool": { "slot_id": "PLACEHOLDER_AFTER", "format": "auto" },
+      "sidebar": { "slot_id": "PLACEHOLDER_SIDEBAR", "width": 300, "height": 250 },
+      "before_footer": { "slot_id": "PLACEHOLDER_FOOTER", "format": "auto" }
+    }
+  },
+  "analytics": { "ga4_measurement_id": "G-PLACEHOLDER" },
+
+  "tools": [
+    { "name": "Meta Tag Generator", "path": "/meta-tag/", "description": "Generate SEO meta tags for your pages" },
+    { "name": "robots.txt Generator", "path": "/robots-txt/", "description": "Create robots.txt files" },
+    { "name": "Sitemap Generator", "path": "/sitemap-gen/", "description": "Generate XML sitemaps" },
+    { "name": "OG Preview", "path": "/og-preview/", "description": "Preview Open Graph tags for social sharing" },
+    { "name": "IP Lookup", "path": "/ip-lookup/", "description": "Look up IP address geolocation and details" }
+  ]
+}

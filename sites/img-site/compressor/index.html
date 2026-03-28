@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image Compressor &amp; Resizer — Reduce Image File Size Online | Image Tools</title>
+  <meta name="description" content="Free online image compressor and resizer. Compress PNG, JPG, WebP images without losing visible quality. Batch processing up to 20 files. 100% browser-based — files never leave your device.">
+  <meta name="keywords" content="image compressor, compress image, reduce image size, resize image, image optimizer, compress PNG, compress JPG, compress WebP, bulk image compressor, online image compressor free">
+  <meta name="author" content="ToolSite">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://img.example.com/compressor/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Image Compressor & Resizer — Reduce Image File Size Online">
+  <meta property="og:description" content="Free online image compressor. Reduce file size without losing quality — 100% private.">
+  <meta property="og:url" content="https://img.example.com/compressor/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Compressor & Resizer — Reduce Image File Size Online">
+  <meta name="twitter:description" content="Compress images online — free and private. No upload needed.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Compressor & Resizer",
+    "description": "Free online image compressor and resizer. Reduce file size without losing visible quality. All processing in your browser.",
+    "url": "https://img.example.com/compressor/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "author": { "@type": "Organization", "name": "ToolSite" }
+  }
+  </script>
+
+  <style>
+    .compressor-tool { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .settings-row { display: flex; gap: var(--space-lg); flex-wrap: wrap; margin: var(--space-lg) 0; align-items: flex-end; }
+    .settings-row .form-group { flex: 1; min-width: 180px; }
+    .quality-display { font-family: var(--font-heading); font-weight: 700; color: var(--color-accent); font-size: 1.1rem; }
+    .results-table-wrapper { overflow-x: auto; margin: var(--space-lg) 0; }
+    .results-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .results-table th, .results-table td { padding: var(--space-sm) var(--space-md); text-align: left; border-bottom: 1px solid var(--color-border); }
+    .results-table th { background: var(--color-bg-alt); font-weight: 600; color: var(--color-primary); white-space: nowrap; }
+    .results-table tr:hover td { background: var(--color-bg-alt); }
+    .results-table .thumb-cell { width: 48px; }
+    .results-table .thumb-cell img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--border-radius-sm); }
+    .results-table .filename { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stat-saved { color: var(--color-success); font-weight: 600; }
+    .stat-larger { color: var(--color-error); font-weight: 600; }
+    .dl-btn { background: none; border: none; color: var(--color-accent-hover); cursor: pointer; font-size: 0.9rem; font-weight: 600; text-decoration: underline; }
+    .dl-btn:hover { color: var(--color-accent); }
+    .aggregate-stats { display: flex; gap: var(--space-xl); flex-wrap: wrap; margin: var(--space-lg) 0; padding: var(--space-lg); background: var(--color-accent-light); border-radius: var(--border-radius-lg); }
+    .agg-stat { text-align: center; }
+    .agg-stat .agg-val { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .agg-stat .agg-label { font-size: 0.8rem; color: var(--color-text-muted); }
+    .action-bar { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; margin-top: var(--space-lg); }
+    @media (max-width: 480px) {
+      .settings-row { flex-direction: column; }
+      .aggregate-stats { flex-direction: column; align-items: center; }
+      .action-bar { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Image Tools Home">
+        <img src="/_shared/assets/logo.svg" alt="Image Tools" width="200" height="48">
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/compressor/" class="active">Compress</a></li>
+          <li><a href="/converter/">Convert</a></li>
+          <li><a href="/cropper/">Crop</a></li>
+          <li><a href="/bg-remover/">BG Remove</a></li>
+          <li><a href="https://deals.example.com" class="nav-cta">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Image Compressor</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Image Compressor &amp; Resizer</h1>
+      <p class="hero-desc">Compress and resize images without losing visible quality. Supports PNG, JPG, WebP — up to 20 files at once.</p>
+    </div>
+  </section>
+
+  <!-- AD SLOT: Top Banner -->
+  <div class="container ad-container ad-top" id="ad-top-banner"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <div class="compressor-tool">
+        <!-- Privacy Banner -->
+        <div class="privacy-banner">🔒 All processing happens in your browser. Your images are <strong>never uploaded</strong> to any server.</div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone-icon">📦</div>
+          <p><strong>Drop images here</strong> or <span style="color:var(--color-accent-hover);text-decoration:underline;cursor:pointer" id="browseBtn">browse files</span></p>
+          <p style="font-size:0.85rem;margin-top:var(--space-xs)">Supports JPG, PNG, WebP, BMP, GIF — up to 20 files</p>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        </div>
+
+        <!-- Settings -->
+        <div class="settings-row" id="settingsRow" style="display:none;">
+          <div class="form-group">
+            <label>Quality: <span class="quality-display" id="qualityVal">80%</span></label>
+            <input type="range" id="qualitySlider" min="10" max="100" value="80" step="5">
+          </div>
+          <div class="form-group">
+            <label>Max Width (px)</label>
+            <input type="number" class="form-control" id="maxWidth" placeholder="No limit" min="16" max="10000">
+          </div>
+          <div class="form-group">
+            <label>Max Height (px)</label>
+            <input type="number" class="form-control" id="maxHeight" placeholder="No limit" min="16" max="10000">
+          </div>
+          <div class="form-group">
+            <label>Output Format</label>
+            <select class="form-control" id="outputFormat">
+              <option value="original">Same as original</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="action-bar" id="actionBar" style="display:none;">
+          <button class="btn btn-primary btn-lg" id="compressBtn" disabled>
+            <span id="compressBtnText">Compress Images</span>
+          </button>
+          <button class="btn btn-outline" id="clearBtn">Clear All</button>
+          <button class="btn btn-secondary" id="downloadAllBtn" style="display:none;">⬇ Download All (ZIP)</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar" id="progressBar" style="display:none;">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Aggregate stats -->
+        <div class="aggregate-stats" id="aggregateStats" style="display:none;">
+          <div class="agg-stat"><div class="agg-val" id="statFiles">0</div><div class="agg-label">Files</div></div>
+          <div class="agg-stat"><div class="agg-val" id="statOriginal">0 KB</div><div class="agg-label">Original</div></div>
+          <div class="agg-stat"><div class="agg-val" id="statCompressed">0 KB</div><div class="agg-label">Compressed</div></div>
+          <div class="agg-stat"><div class="agg-val stat-saved" id="statSaved">0%</div><div class="agg-label">Saved</div></div>
+        </div>
+
+        <!-- Results table -->
+        <div class="results-table-wrapper" id="resultsWrapper" style="display:none;">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th class="thumb-cell"></th>
+                <th>Filename</th>
+                <th>Original</th>
+                <th>Compressed</th>
+                <th>Saved</th>
+                <th>Preview</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AD SLOT: After Tool -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>How Does Image Compression Work?</h2>
+        <p>Image compression reduces file size by removing unnecessary metadata and optimizing pixel data. Our tool uses the browser's built-in Canvas API to re-encode images at your chosen quality level, producing smaller files that look virtually identical to the originals.</p>
+
+        <h3>Lossy vs Lossless Compression</h3>
+        <p><strong>Lossy compression</strong> (JPEG, WebP) removes some data that the human eye can barely notice, achieving much smaller file sizes — typically 60–80% reduction at quality 80%. <strong>Lossless compression</strong> (PNG) preserves every pixel exactly but offers modest size reduction.</p>
+
+        <h3>When to Use Each Format</h3>
+        <ul>
+          <li><strong>JPEG</strong> — Best for photographs and realistic images. Smallest file sizes.</li>
+          <li><strong>PNG</strong> — Best for screenshots, graphics, and images requiring transparency.</li>
+          <li><strong>WebP</strong> — Modern format with excellent compression for both photos and graphics. Supported by all modern browsers.</li>
+        </ul>
+
+        <h3>Tips for Optimal Compression</h3>
+        <ul>
+          <li>For web use, quality 70–80% is usually indistinguishable from the original.</li>
+          <li>Set a max width of 1920px for web images — larger resolutions are rarely needed.</li>
+          <li>Convert PNG photos to JPEG or WebP for massive size savings.</li>
+          <li>Use WebP format for the best balance of quality and file size.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Are my images uploaded to a server?</button>
+          <div class="faq-answer"><p>No. All image processing happens entirely in your browser using the Canvas API. Your files never leave your device. There is no server involved.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What is the maximum file size or number of images?</button>
+          <div class="faq-answer"><p>You can process up to 20 images at once. There's no hard file size limit, but very large images (50MB+) may be slow to process in the browser. We recommend keeping individual files under 20MB for best performance.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Will compression reduce image quality noticeably?</button>
+          <div class="faq-answer"><p>At the default quality of 80%, the difference is virtually imperceptible to the human eye. For most web use cases, even 70% quality produces excellent results. You can preview each compressed image before downloading.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I resize images without compressing?</button>
+          <div class="faq-answer"><p>Yes! Set the quality to 100% and specify your desired max width/height. The images will be resized without additional lossy compression (though the re-encoding process may slightly change file size).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Which format should I choose for the smallest file size?</button>
+          <div class="faq-answer"><p>For photographs, WebP typically produces the smallest files, followed by JPEG. For graphics with flat colors, PNG can be competitive. As a rule of thumb: photos → WebP or JPEG, graphics → PNG or WebP.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/converter/">Image Format Converter</a></li>
+          <li><a href="/cropper/">Image Cropper</a></li>
+          <li><a href="/bg-remover/">Background Remover</a></li>
+          <li><a href="/color-palette/">Color Palette Extractor</a></li>
+          <li><a href="/image-base64/">Image to Base64</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+          <li><a href="https://dev.example.com/base64/">Base64 Encoder</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD SLOT: Before Footer -->
+  <div class="container ad-container" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online image tools. Process images in your browser — nothing uploaded.</p></div>
+      <div class="footer-col"><h4>Image Tools</h4><ul>
+        <li><a href="/compressor/">Compress</a></li><li><a href="/converter/">Convert</a></li>
+        <li><a href="/cropper/">Crop</a></li><li><a href="/bg-remover/">BG Remove</a></li>
+        <li><a href="/color-palette/">Colors</a></li><li><a href="/image-base64/">Base64</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network">
+        <li><a href="https://pdf.example.com/">PDF Tools</a></li>
+        <li><a href="https://tools.example.com/">General Tools</a></li>
+        <li><a href="https://dev.example.com/">Dev Tools</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> ToolSite. All rights reserved.</p></div>
+  </footer>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics, trackToolUsage } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+
+    // === DOM refs ===
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const browseBtn = document.getElementById('browseBtn');
+    const settingsRow = document.getElementById('settingsRow');
+    const actionBar = document.getElementById('actionBar');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityVal = document.getElementById('qualityVal');
+    const maxWidthInput = document.getElementById('maxWidth');
+    const maxHeightInput = document.getElementById('maxHeight');
+    const outputFormat = document.getElementById('outputFormat');
+    const compressBtn = document.getElementById('compressBtn');
+    const compressBtnText = document.getElementById('compressBtnText');
+    const clearBtn = document.getElementById('clearBtn');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const aggregateStats = document.getElementById('aggregateStats');
+    const resultsWrapper = document.getElementById('resultsWrapper');
+    const resultsBody = document.getElementById('resultsBody');
+
+    const MAX_FILES = 20;
+    let imageFiles = [];
+    let compressedResults = [];
+
+    // === Helpers ===
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function getMimeType(file) {
+      const fmt = outputFormat.value;
+      if (fmt !== 'original') return fmt;
+      if (file.type === 'image/png') return 'image/png';
+      if (file.type === 'image/webp') return 'image/webp';
+      return 'image/jpeg';
+    }
+
+    function getExtension(mime) {
+      if (mime === 'image/png') return '.png';
+      if (mime === 'image/webp') return '.webp';
+      return '.jpg';
+    }
+
+    // === Drop zone ===
+    browseBtn.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => { if (e.target === dropZone || e.target.closest('.drop-zone')) fileInput.click(); });
+
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => { handleFiles(fileInput.files); fileInput.value = ''; });
+
+    function handleFiles(files) {
+      const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+      const remaining = MAX_FILES - imageFiles.length;
+      if (remaining <= 0) { alert(`Maximum ${MAX_FILES} files allowed.`); return; }
+      imageFiles.push(...validFiles.slice(0, remaining));
+      if (validFiles.length > remaining) alert(`Only ${remaining} more file(s) accepted. ${validFiles.length - remaining} skipped.`);
+      updateUI();
+    }
+
+    function updateUI() {
+      const hasFiles = imageFiles.length > 0;
+      settingsRow.style.display = hasFiles ? '' : 'none';
+      actionBar.style.display = hasFiles ? '' : 'none';
+      compressBtn.disabled = false;
+      compressBtnText.textContent = `Compress ${imageFiles.length} Image${imageFiles.length !== 1 ? 's' : ''}`;
+      if (!hasFiles) {
+        aggregateStats.style.display = 'none';
+        resultsWrapper.style.display = 'none';
+        downloadAllBtn.style.display = 'none';
+        compressedResults = [];
+      }
+    }
+
+    qualitySlider.addEventListener('input', () => {
+      qualityVal.textContent = qualitySlider.value + '%';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      imageFiles = [];
+      compressedResults = [];
+      resultsBody.innerHTML = '';
+      updateUI();
+    });
+
+    // === Compress ===
+    compressBtn.addEventListener('click', async () => {
+      if (imageFiles.length === 0) return;
+      compressBtn.disabled = true;
+      compressBtnText.textContent = 'Compressing...';
+      progressBar.style.display = '';
+      progressFill.style.width = '0%';
+      resultsBody.innerHTML = '';
+      resultsWrapper.style.display = '';
+      compressedResults = [];
+      downloadAllBtn.style.display = 'none';
+      aggregateStats.style.display = 'none';
+
+      const quality = parseInt(qualitySlider.value) / 100;
+      const maxW = maxWidthInput.value ? parseInt(maxWidthInput.value) : null;
+      const maxH = maxHeightInput.value ? parseInt(maxHeightInput.value) : null;
+
+      let totalOriginal = 0, totalCompressed = 0;
+
+      for (let i = 0; i < imageFiles.length; i++) {
+        const file = imageFiles[i];
+        const mime = getMimeType(file);
+        try {
+          const result = await compressImage(file, quality, maxW, maxH, mime);
+          compressedResults.push(result);
+          totalOriginal += file.size;
+          totalCompressed += result.blob.size;
+          addResultRow(file, result, i);
+        } catch (err) {
+          console.error('Compress failed:', file.name, err);
+          addErrorRow(file, err.message, i);
+        }
+        progressFill.style.width = Math.round(((i + 1) / imageFiles.length) * 100) + '%';
+      }
+
+      // Show aggregate stats
+      aggregateStats.style.display = '';
+      document.getElementById('statFiles').textContent = compressedResults.length;
+      document.getElementById('statOriginal').textContent = formatFileSize(totalOriginal);
+      document.getElementById('statCompressed').textContent = formatFileSize(totalCompressed);
+      const savedPct = totalOriginal > 0 ? Math.round((1 - totalCompressed / totalOriginal) * 100) : 0;
+      const savedEl = document.getElementById('statSaved');
+      savedEl.textContent = savedPct + '%';
+      savedEl.className = savedPct >= 0 ? 'agg-val stat-saved' : 'agg-val stat-larger';
+
+      progressBar.style.display = 'none';
+      compressBtn.disabled = false;
+      compressBtnText.textContent = `Compress ${imageFiles.length} Image${imageFiles.length !== 1 ? 's' : ''}`;
+      if (compressedResults.length > 1) downloadAllBtn.style.display = '';
+
+      trackToolUsage('image_compressor', 'compress');
+    });
+
+    function compressImage(file, quality, maxW, maxH, mime) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth, h = img.naturalHeight;
+
+          // Resize if needed
+          if (maxW && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          if (maxH && h > maxH) { w = Math.round(w * (maxH / h)); h = maxH; }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          canvas.toBlob(blob => {
+            if (!blob) return reject(new Error('Canvas toBlob failed'));
+            const thumbCanvas = document.createElement('canvas');
+            const ts = 48;
+            const scale = Math.min(ts / w, ts / h, 1);
+            thumbCanvas.width = Math.round(w * scale);
+            thumbCanvas.height = Math.round(h * scale);
+            thumbCanvas.getContext('2d').drawImage(img, 0, 0, thumbCanvas.width, thumbCanvas.height);
+            const thumbUrl = thumbCanvas.toDataURL('image/jpeg', 0.6);
+
+            resolve({ blob, thumbUrl, width: w, height: h, mime });
+          }, mime, quality);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Failed to load image')); };
+        img.src = url;
+      });
+    }
+
+    function addResultRow(file, result, idx) {
+      const saved = file.size > 0 ? Math.round((1 - result.blob.size / file.size) * 100) : 0;
+      const savedClass = saved >= 0 ? 'stat-saved' : 'stat-larger';
+      const ext = getExtension(result.mime);
+      const baseName = file.name.replace(/\.[^.]+$/, '') + ext;
+      const previewUrl = URL.createObjectURL(result.blob);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="thumb-cell"><img src="${result.thumbUrl}" alt=""></td>
+        <td class="filename" title="${file.name}">${file.name}</td>
+        <td>${formatFileSize(file.size)}</td>
+        <td>${formatFileSize(result.blob.size)}</td>
+        <td class="${savedClass}">${saved >= 0 ? '-' : '+'}${Math.abs(saved)}%</td>
+        <td><a href="${previewUrl}" target="_blank" class="dl-btn">Preview</a></td>
+        <td><button class="dl-btn" data-idx="${idx}">⬇ Download</button></td>
+      `;
+      tr.querySelector('[data-idx]').addEventListener('click', () => downloadBlob(result.blob, baseName));
+      resultsBody.appendChild(tr);
+    }
+
+    function addErrorRow(file, errMsg, idx) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="thumb-cell"></td>
+        <td class="filename" title="${file.name}">${file.name}</td>
+        <td>${formatFileSize(file.size)}</td>
+        <td colspan="4" style="color:var(--color-error)">Error: ${errMsg}</td>
+      `;
+      resultsBody.appendChild(tr);
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // Download All as ZIP (using fflate)
+    downloadAllBtn.addEventListener('click', async () => {
+      downloadAllBtn.disabled = true;
+      downloadAllBtn.textContent = 'Zipping...';
+      try {
+        const fflateModule = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+        const files = {};
+        for (let i = 0; i < compressedResults.length; i++) {
+          const r = compressedResults[i];
+          const ext = getExtension(r.mime);
+          const baseName = imageFiles[i].name.replace(/\.[^.]+$/, '') + '-compressed' + ext;
+          const buffer = new Uint8Array(await r.blob.arrayBuffer());
+          files[baseName] = buffer;
+        }
+        const zipped = fflateModule.zipSync(files);
+        const zipBlob = new Blob([zipped], { type: 'application/zip' });
+        downloadBlob(zipBlob, 'compressed-images.zip');
+      } catch (err) {
+        console.error('ZIP failed:', err);
+        alert('Failed to create ZIP: ' + err.message);
+      }
+      downloadAllBtn.disabled = false;
+      downloadAllBtn.textContent = '⬇ Download All (ZIP)';
+    });
+
+    // Nav toggle
+    document.querySelector('.nav-toggle')?.addEventListener('click', function() {
+      const nav = document.getElementById('main-nav');
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      nav?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

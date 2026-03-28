@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Case Converter — UPPER, lower, Title, camelCase & More | TextTools</title>
+  <meta name="description" content="Free online text case converter. Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, ROT13 and more.">
+  <meta name="keywords" content="text case converter, uppercase converter, lowercase converter, title case, sentence case, camelCase, snake_case, kebab-case, text transform online">
+  <meta name="author" content="TextTools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://text.example.com/text-case/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Text Case Converter — UPPER, lower, Title, camelCase & More">
+  <meta property="og:description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case and 15+ other formats instantly.">
+  <meta property="og:url" content="https://text.example.com/text-case/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Case Converter">
+  <meta name="twitter:description" content="Convert text to 15+ case formats instantly. Free, browser-based, no sign-up.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/_shared/assets/icons/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="/_shared/styles/main.css">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Text Case Converter",
+    "description": "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, ROT13 and more.",
+    "url": "https://text.example.com/text-case/",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "TextTools" }
+  }
+  </script>
+
+  <style>
+    /* ── Tool-specific styles ── */
+    .case-input-area {
+      margin-bottom: var(--space-lg);
+    }
+    .case-input-area textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      outline: none;
+      resize: vertical;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: border-color var(--transition-fast);
+    }
+    .case-input-area textarea:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-light);
+    }
+
+    .input-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .input-toolbar .label { font-weight: 600; font-size: 0.95rem; }
+    .input-toolbar .actions { display: flex; gap: var(--space-xs); }
+    .input-toolbar .actions button {
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      transition: all var(--transition-fast);
+    }
+    .input-toolbar .actions button:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .input-stats {
+      display: flex;
+      gap: var(--space-md);
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-sm);
+    }
+    .input-stats strong { color: var(--color-text); }
+
+    /* ── Conversion buttons ── */
+    .conv-section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .conv-section-title:first-of-type { margin-top: 0; }
+
+    .conv-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .conv-btn {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius);
+      background: var(--color-bg);
+      color: var(--color-text);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+    .conv-btn:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .conv-btn.active {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      color: var(--color-primary);
+    }
+    .conv-btn .preview {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+    .conv-btn:hover .preview, .conv-btn.active .preview { color: inherit; }
+
+    /* ── Output area ── */
+    .output-area {
+      margin-top: var(--space-lg);
+    }
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .output-header .label { font-weight: 600; font-size: 0.95rem; }
+    .output-header .actions { display: flex; gap: var(--space-xs); }
+
+    .output-area textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      border: 2px solid var(--color-border);
+      border-radius: var(--border-radius-lg);
+      outline: none;
+      resize: vertical;
+      background: var(--color-bg-alt);
+      color: var(--color-text);
+    }
+
+    /* ── History ── */
+    .history-section {
+      margin-top: var(--space-lg);
+    }
+    .history-section h3 {
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+    }
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      margin-bottom: var(--space-xs);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .history-item:hover { background: var(--color-bg-alt); }
+    .history-item .case-type {
+      font-weight: 600;
+      color: var(--color-accent-hover);
+      min-width: 100px;
+    }
+    .history-item .preview-text {
+      flex: 1;
+      color: var(--color-text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin: 0 var(--space-md);
+    }
+    .history-item .time {
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      white-space: nowrap;
+    }
+    .no-history { color: var(--color-text-muted); font-size: 0.85rem; font-style: italic; }
+
+    /* ── Copied toast ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: 10px 20px;
+      border-radius: var(--border-radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .conv-buttons { gap: var(--space-xs); }
+      .conv-btn { padding: 6px 12px; font-size: 0.82rem; }
+      .history-item .preview-text { max-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo"><img src="/_shared/assets/logo.svg" alt="TextTools" width="200" height="48"></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="/">Home</a>
+        <a href="/text-case/">Case</a>
+        <a href="/lorem-ipsum/">Lorem</a>
+        <a href="/markdown-html/">MD→HTML</a>
+        <a href="/text-repeater/">Repeater</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Text Case Converter</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title">Text Case Converter</h1>
+      <p class="hero-desc">Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case and 15+ other formats instantly.</p>
+    </div>
+  </section>
+
+  <!-- AD TOP -->
+  <div class="container ad-container ad-top" id="ad-top"></div>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+    <div class="tool-area">
+
+      <!-- Privacy banner -->
+      <div class="privacy-banner">🔒 All processing happens in your browser. Your text never leaves your device.</div>
+
+      <!-- Input -->
+      <div class="case-input-area">
+        <div class="input-toolbar">
+          <span class="label">Input Text</span>
+          <div class="actions">
+            <button id="btn-paste" title="Paste from clipboard">📋 Paste</button>
+            <button id="btn-clear" title="Clear text">✕ Clear</button>
+          </div>
+        </div>
+        <textarea id="input-text" placeholder="Type or paste your text here..." autofocus></textarea>
+        <div class="input-stats">
+          <span><strong id="stat-chars">0</strong> Characters</span>
+          <span><strong id="stat-words">0</strong> Words</span>
+          <span><strong id="stat-sentences">0</strong> Sentences</span>
+          <span><strong id="stat-lines">0</strong> Lines</span>
+        </div>
+      </div>
+
+      <!-- Conversion Buttons: Standard Cases -->
+      <div class="conv-section-title">Standard Cases</div>
+      <div class="conv-buttons">
+        <button class="conv-btn" data-case="upper">UPPERCASE<span class="preview">HELLO WORLD</span></button>
+        <button class="conv-btn" data-case="lower">lowercase<span class="preview">hello world</span></button>
+        <button class="conv-btn" data-case="title">Title Case<span class="preview">Hello World</span></button>
+        <button class="conv-btn" data-case="sentence">Sentence case<span class="preview">Hello world</span></button>
+      </div>
+
+      <!-- Conversion Buttons: Developer Cases -->
+      <div class="conv-section-title">Developer Cases</div>
+      <div class="conv-buttons">
+        <button class="conv-btn" data-case="camel">camelCase<span class="preview">helloWorld</span></button>
+        <button class="conv-btn" data-case="pascal">PascalCase<span class="preview">HelloWorld</span></button>
+        <button class="conv-btn" data-case="snake">snake_case<span class="preview">hello_world</span></button>
+        <button class="conv-btn" data-case="kebab">kebab-case<span class="preview">hello-world</span></button>
+        <button class="conv-btn" data-case="constant">CONSTANT_CASE<span class="preview">HELLO_WORLD</span></button>
+        <button class="conv-btn" data-case="dot">dot.case<span class="preview">hello.world</span></button>
+        <button class="conv-btn" data-case="train">Train-Case<span class="preview">Hello-World</span></button>
+      </div>
+
+      <!-- Conversion Buttons: Fun / Other -->
+      <div class="conv-section-title">Fun &amp; Misc</div>
+      <div class="conv-buttons">
+        <button class="conv-btn" data-case="alternating">aLtErNaTiNg<span class="preview">hElLo WoRlD</span></button>
+        <button class="conv-btn" data-case="reverse">Reverse<span class="preview">dlroW olleH</span></button>
+        <button class="conv-btn" data-case="mirror">Mirror (ꓕꓶI)<span class="preview">plɹoʍ ollǝH</span></button>
+        <button class="conv-btn" data-case="rot13">ROT13<span class="preview">Uryyb Jbeyq</span></button>
+      </div>
+
+      <!-- Output -->
+      <div class="output-area">
+        <div class="output-header">
+          <span class="label">Output — <span id="active-case-label">none</span></span>
+          <div class="actions">
+            <button id="btn-copy" class="btn btn-primary btn-sm">📋 Copy</button>
+            <button id="btn-download" class="btn btn-outline btn-sm">⬇ Download</button>
+          </div>
+        </div>
+        <textarea id="output-text" readonly placeholder="Converted text will appear here..."></textarea>
+      </div>
+
+      <!-- History -->
+      <div class="history-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h3>Recent Conversions</h3>
+          <button id="btn-clear-history" style="background:none;border:none;font-size:0.8rem;color:var(--color-text-muted);cursor:pointer;text-decoration:underline;">Clear</button>
+        </div>
+        <ul class="history-list" id="history-list">
+          <li class="no-history">No conversions yet.</li>
+        </ul>
+      </div>
+
+      <!-- AD AFTER TOOL -->
+      <div class="ad-container ad-after-tool" id="ad-after-tool"></div>
+
+      <!-- SEO CONTENT -->
+      <section class="seo-content">
+        <h2>About Text Case Converter</h2>
+        <p>This free online text case converter lets you quickly transform text between 15+ formatting styles. Whether you're a developer naming variables, a writer cleaning up copy, or someone fixing accidental caps lock — this tool handles it instantly in your browser.</p>
+
+        <h3>Supported Case Formats</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Case</th><th>Example</th><th>Common Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>UPPERCASE</td><td>HELLO WORLD</td><td>Headings, constants, emphasis</td></tr>
+            <tr><td>lowercase</td><td>hello world</td><td>Normalization, CSS classes</td></tr>
+            <tr><td>Title Case</td><td>Hello World</td><td>Headlines, book titles</td></tr>
+            <tr><td>Sentence case</td><td>Hello world</td><td>Normal prose, paragraphs</td></tr>
+            <tr><td>camelCase</td><td>helloWorld</td><td>JavaScript variables, JSON keys</td></tr>
+            <tr><td>PascalCase</td><td>HelloWorld</td><td>Class names, React components</td></tr>
+            <tr><td>snake_case</td><td>hello_world</td><td>Python variables, SQL columns</td></tr>
+            <tr><td>kebab-case</td><td>hello-world</td><td>URLs, CSS classes, CLI flags</td></tr>
+            <tr><td>CONSTANT_CASE</td><td>HELLO_WORLD</td><td>Environment variables, constants</td></tr>
+            <tr><td>dot.case</td><td>hello.world</td><td>Config keys, Java packages</td></tr>
+            <tr><td>Train-Case</td><td>Hello-World</td><td>HTTP headers</td></tr>
+            <tr><td>aLtErNaTiNg</td><td>hElLo WoRlD</td><td>Mocking, memes</td></tr>
+            <tr><td>Reverse</td><td>dlroW olleH</td><td>Fun, puzzles</td></tr>
+            <tr><td>ROT13</td><td>Uryyb Jbeyq</td><td>Simple cipher, spoiler hiding</td></tr>
+          </tbody>
+        </table>
+
+        <h3>How to Use</h3>
+        <ol>
+          <li>Type or paste your text into the input box.</li>
+          <li>Click any conversion button to transform the text.</li>
+          <li>Copy the result or download it as a text file.</li>
+        </ol>
+
+        <h3>Tips</h3>
+        <ul>
+          <li>Developer cases (camelCase, snake_case, etc.) split your text into words, then rejoin with the appropriate separator and casing.</li>
+          <li>Mirror uses Unicode flip characters — not all characters have mirror equivalents.</li>
+          <li>ROT13 shifts each letter by 13 positions in the alphabet. Applying it twice returns the original text.</li>
+          <li>Your last 5 conversions are saved in your browser for quick reference.</li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section" id="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <button class="faq-question">What is Title Case?</button>
+          <div class="faq-answer"><p>Title Case capitalizes the first letter of every word. For example, "hello world" becomes "Hello World". It's commonly used for headlines and book titles.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is camelCase used for?</button>
+          <div class="faq-answer"><p>camelCase is a naming convention widely used in JavaScript, Java, and other programming languages for variable and function names. Words are joined without spaces, and each word (except the first) starts with a capital letter, like "helloWorld".</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my text stored anywhere?</button>
+          <div class="faq-answer"><p>No. All text processing happens entirely in your browser. Nothing is sent to any server. Your conversion history is stored only in your browser's sessionStorage and is cleared when you close the tab.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is ROT13?</button>
+          <div class="faq-answer"><p>ROT13 is a simple letter substitution cipher that replaces each letter with the letter 13 positions after it in the alphabet. It's commonly used to hide spoilers or puzzle answers online. Applying ROT13 twice returns the original text.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I convert large amounts of text?</button>
+          <div class="faq-answer"><p>Yes! Since everything runs in your browser, there's no upload limit. The tool works well with thousands of words. For very large texts, you might notice a tiny delay, but the conversion is near-instant for typical use.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="ad-container ad-sidebar" id="ad-sidebar"></div>
+      <div class="related-tools" id="related-tools">
+        <h3>Related Tools</h3>
+        <ul>
+          <li><a href="/lorem-ipsum/">Lorem Ipsum Generator</a></li>
+          <li><a href="/markdown-html/">Markdown to HTML</a></li>
+          <li><a href="/text-repeater/">Text Repeater</a></li>
+          <li><a href="https://tools.example.com/wordcount/">Word Counter</a></li>
+          <li><a href="https://dev.example.com/diff/">Diff Checker</a></li>
+        </ul>
+      </div>
+      <div class="also-like" id="also-like">
+        <h3>You Might Also Like</h3>
+        <ul>
+          <li><a href="https://dev.example.com/">Developer Tools</a></li>
+          <li><a href="https://tools.example.com/">General Tools</a></li>
+          <li><a href="https://seo-example.com/">SEO Tools</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AD BEFORE FOOTER -->
+  <div class="container ad-container ad-before-footer" id="ad-before-footer"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>About</h4><p>Free online text tools for writers, developers, and content creators. No sign-up, no data collection.</p><p class="footer-privacy">🔒 Your data never leaves your device.</p></div>
+      <div class="footer-col"><h4>Text Tools</h4><ul><li><a href="/text-case/">Case Converter</a></li><li><a href="/lorem-ipsum/">Lorem Ipsum</a></li><li><a href="/markdown-html/">MD → HTML</a></li><li><a href="/text-repeater/">Text Repeater</a></li></ul></div>
+      <div class="footer-col"><h4>Network</h4><ul id="footer-network"><li><a href="https://dev.example.com/">Dev Tools</a></li><li><a href="https://tools.example.com/">General Tools</a></li><li><a href="https://pdf.example.com/">PDF Tools</a></li><li><a href="https://img.example.com/">Image Tools</a></li></ul></div>
+    </div>
+    <div class="footer-bottom container"><p>&copy; <span id="footer-year"></span> TextTools. All rights reserved.</p></div>
+  </footer>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What is Title Case?", "acceptedAnswer": {"@type": "Answer", "text": "Title Case capitalizes the first letter of every word. For example, 'hello world' becomes 'Hello World'."}},
+      {"@type": "Question", "name": "What is camelCase used for?", "acceptedAnswer": {"@type": "Answer", "text": "camelCase is a naming convention used in JavaScript and other languages for variable names. Words are joined and each word except the first starts with a capital letter."}},
+      {"@type": "Question", "name": "Is my text stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. All processing happens in your browser. Nothing is sent to any server."}},
+      {"@type": "Question", "name": "What is ROT13?", "acceptedAnswer": {"@type": "Answer", "text": "ROT13 is a simple letter substitution cipher that shifts each letter 13 positions in the alphabet. Applying it twice returns the original text."}},
+      {"@type": "Question", "name": "Can I convert large amounts of text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since everything runs in your browser, there's no upload limit and the conversion is near-instant."}}
+    ]
+  }
+  </script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Tool JS -->
+  <script>
+  (function() {
+    'use strict';
+
+    // ── Elements ──
+    const inputEl = document.getElementById('input-text');
+    const outputEl = document.getElementById('output-text');
+    const activeCaseLabel = document.getElementById('active-case-label');
+    const statChars = document.getElementById('stat-chars');
+    const statWords = document.getElementById('stat-words');
+    const statSentences = document.getElementById('stat-sentences');
+    const statLines = document.getElementById('stat-lines');
+    const historyList = document.getElementById('history-list');
+    const toast = document.getElementById('toast');
+
+    let currentCase = null;
+    let history = [];
+
+    // ── Load history from sessionStorage ──
+    try {
+      const saved = sessionStorage.getItem('textcase_history');
+      if (saved) history = JSON.parse(saved);
+    } catch(e) {}
+
+    // ── Stats ──
+    function updateStats() {
+      const text = inputEl.value;
+      statChars.textContent = text.length;
+      statWords.textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+      statSentences.textContent = text.trim() ? (text.match(/[.!?]+/g) || []).length || (text.trim().length > 0 ? 1 : 0) : 0;
+      statLines.textContent = text ? text.split('\n').length : 0;
+    }
+
+    inputEl.addEventListener('input', () => {
+      updateStats();
+      if (currentCase) applyCase(currentCase);
+    });
+
+    // ── Helper: split text into words ──
+    function toWords(text) {
+      // Handle camelCase/PascalCase splitting
+      let s = text
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+      // Split on spaces, underscores, hyphens, dots
+      return s.split(/[\s_\-\.]+/).filter(w => w.length > 0);
+    }
+
+    // ── Mirror character map ──
+    const mirrorMap = {
+      'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ',
+      'k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ',
+      'u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+      'A':'∀','B':'ꓭ','C':'Ↄ','D':'ꓷ','E':'Ǝ','F':'ꓞ','G':'⅁','H':'H','I':'I','J':'ꓩ',
+      'K':'ꓘ','L':'ꓶ','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Ό','R':'ꓤ','S':'S','T':'ꓕ',
+      'U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z',
+      '1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'ϛ','6':'9','7':'ㄥ','8':'8','9':'6','0':'0',
+      '.':'˙',',':'\'','!':'¡','?':'¿','\'':',','"':'„','(':')',')':'(','{':'}','}':'{',
+      '[':']',']':'[','<':'>','>':'<','&':'⅋','_':'‾'
+    };
+
+    // ── Case converters ──
+    const converters = {
+      upper: text => text.toUpperCase(),
+      lower: text => text.toLowerCase(),
+      title: text => text.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.substring(1).toLowerCase()),
+      sentence: text => {
+        return text.toLowerCase().replace(/(^\s*|[.!?]\s+)(\w)/g, (m, pre, ch) => pre + ch.toUpperCase());
+      },
+      camel: text => {
+        const words = toWords(text);
+        return words.map((w, i) => i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+      },
+      pascal: text => {
+        const words = toWords(text);
+        return words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+      },
+      snake: text => toWords(text).map(w => w.toLowerCase()).join('_'),
+      kebab: text => toWords(text).map(w => w.toLowerCase()).join('-'),
+      constant: text => toWords(text).map(w => w.toUpperCase()).join('_'),
+      dot: text => toWords(text).map(w => w.toLowerCase()).join('.'),
+      train: text => toWords(text).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('-'),
+      alternating: text => {
+        let i = 0;
+        return text.split('').map(ch => {
+          if (/[a-zA-Z]/.test(ch)) {
+            return (i++ % 2 === 0) ? ch.toLowerCase() : ch.toUpperCase();
+          }
+          return ch;
+        }).join('');
+      },
+      reverse: text => text.split('').reverse().join(''),
+      mirror: text => {
+        return text.split('').reverse().map(ch => mirrorMap[ch] || ch).join('');
+      },
+      rot13: text => {
+        return text.replace(/[a-zA-Z]/g, ch => {
+          const base = ch <= 'Z' ? 65 : 97;
+          return String.fromCharCode(((ch.charCodeAt(0) - base + 13) % 26) + base);
+        });
+      }
+    };
+
+    // ── Apply case ──
+    function applyCase(caseName) {
+      const text = inputEl.value;
+      if (!text.trim()) {
+        outputEl.value = '';
+        return;
+      }
+      const converter = converters[caseName];
+      if (!converter) return;
+
+      const result = converter(text);
+      outputEl.value = result;
+      currentCase = caseName;
+
+      // Update active label
+      const btn = document.querySelector(`.conv-btn[data-case="${caseName}"]`);
+      activeCaseLabel.textContent = btn ? btn.childNodes[0].textContent.trim() : caseName;
+
+      // Update active button
+      document.querySelectorAll('.conv-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      // Add to history
+      addHistory(caseName, result);
+    }
+
+    // ── Button event delegation ──
+    document.querySelectorAll('.conv-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyCase(btn.dataset.case);
+      });
+    });
+
+    // ── History ──
+    function addHistory(caseName, result) {
+      const entry = {
+        case: caseName,
+        preview: result.substring(0, 80),
+        time: new Date().toLocaleTimeString()
+      };
+      // Avoid duplicates at top
+      if (history.length > 0 && history[0].case === caseName && history[0].preview === entry.preview) return;
+      history.unshift(entry);
+      if (history.length > 5) history.pop();
+      try { sessionStorage.setItem('textcase_history', JSON.stringify(history)); } catch(e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (history.length === 0) {
+        historyList.innerHTML = '<li class="no-history">No conversions yet.</li>';
+        return;
+      }
+      historyList.innerHTML = history.map((h, i) => `
+        <li class="history-item" data-index="${i}">
+          <span class="case-type">${escapeHtml(h.case)}</span>
+          <span class="preview-text">${escapeHtml(h.preview)}</span>
+          <span class="time">${escapeHtml(h.time)}</span>
+        </li>
+      `).join('');
+    }
+
+    historyList.addEventListener('click', (e) => {
+      const item = e.target.closest('.history-item');
+      if (!item) return;
+      const idx = parseInt(item.dataset.index);
+      if (history[idx]) {
+        applyCase(history[idx].case);
+      }
+    });
+
+    document.getElementById('btn-clear-history').addEventListener('click', () => {
+      history = [];
+      sessionStorage.removeItem('textcase_history');
+      renderHistory();
+    });
+
+    // ── Toolbar ──
+    document.getElementById('btn-paste').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        inputEl.value = text;
+        updateStats();
+        if (currentCase) applyCase(currentCase);
+      } catch(e) { showToast('Clipboard access denied'); }
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      inputEl.value = '';
+      outputEl.value = '';
+      currentCase = null;
+      activeCaseLabel.textContent = 'none';
+      document.querySelectorAll('.conv-btn').forEach(b => b.classList.remove('active'));
+      updateStats();
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to copy'); return; }
+      navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => showToast('Copy failed'));
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      const text = outputEl.value;
+      if (!text) { showToast('Nothing to download'); return; }
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `text-${currentCase || 'converted'}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ── FAQ toggle ──
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // ── Escape HTML ──
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ── Init ──
+    updateStats();
+    renderHistory();
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('hamburger')?.addEventListener('click', () => {
+      document.getElementById('main-nav')?.classList.toggle('open');
+      document.getElementById('hamburger')?.classList.toggle('active');
+    });
+  })();
+  </script>
+
+  <script type="module">
+    import { initSEO } from '/_shared/js/seo-utils.js';
+    import { initAds } from '/_shared/js/ads.js';
+    import { initAnalytics } from '/_shared/js/analytics.js';
+    initSEO(); initAds(); initAnalytics();
+  </script>
+</body>
+</html>
